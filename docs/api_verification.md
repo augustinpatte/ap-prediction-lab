@@ -71,3 +71,29 @@ estimates (the stopped run and the manual probes).
 | `GET gamma /events/keyset` | Honours `closed`, `end_date_min`, `end_date_max`, `tag_slug`, `limit`. Default order is ascending event id. About 60 KB per event because markets are nested. `volume` ordering is accepted but is never used for selection |
 | Documented rate limits (docs, not measured) | `/prices-history` 1,000 requests per 10 s, Gamma `/events` 500 per 10 s, `/v2/trades` 300 per 10 s. The project paces itself at 12 requests per second in total |
 | `POST /batch-prices-history` | Documented (up to 20 tokens). It is a read-only POST, but the permanent rule is GET only, so it is NOT used. It would need an explicit decision from the owner |
+
+## V3 additions, 2026-11-27 (live probes through `ingestion/http.py` and `ingestion/rpc.py`)
+
+Source of the numbers: `data/derived/*.json` and `reports/v3/*.json` (generated), plus the notes below recorded from probe
+output. Endpoint behaviour is labelled VERIFIED (observed live) or ASSUMPTION.
+
+| Item | Result |
+|---|---|
+| `/v2/trades?taker_only=false` | VERIFIED: returns taker AND maker rows. In 30 whole markets: 35,071 rows against 14,058 taker rows (2.49x). The taker feed is an exact sub-multiset of the all-rows feed (0 unmatched taker rows). |
+| Role of a row | VERIFIED: the API exposes NO role field, NO per-fill id, NO log index and NO block number. Role is recovered by multiset matching of the two feeds. |
+| Per-transaction balance | VERIFIED on 14,058 transactions: the taker size equals the summed maker size (direct opposite-side match plus complementary mint/merge match) in 13,722; 336 do not balance within 0.1% (worst relative error 16.7%). Cause not established (fees, rounding, rows beyond the cap are candidates). |
+| Volume double counting | VERIFIED: summing every row counts volume 2.0x. Volume must be counted from taker rows only. |
+| Wallets missed by taker-only data | VERIFIED: 19.7% of the wallets seen in these 30 markets appear only as makers. |
+| `user=` history | VERIFIED: `start=1` returns history from the beginning, newest first, 1,000 per page. Heavy wallets produce 3,000 trades in 1 hour to 5 weeks (median 36 days). |
+| `/v2/activity`, `/v2/positions` | VERIFIED to exist and answer to GET. Activity has SPLIT, MERGE, REDEEM, CONVERSION, YIELD, MAKER_REBATE, TAKER_REBATE. Positions give a per-token realized P&L whose convention is undocumented (ASSUMPTION). |
+| Profile fields | The feed returns name, pseudonym, bio and images with every trade. They are discarded at download and never stored. |
+| `/book` list order | VERIFIED CONTRADICTION: the documentation says bids descending and asks ascending. The live service returned bids ASCENDING and asks DESCENDING (best price last). The code never relies on list order. |
+| `/book` timestamp | VERIFIED: a string of Unix milliseconds. Tick size and minimum order size (5 shares) are in the payload. |
+| `/time` | VERIFIED: integer seconds (1 s resolution), so clock offset is known to about 0.5 s plus half the round trip. |
+| Data API `timestamp` | VERIFIED on 3 recent transactions: equals the block timestamp (1 s resolution). |
+| Exchange contract | VERIFIED on 3 recent receipts: `to` = `0xE111180000d2663C0091e4f400237545B87B996B`, the "CTF Exchange" address in docs.polymarket.com/resources/contracts. |
+| Event layout | VERIFIED on those receipts: keccak256 of `OrderFilled(bytes32,address,address,uint8,uint256,uint256,uint256,uint256,bytes32,bytes32)`, `OrdersMatched(bytes32,address,uint8,uint256,uint256,uint256)` and `FeeCharged(address,uint256)` equal the topic0 seen in real logs. The older 8-field OrderFilled layout did not appear. In one transaction the OrdersMatched amounts (2.000000 and 5.000000) equal the API taker row (5 shares at 0.40) and the taker wallet equals the indexed taker. |
+| Historical exchange versions | NOT VERIFIED. The documentation lists current addresses only. A May 2026 transaction returned no receipt from the free node (pruned). Reconciling older periods needs an archive-capable endpoint. |
+| Free RPC endpoints | Two keyless endpoints failed the TLS handshake from this Mac, a third answered for a few receipts then returned 410. See `docs/polygon_rpc_setup.md`. Chain reconciliation at scale is BLOCKED until the owner supplies a personal free endpoint. |
+| Rate limits (docs) | Data API v2: 300 per 10 s on `/v2/trades`, 200 on activity and positions. CLOB `/book` 1,500 per 10 s. Gamma `/events` returned HTTP 429 at 8 requests per second during A2 listing; 3 per second was clean. |
+| Protocol V2 | docs: phase 1 trading started 2026-11-23 for some short-dated crypto and weather markets; existing markets keep their contracts. |

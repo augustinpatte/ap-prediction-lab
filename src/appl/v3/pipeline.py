@@ -132,7 +132,15 @@ def event_summary(e: pl.DataFrame, col: str = "net_per_dollar", B: int = 2000, s
             "mean_fee_cost": float(e["fee_cost"].mean()), "mean_net_per_share": float(pnl.mean()),
             "net_per_dollar": {k: r[k] for k in ("est", "lo", "hi", "p")}, "top5_event_profit_share": (top5 / tot) if tot > 0 else None,
             "net_per_dollar_without_top5_events": wo, "mean_entry_price": float(e["assumed_ask"].mean()),
-            "entry_price_quantiles": {q: float(np.quantile(e["assumed_ask"].to_numpy(), q)) for q in (0.1, 0.5, 0.9)}}
+            "entry_price_quantiles": {q: float(np.quantile(e["assumed_ask"].to_numpy(), q)) for q in (0.1, 0.5, 0.9)},
+            "holding_days_quantiles": _holding(e)}
+
+
+def _holding(e: pl.DataFrame) -> dict | None:
+    if "closed_ts" not in e.columns:
+        return None
+    d = ((e["closed_ts"] - e["entry_grid_ts"]).cast(pl.Float64) / 86400.0).drop_nulls().to_numpy()
+    return {q: float(np.quantile(d, q)) for q in (0.1, 0.5, 0.9)} if len(d) else None
 
 
 def rejection_table(J: pl.DataFrame) -> dict:

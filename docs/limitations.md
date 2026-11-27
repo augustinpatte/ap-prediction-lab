@@ -94,3 +94,25 @@ Numbers are in `reports/v2_report.md`. This section lists constraints, not resul
 | V2-A5: a split enters the global correction only with at least min(family minimum, 20) clusters | **after seeing the first full run** | removes meaningless validation p-values (3 to 8 clusters); cannot create a candidate; the earlier run stays in the registry |
 | HTTP client made thread-safe, history download threaded | during the download | no effect on data; byte counts verified by a test |
 | Two ledger entries are estimates (the first stopped run, manual probes) | 2026-11-27 | the budget uses them as upper-ish estimates |
+
+## V3 limitations (2026-11-27)
+
+- **Evidence level.** Every historical economic number in V3 is L2 (trade-price sensitivity). No order book exists for any
+  analysed period, depth was never observed, and the first accessible ask is an assumption (trade-derived price plus a
+  half-spread measured on LIVE books in late November 2026). Under the preregistered answer rule YES is impossible at L2.
+- **A2 is an earlier period** (events ending 2025-07 to 2025-12). Fee schedule effective dates are undocumented, market
+  structure may differ, and the half-spread was measured later. It is independent in events, not in time order.
+- **Scheduled end and close time are the latest Gamma metadata**, not historical snapshots. The purged walk-forward
+  assumes the market close is the earliest moment an outcome was knowable; embargoes of 0, 2 and 7 days are the sensitivity.
+- **Wallet histories.** The 0.45 GB wallet budget bought 40 wallets of the newest 3,000 rows each (median span 36 days,
+  October 23 to November 27), because heavy wallets trade about 1,000 markets in five weeks. They do not overlap the
+  January to September analysis period, so no wallet signal could be tested against the entry-model events. A deep
+  history for every wallet with 5 or more events would need an order of magnitude more than the remaining budget.
+  Accounting persistence in this sample is not forecasting skill and is not evidence of copyability.
+- **Role recovery.** The API has no role field or fill id; roles come from multiset matching of two feeds. 336 of 14,058
+  transactions did not balance; the cause is unestablished.
+- **Chain channel.** Verified on 3 live receipts only. No working free endpoint remained; historical exchange versions
+  are unverified.
+- **REST polling** misses sub-interval moves and has 1-second clock resolution on the reference clock.
+- **One candidate** was frozen and the A2 outcomes were opened once for it. The V2 final period was not opened.
+- **Mirror cells** count once. The five V2 leads are two patterns seen at several horizons of the same events.

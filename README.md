@@ -90,3 +90,15 @@ That data has no order books, so results will be labelled preliminary signal stu
 
 ## Attribution
 Sample data: Marketlens, https://marketlens.trade, CC-BY-4.0.
+
+## V3 (2026-11-27): entry, execution and position management
+Read `reports/v3/executive_report.md` first (it starts with a YES, NO or INCONCLUSIVE answer) and open
+`reports/v3/dashboard.html`. V3 keeps V1 and V2 untouched and adds: corrected V2 bookkeeping (`experiments/results/v3_corrections.json`),
+purged walk-forward evaluation, an independent fresh-event test (dataset A2) opened once for one frozen candidate,
+maker and taker wallet accounting, a foreground order-book collector and a read-only Polygon client.
+
+```bash
+.venv/bin/python -m appl v3-collect --minutes 30   # bounded foreground order-book snapshots (public GET only)
+.venv/bin/python -m appl chain-check               # needs POLYGON_RPC_URL, see docs/polygon_rpc_setup.md
+```
+Nothing runs in the background unless you install the optional template yourself (`docs/v3_collector.md`).
