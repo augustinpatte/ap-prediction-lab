@@ -18,7 +18,9 @@ import httpx
 
 ALLOWED: dict[str, tuple[str, ...]] = {
     "gamma-api.polymarket.com": (r"/markets", r"/markets/keyset", r"/events", r"/events/keyset"),
-    "data-api.polymarket.com": (r"/v2/trades",),
+    # V3 additions (read-only GET endpoints documented at docs.polymarket.com, read 2026-11-27):
+    # /v2/activity (wallet activity incl. split, merge, redeem, rewards), /v2/positions, /v2/status (data freshness)
+    "data-api.polymarket.com": (r"/v2/trades", r"/v2/activity", r"/v2/positions", r"/v2/status"),
     "clob.polymarket.com": (r"/prices-history", r"/book", r"/time"),
 }
 

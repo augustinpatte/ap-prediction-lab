@@ -1,0 +1,62 @@
+import httpx
+import pytest
+
+from appl.ingestion import rpc
+from appl.ingestion.http import ForbiddenRequest, assert_allowed
+
+
+def mock_client(handler, url="https://rpc.example.org/v1/TOKEN123"):
+    return rpc.RpcClient(url, requests_per_second=1000, transport=httpx.MockTransport(handler))
+
+
+def test_only_four_read_methods_exist_and_everything_else_is_refused_before_any_io():
+    calls = []
+    c = mock_client(lambda req: calls.append(req) or httpx.Response(200, json={"jsonrpc": "2.0", "id": 1, "result": "0x1"}))
+    assert c.call("eth_blockNumber") == "0x1"
+    for bad in ("eth_sendRawTransaction", "eth_sendTransaction", "eth_call", "eth_sign", "personal_unlockAccount",
+                "eth_accounts", "debug_traceTransaction", "eth_getBalance", "ETH_BLOCKNUMBER"):
+        with pytest.raises(rpc.ForbiddenMethod):
+            c.call(bad)
+    assert len(calls) == 1                       # none of the refused calls reached the network
+
+
+def test_endpoint_rules_https_only_no_credentials_in_url_and_token_is_redacted():
+    with pytest.raises(ValueError):
+        rpc.RpcClient("http://rpc.example.org")
+    with pytest.raises(ValueError):
+        rpc.RpcClient("https://user:pw@rpc.example.org")
+    c = mock_client(lambda r: httpx.Response(200, json={"result": "0x1"}))
+    assert "TOKEN123" not in c.label
+
+
+def test_missing_env_variable_is_a_clear_not_configured_error(monkeypatch):
+    monkeypatch.delenv("POLYGON_RPC_URL", raising=False)
+    with pytest.raises(rpc.RpcNotConfigured):
+        rpc.RpcClient()
+
+
+def test_refusals_are_not_retried_or_routed_around():
+    n = []
+    c = mock_client(lambda req: n.append(1) or httpx.Response(429))
+    with pytest.raises(rpc.RpcRefused):
+        c.call("eth_blockNumber")
+    assert len(n) == 1
+
+
+def test_keccak_matches_known_vectors_and_the_documented_event_signature_shape():
+    assert rpc.keccak256(b"").hex() == "c5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470"
+    assert rpc.topic0("Transfer(address,address,uint256)") == "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"   # ERC-20 Transfer
+
+
+def test_order_filled_decoder_rejects_an_unexpected_layout():
+    with pytest.raises(ValueError):
+        rpc.decode_order_filled({"topics": ["0x1"], "data": "0x00", "blockNumber": "0x1", "logIndex": "0x0",
+                                 "transactionHash": "0x", "address": "0x"})
+
+
+def test_http_client_allowlist_still_blocks_rpc_and_write_endpoints():
+    assert_allowed("https://data-api.polymarket.com/v2/activity")
+    for bad in ("https://polygon-rpc.com", "https://clob.polymarket.com/order", "https://clob.polymarket.com/orders",
+                "https://data-api.polymarket.com/v2/trades/../../auth"):
+        with pytest.raises(ForbiddenRequest):
+            assert_allowed(bad)

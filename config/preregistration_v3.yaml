@@ -1,0 +1,174 @@
+# PRE-REGISTRATION V3. Written and committed BEFORE dataset A2 was listed or downloaded, before any
+# wallet-history or order-book sample was collected, and before any V3 entry model was built.
+#
+# What had been looked at before this file (all of it is now EXPLORATORY KNOWLEDGE, not evidence):
+#   - Every V2 result on datasets A and B (development and validation splits), including the five leads
+#     (side B near 60% at 30d, side B near 70% at 24h and 6h, side A near 90% at 72h, side A near 98% at 72h).
+#   - The corrected V2 multiple-testing families (experiments/results/v3_corrections.json) and the purged
+#     walk-forward re-evaluation (v3_walkforward.json). The 1-hour recalibration models (C5|1h|logistic,
+#     C5|1h|hierarchical) enter the corrected validation family at q = 0.013. Seen, therefore exploratory.
+#   - API shape facts: the Data API /v2/trades feed with taker_only=false returns maker rows as well (233 rows
+#     against 81 taker rows in one small market, balanced per transaction); /v2/activity, /v2/positions,
+#     /v2/status exist; CLOB /book is a snapshot with no history; docs.polymarket.com read on 2026-11-27.
+# NOT looked at: anything about dataset A2, the sealed V2 final period (still sealed), any wallet history, any
+# order book, any outcome of any V3 candidate.
+registered_on: "2026-11-27"
+supersedes: "config/preregistration_v2.yaml for V3 work. V2 remains valid for V2 results and is never edited."
+owner_belief_note: >
+  The owner believes an advantage may exist. That belief carries no weight. A rigorously demonstrated negative
+  result is a successful outcome of this project.
+
+objective: >
+  Establish whether a complete deterministic strategy (signal, availability time, maximum acceptable price,
+  accessible price, position management, costs) has a reproducible, positive NET financial result on data that
+  played no role in building it. Prediction accuracy, Brier score and p-values are instruments, not the answer.
+
+evidence_levels:        # never merged into one claimed return (src/appl/execution_simulation/evidence.py)
+  L1: "predictive signal study"
+  L2: "trade-price economic sensitivity simulation (no order book). Cannot support an execution claim."
+  L3: "recorded order-book execution simulation"
+  L4: "genuinely prospective paper simulation by a frozen model on live-journaled data"
+answer_rule:
+  YES: "a frozen candidate has net EV per dollar with 95% event-cluster CI lower bound above zero on independent data under base AND adverse costs, at evidence level L3 or L4"
+  INCONCLUSIVE: "a candidate is net-positive with CI lower bound above zero on independent L2 data (promising, no execution evidence), OR every candidate is underpowered for the cost-covering edge"
+  NO: "every candidate was evaluated with adequate power and none has a net EV CI lower bound above zero on independent data"
+  note: "On historical data without recorded books the strongest possible answer is INCONCLUSIVE. YES needs L3 or L4."
+
+datasets:
+  A_v2:
+    status: "EXISTING. 2,229 events, development and validation used as TRAINING and as exploratory knowledge. Final period (2026-10-01 to 2026-11-15) stays sealed."
+    use_in_v3: "fit entry-model parameters (purged walk-forward, outcome-availability-aware) and nothing else"
+  A2:
+    purpose: "independent test of frozen entry models on events no V2 step ever saw"
+    source: "Gamma /events/keyset (listing) and CLOB /prices-history (GET only), same design as V2 sampling_A"
+    scheduled_end_window: ["2025-07-01", "2025-12-31"]   # disjoint from every V2 window; earlier in time
+    split_name: "a2_independent_test"
+    use: "evaluated ONCE per frozen configuration. Never used to choose a parameter, threshold or model."
+    weaknesses_disclosed:
+      - "earlier period: market structure and fee regime may differ (fee schedule effective dates are not documented)"
+      - "price-history semantics undocumented (assumed trade-derived)"
+      - "scheduled end is the latest Gamma metadata; historical revisions cannot be reconstructed"
+    download_budget_gb: 0.35
+  B2_wallet_sample:
+    purpose: "maker and taker participant records; point-in-time wallet performance; coverage report"
+    source: "Data API /v2/trades (taker_only=false, user=), /v2/activity, /v2/positions (GET only)"
+    selection: "wallets seen in dataset B with at least 5 distinct events, ranked by sha256(seed:wallet). Never by profit, win rate or size."
+    cap: "at most 150 wallets, at most 5 pages (5,000 rows) per wallet and endpoint, newest first; truncation is flagged and reduces wallet-history completeness"
+    download_budget_gb: 0.45
+  D_prospective:
+    purpose: "execution-quality observations (spread, depth, freshness) and, later, frozen prospective paper evaluation"
+    source: "CLOB GET /book polled through ingestion/http.py (owner decision 2026-11-27: REST polling only, no WebSocket client)"
+    token_selection: "a time-stratified draw from open markets in Gamma /markets, by price band and category, fixed by sha256(seed:token) and the preregistered band quotas. Never by outcome."
+    rule: "collection is not evaluation. No candidate decision is made on D data until the candidate is frozen."
+    download_budget_gb: 0.20
+  C_historical_books: "none obtainable for free in the needed shape (CLOB /book has no history). The pinned Marketlens sample was evaluated in V1 and has no wallets; not re-used."
+
+splits_and_leakage:
+  training_rows_allowed_for_a_decision: "rows whose outcome was KNOWN strictly before the decision time: closed_ts + embargo < decision block start. Embargo grid 0, 2, 7 days. Primary: 2 days."
+  folds: "weekly decision blocks, purged by event, expanding window"
+  limitation: "closed_ts is the latest Gamma value, not a historical snapshot. Official settlement can lag the close. The embargo grid is the sensitivity."
+  never_selected_on: [volume, liquidity, outcome, final_price, profit]
+
+entry_models:           # the bounded family. Nothing else is fitted without a dated amendment.
+  EM1_continuous_recalibration:
+    equation: "logit(p_hat) = a_h + b_h * logit(p) + c_cat, per decision horizon h in {30d, 14d, 7d, 72h, 24h, 6h, 1h}; c_cat shrunk to 0 by ridge; (a_h, b_h) shrunk to (0, 1)"
+    fit: "weighted ridge logistic, weights w = 1 / (eligible markets of the event at that horizon), ridge lambda chosen by 5-fold event-grouped CV inside the training rows"
+    covers_hypotheses: [H01, H02]
+    uncertainty: "standard error of the logit from the inverse penalized Hessian, delta method to probability; event-cluster bootstrap check"
+    valid_input_range: "p in [0.02, 0.98]; categories seen in training; horizon in the grid; price age within the V2 limits"
+    availability: "price at t = E - h from the finest grid covering t (V2-A2 age limits). Decision time = t. Earliest simulated entry = t + latency."
+  EM2_regime_controls:
+    equation: "EM1 plus standardized trailing volatility and activity fraction (72h) and their interaction with logit(p), plus a missing-feature indicator"
+    purpose: "H01/H05 controls. Kept only if its incremental Brier gain over EM1 has a 95% CI lower bound above zero on purged walk-forward folds (rule: simpler model first)."
+  EM_W_wallet_features:
+    scope: "dataset B markets only (252 markets). Exploratory and expected to be underpowered. Reported as such."
+    covers_hypotheses: [H03, H04, H05, H06, H07, H08, H09]
+  decision_rule:
+    side: "buy A if EV_A = p_hat - ask_A - fee_A > margin; buy B (the complement) if EV_B = (1 - p_hat) - ask_B - fee_B > margin; otherwise REFUSE"
+    margin: "k * se(p_hat) with k = 1.0 (one-sided about 84%), justified before any result as a minimum guard against estimation error; not tuned"
+    price_ceiling: "a_max = p_hat - k * se(p_hat) - fee(a_max) with fee(a) = rate * a * (1 - a), solved by bisection; the ceiling applies to every marginal share"
+    refusal: "the engine refuses every opportunity when no price has positive EV after the margin. Refusal rate is reported."
+    no_leverage_no_martingale: true
+
+costs:
+  fee: "taker fee = shares * rate * p * (1 - p), rate by category as in preregistration_v2 costs_for_sensitivity; multiplier grid 0, 1, 2"
+  half_spread:
+    rule: "fixed per price band BEFORE any A2 outcome is read, from the median half-spread observed in dataset D (live /book snapshots). Written into an amendment with the measured values. Until that amendment exists the V2 grid 0, 0.005, 0.01, 0.02 is used for sensitivity only."
+    adverse: "2x the measured half-spread and fee multiplier 2"
+  depth: "stake limited to the displayed depth within the ceiling in dataset D studies; in L2 studies depth is unobserved and stated as such"
+  latency_scenarios_seconds: [5, 60, 600]   # information delay plus order latency; ASSUMPTIONS for L2 data
+
+hypotheses:
+  # Each is a hypothesis about the whole chain, not only a correlation. Primary metric is net EV per dollar staked.
+  H01: {family: EM1, primary: "net EV of the EM1 decision rule on A2 in the intermediate region p in [0.15, 0.85]", min_independent_events: 100}
+  H02: {family: EM1, primary: "net EV of buying contracts priced in [0.85, 0.98] when EM1 accepts, including a stress case in which 1 in 25 accepted contracts loses", min_independent_events: 300, note: "power is the binding constraint, see power_analysis"}
+  H03: {family: EM_W, primary: "persistence: wallet skill measured on markets resolved before time T predicts skill after T, out of sample, using wallets with at least 20 resolved markets", exploratory: true}
+  H04: {family: EM_W, primary: "abnormal size increase by a historically informative wallet adds incremental Brier gain over EM1", exploratory: true}
+  H05: {family: EM_W, primary: "abnormal size effect in each of the four activity x volatility regimes (activity is a proxy, not liquidity)", exploratory: true}
+  H06: {family: EM_W, primary: "repeated same-direction increases carry more information than a single trade, separating them from market-making by inventory turnover", exploratory: true}
+  H07: {family: EM_W, primary: "agreement of at least 2 historically informative wallets improves accuracy; wallets sharing funding or timing patterns are merged into one source", exploratory: true}
+  H08: {family: EM_W, primary: "residual difference between updated probability and the price observable after our latency; mechanical impact removed", exploratory: true}
+  H09: {family: EM_W, primary: "reversal after large trades; compared head to head against H08", exploratory: true}
+  H10: {family: consistency, primary: "payoff identities are validated for settlement compatibility; no executable claim without synchronized quotes (D)", labelled: THEORETICAL}
+  exploratory_note: >
+    H03 to H09 need wallet data on enough independent events. Dataset B has 252 markets and 49,844 wallets of which
+    412 appear in 5 or more events. They are run as exploratory analyses with their effective sample size reported.
+    A hypothesis with insufficient power is classified UNDERPOWERED with the exact additional requirement; it is
+    not called refuted.
+
+leads_from_v2:           # exploratory knowledge only; they are tested through EM1, never as separate bins
+  side_B_60_30d: {dev_gross: 0.1850, val_gross: 0.1862}
+  side_B_70_24h: {dev_gross: 0.1105, val_gross: 0.1469}
+  side_B_70_6h: {dev_gross: 0.0969, val_gross: 0.1616}
+  side_A_90_72h: {dev_gross: 0.0507, val_gross: 0.0115}
+  side_A_98_72h: {dev_gross: 0.0198, val_gross: 0.0188}
+  mirror_note: "A priced at q and B priced at 1 - q are the same market seen from two sides. Counted as ONE discovery per (horizon, level), not two."
+  explanations_to_test: [outcome_ordering, category_composition, sports_naming_convention, sampling_bias, price_history_semantics, stale_prices, small_effective_n, event_overlap, period_change, transaction_costs]
+
+management:             # only on positions selected by a frozen entry model, identical entries under every policy
+  policies: [M01_hold, M02_full_profit_exit, M03_partial_profit_exit, M04_scratch, M05_edge_disappears, M06_opposite_wallet, M07_hedge, M08_periodic_reassessment, M09_liquidity_deterioration, M10_combined]
+  testable_on_historical_data: [M01, M02, M03, M04, M05, M07, M08]
+  not_testable_historically: {M06: "needs wallet flow after entry: dataset B markets only, exploratory", M09: "needs order-book history: only dataset D, prospective"}
+  exit_fill_rule: "first path value strictly after trigger time plus latency, less the half-spread and fee; if none exists the position is held and counted as a failed exit"
+  scratch_definition: "after the mark rises by at least delta_s above entry cost, exit if the mark falls back to entry cost plus round-trip costs. delta_s = 2 x the half-spread band. A trigger is not a guaranteed break-even."
+  m10_rule: "a combination is evaluated only if each component showed a positive incremental effect with CI lower bound above zero"
+  evaluation: "difference in net P&L versus hold on the identical positions, event-cluster bootstrap"
+  forbidden: [martingale, loss_recovery_escalation, leverage]
+
+portfolio:
+  starting_balances_usd: [100, 500, 1000, 5000]
+  stake: "fixed fraction of INITIAL capital per position (1%), never above cash, concurrent exposure respects cash"
+  valuation: "mark to market on executable bid depth where a bid exists, settlement-only drawdown reported beside it"
+
+statistics:
+  unit: "event cluster"
+  binary_inference: "event_level_binary (score interval and comonotone Monte Carlo test; conservative, not exact)"
+  economic_inference: "cluster bootstrap of net P&L per dollar, 2,000 resamples"
+  multiple_testing: "Benjamini-Hochberg q < 0.10 over every V3 test per split, plus the V2 corrected family reported separately"
+  hard_cap_experiments: 200
+  power_analysis: >
+    For each primary hypothesis the minimum number of independent events to detect an edge equal to plausible
+    execution costs (half-spread + fee) with 80% power at alpha 0.05, computed from the event-level standard
+    deviation of per-dollar P&L observed in TRAINING data only. Underpowered candidates are labelled.
+  concentration: "profit share of the top 5 events; result after removing the top 5 events and the top 5 wallets"
+  candidate_freeze: "coefficients, thresholds, margins, horizons, categories and decision rule are written to experiments/manifests/frozen_v3_candidates.json with a SHA-256 before A2 is evaluated"
+
+holdout:
+  A2: "evaluated once per frozen candidate set"
+  v2_final: "sealed. May be opened ONCE, only for candidates that passed A2, through validation/splits.Holdout. Not opened to search for hypotheses."
+  prospective_D: "a frozen-candidate prospective paper test is possible only after freezing; none runs before"
+
+audit:
+  journal: "reports/v3 + data/derived/journal: one JSON line per simulated opportunity with the fields listed in the V3 brief (model version, ids, timestamps, features, p_hat, uncertainty, ceiling, bid/ask, quantity, entry, reason, management decisions, costs, P&L, evidence level)"
+  example_selection: "documented rules, no cherry-picking: the first N records by hash rank within each class (profitable, unprofitable, rejected, failed exit, scratch)"
+  public_repository_rule: "no raw wallet histories, no wallet ids, no raw datasets are committed; aggregates and an anonymized compact sample only"
+
+infrastructure:
+  channel_A_polygon: "separate read-only JSON-RPC client, four methods only (eth_blockNumber, eth_getLogs, eth_getBlockByNumber, eth_getTransactionReceipt), endpoint from POLYGON_RPC_URL, no keys, no signing (owner decision 2026-11-27)"
+  channel_B_market: "REST polling of GET /book through ingestion/http.py (owner decision 2026-11-27). No WebSocket client."
+  timestamps_preserved: [exchange_event_ts, block_ts, block_number, tx_hash, log_index, source_publication_ts, local_receipt_ts, normalization_done_ts, decision_ts, earliest_simulated_exec_ts]
+  clock_uncertainty: "local clock compared with the CLOB /time endpoint at start and end of every collection; offset and round-trip time are stored"
+  service: "an optional launchd plist is provided and NOT installed. Collection is started by hand in the foreground."
+  international_vs_us: "retained from V2: international findings are not assumed to transfer to Polymarket US (no public wallet data there, different price semantics and fees)"
+
+amendments: []

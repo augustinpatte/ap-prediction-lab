@@ -69,6 +69,9 @@ class Config:
         v2 = c / "preregistration_v2.yaml"
         self.prereg_v2 = yaml.safe_load(v2.read_text()) if v2.exists() else {}
         self.prereg_v2_hash = hashlib.sha256(v2.read_bytes()).hexdigest()[:16] if v2.exists() else None
+        v3 = c / "preregistration_v3.yaml"
+        self.prereg_v3 = yaml.safe_load(v3.read_text()) if v3.exists() else {}
+        self.prereg_v3_hash = hashlib.sha256(v3.read_bytes()).hexdigest()[:16] if v3.exists() else None
         self.seed = int(self.research["seed"])
 
     def path(self, *parts: str) -> Path:

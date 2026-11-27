@@ -143,9 +143,18 @@ def test_source_code_contains_no_way_to_send_writes_or_sign():
                 names = [a.name for a in node.names] if isinstance(node, ast.Import) else [node.module or ""]
                 assert not {n.split(".")[0] for n in names} & banned_modules, f"{path}: {names}"
                 if any(n.split(".")[0] == "httpx" for n in names):
-                    assert path.name == "http.py", f"only ingestion/http.py may import httpx: {path}"
+                    # owner decision 2026-11-27: http.py (GET) and the read-only JSON-RPC client rpc.py only
+                    assert path.name in ("http.py", "rpc.py"), f"only ingestion/http.py and rpc.py may import httpx: {path}"
             if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
+                if path.name == "rpc.py" and node.func.attr == "post":
+                    continue          # JSON-RPC reads are POSTs; the method allowlist is tested in test_rpc_client.py
                 assert node.func.attr not in banned_calls, f"{path}:{node.lineno} calls .{node.func.attr}()"
+    rpc_src = (REPO / "src" / "appl" / "ingestion" / "rpc.py").read_text()
+    assert rpc_src.count(".post(") == 1, "rpc.py must contain exactly one POST call"
+    from appl.ingestion.rpc import ALLOWED_METHODS
+    assert ALLOWED_METHODS == {"eth_blockNumber", "eth_getLogs", "eth_getBlockByNumber", "eth_getTransactionReceipt"}
+    for forbidden in ("eth_sendRawTransaction", "eth_sendTransaction", "eth_sign", "eth_call", "personal_"):
+        assert forbidden not in "".join(ALLOWED_METHODS)
     assert not any("order" in p for patterns in ALLOWED.values() for p in patterns)
 
 

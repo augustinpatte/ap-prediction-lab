@@ -5,7 +5,11 @@ reproducible, economically meaningful advantage? A negative answer is a valid re
 
 ## Safety (never negotiable)
 - Read-only public data and simulated execution only. No real orders, wallets, keys or funded accounts.
-- `ingestion/http.py` is the only network client: GET only, allowlist only. Do not add write verbs.
+- `ingestion/http.py` is the only HTTP client for APIs: GET only, allowlist only. Do not add write verbs.
+- Owner decision 2026-11-27: exactly one more network module, `ingestion/rpc.py`, a read-only Polygon JSON-RPC client.
+  JSON-RPC is carried by POST, so it lives apart from http.py. It may call only eth_blockNumber, eth_getLogs,
+  eth_getBlockByNumber, eth_getTransactionReceipt, only on the endpoint in POLYGON_RPC_URL, with no key, signing or
+  wallet. A test proves it refuses every other method. No WebSocket client: live market data is REST polling via http.py.
 - Never route around a block (403/451, geoblock, terms, rate limit). No VPN or proxy tricks.
 - No paid services. Storage and download budget: 5 GB unless the owner raises it explicitly.
 - No background daemons. Paper observation runs in the foreground and is started by hand.
