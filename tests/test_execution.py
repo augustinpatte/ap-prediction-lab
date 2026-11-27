@@ -146,3 +146,20 @@ def test_http_client_makes_one_attempt_even_with_zero_retries():
     with pytest.raises(AccessRefused):
         client.get_json("https://clob.polymarket.com/time")
     assert seen == ["GET"]
+
+
+def test_net_never_beats_gross_on_the_same_filled_trade(syn):
+    """Headline net can exceed headline gross only because the samples differ. Per trade it cannot."""
+    from appl.validation.evaluate import make_context, per_signal
+
+    f = syn["features"]
+    splits = syn["markets"].select("market_id").with_columns(split=pl.lit("development"))
+    ctx = make_context(f, splits, syn["outcomes"], {"other": 0.05})
+    ex = execution_table(f, BookStore(syn["obs"]), ExecParams())
+    rows = f["row"].to_numpy()
+    for direction in (1, -1):
+        rec = per_signal(ctx, ex, rows, np.full(rows.size, direction))
+        filled = rec["filled"]
+        assert filled.sum() > 100
+        assert not np.isnan(rec["gross"][filled]).any()
+        assert np.all(rec["net"][filled] <= rec["gross"][filled] + 1e-12)

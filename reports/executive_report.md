@@ -33,6 +33,9 @@ This is not proof that no advantage exists. The sample is small and the test can
 
 ## Best results
 
+Reading note: headline gross covers every signal with an uncrossed book at execution time; headline net covers only filled orders. They are different samples, so net can exceed gross when the price limit or spread filter rejects signals that went on to lose. On the same filled trade, net is always below gross.
+
+
 - Best development (selected on development, so optimistic): `S01-abs10000`: gross +9.92c, net after fees and execution +7.41c per share, 95% CI [-0.17c, +14.63c], 29 event clusters, 262 fills, BH q = 1.00.
   The same rule on validation: `S01-abs10000`: gross -17.00c, net after fees and execution -18.60c per share, 95% CI [-69.09c, +31.89c], 2 event clusters, 2 fills, BH q = 0.96.
 - Best validation among rules with 10+ clusters (also a selection after looking, so it is NOT an independent validation): `S10-n3-w10`: gross +17.07c, net after fees and execution +17.92c per share, 95% CI [+8.18c, +28.91c], 10 event clusters, 64 fills, BH q = 0.23. On development: `S10-n3-w10`: gross +0.90c, net after fees and execution -0.72c per share, 95% CI [-3.09c, +1.39c], 67 event clusters, 2400 fills, BH q = 1.00.
@@ -175,7 +178,7 @@ Models: of 28 out-of-sample model/split comparisons, 0 beat the market price wit
 
 ## Tests
 
-72 passed, 0 failed, 0 errors, 0 skipped (of 72).
+73 passed, 0 failed, 0 errors, 0 skipped (of 73).
 Reproducibility (`audit-results`, run `20261127T052742Z`): 157 experiments recomputed, 0 differences.
 
 ## Blockers

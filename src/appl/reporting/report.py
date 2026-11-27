@@ -95,6 +95,11 @@ def build(cfg: Config, dataset: str = "marketlens") -> Path:
     a("")
     a("## Best results")
     a("")
+    a("Reading note: headline gross covers every signal with an uncrossed book at execution time; headline net "
+      "covers only filled orders. They are different samples, so net can exceed gross when the price limit or "
+      "spread filter rejects signals that went on to lose. On the same filled trade, net is always below gross.")
+    a("")
+    a("")
     if s["best_dev"]:
         a(f"- Best development (selected on development, so optimistic): {exp_line(s['best_dev'], 'development')}.")
         a(f"  The same rule on validation: {exp_line(s['best_dev'], 'validation')}.")

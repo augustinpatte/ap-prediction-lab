@@ -37,6 +37,14 @@
   subsets (S19) and the audit.
 - Reconciliation reaches the raw files and a Binance price tape, not Polymarket or the chain.
 - The official API adapter and live paper observation never contacted the real services.
+- Headline gross and net use different samples (all signals with an uncrossed execution book versus
+  filled orders only). In the 2026-11-26 diagnostic, 19 of 173 rule and split pairs with 10 or more
+  filled clusters had headline net above headline gross, and 1 had positive net with non-positive
+  gross. No single filled trade had net above gross. Example, `S10-n3-w10` validation: on the same 64
+  fills, gross +20.29c and net +17.92c; the 6 signals rejected by the price limit had gross -17.92c.
+  The opposite also occurs: `S01-abs10000` development drops from +9.92c to +9.00c gross on filled
+  trades because the 6 rejected signals were winners. Orders are treated as immediate-or-cancel; a
+  resting limit order could fill later and behave differently.
 - Specification gap: per-wallet ranking and skill persistence views are not built. The point-in-time
   wallet history and the wallet rules S05 to S09 exist and are tested on synthetic data and fixtures
   only. Without wallet data the dashboard smart money section reports that wallets are unavailable.
