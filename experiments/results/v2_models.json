@@ -1,0 +1,389 @@
+{
+ "n_obs": {
+  "development": 176,
+  "validation": 86
+ },
+ "n_events": {
+  "development": 82,
+  "validation": 39
+ },
+ "records": [
+  {
+   "experiment_id": "F|calibration_only|vs|baseline",
+   "family": "F_models",
+   "hypothesis": "calibration vs market price: lower out-of-sample loss",
+   "params": {
+    "model": "calibration_only",
+    "reference": "baseline",
+    "fit_on": "development",
+    "scored_on": "validation"
+   },
+   "results": {
+    "validation": {
+     "diff_n_clusters": 39,
+     "diff_est": 0.0064804944420714435,
+     "diff_lo": -0.011016842789392462,
+     "diff_hi": 0.02233664722300213,
+     "diff_p": 0.4278932663436189,
+     "brier": {
+      "est": 0.0064804944420714435,
+      "lo": -0.011016842789392462,
+      "hi": 0.02233664722300213,
+      "p": 0.4278932663436189,
+      "n_clusters": 39
+     },
+     "logloss": {
+      "est": 0.025792848163845097,
+      "lo": -0.02178345072048684,
+      "hi": 0.06565471826185276,
+      "p": 0.23438978416920098,
+      "n_clusters": 39
+     },
+     "lower_is_better": true
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": null,
+    "validation": 0.7509729460144884
+   }
+  },
+  {
+   "experiment_id": "F|wallet_only|vs|baseline",
+   "family": "F_models",
+   "hypothesis": "wallet block (with price) vs market price: lower out-of-sample loss",
+   "params": {
+    "model": "wallet_only",
+    "reference": "baseline",
+    "fit_on": "development",
+    "scored_on": "validation"
+   },
+   "results": {
+    "validation": {
+     "diff_n_clusters": 39,
+     "diff_est": 0.007403188514683673,
+     "diff_lo": -0.0030122295280358685,
+     "diff_hi": 0.01565440054424352,
+     "diff_p": 0.10652570420636855,
+     "brier": {
+      "est": 0.007403188514683673,
+      "lo": -0.0030122295280358685,
+      "hi": 0.01565440054424352,
+      "p": 0.10652570420636855,
+      "n_clusters": 39
+     },
+     "logloss": {
+      "est": 0.030883497862012284,
+      "lo": 0.0025662598758774387,
+      "hi": 0.0533449220997301,
+      "p": 0.011718699733663088,
+      "n_clusters": 39
+     },
+     "lower_is_better": true
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": null,
+    "validation": 0.7509729460144884
+   }
+  },
+  {
+   "experiment_id": "F|micro_model|vs|baseline",
+   "family": "F_models",
+   "hypothesis": "microstructure model vs market price: lower out-of-sample loss",
+   "params": {
+    "model": "micro_model",
+    "reference": "baseline",
+    "fit_on": "development",
+    "scored_on": "validation"
+   },
+   "results": {
+    "validation": {
+     "diff_n_clusters": 39,
+     "diff_est": -0.0012102056291441235,
+     "diff_lo": -0.016981561163007784,
+     "diff_hi": 0.011769673811655619,
+     "diff_p": 0.8738350630258458,
+     "brier": {
+      "est": -0.0012102056291441235,
+      "lo": -0.016981561163007784,
+      "hi": 0.011769673811655619,
+      "p": 0.8738350630258458,
+      "n_clusters": 39
+     },
+     "logloss": {
+      "est": 0.007607040312571179,
+      "lo": -0.03206076437271106,
+      "hi": 0.04192897246680653,
+      "p": 0.7025443526144112,
+      "n_clusters": 39
+     },
+     "lower_is_better": true
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": null,
+    "validation": 0.9910558129297158
+   }
+  },
+  {
+   "experiment_id": "F|combined_logistic|vs|baseline",
+   "family": "F_models",
+   "hypothesis": "combined interpretable vs market price: lower out-of-sample loss",
+   "params": {
+    "model": "combined_logistic",
+    "reference": "baseline",
+    "fit_on": "development",
+    "scored_on": "validation"
+   },
+   "results": {
+    "validation": {
+     "diff_n_clusters": 39,
+     "diff_est": 0.004209123053606719,
+     "diff_lo": -0.007783308768614081,
+     "diff_hi": 0.014843887141692309,
+     "diff_p": 0.46935809125905525,
+     "brier": {
+      "est": 0.004209123053606719,
+      "lo": -0.007783308768614081,
+      "hi": 0.014843887141692309,
+      "p": 0.46935809125905525,
+      "n_clusters": 39
+     },
+     "logloss": {
+      "est": 0.020409481238518063,
+      "lo": -0.009764386942749505,
+      "hi": 0.0473111931346022,
+      "p": 0.16827622759042804,
+      "n_clusters": 39
+     },
+     "lower_is_better": true
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": null,
+    "validation": 0.7509729460144884
+   }
+  },
+  {
+   "experiment_id": "F|nonlinear_lgbm|vs|baseline",
+   "family": "F_models",
+   "hypothesis": "regularized nonlinear vs market price: lower out-of-sample loss",
+   "params": {
+    "model": "nonlinear_lgbm",
+    "reference": "baseline",
+    "fit_on": "development",
+    "scored_on": "validation"
+   },
+   "results": {
+    "validation": {
+     "diff_n_clusters": 39,
+     "diff_est": 0.00015741529327286665,
+     "diff_lo": -0.02923127821771236,
+     "diff_hi": 0.025358917957599043,
+     "diff_p": 0.9910558129297158,
+     "brier": {
+      "est": 0.00015741529327286665,
+      "lo": -0.02923127821771236,
+      "hi": 0.025358917957599043,
+      "p": 0.9910558129297158,
+      "n_clusters": 39
+     },
+     "logloss": {
+      "est": 0.018959641005494837,
+      "lo": -0.05025242085320594,
+      "hi": 0.07741611202302871,
+      "p": 0.5671413281334599,
+      "n_clusters": 39
+     },
+     "lower_is_better": true
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": null,
+    "validation": 0.9910558129297158
+   }
+  },
+  {
+   "experiment_id": "F|combined_logistic|vs|combined_no_wallet",
+   "family": "F_models",
+   "hypothesis": "ABLATION: wallet block added to calibration+micro: lower out-of-sample loss",
+   "params": {
+    "model": "combined_logistic",
+    "reference": "combined_no_wallet",
+    "fit_on": "development",
+    "scored_on": "validation"
+   },
+   "results": {
+    "validation": {
+     "diff_n_clusters": 39,
+     "diff_est": 0.005419328682750843,
+     "diff_lo": -0.002669557465975438,
+     "diff_hi": 0.015563298546273986,
+     "diff_p": 0.2576114700890759,
+     "brier": {
+      "est": 0.005419328682750843,
+      "lo": -0.002669557465975438,
+      "hi": 0.015563298546273986,
+      "p": 0.2576114700890759,
+      "n_clusters": 39
+     },
+     "logloss": {
+      "est": 0.012802440925946885,
+      "lo": -0.0076928446062963195,
+      "hi": 0.03855657317183651,
+      "p": 0.2900805862071716,
+      "n_clusters": 39
+     },
+     "lower_is_better": true
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": null,
+    "validation": 0.7509729460144884
+   }
+  },
+  {
+   "experiment_id": "F|combined_no_wallet|vs|calibration_only",
+   "family": "F_models",
+   "hypothesis": "ABLATION: microstructure added to calibration: lower out-of-sample loss",
+   "params": {
+    "model": "combined_no_wallet",
+    "reference": "calibration_only",
+    "fit_on": "development",
+    "scored_on": "validation"
+   },
+   "results": {
+    "validation": {
+     "diff_n_clusters": 39,
+     "diff_est": -0.007690700071215569,
+     "diff_lo": -0.021494578576875388,
+     "diff_hi": 0.00533948858159812,
+     "diff_p": 0.2983403465601523,
+     "brier": {
+      "est": -0.007690700071215569,
+      "lo": -0.021494578576875388,
+      "hi": 0.00533948858159812,
+      "p": 0.2983403465601523,
+      "n_clusters": 39
+     },
+     "logloss": {
+      "est": -0.018185807851273925,
+      "lo": -0.04834615497512641,
+      "hi": 0.01059998440117279,
+      "p": 0.26333084003949214,
+      "n_clusters": 39
+     },
+     "lower_is_better": true
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": null,
+    "validation": 0.7509729460144884
+   }
+  },
+  {
+   "experiment_id": "F|nonlinear_lgbm|vs|combined_logistic",
+   "family": "F_models",
+   "hypothesis": "complexity: nonlinear vs combined interpretable: lower out-of-sample loss",
+   "params": {
+    "model": "nonlinear_lgbm",
+    "reference": "combined_logistic",
+    "fit_on": "development",
+    "scored_on": "validation"
+   },
+   "results": {
+    "validation": {
+     "diff_n_clusters": 39,
+     "diff_est": -0.004051707760333852,
+     "diff_lo": -0.03212133596771309,
+     "diff_hi": 0.022487678213811167,
+     "diff_p": 0.7671094578423593,
+     "brier": {
+      "est": -0.004051707760333852,
+      "lo": -0.03212133596771309,
+      "hi": 0.022487678213811167,
+      "p": 0.7671094578423593,
+      "n_clusters": 39
+     },
+     "logloss": {
+      "est": -0.0014498402330232285,
+      "lo": -0.06803153442763674,
+      "hi": 0.06400602888712949,
+      "p": 0.9646365126347264,
+      "n_clusters": 39
+     },
+     "lower_is_better": true
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": null,
+    "validation": 0.9910558129297158
+   }
+  }
+ ],
+ "validation_scores": {
+  "baseline": {
+   "brier": 0.10226790975700244,
+   "logloss": 0.3188803000231167
+  },
+  "calibration_only": {
+   "brier": 0.10874840419907388,
+   "logloss": 0.3446731481869617
+  },
+  "wallet_only": {
+   "brier": 0.10967109827168611,
+   "logloss": 0.3497637978851289
+  },
+  "micro_model": {
+   "brier": 0.1010577041278583,
+   "logloss": 0.3264873403356878
+  },
+  "combined_no_wallet": {
+   "brier": 0.1010577041278583,
+   "logloss": 0.3264873403356878
+  },
+  "combined_logistic": {
+   "brier": 0.10647703281060916,
+   "logloss": 0.33928978126163467
+  },
+  "nonlinear_lgbm": {
+   "brier": 0.10242532505027532,
+   "logloss": 0.3378399410286115
+  }
+ },
+ "coefficients_standardised": {
+  "combined_logistic": {
+   "intercept": -1.082,
+   "logit_p": 1.5425,
+   "n_trades_24h": 0.3386,
+   "range_24h": 0.1206,
+   "n_trades_1h": 0.2125,
+   "log_hours_to_end": 0.1641,
+   "flow_all_24h": 0.179,
+   "flow_abn_24h": 0.1272,
+   "flow_skill_24h": 0.0843,
+   "agree_wallets": 0.0192,
+   "log_n_wallets_24h": -0.1272,
+   "coverage": -0.2231
+  }
+ },
+ "run_id": "20261127T211705Z",
+ "prereg_v2_hash": "a3264508ef59b931",
+ "seed": 20261126
+}

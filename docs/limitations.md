@@ -62,3 +62,35 @@
 | HTTP retry bug fixed; unknown execution config keys now rejected; budgets enforced | after first results | no effect on numbers |
 | Trades-only path fixed: `validate-data` required order books, so the documented official-API route would have crashed on first run. Report, dashboard and audit had similar assumptions, and the truncation audit was skipped without books. Earlier tests called internal functions, not the commands; a command-line end-to-end test on a fake server now covers it | after first real results | no effect on the real-data numbers; says nothing about whether the real API matches the fake one |
 | Campaign run several times while building the tooling | all runs are in the registry; rules and parameters unchanged | recomputation matched with 0 differences |
+
+## V2 (2026-11-27): limitations and disclosures
+
+Numbers are in `reports/v2_report.md`. This section lists constraints, not results.
+
+- **Power.** The calibration cell for the primary question (price near 90 cents, 72 hours before end) holds few
+  independent events, so its interval is wide in both splits. A wide interval means "cannot tell", not "calibrated".
+  The same applies to category cells (most are under-powered and registered as such) and to every wallet result:
+  dataset B has about 250 markets, few wallets with history, and very few validation event clusters.
+- **No quotes.** Dataset A has prices only. Net returns are hypothetical sensitivities. Nothing was validated on a
+  real order book (dataset C not extended). Dataset D (prospective) was not started.
+- **Price meaning is assumed** (trade-derived). Grids are forward-filled.
+- **Scheduled end may have been edited** after the decision time. Close time is used only to confirm a market was open.
+- **Listing bias.** First K events by ascending id within each (tag, day): related to creation time.
+- **Wallets.** Taker side only, thin in-sample history (most wallets appear in very few markets), no maker fills,
+  no wealth inference. Fills in the wallet event study are the next trade, not a book fill. Information lag and latency
+  (2 s each) are assumed. Roles (market making, hedging, manipulation) cannot be separated.
+- **Consistency screens are theoretical.** For complete exhaustive sets with exactly one winner the gross basket
+  P&L equals the price-sum deviation by identity.
+- **Fee schedules disagree** between the repo file and the docs read on 2026-11-27; every economic statement carries
+  a fee multiplier grid.
+- **Management simulation** drawdown is sequential, a lower bound. Hedge and sale are equivalent in expected value in this model.
+
+| What | When | Effect on conclusions |
+|---|---|---|
+| V2-A1: named-outcome markets kept; history processed in hash order | before any V2 data | prevents silently dropping most sports markets |
+| V2-A2: finest covering series used for the price at t; calibration subset for all horizons | before any V2 result | precision of decision-time price |
+| V2-A3: six registered wallet feature groups, 13 outcomes each, controls from other clusters | before dataset B was downloaded | makes the new-exposure versus reduction question testable |
+| V2-A4: conservative interval and p-value for binary cells | found on synthetic data before real results | only widens intervals; 9-of-9 cells are no longer reported as certain |
+| V2-A5: a split enters the global correction only with at least min(family minimum, 20) clusters | **after seeing the first full run** | removes meaningless validation p-values (3 to 8 clusters); cannot create a candidate; the earlier run stays in the registry |
+| HTTP client made thread-safe, history download threaded | during the download | no effect on data; byte counts verified by a test |
+| Two ledger entries are estimates (the first stopped run, manual probes) | 2026-11-27 | the budget uses them as upper-ish estimates |

@@ -21,6 +21,7 @@ from __future__ import annotations
 import gzip
 import hashlib
 import json
+import numpy as np
 import threading
 import time
 from datetime import date, datetime, timedelta, timezone
@@ -307,4 +308,34 @@ def ingest(cfg: Config, client: ReadOnlyClient | None = None, progress=print, ph
     finally:
         ledger.add("priceset ingest", client.bytes_downloaded - start,
                    f"requests={client.requests_made} retries={client.retries}")
+    return out
+
+
+def verify_complement(cfg: Config, client: ReadOnlyClient | None = None, n: int = 40) -> dict:
+    """Live check of the assumption NO price = 1 - YES price, on the first n markets of dataset A by hash rank.
+    Compares the daily grid of both tokens at identical timestamps. Tiny download (about 3 KB per token)."""
+    f = cfg.path("data", "raw", "priceset", "events.jsonl")
+    ms = [m for x in f.read_text().splitlines() if x.strip() for m in json.loads(x)["markets"] if m.get("token_yes")]
+    ms.sort(key=lambda m: rank(cfg.seed, m["conditionId"]))
+    ledger = DownloadLedger(cfg.path("data", "download_ledger.json"))
+    client = client or ReadOnlyClient(cfg.research.get("v2_requests_per_second", 8))
+    start, devs, pts, checked = client.bytes_downloaded, [], 0, 0
+    try:
+        for m in ms[:n]:
+            toks = json.loads(m["clobTokenIds"]) if isinstance(m["clobTokenIds"], str) else list(m["clobTokenIds"])
+            a = fetch_series(client, toks[0], {"interval": "max", "fidelity": 1440})["pts"]
+            b = fetch_series(client, toks[1], {"interval": "max", "fidelity": 1440})["pts"]
+            da, db = dict(a), dict(b)
+            common = sorted(set(da) & set(db))
+            if not common:
+                continue
+            checked += 1
+            pts += len(common)
+            devs += [abs(da[t] + db[t] - 1.0) for t in common]
+    finally:
+        ledger.add("priceset complement check", client.bytes_downloaded - start)
+    d = np.array(devs) if devs else np.array([np.nan])
+    out = {"markets_checked": checked, "grid_points_compared": pts, "max_abs_deviation": float(np.nanmax(d)),
+           "share_within_0.005": float(np.mean(d <= 0.005)), "share_within_0.02": float(np.mean(d <= 0.02))}
+    write_json_atomic(cfg.path("data", "raw", "priceset", "complement_check.json"), out)
     return out

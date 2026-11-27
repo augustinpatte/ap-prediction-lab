@@ -1,0 +1,501 @@
+{
+ "records": [
+  {
+   "experiment_id": "K|exhaustive|72h|hs0.0",
+   "family": "K_consistency",
+   "hypothesis": "Complete exhaustive sets at 72h: trading the sum deviation earns a positive net basket P&L (half-spread 0.0, fees x1)",
+   "params": {
+    "horizon": "72h",
+    "half_spread": 0.0
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 316,
+     "diff_est": 0.08878921941455693,
+     "diff_lo": 0.061512737498022114,
+     "diff_hi": 0.1207763307610759,
+     "diff_p": 1.2972680173552857e-08,
+     "gross_mean": 0.11087816455696199,
+     "mean_capital": 4.645450949367089,
+     "n_events": 316,
+     "share_basket_not_exactly_one_winner": 0.0,
+     "classification": "THEORETICAL: no synchronized quotes, quantities or depth"
+    },
+    "validation": {
+     "diff_n_clusters": 203,
+     "diff_est": 0.10571615443349748,
+     "diff_lo": 0.07666015454772161,
+     "diff_hi": 0.14365475879433484,
+     "diff_p": 1.1446600273917967e-09,
+     "gross_mean": 0.12551970443349747,
+     "mean_capital": 4.6872881773399016,
+     "n_events": 203,
+     "share_basket_not_exactly_one_winner": 0.0,
+     "classification": "THEORETICAL: no synchronized quotes, quantities or depth"
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 3.891804052065857e-08,
+    "validation": 3.43398008217539e-09
+   }
+  },
+  {
+   "experiment_id": "K|exhaustive|72h|hs0.005",
+   "family": "K_consistency",
+   "hypothesis": "Complete exhaustive sets at 72h: trading the sum deviation earns a positive net basket P&L (half-spread 0.005, fees x1)",
+   "params": {
+    "horizon": "72h",
+    "half_spread": 0.005
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 316,
+     "diff_est": 0.05312466245253159,
+     "diff_lo": 0.026214451674248365,
+     "diff_hi": 0.08428043779489706,
+     "diff_p": 0.000612612092411422,
+     "gross_mean": 0.11087816455696199,
+     "mean_capital": 4.645450949367089,
+     "n_events": 316,
+     "share_basket_not_exactly_one_winner": 0.0,
+     "classification": "THEORETICAL: no synchronized quotes, quantities or depth"
+    },
+    "validation": {
+     "diff_n_clusters": 203,
+     "diff_est": 0.06877034162561571,
+     "diff_lo": 0.04001714770812803,
+     "diff_hi": 0.10636915251816488,
+     "diff_p": 6.593219022238432e-05,
+     "gross_mean": 0.12551970443349747,
+     "mean_capital": 4.6872881773399016,
+     "n_events": 203,
+     "share_basket_not_exactly_one_winner": 0.0,
+     "classification": "THEORETICAL: no synchronized quotes, quantities or depth"
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.0009189181386171329,
+    "validation": 0.00013186438044476863
+   }
+  },
+  {
+   "experiment_id": "K|exhaustive|72h|hs0.01",
+   "family": "K_consistency",
+   "hypothesis": "Complete exhaustive sets at 72h: trading the sum deviation earns a positive net basket P&L (half-spread 0.01, fees x1)",
+   "params": {
+    "horizon": "72h",
+    "half_spread": 0.01
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 316,
+     "diff_est": 0.017460105490506264,
+     "diff_lo": -0.009896863701344993,
+     "diff_hi": 0.049054294798654974,
+     "diff_p": 0.2585741805980739,
+     "gross_mean": 0.11087816455696199,
+     "mean_capital": 4.645450949367089,
+     "n_events": 316,
+     "share_basket_not_exactly_one_winner": 0.0,
+     "classification": "THEORETICAL: no synchronized quotes, quantities or depth"
+    },
+    "validation": {
+     "diff_n_clusters": 203,
+     "diff_est": 0.03182452881773391,
+     "diff_lo": 0.003262920207204337,
+     "diff_hi": 0.06937680546120681,
+     "diff_p": 0.06381097491378125,
+     "gross_mean": 0.12551970443349747,
+     "mean_capital": 4.6872881773399016,
+     "n_events": 203,
+     "share_basket_not_exactly_one_winner": 0.0,
+     "classification": "THEORETICAL: no synchronized quotes, quantities or depth"
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.2585741805980739,
+    "validation": 0.07657316989653751
+   }
+  },
+  {
+   "experiment_id": "K|exhaustive|24h|hs0.0",
+   "family": "K_consistency",
+   "hypothesis": "Complete exhaustive sets at 24h: trading the sum deviation earns a positive net basket P&L (half-spread 0.0, fees x1)",
+   "params": {
+    "horizon": "24h",
+    "half_spread": 0.0
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 381,
+     "diff_est": 0.08877781490157474,
+     "diff_lo": 0.06781029325492119,
+     "diff_hi": 0.11539569102985558,
+     "diff_p": 5.245125156709346e-13,
+     "gross_mean": 0.10590944881889759,
+     "mean_capital": 4.1565577427821525,
+     "n_events": 381,
+     "share_basket_not_exactly_one_winner": 0.0,
+     "classification": "THEORETICAL: no synchronized quotes, quantities or depth"
+    },
+    "validation": {
+     "diff_n_clusters": 240,
+     "diff_est": 0.07033880229166659,
+     "diff_lo": 0.05333101904244783,
+     "diff_hi": 0.09155165514843736,
+     "diff_p": 5.131670920235295e-13,
+     "gross_mean": 0.08455624999999993,
+     "mean_capital": 4.97794375,
+     "n_events": 240,
+     "share_basket_not_exactly_one_winner": 0.0,
+     "classification": "THEORETICAL: no synchronized quotes, quantities or depth"
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 3.147075094025607e-12,
+    "validation": 3.079002552141177e-12
+   }
+  },
+  {
+   "experiment_id": "K|exhaustive|24h|hs0.005",
+   "family": "K_consistency",
+   "hypothesis": "Complete exhaustive sets at 24h: trading the sum deviation earns a positive net basket P&L (half-spread 0.005, fees x1)",
+   "params": {
+    "horizon": "24h",
+    "half_spread": 0.005
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 381,
+     "diff_est": 0.05171744744750651,
+     "diff_lo": 0.031113800737204673,
+     "diff_hi": 0.0786779552006233,
+     "diff_p": 2.1321371934923728e-05,
+     "gross_mean": 0.10590944881889759,
+     "mean_capital": 4.1565577427821525,
+     "n_events": 381,
+     "share_basket_not_exactly_one_winner": 0.0,
+     "classification": "THEORETICAL: no synchronized quotes, quantities or depth"
+    },
+    "validation": {
+     "diff_n_clusters": 240,
+     "diff_est": 0.030505468958333316,
+     "diff_lo": 0.013785439207552066,
+     "diff_hi": 0.05181529619192706,
+     "diff_p": 0.0015670973947757353,
+     "gross_mean": 0.08455624999999993,
+     "mean_capital": 4.97794375,
+     "n_events": 240,
+     "share_basket_not_exactly_one_winner": 0.0,
+     "classification": "THEORETICAL: no synchronized quotes, quantities or depth"
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 4.2642743869847456e-05,
+    "validation": 0.0023506460921636028
+   }
+  },
+  {
+   "experiment_id": "K|exhaustive|24h|hs0.01",
+   "family": "K_consistency",
+   "hypothesis": "Complete exhaustive sets at 24h: trading the sum deviation earns a positive net basket P&L (half-spread 0.01, fees x1)",
+   "params": {
+    "horizon": "24h",
+    "half_spread": 0.01
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 381,
+     "diff_est": 0.014657079993438253,
+     "diff_lo": -0.005619890081528932,
+     "diff_hi": 0.041927452614501245,
+     "diff_p": 0.22540065332085135,
+     "gross_mean": 0.10590944881889759,
+     "mean_capital": 4.1565577427821525,
+     "n_events": 381,
+     "share_basket_not_exactly_one_winner": 0.0,
+     "classification": "THEORETICAL: no synchronized quotes, quantities or depth"
+    },
+    "validation": {
+     "diff_n_clusters": 240,
+     "diff_est": -0.009327864375000067,
+     "diff_lo": -0.026256669292968812,
+     "diff_hi": 0.011720039082551988,
+     "diff_p": 0.33429738667785813,
+     "gross_mean": 0.08455624999999993,
+     "mean_capital": 4.97794375,
+     "n_events": 240,
+     "share_basket_not_exactly_one_winner": 0.0,
+     "classification": "THEORETICAL: no synchronized quotes, quantities or depth"
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.2585741805980739,
+    "validation": 0.3342973866778582
+   }
+  },
+  {
+   "experiment_id": "K|nested|72h|gap0.02|hs0.0",
+   "family": "K_consistency",
+   "hypothesis": "Nested 'by date' pairs at 72h with inversion above 0.02: the long-later/short-earlier package earns a positive net P&L",
+   "params": {
+    "horizon": "72h",
+    "min_inversion": 0.02,
+    "half_spread": 0.0
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 0,
+     "n_signals": 1
+    },
+    "validation": {
+     "diff_n_clusters": 0,
+     "n_signals": 2
+    }
+   },
+   "status": "insufficient_clusters",
+   "min_clusters": 20,
+   "q": {
+    "development": null,
+    "validation": null
+   }
+  },
+  {
+   "experiment_id": "K|nested|72h|gap0.02|hs0.01",
+   "family": "K_consistency",
+   "hypothesis": "Nested 'by date' pairs at 72h with inversion above 0.02: the long-later/short-earlier package earns a positive net P&L",
+   "params": {
+    "horizon": "72h",
+    "min_inversion": 0.02,
+    "half_spread": 0.01
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 0,
+     "n_signals": 1
+    },
+    "validation": {
+     "diff_n_clusters": 0,
+     "n_signals": 2
+    }
+   },
+   "status": "insufficient_clusters",
+   "min_clusters": 20,
+   "q": {
+    "development": null,
+    "validation": null
+   }
+  },
+  {
+   "experiment_id": "K|nested|72h|gap0.05|hs0.0",
+   "family": "K_consistency",
+   "hypothesis": "Nested 'by date' pairs at 72h with inversion above 0.05: the long-later/short-earlier package earns a positive net P&L",
+   "params": {
+    "horizon": "72h",
+    "min_inversion": 0.05,
+    "half_spread": 0.0
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 0,
+     "n_signals": 1
+    },
+    "validation": {
+     "diff_n_clusters": 0,
+     "n_signals": 0
+    }
+   },
+   "status": "insufficient_clusters",
+   "min_clusters": 20,
+   "q": {
+    "development": null,
+    "validation": null
+   }
+  },
+  {
+   "experiment_id": "K|nested|72h|gap0.05|hs0.01",
+   "family": "K_consistency",
+   "hypothesis": "Nested 'by date' pairs at 72h with inversion above 0.05: the long-later/short-earlier package earns a positive net P&L",
+   "params": {
+    "horizon": "72h",
+    "min_inversion": 0.05,
+    "half_spread": 0.01
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 0,
+     "n_signals": 1
+    },
+    "validation": {
+     "diff_n_clusters": 0,
+     "n_signals": 0
+    }
+   },
+   "status": "insufficient_clusters",
+   "min_clusters": 20,
+   "q": {
+    "development": null,
+    "validation": null
+   }
+  },
+  {
+   "experiment_id": "K|nested|24h|gap0.02|hs0.0",
+   "family": "K_consistency",
+   "hypothesis": "Nested 'by date' pairs at 24h with inversion above 0.02: the long-later/short-earlier package earns a positive net P&L",
+   "params": {
+    "horizon": "24h",
+    "min_inversion": 0.02,
+    "half_spread": 0.0
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 0,
+     "n_signals": 0
+    },
+    "validation": {
+     "diff_n_clusters": 0,
+     "n_signals": 2
+    }
+   },
+   "status": "insufficient_clusters",
+   "min_clusters": 20,
+   "q": {
+    "development": null,
+    "validation": null
+   }
+  },
+  {
+   "experiment_id": "K|nested|24h|gap0.02|hs0.01",
+   "family": "K_consistency",
+   "hypothesis": "Nested 'by date' pairs at 24h with inversion above 0.02: the long-later/short-earlier package earns a positive net P&L",
+   "params": {
+    "horizon": "24h",
+    "min_inversion": 0.02,
+    "half_spread": 0.01
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 0,
+     "n_signals": 0
+    },
+    "validation": {
+     "diff_n_clusters": 0,
+     "n_signals": 2
+    }
+   },
+   "status": "insufficient_clusters",
+   "min_clusters": 20,
+   "q": {
+    "development": null,
+    "validation": null
+   }
+  },
+  {
+   "experiment_id": "K|nested|24h|gap0.05|hs0.0",
+   "family": "K_consistency",
+   "hypothesis": "Nested 'by date' pairs at 24h with inversion above 0.05: the long-later/short-earlier package earns a positive net P&L",
+   "params": {
+    "horizon": "24h",
+    "min_inversion": 0.05,
+    "half_spread": 0.0
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 0,
+     "n_signals": 0
+    },
+    "validation": {
+     "diff_n_clusters": 0,
+     "n_signals": 2
+    }
+   },
+   "status": "insufficient_clusters",
+   "min_clusters": 20,
+   "q": {
+    "development": null,
+    "validation": null
+   }
+  },
+  {
+   "experiment_id": "K|nested|24h|gap0.05|hs0.01",
+   "family": "K_consistency",
+   "hypothesis": "Nested 'by date' pairs at 24h with inversion above 0.05: the long-later/short-earlier package earns a positive net P&L",
+   "params": {
+    "horizon": "24h",
+    "min_inversion": 0.05,
+    "half_spread": 0.01
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 0,
+     "n_signals": 0
+    },
+    "validation": {
+     "diff_n_clusters": 0,
+     "n_signals": 2
+    }
+   },
+   "status": "insufficient_clusters",
+   "min_clusters": 20,
+   "q": {
+    "development": null,
+    "validation": null
+   }
+  }
+ ],
+ "notes": {
+  "exhaustive_72h": {
+   "complete_neg_risk_events_with_prices": 519,
+   "events_with_exactly_one_winner": 519,
+   "median_abs_S_minus_1": 0.038000000000000034,
+   "share_abs_S_minus_1_gt_0.05": 0.4393063583815029,
+   "median_legs": 7.0
+  },
+  "exhaustive_24h": {
+   "complete_neg_risk_events_with_prices": 621,
+   "events_with_exactly_one_winner": 621,
+   "median_abs_S_minus_1": 0.03600000000000003,
+   "share_abs_S_minus_1_gt_0.05": 0.43478260869565216,
+   "median_legs": 7.0
+  },
+  "nested_pairs_built": 204,
+  "nested_72h": {
+   "pairs_with_prices": 66,
+   "share_inverted_p_early_gt_p_later": 0.045454545454545456,
+   "share_nesting_fails_ex_post_y_early_1_y_later_0": 0.0
+  },
+  "nested_24h": {
+   "pairs_with_prices": 72,
+   "share_inverted_p_early_gt_p_later": 0.041666666666666664,
+   "share_nesting_fails_ex_post_y_early_1_y_later_0": 0.0
+  }
+ },
+ "labels": "every observation is THEORETICAL; none is executable; none is risk-free",
+ "not_testable": {
+  "cross_venue_equivalents": "no second venue is on the read-only allowlist",
+  "complement_identity": "NO price is defined as 1 - YES price in dataset A; verified by a separate live check"
+ },
+ "costs_not_modelled": [
+  "available quantity",
+  "partial execution",
+  "timing gaps beyond price age",
+  "capital lock-up",
+  "counterparty and platform risk",
+  "settlement-rule differences between look-alike contracts"
+ ],
+ "run_id": "20261127T211649Z",
+ "prereg_v2_hash": "a3264508ef59b931",
+ "seed": 20261126
+}

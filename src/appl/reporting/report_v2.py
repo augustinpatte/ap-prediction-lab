@@ -44,6 +44,10 @@ def table(head, rows):
 
 def build(cfg: Config) -> Path:
     cal, wal, man, con, mod, fin = (load(cfg, n) for n in ("calibration", "wallet", "management", "consistency", "models", "final"))
+    if fin:     # show the GLOBAL q-values everywhere, not the per-run ones
+        for blob in (cal, wal, man, con, mod):
+            for r in (blob or {}).get("records", []):
+                r["q"] = {s: fin["global_bh"][s]["q_by_id"].get(r["experiment_id"]) for s in ("development", "validation")}
     L = []
     a = L.append
     a("# AP Prediction Lab V2: extended research report")
@@ -260,6 +264,13 @@ def build(cfg: Config) -> Path:
         a("")
         a("FACT counts: " + json.dumps(con["notes"]))
         a("")
+        ex = con["notes"].get("exhaustive_72h", {})
+        if ex.get("complete_neg_risk_events_with_prices") and ex.get("events_with_exactly_one_winner") == ex["complete_neg_risk_events_with_prices"]:
+            a("How to read the exhaustive-set rows: every complete set in the sample had exactly one winner, so the basket's gross P&L equals the "
+              "absolute deviation |sum of prices - 1| BY IDENTITY. The tiny p-values at zero spread therefore test nothing about information; they "
+              "restate that last-trade prices of the legs do not add to one. Whether any of it could be captured depends on quotes, depth and quantity "
+              "for every leg at one moment, which dataset A cannot show. Watch how fast the net column falls as the assumed half-spread per leg grows.")
+            a("")
         rows = []
         for r in con["records"]:
             for s in ("development", "validation"):
@@ -277,6 +288,9 @@ def build(cfg: Config) -> Path:
         a("")
         a(f"Label: SENSITIVITY. No real quotes exist; costs are an assumed half-spread plus the documented fee formula. Positions per set: {json.dumps(man['n_positions'])}. "
           "Drawdown is sequential by close time (no concurrency model), a lower bound.")
+        a("")
+        a("Reading note: the complement hedge and the sale have identical expected value in this model (symmetric fee, same post-trigger price); they differ "
+          "in capital tied up (extra capital column) and in the cash flows, not in expected P&L.")
         a("")
         for name in ("E1", "E2"):
             rows = []

@@ -16,6 +16,7 @@ from .statistics.core import benjamini_hochberg
 from .validation.runner import clean
 
 SPLITS = ("development", "validation")
+MIN_VALIDATION_CLUSTERS = 20
 
 
 def save_family(cfg: Config, name: str, result: dict) -> None:
@@ -116,8 +117,11 @@ def finalize(cfg: Config) -> dict:
     for s in SPLITS:
         ids, ps = [], []
         for r in recs:
-            p = (r["results"].get(s) or {}).get("diff_p")
-            if r["status"] == "executed" and p is not None and np.isfinite(p):
+            res = r["results"].get(s) or {}
+            p = res.get("diff_p")
+            # amendment V2-A5: a split enters the correction only with enough clusters IN THAT SPLIT
+            need = r["min_clusters"] if s == "development" else min(r["min_clusters"], MIN_VALIDATION_CLUSTERS)
+            if r["status"] == "executed" and p is not None and np.isfinite(p) and (res.get("diff_n_clusters") or 0) >= need:
                 ids.append(r["experiment_id"]), ps.append(p)
         q = dict(zip(ids, benjamini_hochberg(np.array(ps)).tolist())) if ps else {}
         hits = sorted((v, k) for k, v in q.items() if v < cfg.prereg_v2["multiple_testing"]["fdr_q"])
@@ -136,5 +140,11 @@ def finalize(cfg: Config) -> dict:
                       "status": ("SEALED: no candidate passed development, validation and global correction"
                                  if not out["candidates_after_global_correction"] else "ELIGIBLE: freeze candidates, then open once"),
                       "final_period": cfg.prereg_v2["splits_A"]["final"]}
-    (d / "v2_final.json").write_text(json.dumps(clean(out), indent=1))
+    out = clean(out)
+    (d / "v2_final.json").write_text(json.dumps(out, indent=1))
+    with (d / "registry.jsonl").open("a") as f:      # audit line: the global q-values live in v2_final.json
+        f.write(json.dumps({"campaign": "V2", "kind": "finalize", "run_id": time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()),
+                            "prereg_v2_hash": cfg.prereg_v2_hash, "n_registered": out["n_registered"],
+                            "global_bh": {s: {k: v for k, v in out["global_bh"][s].items() if k != "q_by_id"} for s in SPLITS},
+                            "holdout": out["holdout"]}) + "\n")
     return out

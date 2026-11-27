@@ -309,3 +309,13 @@ amendments:
     reason: >
       Nine wins out of nine produced a hairline bootstrap interval around a positive difference. Cells near 97
       to 99 percent are exactly where that failure matters. Regression tests added.
+  - id: V2-A5
+    date: "2026-11-27"
+    results_seen: true      # found AFTER the first full run, from implausible validation q-values
+    change: >
+      In the global Benjamini-Hochberg correction a split contributes a test only if that split has at least
+      min(family minimum, 20) event clusters. Before, a test needed enough clusters in DEVELOPMENT only, so
+      validation tests with 3 to 8 clusters entered with meaningless robust p-values (one estimate sat outside
+      its own interval). The experiments and their results are unchanged; only which p-values enter each split's
+      correction changed. The change removes tests from the correction and cannot create a candidate.
+    reason: "Bug found by reading the smallest q-values. Regression test added. The pre-change run is kept in the registry."

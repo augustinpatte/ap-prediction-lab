@@ -1,0 +1,5278 @@
+{
+ "thresholds": {
+  "size_z_p95": 1.833288670487347,
+  "conc_event_p95": 1.0,
+  "freq_ratio_p95": 27.87878787878788
+ },
+ "regime_cuts": {
+  "vol_percentile_cut": 0.5,
+  "activity_orders_last_hour_cut": 23.0
+ },
+ "records": [
+  {
+   "experiment_id": "W|W1_size|edge",
+   "family": "W_wallet",
+   "hypothesis": "W1_size: edge differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W1_size",
+    "outcome": "edge",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 30,
+     "diff_est": -0.08460785878791877,
+     "diff_lo": -0.2877291938775183,
+     "diff_hi": 0.09474558729171709,
+     "diff_p": 0.4143155729836645,
+     "flagged_mean": -0.11401994412585127,
+     "control_mean": -0.029412085337932475,
+     "n_flagged": 1978,
+     "n_matched": 220,
+     "edge_net": {
+      "fee0.0": {
+       "est": -0.014576814296914474,
+       "lo": -0.11867702558180734,
+       "hi": 0.07186068395508895,
+       "p": 0.7729110060136617
+      },
+      "fee1.0": {
+       "est": -0.020125335357196128,
+       "lo": -0.1247535980913273,
+       "hi": 0.06694412332126473,
+       "p": 0.6911786841532156
+      },
+      "fee2.0": {
+       "est": -0.025673856417477825,
+       "lo": -0.13074259321974294,
+       "hi": 0.06203934773909608,
+       "p": 0.6133925627557386
+      }
+     }
+    },
+    "validation": {
+     "diff_n_clusters": 5,
+     "diff_est": 0.1380607703839166,
+     "diff_lo": -0.12316968627793931,
+     "diff_hi": 0.34994969767896006,
+     "diff_p": 0.32665468943841514,
+     "flagged_mean": 0.17321720390102383,
+     "control_mean": 0.03515643351710721,
+     "n_flagged": 421,
+     "n_matched": 15,
+     "edge_net": {
+      "fee0.0": {
+       "est": -0.005297787381211573,
+       "lo": -0.1377980549900136,
+       "hi": 0.10291692980784248,
+       "p": 0.9306303251713408
+      },
+      "fee1.0": {
+       "est": -0.010726399232942727,
+       "lo": -0.14350854803200574,
+       "hi": 0.09853062244206284,
+       "p": 0.8612645689796271
+      },
+      "fee2.0": {
+       "est": -0.016155011084673924,
+       "lo": -0.149745773293806,
+       "hi": 0.09405285580682174,
+       "p": 0.7941488018935398
+      }
+     }
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.795680251607802
+   }
+  },
+  {
+   "experiment_id": "W|W1_size|P_1m",
+   "family": "W_wallet",
+   "hypothesis": "W1_size: P_1m differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W1_size",
+    "outcome": "P_1m",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 35,
+     "diff_est": 0.0010031012807771745,
+     "diff_lo": -0.00357224964864598,
+     "diff_hi": 0.006890882332700303,
+     "diff_p": 0.7097580301787207,
+     "flagged_mean": 0.010425034671587322,
+     "control_mean": 0.00942193339081015,
+     "n_flagged": 1978,
+     "n_matched": 273
+    },
+    "validation": {
+     "diff_n_clusters": 6,
+     "diff_est": -0.0034423334278676173,
+     "diff_lo": -0.007480192455816164,
+     "diff_hi": 0.008051642167557167,
+     "diff_p": 0.17688592253282165,
+     "flagged_mean": 0.006791675724153583,
+     "control_mean": 0.010234009152021203,
+     "n_flagged": 421,
+     "n_matched": 29
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.6466748569712985
+   }
+  },
+  {
+   "experiment_id": "W|W1_size|P_5m",
+   "family": "W_wallet",
+   "hypothesis": "W1_size: P_5m differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W1_size",
+    "outcome": "P_5m",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 35,
+     "diff_est": -0.0026337840314753806,
+     "diff_lo": -0.012606857456933927,
+     "diff_hi": 0.008115487606385925,
+     "diff_p": 0.6250242555393328,
+     "flagged_mean": 0.00856353784365212,
+     "control_mean": 0.011197321875127501,
+     "n_flagged": 1978,
+     "n_matched": 273
+    },
+    "validation": {
+     "diff_n_clusters": 6,
+     "diff_est": 0.002087475865798873,
+     "diff_lo": -0.0037968601620918018,
+     "diff_hi": 0.01762063671595574,
+     "diff_p": 0.6884211340082538,
+     "flagged_mean": 0.007239955773345959,
+     "control_mean": 0.0051524799075470884,
+     "n_flagged": 421,
+     "n_matched": 29
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.9995853694867283
+   }
+  },
+  {
+   "experiment_id": "W|W1_size|P_15m",
+   "family": "W_wallet",
+   "hypothesis": "W1_size: P_15m differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W1_size",
+    "outcome": "P_15m",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 35,
+     "diff_est": -0.0008096837114049443,
+     "diff_lo": -0.014451468069559811,
+     "diff_hi": 0.01476915427324669,
+     "diff_p": 0.9134123013643791,
+     "flagged_mean": 0.010680207559252797,
+     "control_mean": 0.011489891270657743,
+     "n_flagged": 1978,
+     "n_matched": 273
+    },
+    "validation": {
+     "diff_n_clusters": 6,
+     "diff_est": -0.002813473742536403,
+     "diff_lo": -0.03693766506094698,
+     "diff_hi": 0.019250346623521434,
+     "diff_p": 0.7894501126946887,
+     "flagged_mean": 0.007597888233583836,
+     "control_mean": 0.01041136197612024,
+     "n_flagged": 421,
+     "n_matched": 29
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.9995853694867283
+   }
+  },
+  {
+   "experiment_id": "W|W1_size|P_1h",
+   "family": "W_wallet",
+   "hypothesis": "W1_size: P_1h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W1_size",
+    "outcome": "P_1h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 34,
+     "diff_est": -0.011447830012965505,
+     "diff_lo": -0.042164979715058046,
+     "diff_hi": 0.020241468791112507,
+     "diff_p": 0.4693477417518771,
+     "flagged_mean": 0.0017975480879756395,
+     "control_mean": 0.013245378100941141,
+     "n_flagged": 1978,
+     "n_matched": 251
+    },
+    "validation": {
+     "diff_n_clusters": 6,
+     "diff_est": -0.003527076392168845,
+     "diff_lo": -0.09379280106379732,
+     "diff_hi": 0.04460296786635022,
+     "diff_p": 0.8872182648989151,
+     "flagged_mean": 0.01559427285057653,
+     "control_mean": 0.019121349242745375,
+     "n_flagged": 421,
+     "n_matched": 29
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.9995853694867283
+   }
+  },
+  {
+   "experiment_id": "W|W1_size|P_6h",
+   "family": "W_wallet",
+   "hypothesis": "W1_size: P_6h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W1_size",
+    "outcome": "P_6h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 30,
+     "diff_est": -0.016680336923286226,
+     "diff_lo": -0.09301066265294433,
+     "diff_hi": 0.048796277678677794,
+     "diff_p": 0.6662917950401174,
+     "flagged_mean": -0.017095789124214344,
+     "control_mean": -0.00041545220092811434,
+     "n_flagged": 1978,
+     "n_matched": 207
+    },
+    "validation": {
+     "diff_n_clusters": 5,
+     "diff_est": -0.018073076630819616,
+     "diff_lo": -0.02647796889127395,
+     "diff_hi": 0.008304552207528322,
+     "diff_p": 0.007585142822723487,
+     "flagged_mean": -0.0045628089226282965,
+     "control_mean": 0.013510267708191326,
+     "n_flagged": 421,
+     "n_matched": 23
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.17698666586354803
+   }
+  },
+  {
+   "experiment_id": "W|W1_size|P_24h",
+   "family": "W_wallet",
+   "hypothesis": "W1_size: P_24h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W1_size",
+    "outcome": "P_24h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 23,
+     "diff_est": -0.02844369813169761,
+     "diff_lo": -0.13316468456061364,
+     "diff_hi": 0.058213007322833646,
+     "diff_p": 0.5815461535606088,
+     "flagged_mean": -0.0194002492677232,
+     "control_mean": 0.009043448863974428,
+     "n_flagged": 1978,
+     "n_matched": 91
+    },
+    "validation": {
+     "diff_n_clusters": 4,
+     "diff_est": -0.01819201995747296,
+     "diff_lo": -0.0478571958843914,
+     "diff_hi": 0.12009885740179416,
+     "diff_p": 0.5674338742797487,
+     "flagged_mean": -0.010403991812486128,
+     "control_mean": 0.007788028144986839,
+     "n_flagged": 421,
+     "n_matched": 22
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.9995853694867283
+   }
+  },
+  {
+   "experiment_id": "W|W1_size|D_1m",
+   "family": "W_wallet",
+   "hypothesis": "W1_size: D_1m differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W1_size",
+    "outcome": "D_1m",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 35,
+     "diff_est": -0.0006378880274853489,
+     "diff_lo": -0.003972281448074877,
+     "diff_hi": 0.003998507476776092,
+     "diff_p": 0.7513372086185535,
+     "flagged_mean": 0.00046450228848631095,
+     "control_mean": 0.0011023903159716598,
+     "n_flagged": 1978,
+     "n_matched": 273
+    },
+    "validation": {
+     "diff_n_clusters": 6,
+     "diff_est": 0.0023033509554477353,
+     "diff_lo": -0.0013029617405217269,
+     "diff_hi": 0.006769906132163077,
+     "diff_p": 0.16012639577450782,
+     "flagged_mean": 0.0026289033892090714,
+     "control_mean": 0.0003255524337613355,
+     "n_flagged": 421,
+     "n_matched": 29
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.6466748569712985
+   }
+  },
+  {
+   "experiment_id": "W|W1_size|D_5m",
+   "family": "W_wallet",
+   "hypothesis": "W1_size: D_5m differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W1_size",
+    "outcome": "D_5m",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 35,
+     "diff_est": -0.0042747733397379035,
+     "diff_lo": -0.012711452771979718,
+     "diff_hi": 0.004839921630926438,
+     "diff_p": 0.34397426543743137,
+     "flagged_mean": -0.0013969945394488902,
+     "control_mean": 0.0028777788002890122,
+     "n_flagged": 1978,
+     "n_matched": 273
+    },
+    "validation": {
+     "diff_n_clusters": 6,
+     "diff_est": 0.007833160249114226,
+     "diff_lo": 0.0029170839991793313,
+     "diff_hi": 0.018431991514721996,
+     "diff_p": 0.05974122006301566,
+     "flagged_mean": 0.0030771834384014482,
+     "control_mean": -0.004755976810712779,
+     "n_flagged": 421,
+     "n_matched": 29
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.6466748569712985
+   }
+  },
+  {
+   "experiment_id": "W|W1_size|D_15m",
+   "family": "W_wallet",
+   "hypothesis": "W1_size: D_15m differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W1_size",
+    "outcome": "D_15m",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 35,
+     "diff_est": -0.0024506730196674677,
+     "diff_lo": -0.015378793113690897,
+     "diff_hi": 0.011453225068707497,
+     "diff_p": 0.7197138734468673,
+     "flagged_mean": 0.0007196751761517843,
+     "control_mean": 0.003170348195819253,
+     "n_flagged": 1978,
+     "n_matched": 273
+    },
+    "validation": {
+     "diff_n_clusters": 6,
+     "diff_est": 0.002932210640778948,
+     "diff_lo": -0.03445623357244068,
+     "diff_hi": 0.02358891560736942,
+     "diff_p": 0.784369410594473,
+     "flagged_mean": 0.0034351158986393234,
+     "control_mean": 0.0005029052578603728,
+     "n_flagged": 421,
+     "n_matched": 29
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.9995853694867283
+   }
+  },
+  {
+   "experiment_id": "W|W1_size|D_1h",
+   "family": "W_wallet",
+   "hypothesis": "W1_size: D_1h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W1_size",
+    "outcome": "D_1h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 34,
+     "diff_est": -0.01291410821208748,
+     "diff_lo": -0.04312246061602708,
+     "diff_hi": 0.01741674037431615,
+     "diff_p": 0.40092447874390114,
+     "flagged_mean": -0.007882980237842185,
+     "control_mean": 0.005031127974245301,
+     "n_flagged": 1978,
+     "n_matched": 251
+    },
+    "validation": {
+     "diff_n_clusters": 6,
+     "diff_est": 0.0022186079911465104,
+     "diff_lo": -0.09416470392197754,
+     "diff_hi": 0.05145396411231918,
+     "diff_p": 0.9310333984828707,
+     "flagged_mean": 0.011431500515632015,
+     "control_mean": 0.00921289252448551,
+     "n_flagged": 421,
+     "n_matched": 29
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.9995853694867283
+   }
+  },
+  {
+   "experiment_id": "W|W1_size|D_6h",
+   "family": "W_wallet",
+   "hypothesis": "W1_size: D_6h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W1_size",
+    "outcome": "D_6h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 30,
+     "diff_est": -0.0179265157425798,
+     "diff_lo": -0.09217721682740317,
+     "diff_hi": 0.04714781628890059,
+     "diff_p": 0.6384663872378016,
+     "flagged_mean": -0.025818320144844756,
+     "control_mean": -0.00789180440226496,
+     "n_flagged": 1978,
+     "n_matched": 207
+    },
+    "validation": {
+     "diff_n_clusters": 5,
+     "diff_est": -0.01051831393130319,
+     "diff_lo": -0.018610745489392004,
+     "diff_hi": 0.011665793536858746,
+     "diff_p": 0.10487663329873649,
+     "flagged_mean": -0.007117723040865651,
+     "control_mean": 0.0034005908904375408,
+     "n_flagged": 421,
+     "n_matched": 23
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.6466748569712985
+   }
+  },
+  {
+   "experiment_id": "W|W1_size|D_24h",
+   "family": "W_wallet",
+   "hypothesis": "W1_size: D_24h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W1_size",
+    "outcome": "D_24h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 23,
+     "diff_est": -0.028894930819894755,
+     "diff_lo": -0.13025019554759107,
+     "diff_hi": 0.054145104060892915,
+     "diff_p": 0.5598902540696766,
+     "flagged_mean": -0.028282434544440318,
+     "control_mean": 0.0006124962754544497,
+     "n_flagged": 1978,
+     "n_matched": 91
+    },
+    "validation": {
+     "diff_n_clusters": 4,
+     "diff_est": -0.010439156646732808,
+     "diff_lo": -0.040083891715254824,
+     "diff_hi": 0.13147176566488825,
+     "diff_p": 0.7455125688839399,
+     "flagged_mean": -0.01275072818784568,
+     "control_mean": -0.002311571541112866,
+     "n_flagged": 421,
+     "n_matched": 22
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.9995853694867283
+   }
+  },
+  {
+   "experiment_id": "W|W2_size_new_exposure|edge",
+   "family": "W_wallet",
+   "hypothesis": "W2_size_new_exposure: edge differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W2_size_new_exposure",
+    "outcome": "edge",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 28,
+     "diff_est": -0.08713369350912359,
+     "diff_lo": -0.30506340842272683,
+     "diff_hi": 0.13421635902957457,
+     "diff_p": 0.4575833497094727,
+     "flagged_mean": -0.13769205141393484,
+     "control_mean": -0.050558357904811314,
+     "n_flagged": 1426,
+     "n_matched": 139,
+     "edge_net": {
+      "fee0.0": {
+       "est": -0.03160853885121255,
+       "lo": -0.14150913053702324,
+       "hi": 0.05427491121097126,
+       "p": 0.54728388525159
+      },
+      "fee1.0": {
+       "est": -0.03710198063524997,
+       "lo": -0.14843212689343713,
+       "hi": 0.0495663587517022,
+       "p": 0.48099914110211106
+      },
+      "fee2.0": {
+       "est": -0.04259542241928736,
+       "lo": -0.15435181371974865,
+       "hi": 0.04432778865507573,
+       "p": 0.419717427198792
+      }
+     }
+    },
+    "validation": {
+     "diff_n_clusters": 4,
+     "diff_est": 0.23584515312577237,
+     "diff_lo": -0.18915276618750002,
+     "diff_hi": 0.752403340626613,
+     "diff_p": 0.4342602987873857,
+     "flagged_mean": 0.2159769403174278,
+     "control_mean": -0.019868212808344575,
+     "n_flagged": 232,
+     "n_matched": 5,
+     "edge_net": {
+      "fee0.0": {
+       "est": -0.02686252823924073,
+       "lo": -0.1757422147932122,
+       "hi": 0.10476837088251716,
+       "p": 0.7183627202556968
+      },
+      "fee1.0": {
+       "est": -0.03234463541433809,
+       "lo": -0.1825745731675611,
+       "hi": 0.10103553047428687,
+       "p": 0.667147977497298
+      },
+      "fee2.0": {
+       "est": -0.03782674258943552,
+       "lo": -0.1894066306777162,
+       "hi": 0.0959358066857761,
+       "p": 0.6184401899524028
+      }
+     }
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.9499444035974062
+   }
+  },
+  {
+   "experiment_id": "W|W2_size_new_exposure|P_1m",
+   "family": "W_wallet",
+   "hypothesis": "W2_size_new_exposure: P_1m differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W2_size_new_exposure",
+    "outcome": "P_1m",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 31,
+     "diff_est": -0.0015465853159627604,
+     "diff_lo": -0.007362801567740852,
+     "diff_hi": 0.005471891114814229,
+     "diff_p": 0.6395482993059125,
+     "flagged_mean": 0.005474690189443097,
+     "control_mean": 0.007021275505405859,
+     "n_flagged": 1426,
+     "n_matched": 167
+    },
+    "validation": {
+     "diff_n_clusters": 5,
+     "diff_est": -0.003700838712480392,
+     "diff_lo": -0.007718337861659441,
+     "diff_hi": 0.0031736970077271246,
+     "diff_p": 0.19400245709138952,
+     "flagged_mean": 0.004658880933267199,
+     "control_mean": 0.008359719645747589,
+     "n_flagged": 232,
+     "n_matched": 14
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.6466748569712985
+   }
+  },
+  {
+   "experiment_id": "W|W2_size_new_exposure|P_5m",
+   "family": "W_wallet",
+   "hypothesis": "W2_size_new_exposure: P_5m differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W2_size_new_exposure",
+    "outcome": "P_5m",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 31,
+     "diff_est": 0.0005532071211735668,
+     "diff_lo": -0.010059307946007099,
+     "diff_hi": 0.010322977656034578,
+     "diff_p": 0.9119541751698468,
+     "flagged_mean": 0.006658695299284842,
+     "control_mean": 0.006105488178111277,
+     "n_flagged": 1426,
+     "n_matched": 167
+    },
+    "validation": {
+     "diff_n_clusters": 5,
+     "diff_est": 8.10596536804252e-05,
+     "diff_lo": -0.00990649139900744,
+     "diff_hi": 0.013883228585778371,
+     "diff_p": 0.991632629625594,
+     "flagged_mean": 0.0034294626247447888,
+     "control_mean": 0.0033484029710643647,
+     "n_flagged": 232,
+     "n_matched": 14
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.9995853694867283
+   }
+  },
+  {
+   "experiment_id": "W|W2_size_new_exposure|P_15m",
+   "family": "W_wallet",
+   "hypothesis": "W2_size_new_exposure: P_15m differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W2_size_new_exposure",
+    "outcome": "P_15m",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 31,
+     "diff_est": -0.0018632974560730713,
+     "diff_lo": -0.020915393618362053,
+     "diff_hi": 0.016605134953554344,
+     "diff_p": 0.8420009756745204,
+     "flagged_mean": 0.005583886886395677,
+     "control_mean": 0.007447184342468747,
+     "n_flagged": 1426,
+     "n_matched": 167
+    },
+    "validation": {
+     "diff_n_clusters": 5,
+     "diff_est": -0.010866105104346359,
+     "diff_lo": -0.05856314908528243,
+     "diff_hi": 0.023970613373227617,
+     "diff_p": 0.5970888563736758,
+     "flagged_mean": 0.005411278726093519,
+     "control_mean": 0.01627738383043988,
+     "n_flagged": 232,
+     "n_matched": 14
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.9995853694867283
+   }
+  },
+  {
+   "experiment_id": "W|W2_size_new_exposure|P_1h",
+   "family": "W_wallet",
+   "hypothesis": "W2_size_new_exposure: P_1h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W2_size_new_exposure",
+    "outcome": "P_1h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 31,
+     "diff_est": -0.001768529458099783,
+     "diff_lo": -0.042339446584813846,
+     "diff_hi": 0.03954765329814878,
+     "diff_p": 0.9322984084345072,
+     "flagged_mean": 0.0036866009749924066,
+     "control_mean": 0.005455130433092187,
+     "n_flagged": 1426,
+     "n_matched": 155
+    },
+    "validation": {
+     "diff_n_clusters": 5,
+     "diff_est": -0.0107615572105221,
+     "diff_lo": -0.060865793529523975,
+     "diff_hi": 0.024352411821067305,
+     "diff_p": 0.6108348613662702,
+     "flagged_mean": 0.009841983901578352,
+     "control_mean": 0.020603541112100453,
+     "n_flagged": 232,
+     "n_matched": 14
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.9995853694867283
+   }
+  },
+  {
+   "experiment_id": "W|W2_size_new_exposure|P_6h",
+   "family": "W_wallet",
+   "hypothesis": "W2_size_new_exposure: P_6h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W2_size_new_exposure",
+    "outcome": "P_6h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 26,
+     "diff_est": -0.008913109845582289,
+     "diff_lo": -0.09606989881739056,
+     "diff_hi": 0.06452040311397647,
+     "diff_p": 0.8432261684586473,
+     "flagged_mean": -0.021647324284823997,
+     "control_mean": -0.01273421443924171,
+     "n_flagged": 1426,
+     "n_matched": 126
+    },
+    "validation": {
+     "diff_n_clusters": 5,
+     "diff_est": -0.007903997963793229,
+     "diff_lo": -0.02240335921026294,
+     "diff_hi": 0.008387831792300484,
+     "diff_p": 0.17155665185838176,
+     "flagged_mean": 0.006042104918983538,
+     "control_mean": 0.013946102882776767,
+     "n_flagged": 232,
+     "n_matched": 11
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.6466748569712985
+   }
+  },
+  {
+   "experiment_id": "W|W2_size_new_exposure|P_24h",
+   "family": "W_wallet",
+   "hypothesis": "W2_size_new_exposure: P_24h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W2_size_new_exposure",
+    "outcome": "P_24h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 20,
+     "diff_est": -0.054373679989941893,
+     "diff_lo": -0.19122492685958864,
+     "diff_hi": 0.07405746401048974,
+     "diff_p": 0.43153713825768536,
+     "flagged_mean": -0.04907765824057201,
+     "control_mean": 0.005296021749369909,
+     "n_flagged": 1426,
+     "n_matched": 62
+    },
+    "validation": {
+     "diff_n_clusters": 4,
+     "diff_est": 0.0019830372447173328,
+     "diff_lo": -0.03194212437154677,
+     "diff_hi": 0.12009885740179416,
+     "diff_p": 0.9511163001724071,
+     "flagged_mean": 0.007581402569177891,
+     "control_mean": 0.005598365324460553,
+     "n_flagged": 232,
+     "n_matched": 10
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.9995853694867283
+   }
+  },
+  {
+   "experiment_id": "W|W2_size_new_exposure|D_1m",
+   "family": "W_wallet",
+   "hypothesis": "W2_size_new_exposure: D_1m differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W2_size_new_exposure",
+    "outcome": "D_1m",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 31,
+     "diff_est": -0.0013762057926222442,
+     "diff_lo": -0.004654841505176177,
+     "diff_hi": 0.0030286421413906776,
+     "diff_p": 0.4837439849437114,
+     "flagged_mean": -0.002009955896434622,
+     "control_mean": -0.000633750103812378,
+     "n_flagged": 1426,
+     "n_matched": 167
+    },
+    "validation": {
+     "diff_n_clusters": 5,
+     "diff_est": 0.0052955638255717166,
+     "diff_lo": 0.00030402512223691566,
+     "diff_hi": 0.011071973359845298,
+     "diff_p": 0.09352896868649958,
+     "flagged_mean": 0.002823271733111489,
+     "control_mean": -0.0024722920924602275,
+     "n_flagged": 232,
+     "n_matched": 14
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.6466748569712985
+   }
+  },
+  {
+   "experiment_id": "W|W2_size_new_exposure|D_5m",
+   "family": "W_wallet",
+   "hypothesis": "W2_size_new_exposure: D_5m differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W2_size_new_exposure",
+    "outcome": "D_5m",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 31,
+     "diff_est": 0.0007235866445140829,
+     "diff_lo": -0.007282838597129629,
+     "diff_hi": 0.007662563042206455,
+     "diff_p": 0.8475531908536821,
+     "flagged_mean": -0.0008259507865928755,
+     "control_mean": -0.0015495374311069593,
+     "n_flagged": 1426,
+     "n_matched": 167
+    },
+    "validation": {
+     "diff_n_clusters": 5,
+     "diff_est": 0.009077462191732534,
+     "diff_lo": -0.0012502950779826512,
+     "diff_hi": 0.02377581371942502,
+     "diff_p": 0.2635603231540079,
+     "flagged_mean": 0.0015938534245890767,
+     "control_mean": -0.007483608767143456,
+     "n_flagged": 232,
+     "n_matched": 14
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.745958218710904
+   }
+  },
+  {
+   "experiment_id": "W|W2_size_new_exposure|D_15m",
+   "family": "W_wallet",
+   "hypothesis": "W2_size_new_exposure: D_15m differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W2_size_new_exposure",
+    "outcome": "D_15m",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 31,
+     "diff_est": -0.001692917932732554,
+     "diff_lo": -0.019850214620276068,
+     "diff_hi": 0.01469875980891874,
+     "diff_p": 0.8450226167157241,
+     "flagged_mean": -0.0019007591994820443,
+     "control_mean": -0.00020784126674949026,
+     "n_flagged": 1426,
+     "n_matched": 167
+    },
+    "validation": {
+     "diff_n_clusters": 5,
+     "diff_est": -0.001869702566294252,
+     "diff_lo": -0.05263581415962083,
+     "diff_hi": 0.035258963977389715,
+     "diff_p": 0.9321174177635024,
+     "flagged_mean": 0.0035756695259378077,
+     "control_mean": 0.005445372092232059,
+     "n_flagged": 232,
+     "n_matched": 14
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.9995853694867283
+   }
+  },
+  {
+   "experiment_id": "W|W2_size_new_exposure|D_1h",
+   "family": "W_wallet",
+   "hypothesis": "W2_size_new_exposure: D_1h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W2_size_new_exposure",
+    "outcome": "D_1h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 31,
+     "diff_est": -0.002617761009089993,
+     "diff_lo": -0.04224596905743739,
+     "diff_hi": 0.03656041351182765,
+     "diff_p": 0.8963789006628217,
+     "flagged_mean": -0.0045770092361773415,
+     "control_mean": -0.0019592482270873513,
+     "n_flagged": 1426,
+     "n_matched": 155
+    },
+    "validation": {
+     "diff_n_clusters": 5,
+     "diff_est": -0.0017651546724699932,
+     "diff_lo": -0.05536859211894695,
+     "diff_hi": 0.034861233409707176,
+     "diff_p": 0.937490652537827,
+     "flagged_mean": 0.008006374701422648,
+     "control_mean": 0.009771529373892637,
+     "n_flagged": 232,
+     "n_matched": 14
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.9995853694867283
+   }
+  },
+  {
+   "experiment_id": "W|W2_size_new_exposure|D_6h",
+   "family": "W_wallet",
+   "hypothesis": "W2_size_new_exposure: D_6h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W2_size_new_exposure",
+    "outcome": "D_6h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 26,
+     "diff_est": -0.00917165787394539,
+     "diff_lo": -0.09475269583698441,
+     "diff_hi": 0.06410623408842367,
+     "diff_p": 0.8372693127622115,
+     "flagged_mean": -0.02861399716703436,
+     "control_mean": -0.01944233929308897,
+     "n_flagged": 1426,
+     "n_matched": 126
+    },
+    "validation": {
+     "diff_n_clusters": 5,
+     "diff_est": 0.0005535796702075087,
+     "diff_lo": -0.012558070935895217,
+     "diff_hi": 0.011073509088858161,
+     "diff_p": 0.9046954098598008,
+     "flagged_mean": 0.0037075608196439525,
+     "control_mean": 0.003153981149436443,
+     "n_flagged": 232,
+     "n_matched": 11
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.9995853694867283
+   }
+  },
+  {
+   "experiment_id": "W|W2_size_new_exposure|D_24h",
+   "family": "W_wallet",
+   "hypothesis": "W2_size_new_exposure: D_24h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W2_size_new_exposure",
+    "outcome": "D_24h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 20,
+     "diff_est": -0.053108037402152475,
+     "diff_lo": -0.18892799508225913,
+     "diff_hi": 0.07192188691653108,
+     "diff_p": 0.4321838792104915,
+     "flagged_mean": -0.0561399118173939,
+     "control_mean": -0.0030318744152413703,
+     "n_flagged": 1426,
+     "n_matched": 62
+    },
+    "validation": {
+     "diff_n_clusters": 4,
+     "diff_est": 0.010973465714604252,
+     "diff_lo": -0.021936669808971784,
+     "diff_hi": 0.13147176566488825,
+     "diff_p": 0.7327040487390581,
+     "flagged_mean": 0.005758224841113667,
+     "control_mean": -0.005215240873490585,
+     "n_flagged": 232,
+     "n_matched": 10
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.9995853694867283
+   }
+  },
+  {
+   "experiment_id": "W|W3_size_reduction|edge",
+   "family": "W_wallet",
+   "hypothesis": "W3_size_reduction: edge differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W3_size_reduction",
+    "outcome": "edge",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 21,
+     "diff_est": -0.08547234374699132,
+     "diff_lo": -0.2951953951503952,
+     "diff_hi": 0.12808700279560079,
+     "diff_p": 0.45426219651956123,
+     "flagged_mean": -0.07719498653963153,
+     "control_mean": 0.00827735720735977,
+     "n_flagged": 552,
+     "n_matched": 92,
+     "edge_net": {
+      "fee0.0": {
+       "est": 7.081260741073092e-05,
+       "lo": -0.14048374743873332,
+       "hi": 0.1023190053066857,
+       "p": 0.9991199331050847
+      },
+      "fee1.0": {
+       "est": -0.005362599861834958,
+       "lo": -0.14587714038146019,
+       "hi": 0.09752989825747335,
+       "p": 0.9336091643165083
+      },
+      "fee2.0": {
+       "est": -0.010796012331080627,
+       "lo": -0.15127514703855882,
+       "hi": 0.09296624546388303,
+       "p": 0.8671804913618328
+      }
+     }
+    },
+    "validation": {
+     "diff_n_clusters": 3,
+     "diff_est": 0.03376811116789269,
+     "diff_lo": -0.11427627406447367,
+     "diff_hi": 0.1966666666666667,
+     "diff_p": 0.5940909487626298,
+     "flagged_mean": 0.1492036298609169,
+     "control_mean": 0.11543551869302422,
+     "n_flagged": 189,
+     "n_matched": 10,
+     "edge_net": {
+      "fee0.0": {
+       "est": 0.048666179099512145,
+       "lo": -0.1477839795971998,
+       "hi": 0.16452508806104574,
+       "p": 0.5350032590515086
+      },
+      "fee1.0": {
+       "est": 0.042794358998064545,
+       "lo": -0.15391093246458865,
+       "hi": 0.15781947965927665,
+       "p": 0.5849819797040485
+      },
+      "fee2.0": {
+       "est": 0.03692253889661696,
+       "lo": -0.159973963397186,
+       "hi": 0.15103641519002237,
+       "p": 0.637263546726347
+      }
+     }
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.9995853694867283
+   }
+  },
+  {
+   "experiment_id": "W|W3_size_reduction|P_1m",
+   "family": "W_wallet",
+   "hypothesis": "W3_size_reduction: P_1m differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W3_size_reduction",
+    "outcome": "P_1m",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 27,
+     "diff_est": 0.0015893674237881653,
+     "diff_lo": -0.007103869987140719,
+     "diff_hi": 0.013252710316161901,
+     "diff_p": 0.7616776367477122,
+     "flagged_mean": 0.015461161538875867,
+     "control_mean": 0.0138717941150877,
+     "n_flagged": 552,
+     "n_matched": 119
+    },
+    "validation": {
+     "diff_n_clusters": 3,
+     "diff_est": -0.001054555079657968,
+     "diff_lo": -0.03172002660197371,
+     "diff_hi": 0.02833333321666662,
+     "diff_p": 0.8989066147914172,
+     "flagged_mean": 0.01033473006736795,
+     "control_mean": 0.011389285147025916,
+     "n_flagged": 189,
+     "n_matched": 15
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.9995853694867283
+   }
+  },
+  {
+   "experiment_id": "W|W3_size_reduction|P_5m",
+   "family": "W_wallet",
+   "hypothesis": "W3_size_reduction: P_5m differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W3_size_reduction",
+    "outcome": "P_5m",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 27,
+     "diff_est": -0.011983317586747354,
+     "diff_lo": -0.033674459685885956,
+     "diff_hi": 0.009409279317650907,
+     "diff_p": 0.2824370785272776,
+     "flagged_mean": 0.0021666121193859283,
+     "control_mean": 0.014149929706133286,
+     "n_flagged": 552,
+     "n_matched": 119
+    },
+    "validation": {
+     "diff_n_clusters": 3,
+     "diff_est": 0.008680096458732347,
+     "diff_lo": 0.004072722160558293,
+     "diff_hi": 0.04333333324999996,
+     "diff_p": 0.1306038913129704,
+     "flagged_mean": 0.013276872933679337,
+     "control_mean": 0.004596776474946996,
+     "n_flagged": 189,
+     "n_matched": 15
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.6466748569712985
+   }
+  },
+  {
+   "experiment_id": "W|W3_size_reduction|P_15m",
+   "family": "W_wallet",
+   "hypothesis": "W3_size_reduction: P_15m differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W3_size_reduction",
+    "outcome": "P_15m",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 27,
+     "diff_est": -0.007984573249623851,
+     "diff_lo": -0.038569093713448674,
+     "diff_hi": 0.02159734380716216,
+     "diff_p": 0.5780248562961678,
+     "flagged_mean": 0.008220856334724467,
+     "control_mean": 0.01620542958434832,
+     "n_flagged": 552,
+     "n_matched": 119
+    },
+    "validation": {
+     "diff_n_clusters": 3,
+     "diff_est": 0.009933192659104658,
+     "diff_lo": 0.004148003572630716,
+     "diff_hi": 0.02833333325000002,
+     "diff_p": 0.11581634700500584,
+     "flagged_mean": 0.012827064677371816,
+     "control_mean": 0.0028938720182671586,
+     "n_flagged": 189,
+     "n_matched": 15
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.6466748569712985
+   }
+  },
+  {
+   "experiment_id": "W|W3_size_reduction|P_1h",
+   "family": "W_wallet",
+   "hypothesis": "W3_size_reduction: P_1h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W3_size_reduction",
+    "outcome": "P_1h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 26,
+     "diff_est": -0.0320251538340962,
+     "diff_lo": -0.08721336642550864,
+     "diff_hi": 0.017368858230042694,
+     "diff_p": 0.2577858183328757,
+     "flagged_mean": -0.014082845584030251,
+     "control_mean": 0.01794230825006595,
+     "n_flagged": 552,
+     "n_matched": 109
+    },
+    "validation": {
+     "diff_n_clusters": 3,
+     "diff_est": 0.022283582316533334,
+     "diff_lo": -0.18833333341666664,
+     "diff_hi": 0.24839855588815785,
+     "diff_p": 0.7158189823283989,
+     "flagged_mean": 0.0385710702150907,
+     "control_mean": 0.016287487898557374,
+     "n_flagged": 189,
+     "n_matched": 15
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.9995853694867283
+   }
+  },
+  {
+   "experiment_id": "W|W3_size_reduction|P_6h",
+   "family": "W_wallet",
+   "hypothesis": "W3_size_reduction: P_6h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W3_size_reduction",
+    "outcome": "P_6h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 22,
+     "diff_est": -0.056801006410768386,
+     "diff_lo": -0.1796996905916002,
+     "diff_hi": 0.047953716285009315,
+     "diff_p": 0.3488949363287279,
+     "flagged_mean": -0.04207008143854011,
+     "control_mean": 0.01473092497222829,
+     "n_flagged": 552,
+     "n_matched": 87
+    },
+    "validation": {
+     "diff_n_clusters": 1,
+     "diff_est": null,
+     "diff_lo": null,
+     "diff_hi": null,
+     "diff_p": null,
+     "flagged_mean": -0.022760409686037136,
+     "control_mean": 0.012258682207418077,
+     "n_flagged": 189,
+     "n_matched": 12
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": null
+   }
+  },
+  {
+   "experiment_id": "W|W3_size_reduction|P_24h",
+   "family": "W_wallet",
+   "hypothesis": "W3_size_reduction: P_24h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W3_size_reduction",
+    "outcome": "P_24h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 12,
+     "diff_est": 0.06148636947683271,
+     "diff_lo": -0.0012606402196932403,
+     "diff_hi": 0.12471166289510881,
+     "diff_p": 0.06565311072509578,
+     "flagged_mean": 0.07437541369756644,
+     "control_mean": 0.012889044220733737,
+     "n_flagged": 552,
+     "n_matched": 29
+    },
+    "validation": {
+     "diff_n_clusters": 1,
+     "diff_est": null,
+     "diff_lo": null,
+     "diff_hi": null,
+     "diff_p": null,
+     "flagged_mean": -0.06078703918918705,
+     "control_mean": 0.011665353768902523,
+     "n_flagged": 189,
+     "n_matched": 12
+    }
+   },
+   "status": "insufficient_clusters",
+   "min_clusters": 20,
+   "q": {
+    "development": null,
+    "validation": null
+   }
+  },
+  {
+   "experiment_id": "W|W3_size_reduction|D_1m",
+   "family": "W_wallet",
+   "hypothesis": "W3_size_reduction: D_1m differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W3_size_reduction",
+    "outcome": "D_1m",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 27,
+     "diff_est": -0.0025196255644296347,
+     "diff_lo": -0.010424279364631372,
+     "diff_hi": 0.007483354945363229,
+     "diff_p": 0.5674940781304787,
+     "flagged_mean": 0.0024065909053915223,
+     "control_mean": 0.004926216469821157,
+     "n_flagged": 552,
+     "n_matched": 119
+    },
+    "validation": {
+     "diff_n_clusters": 3,
+     "diff_est": -0.001495445352958219,
+     "diff_lo": -0.04075278839736843,
+     "diff_hi": 0.011666666549999944,
+     "diff_p": 0.8951185971227187,
+     "flagged_mean": 0.0019964563835186814,
+     "control_mean": 0.003491901736476898,
+     "n_flagged": 189,
+     "n_matched": 15
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.9995853694867283
+   }
+  },
+  {
+   "experiment_id": "W|W3_size_reduction|D_5m",
+   "family": "W_wallet",
+   "hypothesis": "W3_size_reduction: D_5m differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W3_size_reduction",
+    "outcome": "D_5m",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 27,
+     "diff_est": -0.016092310574965154,
+     "diff_lo": -0.036458875114275535,
+     "diff_hi": 0.0038020522397217518,
+     "diff_p": 0.12551813474125584,
+     "flagged_mean": -0.010887958514098421,
+     "control_mean": 0.005204352060866739,
+     "n_flagged": 552,
+     "n_matched": 119
+    },
+    "validation": {
+     "diff_n_clusters": 3,
+     "diff_est": 0.008239206185432096,
+     "diff_lo": -9.178159473684806e-05,
+     "diff_hi": 0.026666666583333276,
+     "diff_p": 0.0037411998378230563,
+     "flagged_mean": 0.00493859924983007,
+     "control_mean": -0.003300606935602022,
+     "n_flagged": 189,
+     "n_matched": 15
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.13094199432380696
+   }
+  },
+  {
+   "experiment_id": "W|W3_size_reduction|D_15m",
+   "family": "W_wallet",
+   "hypothesis": "W3_size_reduction: D_15m differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W3_size_reduction",
+    "outcome": "D_15m",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 27,
+     "diff_est": -0.012093566237841642,
+     "diff_lo": -0.041668536568197405,
+     "diff_hi": 0.014831241998464069,
+     "diff_p": 0.3753797153511267,
+     "flagged_mean": -0.004833714298759876,
+     "control_mean": 0.007259851939081765,
+     "n_flagged": 552,
+     "n_matched": 119
+    },
+    "validation": {
+     "diff_n_clusters": 3,
+     "diff_est": 0.009492302385804405,
+     "diff_lo": 0.007973861235205678,
+     "diff_hi": 0.014444712173684175,
+     "diff_p": 6.275926425076668e-08,
+     "flagged_mean": 0.004488790993522546,
+     "control_mean": -0.005003511392281858,
+     "n_flagged": 189,
+     "n_matched": 15
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 4.393148497553668e-06
+   }
+  },
+  {
+   "experiment_id": "W|W3_size_reduction|D_1h",
+   "family": "W_wallet",
+   "hypothesis": "W3_size_reduction: D_1h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W3_size_reduction",
+    "outcome": "D_1h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 26,
+     "diff_est": -0.03603885061587483,
+     "diff_lo": -0.09165469581765351,
+     "diff_hi": 0.011786860085720599,
+     "diff_p": 0.20020791514464498,
+     "flagged_mean": -0.0269124724296459,
+     "control_mean": 0.00912637818622893,
+     "n_flagged": 552,
+     "n_matched": 109
+    },
+    "validation": {
+     "diff_n_clusters": 3,
+     "diff_est": 0.021842692043233088,
+     "diff_lo": -0.2050000000833333,
+     "diff_hi": 0.23936579409276318,
+     "diff_p": 0.7111002516865479,
+     "flagged_mean": 0.03023279653124144,
+     "control_mean": 0.008390104488008357,
+     "n_flagged": 189,
+     "n_matched": 15
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.9995853694867283
+   }
+  },
+  {
+   "experiment_id": "W|W3_size_reduction|D_6h",
+   "family": "W_wallet",
+   "hypothesis": "W3_size_reduction: D_6h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W3_size_reduction",
+    "outcome": "D_6h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 22,
+     "diff_est": -0.06045586609638263,
+     "diff_lo": -0.18231067479131705,
+     "diff_hi": 0.04228127236033225,
+     "diff_p": 0.3109952936744377,
+     "flagged_mean": -0.05422046078398031,
+     "control_mean": 0.006235405312402329,
+     "n_flagged": 552,
+     "n_matched": 87
+    },
+    "validation": {
+     "diff_n_clusters": 1,
+     "diff_est": null,
+     "diff_lo": null,
+     "diff_hi": null,
+     "diff_p": null,
+     "flagged_mean": -0.025890639673071775,
+     "control_mean": 0.0053025945578084755,
+     "n_flagged": 189,
+     "n_matched": 12
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": null
+   }
+  },
+  {
+   "experiment_id": "W|W3_size_reduction|D_24h",
+   "family": "W_wallet",
+   "hypothesis": "W3_size_reduction: D_24h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W3_size_reduction",
+    "outcome": "D_24h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 12,
+     "diff_est": 0.05633496467751807,
+     "diff_lo": -0.005241793685360134,
+     "diff_hi": 0.12210211204476837,
+     "diff_p": 0.0994039124162453,
+     "flagged_mean": 0.06199593122376086,
+     "control_mean": 0.005660966546242788,
+     "n_flagged": 552,
+     "n_matched": 29
+    },
+    "validation": {
+     "diff_n_clusters": 1,
+     "diff_est": null,
+     "diff_lo": null,
+     "diff_hi": null,
+     "diff_p": null,
+     "flagged_mean": -0.06391726917622169,
+     "control_mean": 0.0047092661192929194,
+     "n_flagged": 189,
+     "n_matched": 12
+    }
+   },
+   "status": "insufficient_clusters",
+   "min_clusters": 20,
+   "q": {
+    "development": null,
+    "validation": null
+   }
+  },
+  {
+   "experiment_id": "W|W4_event_concentration|edge",
+   "family": "W_wallet",
+   "hypothesis": "W4_event_concentration: edge differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W4_event_concentration",
+    "outcome": "edge",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 36,
+     "diff_est": -0.027735460555134147,
+     "diff_lo": -0.13520320296792404,
+     "diff_hi": 0.07967237738515366,
+     "diff_p": 0.6161640326939757,
+     "flagged_mean": -0.022136200498974058,
+     "control_mean": 0.005599260056160062,
+     "n_flagged": 20410,
+     "n_matched": 2560,
+     "edge_net": {
+      "fee0.0": {
+       "est": -0.017149235732017962,
+       "lo": -0.07964409570147633,
+       "hi": 0.045348515936732996,
+       "p": 0.5986804491345401
+      },
+      "fee1.0": {
+       "est": -0.023224655309474047,
+       "lo": -0.08547146579487355,
+       "hi": 0.03926924980650201,
+       "p": 0.47676684204253406
+      },
+      "fee2.0": {
+       "est": -0.029300074886930025,
+       "lo": -0.09184867724136338,
+       "hi": 0.03363103795798668,
+       "p": 0.37042670073316475
+      }
+     }
+    },
+    "validation": {
+     "diff_n_clusters": 7,
+     "diff_est": 0.13716039583194195,
+     "diff_lo": -0.04525819704825242,
+     "diff_hi": 0.3660722301442974,
+     "diff_p": 0.17337342739379413,
+     "flagged_mean": 0.06398811505497735,
+     "control_mean": -0.07317228077696458,
+     "n_flagged": 3253,
+     "n_matched": 137,
+     "edge_net": {
+      "fee0.0": {
+       "est": 0.04483653497125052,
+       "lo": -0.0520601357773011,
+       "hi": 0.18090001757226004,
+       "p": 0.4567940584123652
+      },
+      "fee1.0": {
+       "est": 0.03960858518556924,
+       "lo": -0.05849597721031498,
+       "hi": 0.17700516984286077,
+       "p": 0.5140900642293399
+      },
+      "fee2.0": {
+       "est": 0.034380635399887935,
+       "lo": -0.0645456943798085,
+       "hi": 0.17381823294363655,
+       "p": 0.5741225598063229
+      }
+     }
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.6466748569712985
+   }
+  },
+  {
+   "experiment_id": "W|W4_event_concentration|P_1m",
+   "family": "W_wallet",
+   "hypothesis": "W4_event_concentration: P_1m differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W4_event_concentration",
+    "outcome": "P_1m",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 48,
+     "diff_est": -0.00043717195672277146,
+     "diff_lo": -0.0034032471132269836,
+     "diff_hi": 0.0025845287529484167,
+     "diff_p": 0.7759641048462289,
+     "flagged_mean": 0.006772985271590645,
+     "control_mean": 0.0072101572283134185,
+     "n_flagged": 20410,
+     "n_matched": 3305
+    },
+    "validation": {
+     "diff_n_clusters": 9,
+     "diff_est": -0.0015222184024809007,
+     "diff_lo": -0.005208312863210796,
+     "diff_hi": 0.0014709806967840298,
+     "diff_p": 0.3875366949896074,
+     "flagged_mean": 0.006776764442858737,
+     "control_mean": 0.008298982845339637,
+     "n_flagged": 3253,
+     "n_matched": 200
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.8750828596539522
+   }
+  },
+  {
+   "experiment_id": "W|W4_event_concentration|P_5m",
+   "family": "W_wallet",
+   "hypothesis": "W4_event_concentration: P_5m differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W4_event_concentration",
+    "outcome": "P_5m",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 48,
+     "diff_est": -0.0034203185511945027,
+     "diff_lo": -0.008285105207717585,
+     "diff_hi": 0.0008595855066192491,
+     "diff_p": 0.14937242079942784,
+     "flagged_mean": 0.006829161940734827,
+     "control_mean": 0.010249480491929329,
+     "n_flagged": 20410,
+     "n_matched": 3305
+    },
+    "validation": {
+     "diff_n_clusters": 9,
+     "diff_est": 0.0016836235246033297,
+     "diff_lo": -0.004287262557023327,
+     "diff_hi": 0.008953168145839206,
+     "diff_p": 0.6052632534428993,
+     "flagged_mean": 0.008233694075008057,
+     "control_mean": 0.006550070550404727,
+     "n_flagged": 3253,
+     "n_matched": 200
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.9995853694867283
+   }
+  },
+  {
+   "experiment_id": "W|W4_event_concentration|P_15m",
+   "family": "W_wallet",
+   "hypothesis": "W4_event_concentration: P_15m differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W4_event_concentration",
+    "outcome": "P_15m",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 48,
+     "diff_est": -0.005081128803294437,
+     "diff_lo": -0.011191881728411818,
+     "diff_hi": 0.0006629732789446417,
+     "diff_p": 0.10678380194386398,
+     "flagged_mean": 0.007015251916643211,
+     "control_mean": 0.012096380719937653,
+     "n_flagged": 20410,
+     "n_matched": 3305
+    },
+    "validation": {
+     "diff_n_clusters": 9,
+     "diff_est": 0.0049662751420744234,
+     "diff_lo": -0.003623398134828554,
+     "diff_hi": 0.014177206526407596,
+     "diff_p": 0.26641364953960855,
+     "flagged_mean": 0.010035673673049163,
+     "control_mean": 0.005069398530974738,
+     "n_flagged": 3253,
+     "n_matched": 200
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.745958218710904
+   }
+  },
+  {
+   "experiment_id": "W|W4_event_concentration|P_1h",
+   "family": "W_wallet",
+   "hypothesis": "W4_event_concentration: P_1h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W4_event_concentration",
+    "outcome": "P_1h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 48,
+     "diff_est": -0.006605019444748753,
+     "diff_lo": -0.02038229557963639,
+     "diff_hi": 0.005416218534461196,
+     "diff_p": 0.30896833302339577,
+     "flagged_mean": 0.006265647633030259,
+     "control_mean": 0.01287066707777901,
+     "n_flagged": 20410,
+     "n_matched": 3145
+    },
+    "validation": {
+     "diff_n_clusters": 9,
+     "diff_est": 0.00016331318096426874,
+     "diff_lo": -0.029288940672577004,
+     "diff_hi": 0.022001897379276592,
+     "diff_p": 0.9894894591112571,
+     "flagged_mean": 0.008599945269656612,
+     "control_mean": 0.008436632088692346,
+     "n_flagged": 3253,
+     "n_matched": 200
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.9995853694867283
+   }
+  },
+  {
+   "experiment_id": "W|W4_event_concentration|P_6h",
+   "family": "W_wallet",
+   "hypothesis": "W4_event_concentration: P_6h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W4_event_concentration",
+    "outcome": "P_6h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 44,
+     "diff_est": -0.0037909639499384144,
+     "diff_lo": -0.02055371960618278,
+     "diff_hi": 0.015575368341685356,
+     "diff_p": 0.6973011205102236,
+     "flagged_mean": 0.007701562575151667,
+     "control_mean": 0.011492526525090082,
+     "n_flagged": 20410,
+     "n_matched": 2505
+    },
+    "validation": {
+     "diff_n_clusters": 9,
+     "diff_est": 0.06971405369796484,
+     "diff_lo": -0.005898564519624346,
+     "diff_hi": 0.2507544056173683,
+     "diff_p": 0.24207845302451136,
+     "flagged_mean": 0.05890679724097694,
+     "control_mean": -0.010807256456987924,
+     "n_flagged": 3253,
+     "n_matched": 120
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.7367605092050347
+   }
+  },
+  {
+   "experiment_id": "W|W4_event_concentration|P_24h",
+   "family": "W_wallet",
+   "hypothesis": "W4_event_concentration: P_24h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W4_event_concentration",
+    "outcome": "P_24h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 42,
+     "diff_est": 0.009474915752097107,
+     "diff_lo": -0.029921948306068938,
+     "diff_hi": 0.043265799235200506,
+     "diff_p": 0.5991782970736541,
+     "flagged_mean": 0.022993875703613567,
+     "control_mean": 0.013518959951516455,
+     "n_flagged": 20410,
+     "n_matched": 945
+    },
+    "validation": {
+     "diff_n_clusters": 8,
+     "diff_est": -0.0005347787392478423,
+     "diff_lo": -0.04003416880311705,
+     "diff_hi": 0.10589635638714118,
+     "diff_p": 0.9865031290892691,
+     "flagged_mean": 0.005424492440422071,
+     "control_mean": 0.005959271179669915,
+     "n_flagged": 3253,
+     "n_matched": 104
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.9995853694867283
+   }
+  },
+  {
+   "experiment_id": "W|W4_event_concentration|D_1m",
+   "family": "W_wallet",
+   "hypothesis": "W4_event_concentration: D_1m differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W4_event_concentration",
+    "outcome": "D_1m",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 48,
+     "diff_est": -0.0027868596128358737,
+     "diff_lo": -0.004802767699126486,
+     "diff_hi": -0.0010713524388607277,
+     "diff_p": 0.004757455336176193,
+     "flagged_mean": -0.00227815170979766,
+     "control_mean": 0.0005087079030382141,
+     "n_flagged": 20410,
+     "n_matched": 3305
+    },
+    "validation": {
+     "diff_n_clusters": 9,
+     "diff_est": -0.0009386852821556127,
+     "diff_lo": -0.00302651589629,
+     "diff_hi": 0.000718933401875626,
+     "diff_p": 0.30700231599995365,
+     "flagged_mean": 0.0016212465310431504,
+     "control_mean": 0.0025599318131987636,
+     "n_flagged": 3253,
+     "n_matched": 200
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.1357457177883731,
+    "validation": 0.795680251607802
+   }
+  },
+  {
+   "experiment_id": "W|W4_event_concentration|D_5m",
+   "family": "W_wallet",
+   "hypothesis": "W4_event_concentration: D_5m differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W4_event_concentration",
+    "outcome": "D_5m",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 48,
+     "diff_est": -0.005770006207307602,
+     "diff_lo": -0.009736249624680816,
+     "diff_hi": -0.002278699392568657,
+     "diff_p": 0.0023816592521754836,
+     "flagged_mean": -0.0022219750406534786,
+     "control_mean": 0.0035480311666541255,
+     "n_flagged": 20410,
+     "n_matched": 3305
+    },
+    "validation": {
+     "diff_n_clusters": 9,
+     "diff_est": 0.0022671566449286172,
+     "diff_lo": -0.0011969220696080244,
+     "diff_hi": 0.007415045080966637,
+     "diff_p": 0.281427315596246,
+     "flagged_mean": 0.003078176163192471,
+     "control_mean": 0.0008110195182638538,
+     "n_flagged": 3253,
+     "n_matched": 200
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.1357457177883731,
+    "validation": 0.7576889266052778
+   }
+  },
+  {
+   "experiment_id": "W|W4_event_concentration|D_15m",
+   "family": "W_wallet",
+   "hypothesis": "W4_event_concentration: D_15m differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W4_event_concentration",
+    "outcome": "D_15m",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 48,
+     "diff_est": -0.007430639254267632,
+     "diff_lo": -0.012905690621993886,
+     "diff_hi": -0.002576094711403338,
+     "diff_p": 0.005429828711534924,
+     "flagged_mean": -0.0020358850647450946,
+     "control_mean": 0.005394754189522536,
+     "n_flagged": 20410,
+     "n_matched": 3305
+    },
+    "validation": {
+     "diff_n_clusters": 9,
+     "diff_est": 0.005549808262399713,
+     "diff_lo": -0.0011323074519185789,
+     "diff_hi": 0.011596542751791932,
+     "diff_p": 0.07693789867167376,
+     "flagged_mean": 0.0048801557612335785,
+     "control_mean": -0.0006696525011661348,
+     "n_flagged": 3253,
+     "n_matched": 200
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.1357457177883731,
+    "validation": 0.6466748569712985
+   }
+  },
+  {
+   "experiment_id": "W|W4_event_concentration|D_1h",
+   "family": "W_wallet",
+   "hypothesis": "W4_event_concentration: D_1h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W4_event_concentration",
+    "outcome": "D_1h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 48,
+     "diff_est": -0.008893764837271572,
+     "diff_lo": -0.02196789106926912,
+     "diff_hi": 0.0026391210243217034,
+     "diff_p": 0.15594986853756482,
+     "flagged_mean": -0.002719674336553695,
+     "control_mean": 0.0061740905007178735,
+     "n_flagged": 20410,
+     "n_matched": 3145
+    },
+    "validation": {
+     "diff_n_clusters": 9,
+     "diff_est": 0.0007468463012895529,
+     "diff_lo": -0.026423802488803837,
+     "diff_hi": 0.019287120760470143,
+     "diff_p": 0.9465180761192179,
+     "flagged_mean": 0.003444427357841025,
+     "control_mean": 0.002697581056551475,
+     "n_flagged": 3253,
+     "n_matched": 200
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.9995853694867283
+   }
+  },
+  {
+   "experiment_id": "W|W4_event_concentration|D_6h",
+   "family": "W_wallet",
+   "hypothesis": "W4_event_concentration: D_6h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W4_event_concentration",
+    "outcome": "D_6h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 44,
+     "diff_est": -0.006048515652613677,
+     "diff_lo": -0.023221913721897993,
+     "diff_hi": 0.013485567272071413,
+     "diff_p": 0.5362021055395586,
+     "flagged_mean": -0.0009227512654345638,
+     "control_mean": 0.005125764387179113,
+     "n_flagged": 20410,
+     "n_matched": 2505
+    },
+    "validation": {
+     "diff_n_clusters": 9,
+     "diff_est": 0.0701357412344889,
+     "diff_lo": -0.001933415748224229,
+     "diff_hi": 0.24609490774250867,
+     "diff_p": 0.227497500760659,
+     "flagged_mean": 0.0539569402956733,
+     "control_mean": -0.01617880093881562,
+     "n_flagged": 3253,
+     "n_matched": 120
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.7238556842384605
+   }
+  },
+  {
+   "experiment_id": "W|W4_event_concentration|D_24h",
+   "family": "W_wallet",
+   "hypothesis": "W4_event_concentration: D_24h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W4_event_concentration",
+    "outcome": "D_24h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 42,
+     "diff_est": 0.006804865986374525,
+     "diff_lo": -0.03152670188596761,
+     "diff_hi": 0.039758738419407226,
+     "diff_p": 0.7036671146704456,
+     "flagged_mean": 0.013438534130637435,
+     "control_mean": 0.006633668144262904,
+     "n_flagged": 20410,
+     "n_matched": 945
+    },
+    "validation": {
+     "diff_n_clusters": 8,
+     "diff_est": -1.5413713652088345e-05,
+     "diff_lo": -0.03752939107189533,
+     "diff_hi": 0.09926142223262603,
+     "diff_p": 0.9995853694867283,
+     "flagged_mean": -0.000274051512941112,
+     "control_mean": -0.0002586377992890187,
+     "n_flagged": 3253,
+     "n_matched": 104
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.9995853694867283
+   }
+  },
+  {
+   "experiment_id": "W|W5_direction_change|edge",
+   "family": "W_wallet",
+   "hypothesis": "W5_direction_change: edge differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W5_direction_change",
+    "outcome": "edge",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 36,
+     "diff_est": 0.018311126941756278,
+     "diff_lo": -0.026094605215361343,
+     "diff_hi": 0.06258568674080349,
+     "diff_p": 0.4244220184704004,
+     "flagged_mean": 0.009266831907389556,
+     "control_mean": -0.00904429503436673,
+     "n_flagged": 7491,
+     "n_matched": 2567,
+     "edge_net": {
+      "fee0.0": {
+       "est": -0.021117540830683124,
+       "lo": -0.03562975521859773,
+       "hi": -0.0077975608124422335,
+       "p": 0.00425726389234133
+      },
+      "fee1.0": {
+       "est": -0.027295711261097335,
+       "lo": -0.04213922368474364,
+       "hi": -0.014036756420989676,
+       "p": 0.0002509461456587791
+      },
+      "fee2.0": {
+       "est": -0.033473881691511546,
+       "lo": -0.04863874199401889,
+       "hi": -0.020072202027981163,
+       "p": 1.0105599286140883e-05
+      }
+     }
+    },
+    "validation": {
+     "diff_n_clusters": 8,
+     "diff_est": 0.10012616941271268,
+     "diff_lo": -0.005239062580681803,
+     "diff_hi": 0.2772164928951805,
+     "diff_p": 0.18509700465655832,
+     "flagged_mean": 0.059928502662335195,
+     "control_mean": -0.04019766675037752,
+     "n_flagged": 1598,
+     "n_matched": 76,
+     "edge_net": {
+      "fee0.0": {
+       "est": 0.014700229244656953,
+       "lo": -0.02662537796123893,
+       "hi": 0.06106056325251177,
+       "p": 0.5095131084596132
+      },
+      "fee1.0": {
+       "est": 0.009038839237638544,
+       "lo": -0.03172053110815398,
+       "hi": 0.05447595364747576,
+       "p": 0.6808287633087247
+      },
+      "fee2.0": {
+       "est": 0.0033774492306201283,
+       "lo": -0.03683001771713504,
+       "hi": 0.04808188278767238,
+       "p": 0.8763483570532843
+      }
+     }
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.6466748569712985
+   }
+  },
+  {
+   "experiment_id": "W|W5_direction_change|P_1m",
+   "family": "W_wallet",
+   "hypothesis": "W5_direction_change: P_1m differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W5_direction_change",
+    "outcome": "P_1m",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 50,
+     "diff_est": 0.0018054870363249749,
+     "diff_lo": -0.0017326737889107493,
+     "diff_hi": 0.005547709216832557,
+     "diff_p": 0.33310248421260935,
+     "flagged_mean": 0.01087868128635061,
+     "control_mean": 0.009073194250025634,
+     "n_flagged": 7491,
+     "n_matched": 3276
+    },
+    "validation": {
+     "diff_n_clusters": 18,
+     "diff_est": -0.00631000763346804,
+     "diff_lo": -0.021516614209943725,
+     "diff_hi": 0.0056310509187989825,
+     "diff_p": 0.3410058221176294,
+     "flagged_mean": 0.0007702470066463891,
+     "control_mean": 0.007080254640114429,
+     "n_flagged": 1598,
+     "n_matched": 129
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.795680251607802
+   }
+  },
+  {
+   "experiment_id": "W|W5_direction_change|P_5m",
+   "family": "W_wallet",
+   "hypothesis": "W5_direction_change: P_5m differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W5_direction_change",
+    "outcome": "P_5m",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 50,
+     "diff_est": -0.00042968671950503675,
+     "diff_lo": -0.00547462767397866,
+     "diff_hi": 0.004742824170389738,
+     "diff_p": 0.8727354111569369,
+     "flagged_mean": 0.012193010781134635,
+     "control_mean": 0.012622697500639669,
+     "n_flagged": 7491,
+     "n_matched": 3276
+    },
+    "validation": {
+     "diff_n_clusters": 18,
+     "diff_est": -0.0038084912110060588,
+     "diff_lo": -0.019566857190488875,
+     "diff_hi": 0.009999594105112253,
+     "diff_p": 0.5906114400990712,
+     "flagged_mean": -0.0006232853071027541,
+     "control_mean": 0.0031852059039033064,
+     "n_flagged": 1598,
+     "n_matched": 129
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.9995853694867283
+   }
+  },
+  {
+   "experiment_id": "W|W5_direction_change|P_15m",
+   "family": "W_wallet",
+   "hypothesis": "W5_direction_change: P_15m differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W5_direction_change",
+    "outcome": "P_15m",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 50,
+     "diff_est": 0.003603125483974001,
+     "diff_lo": -0.0034939042466723695,
+     "diff_hi": 0.010731859382171865,
+     "diff_p": 0.3177166409891369,
+     "flagged_mean": 0.015431717210430495,
+     "control_mean": 0.011828591726456493,
+     "n_flagged": 7491,
+     "n_matched": 3276
+    },
+    "validation": {
+     "diff_n_clusters": 18,
+     "diff_est": -0.009399335004258321,
+     "diff_lo": -0.02556105889227599,
+     "diff_hi": 0.0035793807859316497,
+     "diff_p": 0.17935797447911506,
+     "flagged_mean": -2.2583697189297143e-05,
+     "control_mean": 0.009376751307069024,
+     "n_flagged": 1598,
+     "n_matched": 129
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.6466748569712985
+   }
+  },
+  {
+   "experiment_id": "W|W5_direction_change|P_1h",
+   "family": "W_wallet",
+   "hypothesis": "W5_direction_change: P_1h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W5_direction_change",
+    "outcome": "P_1h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 50,
+     "diff_est": -0.010373393739353363,
+     "diff_lo": -0.02158238053016894,
+     "diff_hi": -3.5305791592937964e-06,
+     "diff_p": 0.0684707204704001,
+     "flagged_mean": 0.008390996280736899,
+     "control_mean": 0.01876439002009027,
+     "n_flagged": 7491,
+     "n_matched": 3140
+    },
+    "validation": {
+     "diff_n_clusters": 17,
+     "diff_est": -0.016868922209891193,
+     "diff_lo": -0.03495704985656066,
+     "diff_hi": -0.001862257029489041,
+     "diff_p": 0.04283085787959916,
+     "flagged_mean": -0.0047467214479087125,
+     "control_mean": 0.012122200761982485,
+     "n_flagged": 1598,
+     "n_matched": 128
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.6466748569712985
+   }
+  },
+  {
+   "experiment_id": "W|W5_direction_change|P_6h",
+   "family": "W_wallet",
+   "hypothesis": "W5_direction_change: P_6h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W5_direction_change",
+    "outcome": "P_6h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 46,
+     "diff_est": 0.00447333957068411,
+     "diff_lo": -0.008591849386739438,
+     "diff_hi": 0.02015030620768339,
+     "diff_p": 0.5428038741354324,
+     "flagged_mean": 0.01428789304530741,
+     "control_mean": 0.009814553474623306,
+     "n_flagged": 7491,
+     "n_matched": 2810
+    },
+    "validation": {
+     "diff_n_clusters": 16,
+     "diff_est": -0.01039449607605153,
+     "diff_lo": -0.05645525916685433,
+     "diff_hi": 0.02139877521466201,
+     "diff_p": 0.565020897855357,
+     "flagged_mean": -0.006856242279169307,
+     "control_mean": 0.003538253796882225,
+     "n_flagged": 1598,
+     "n_matched": 76
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.9995853694867283
+   }
+  },
+  {
+   "experiment_id": "W|W5_direction_change|P_24h",
+   "family": "W_wallet",
+   "hypothesis": "W5_direction_change: P_24h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W5_direction_change",
+    "outcome": "P_24h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 45,
+     "diff_est": 0.004480780648716793,
+     "diff_lo": -0.020194007243621456,
+     "diff_hi": 0.03485699554412828,
+     "diff_p": 0.7558372445407799,
+     "flagged_mean": 0.0282211483956188,
+     "control_mean": 0.02374036774690202,
+     "n_flagged": 7491,
+     "n_matched": 1886
+    },
+    "validation": {
+     "diff_n_clusters": 16,
+     "diff_est": 0.004250794450533155,
+     "diff_lo": -0.04756171979212807,
+     "diff_hi": 0.05425601076304924,
+     "diff_p": 0.8500349523447019,
+     "flagged_mean": 0.01118836418780506,
+     "control_mean": 0.0069375697372719095,
+     "n_flagged": 1598,
+     "n_matched": 70
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.9995853694867283
+   }
+  },
+  {
+   "experiment_id": "W|W5_direction_change|D_1m",
+   "family": "W_wallet",
+   "hypothesis": "W5_direction_change: D_1m differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W5_direction_change",
+    "outcome": "D_1m",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 50,
+     "diff_est": -0.0008001490700326731,
+     "diff_lo": -0.0031182350401457635,
+     "diff_hi": 0.0015086476287327242,
+     "diff_p": 0.5126794859125319,
+     "flagged_mean": 0.0001844018285759912,
+     "control_mean": 0.0009845508986086654,
+     "n_flagged": 7491,
+     "n_matched": 3276
+    },
+    "validation": {
+     "diff_n_clusters": 18,
+     "diff_est": -0.0006145590674731347,
+     "diff_lo": -0.004717640105438947,
+     "diff_hi": 0.006014760753220882,
+     "diff_p": 0.8160487790673034,
+     "flagged_mean": 0.0007416132805311963,
+     "control_mean": 0.0013561723480043312,
+     "n_flagged": 1598,
+     "n_matched": 129
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.9995853694867283
+   }
+  },
+  {
+   "experiment_id": "W|W5_direction_change|D_5m",
+   "family": "W_wallet",
+   "hypothesis": "W5_direction_change: D_5m differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W5_direction_change",
+    "outcome": "D_5m",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 50,
+     "diff_est": -0.0030353228258626847,
+     "diff_lo": -0.0074344174656744665,
+     "diff_hi": 0.0011843761331469878,
+     "diff_p": 0.1797880465192807,
+     "flagged_mean": 0.001498731323360017,
+     "control_mean": 0.0045340541492227,
+     "n_flagged": 7491,
+     "n_matched": 3276
+    },
+    "validation": {
+     "diff_n_clusters": 18,
+     "diff_est": 0.001886957354988847,
+     "diff_lo": -0.0054970536740867855,
+     "diff_hi": 0.012330481300979827,
+     "diff_p": 0.6648807946657795,
+     "flagged_mean": -0.0006519190332179456,
+     "control_mean": -0.0025388763882067925,
+     "n_flagged": 1598,
+     "n_matched": 129
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.9995853694867283
+   }
+  },
+  {
+   "experiment_id": "W|W5_direction_change|D_15m",
+   "family": "W_wallet",
+   "hypothesis": "W5_direction_change: D_15m differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W5_direction_change",
+    "outcome": "D_15m",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 50,
+     "diff_est": 0.0009974893776163536,
+     "diff_lo": -0.005306127146106754,
+     "diff_hi": 0.007627598250147784,
+     "diff_p": 0.7568169890770303,
+     "flagged_mean": 0.004737437752655877,
+     "control_mean": 0.003739948375039526,
+     "n_flagged": 7491,
+     "n_matched": 3276
+    },
+    "validation": {
+     "diff_n_clusters": 18,
+     "diff_est": -0.003703886438263414,
+     "diff_lo": -0.01200219903331238,
+     "diff_hi": 0.003315644601927543,
+     "diff_p": 0.3345271745248737,
+     "flagged_mean": -5.121742330448978e-05,
+     "control_mean": 0.003652669014958924,
+     "n_flagged": 1598,
+     "n_matched": 129
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.795680251607802
+   }
+  },
+  {
+   "experiment_id": "W|W5_direction_change|D_1h",
+   "family": "W_wallet",
+   "hypothesis": "W5_direction_change: D_1h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W5_direction_change",
+    "outcome": "D_1h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 50,
+     "diff_est": -0.01328283585043608,
+     "diff_lo": -0.023707666861640844,
+     "diff_hi": -0.0037767665076962257,
+     "diff_p": 0.012190475333611062,
+     "flagged_mean": -0.0023544908112417048,
+     "control_mean": 0.010928345039194381,
+     "n_flagged": 7491,
+     "n_matched": 3140
+    },
+    "validation": {
+     "diff_n_clusters": 17,
+     "diff_est": -0.011354910799576056,
+     "diff_lo": -0.025737941927012987,
+     "diff_hi": 0.000663763544121296,
+     "diff_p": 0.09725148255706552,
+     "flagged_mean": -0.00530122240553302,
+     "control_mean": 0.006053688394043036,
+     "n_flagged": 1598,
+     "n_matched": 128
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.2285714125052074,
+    "validation": 0.6466748569712985
+   }
+  },
+  {
+   "experiment_id": "W|W5_direction_change|D_6h",
+   "family": "W_wallet",
+   "hypothesis": "W5_direction_change: D_6h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W5_direction_change",
+    "outcome": "D_6h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 46,
+     "diff_est": 0.0014457242039741334,
+     "diff_lo": -0.010947313737413472,
+     "diff_hi": 0.017417642373058085,
+     "diff_p": 0.8449403221482967,
+     "flagged_mean": 0.004063378166441737,
+     "control_mean": 0.002617653962467606,
+     "n_flagged": 7491,
+     "n_matched": 2810
+    },
+    "validation": {
+     "diff_n_clusters": 16,
+     "diff_est": -0.003344170630270697,
+     "diff_lo": -0.033761581977644554,
+     "diff_hi": 0.01912683866663141,
+     "diff_p": 0.7764724214019765,
+     "flagged_mean": -0.005830467114319836,
+     "control_mean": -0.0024862964840491374,
+     "n_flagged": 1598,
+     "n_matched": 76
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.9995853694867283
+   }
+  },
+  {
+   "experiment_id": "W|W5_direction_change|D_24h",
+   "family": "W_wallet",
+   "hypothesis": "W5_direction_change: D_24h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W5_direction_change",
+    "outcome": "D_24h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 45,
+     "diff_est": 0.00024917818124913193,
+     "diff_lo": -0.023716117850729815,
+     "diff_hi": 0.029641988185882245,
+     "diff_p": 0.9859823982999795,
+     "flagged_mean": 0.01750754570364092,
+     "control_mean": 0.017258367522391786,
+     "n_flagged": 7491,
+     "n_matched": 1886
+    },
+    "validation": {
+     "diff_n_clusters": 16,
+     "diff_est": 0.012095146353711533,
+     "diff_lo": -0.02343784213878737,
+     "diff_hi": 0.056368416266509784,
+     "diff_p": 0.49013628342184157,
+     "flagged_mean": 0.012836062248722854,
+     "control_mean": 0.0007409158950113182,
+     "n_flagged": 1598,
+     "n_matched": 70
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9859823982999795,
+    "validation": 0.9995853694867283
+   }
+  },
+  {
+   "experiment_id": "W|W6_frequency_jump|edge",
+   "family": "W_wallet",
+   "hypothesis": "W6_frequency_jump: edge differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W6_frequency_jump",
+    "outcome": "edge",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 8,
+     "diff_est": -0.12972627231083236,
+     "diff_lo": -0.4646511496008669,
+     "diff_hi": 0.02892475594302608,
+     "diff_p": 0.330667704079743,
+     "flagged_mean": -0.142532534768421,
+     "control_mean": -0.012806262457588589,
+     "n_flagged": 2010,
+     "n_matched": 831,
+     "edge_net": {
+      "fee0.0": {
+       "est": -0.251119973768879,
+       "lo": -0.39965232691528846,
+       "hi": -0.10747850479758113,
+       "p": 0.001204406964431551
+      },
+      "fee1.0": {
+       "est": -0.25910214683158106,
+       "lo": -0.4076723811911737,
+       "hi": -0.11290874411119214,
+       "p": 0.0008880831740509158
+      },
+      "fee2.0": {
+       "est": -0.26708431989428316,
+       "lo": -0.41572050836080887,
+       "hi": -0.11844144977548604,
+       "p": 0.0006535622523660511
+      }
+     }
+    },
+    "validation": {
+     "diff_n_clusters": 3,
+     "diff_est": -0.11823475639555278,
+     "diff_lo": -0.13611634358874575,
+     "diff_hi": 0.7008894293025352,
+     "diff_p": 4.522026461961947e-05,
+     "flagged_mean": -0.06937824750220699,
+     "control_mean": 0.04885650889334579,
+     "n_flagged": 1121,
+     "n_matched": 163,
+     "edge_net": {
+      "fee0.0": {
+       "est": -0.2313311388430276,
+       "lo": -0.4391829960147074,
+       "hi": -0.06811619819343603,
+       "p": 0.03501469078135276
+      },
+      "fee1.0": {
+       "est": -0.2368160017850349,
+       "lo": -0.4483359403151212,
+       "hi": -0.07009374124653861,
+       "p": 0.03412247122122775
+      },
+      "fee2.0": {
+       "est": -0.24230086472704188,
+       "lo": -0.4574888846155345,
+       "hi": -0.07200933148604598,
+       "p": 0.03329083503548482
+      }
+     }
+    }
+   },
+   "status": "insufficient_clusters",
+   "min_clusters": 20,
+   "q": {
+    "development": null,
+    "validation": null
+   }
+  },
+  {
+   "experiment_id": "W|W6_frequency_jump|P_1m",
+   "family": "W_wallet",
+   "hypothesis": "W6_frequency_jump: P_1m differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W6_frequency_jump",
+    "outcome": "P_1m",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 8,
+     "diff_est": -0.012159877331993613,
+     "diff_lo": -0.02335782195015968,
+     "diff_hi": -0.0044803422598462365,
+     "diff_p": 0.01744432526061851,
+     "flagged_mean": -0.0027353240757064237,
+     "control_mean": 0.009424553256287195,
+     "n_flagged": 2010,
+     "n_matched": 831
+    },
+    "validation": {
+     "diff_n_clusters": 4,
+     "diff_est": -0.0003170999428951767,
+     "diff_lo": -0.021281696659732712,
+     "diff_hi": 0.01618927656631332,
+     "diff_p": 0.6437898200779195,
+     "flagged_mean": -0.00010288316922701846,
+     "control_mean": 0.00021421677366815838,
+     "n_flagged": 1121,
+     "n_matched": 169
+    }
+   },
+   "status": "insufficient_clusters",
+   "min_clusters": 20,
+   "q": {
+    "development": null,
+    "validation": null
+   }
+  },
+  {
+   "experiment_id": "W|W6_frequency_jump|P_5m",
+   "family": "W_wallet",
+   "hypothesis": "W6_frequency_jump: P_5m differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W6_frequency_jump",
+    "outcome": "P_5m",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 8,
+     "diff_est": -0.00828976367128181,
+     "diff_lo": -0.02258114261022683,
+     "diff_hi": 0.01329589805685336,
+     "diff_p": 0.36222710997299457,
+     "flagged_mean": -0.0004618668928619385,
+     "control_mean": 0.007827896778419871,
+     "n_flagged": 2010,
+     "n_matched": 831
+    },
+    "validation": {
+     "diff_n_clusters": 4,
+     "diff_est": 0.0014300247451511565,
+     "diff_lo": 0.00012088652954085453,
+     "diff_hi": 0.047952296926312615,
+     "diff_p": 0.4497013574613353,
+     "flagged_mean": 0.000646058492399989,
+     "control_mean": -0.0007839662527511681,
+     "n_flagged": 1121,
+     "n_matched": 169
+    }
+   },
+   "status": "insufficient_clusters",
+   "min_clusters": 20,
+   "q": {
+    "development": null,
+    "validation": null
+   }
+  },
+  {
+   "experiment_id": "W|W6_frequency_jump|P_15m",
+   "family": "W_wallet",
+   "hypothesis": "W6_frequency_jump: P_15m differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W6_frequency_jump",
+    "outcome": "P_15m",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 8,
+     "diff_est": -0.007233711061587493,
+     "diff_lo": -0.019782444007204653,
+     "diff_hi": 0.011087185718696683,
+     "diff_p": 0.36067372455322366,
+     "flagged_mean": -0.00896389284302738,
+     "control_mean": -0.001730181781439886,
+     "n_flagged": 2010,
+     "n_matched": 831
+    },
+    "validation": {
+     "diff_n_clusters": 4,
+     "diff_est": 0.007503081361609514,
+     "diff_lo": -0.03363782695618112,
+     "diff_hi": 0.15878544286180857,
+     "diff_p": 0.1371820784339963,
+     "flagged_mean": 0.00348126016607771,
+     "control_mean": -0.00402182119553181,
+     "n_flagged": 1121,
+     "n_matched": 169
+    }
+   },
+   "status": "insufficient_clusters",
+   "min_clusters": 20,
+   "q": {
+    "development": null,
+    "validation": null
+   }
+  },
+  {
+   "experiment_id": "W|W6_frequency_jump|P_1h",
+   "family": "W_wallet",
+   "hypothesis": "W6_frequency_jump: P_1h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W6_frequency_jump",
+    "outcome": "P_1h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 8,
+     "diff_est": -0.0061533284512450305,
+     "diff_lo": -0.04320249152770708,
+     "diff_hi": 0.0639307382983501,
+     "diff_p": 0.805588979642698,
+     "flagged_mean": 0.006783948120366328,
+     "control_mean": 0.01293727657161136,
+     "n_flagged": 2010,
+     "n_matched": 657
+    },
+    "validation": {
+     "diff_n_clusters": 4,
+     "diff_est": 0.020359293713236994,
+     "diff_lo": 0.015751042573061577,
+     "diff_hi": 0.2233654118276634,
+     "diff_p": 0.0051420346791119015,
+     "flagged_mean": 0.004787420773768857,
+     "control_mean": -0.015571872939468146,
+     "n_flagged": 1121,
+     "n_matched": 169
+    }
+   },
+   "status": "insufficient_clusters",
+   "min_clusters": 20,
+   "q": {
+    "development": null,
+    "validation": null
+   }
+  },
+  {
+   "experiment_id": "W|W6_frequency_jump|P_6h",
+   "family": "W_wallet",
+   "hypothesis": "W6_frequency_jump: P_6h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W6_frequency_jump",
+    "outcome": "P_6h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 3,
+     "diff_est": -0.016030748120138723,
+     "diff_lo": -0.022915785299942378,
+     "diff_hi": 0.0011743420147917912,
+     "diff_p": 0.015716003890569243,
+     "flagged_mean": 0.03038354453729711,
+     "control_mean": 0.04641429265743583,
+     "n_flagged": 2010,
+     "n_matched": 152
+    },
+    "validation": {
+     "diff_n_clusters": 2,
+     "diff_est": 0.06123825607921749,
+     "diff_lo": 0.061207908905602584,
+     "diff_hi": 0.07149682183958328,
+     "diff_p": 0.0,
+     "flagged_mean": 0.0003029868087956222,
+     "control_mean": -0.060935269270421866,
+     "n_flagged": 1121,
+     "n_matched": 155
+    }
+   },
+   "status": "insufficient_clusters",
+   "min_clusters": 20,
+   "q": {
+    "development": null,
+    "validation": null
+   }
+  },
+  {
+   "experiment_id": "W|W6_frequency_jump|P_24h",
+   "family": "W_wallet",
+   "hypothesis": "W6_frequency_jump: P_24h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W6_frequency_jump",
+    "outcome": "P_24h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 2,
+     "diff_est": -0.03790558612839205,
+     "diff_lo": -0.04472755711331603,
+     "diff_hi": -0.0270429811191201,
+     "diff_p": 6.097695684862011e-06,
+     "flagged_mean": -0.06040756055731587,
+     "control_mean": -0.022501974428923825,
+     "n_flagged": 2010,
+     "n_matched": 18
+    },
+    "validation": {
+     "diff_n_clusters": 2,
+     "diff_est": 0.09322577386114392,
+     "diff_lo": -0.04016359022083338,
+     "diff_hi": 0.09362036997572135,
+     "diff_p": 0.0,
+     "flagged_mean": -0.005370959500740566,
+     "control_mean": -0.0985967333618845,
+     "n_flagged": 1121,
+     "n_matched": 155
+    }
+   },
+   "status": "insufficient_clusters",
+   "min_clusters": 20,
+   "q": {
+    "development": null,
+    "validation": null
+   }
+  },
+  {
+   "experiment_id": "W|W6_frequency_jump|D_1m",
+   "family": "W_wallet",
+   "hypothesis": "W6_frequency_jump: D_1m differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W6_frequency_jump",
+    "outcome": "D_1m",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 8,
+     "diff_est": -0.00616624544711968,
+     "diff_lo": -0.013527015901112032,
+     "diff_hi": -0.0007358381097348576,
+     "diff_p": 0.04938017876274734,
+     "flagged_mean": -0.006468556067609019,
+     "control_mean": -0.00030231062048933973,
+     "n_flagged": 2010,
+     "n_matched": 831
+    },
+    "validation": {
+     "diff_n_clusters": 4,
+     "diff_est": -9.093577252992974e-05,
+     "diff_lo": -0.007487860457137115,
+     "diff_hi": 0.012547790219818207,
+     "diff_p": 0.7421414966677755,
+     "flagged_mean": -0.00022176296264503638,
+     "control_mean": -0.00013082719011510663,
+     "n_flagged": 1121,
+     "n_matched": 169
+    }
+   },
+   "status": "insufficient_clusters",
+   "min_clusters": 20,
+   "q": {
+    "development": null,
+    "validation": null
+   }
+  },
+  {
+   "experiment_id": "W|W6_frequency_jump|D_5m",
+   "family": "W_wallet",
+   "hypothesis": "W6_frequency_jump: D_5m differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W6_frequency_jump",
+    "outcome": "D_5m",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 8,
+     "diff_est": -0.0022961317864078684,
+     "diff_lo": -0.014047697418109982,
+     "diff_hi": 0.019553663531460055,
+     "diff_p": 0.7917296921165926,
+     "flagged_mean": -0.004195098884764534,
+     "control_mean": -0.0018989670983566634,
+     "n_flagged": 2010,
+     "n_matched": 831
+    },
+    "validation": {
+     "diff_n_clusters": 4,
+     "diff_est": 0.0016561889155164032,
+     "diff_lo": 7.907332745941507e-05,
+     "diff_hi": 0.06093226466229637,
+     "diff_p": 0.47636461385966367,
+     "flagged_mean": 0.0005271786989819712,
+     "control_mean": -0.0011290102165344327,
+     "n_flagged": 1121,
+     "n_matched": 169
+    }
+   },
+   "status": "insufficient_clusters",
+   "min_clusters": 20,
+   "q": {
+    "development": null,
+    "validation": null
+   }
+  },
+  {
+   "experiment_id": "W|W6_frequency_jump|D_15m",
+   "family": "W_wallet",
+   "hypothesis": "W6_frequency_jump: D_15m differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W6_frequency_jump",
+    "outcome": "D_15m",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 8,
+     "diff_est": -0.0012400791767135694,
+     "diff_lo": -0.017387083702864868,
+     "diff_hi": 0.022033440401654485,
+     "diff_p": 0.9033563405864189,
+     "flagged_mean": -0.012697124834929976,
+     "control_mean": -0.011457045658216411,
+     "n_flagged": 2010,
+     "n_matched": 831
+    },
+    "validation": {
+     "diff_n_clusters": 4,
+     "diff_est": 0.007729245531974762,
+     "diff_lo": -0.03727931330267623,
+     "diff_hi": 0.17257927906440418,
+     "diff_p": 0.16068885691920376,
+     "flagged_mean": 0.003362380372659692,
+     "control_mean": -0.004366865159315074,
+     "n_flagged": 1121,
+     "n_matched": 169
+    }
+   },
+   "status": "insufficient_clusters",
+   "min_clusters": 20,
+   "q": {
+    "development": null,
+    "validation": null
+   }
+  },
+  {
+   "experiment_id": "W|W6_frequency_jump|D_1h",
+   "family": "W_wallet",
+   "hypothesis": "W6_frequency_jump: D_1h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W6_frequency_jump",
+    "outcome": "D_1h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 8,
+     "diff_est": -0.0011373339582394324,
+     "diff_lo": -0.03842387205101785,
+     "diff_hi": 0.07295580137910847,
+     "diff_p": 0.9643230325746514,
+     "flagged_mean": 0.003152011815400304,
+     "control_mean": 0.00428934577363973,
+     "n_flagged": 2010,
+     "n_matched": 657
+    },
+    "validation": {
+     "diff_n_clusters": 4,
+     "diff_est": 0.020585457883602238,
+     "diff_lo": 0.012617802120160749,
+     "diff_hi": 0.23715924803025898,
+     "diff_p": 0.007778850652181142,
+     "flagged_mean": 0.00466854098035084,
+     "control_mean": -0.015916916903251407,
+     "n_flagged": 1121,
+     "n_matched": 169
+    }
+   },
+   "status": "insufficient_clusters",
+   "min_clusters": 20,
+   "q": {
+    "development": null,
+    "validation": null
+   }
+  },
+  {
+   "experiment_id": "W|W6_frequency_jump|D_6h",
+   "family": "W_wallet",
+   "hypothesis": "W6_frequency_jump: D_6h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W6_frequency_jump",
+    "outcome": "D_6h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 3,
+     "diff_est": -0.013363395389064269,
+     "diff_lo": -0.0196351332094443,
+     "diff_hi": 0.004703877149337043,
+     "diff_p": 0.06655011446182427,
+     "flagged_mean": 0.02647124835732114,
+     "control_mean": 0.0398346437463854,
+     "n_flagged": 2010,
+     "n_matched": 152
+    },
+    "validation": {
+     "diff_n_clusters": 2,
+     "diff_est": 0.06119644287713604,
+     "diff_lo": 0.061171703664752795,
+     "diff_hi": 0.06955929209379393,
+     "diff_p": 0.0,
+     "flagged_mean": 0.0002570841179319789,
+     "control_mean": -0.06093935875920407,
+     "n_flagged": 1121,
+     "n_matched": 155
+    }
+   },
+   "status": "insufficient_clusters",
+   "min_clusters": 20,
+   "q": {
+    "development": null,
+    "validation": null
+   }
+  },
+  {
+   "experiment_id": "W|W6_frequency_jump|D_24h",
+   "family": "W_wallet",
+   "hypothesis": "W6_frequency_jump: D_24h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W6_frequency_jump",
+    "outcome": "D_24h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 2,
+     "diff_est": -0.04068037972289059,
+     "diff_lo": -0.05320198222655068,
+     "diff_hi": -0.020742267646342957,
+     "diff_p": 0.008179377661243895,
+     "flagged_mean": -0.06589925412199028,
+     "control_mean": -0.025218874399099714,
+     "n_flagged": 2010,
+     "n_matched": 18
+    },
+    "validation": {
+     "diff_n_clusters": 2,
+     "diff_est": 0.09318396065906247,
+     "diff_lo": -0.042101119966622726,
+     "diff_hi": 0.09358416473487155,
+     "diff_p": 0.0,
+     "flagged_mean": -0.005416862191604209,
+     "control_mean": -0.09860082285066667,
+     "n_flagged": 1121,
+     "n_matched": 155
+    }
+   },
+   "status": "insufficient_clusters",
+   "min_clusters": 20,
+   "q": {
+    "development": null,
+    "validation": null
+   }
+  },
+  {
+   "experiment_id": "R|W1_size|low_act_low_vol|edge",
+   "family": "R_interaction",
+   "hypothesis": "W1_size: edge differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W1_size",
+    "outcome": "edge",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 9,
+     "diff_est": -0.17009954014596027,
+     "diff_lo": -0.5770920263138954,
+     "diff_hi": 0.20512003959477565,
+     "diff_p": 0.4323604095193434,
+     "flagged_mean": -0.21557018414030205,
+     "control_mean": -0.04547064399434178,
+     "n_flagged": 397,
+     "n_matched": 17,
+     "edge_net": {
+      "fee0.0": {
+       "est": -0.030305981076321327,
+       "lo": -0.2278483289708319,
+       "hi": 0.08287614523711899,
+       "p": 0.693098443039948
+      },
+      "fee1.0": {
+       "est": -0.03429506950432643,
+       "lo": -0.2333621526146457,
+       "hi": 0.07961228462884772,
+       "p": 0.6575386487148911
+      },
+      "fee2.0": {
+       "est": -0.03828415793233161,
+       "lo": -0.2387368901443244,
+       "hi": 0.07627367197226918,
+       "p": 0.6232680220310054
+      }
+     }
+    },
+    "validation": {
+     "diff_n_clusters": 1,
+     "diff_est": null,
+     "diff_lo": null,
+     "diff_hi": null,
+     "diff_p": null,
+     "flagged_mean": 0.060000000000000046,
+     "control_mean": 0.04399251023749998,
+     "n_flagged": 73,
+     "n_matched": 2,
+     "edge_net": {
+      "fee0.0": {
+       "est": -0.008718795282466954,
+       "lo": -0.23458838358673956,
+       "hi": 0.14221188554181885,
+       "p": 0.9249896986724905
+      },
+      "fee1.0": {
+       "est": -0.012834372496636964,
+       "lo": -0.23995632286123755,
+       "hi": 0.13740146743337636,
+       "p": 0.8903915666820266
+      },
+      "fee2.0": {
+       "est": -0.016949949710806995,
+       "lo": -0.2453066256350813,
+       "hi": 0.1330624158711778,
+       "p": 0.8564087485145342
+      }
+     }
+    }
+   },
+   "status": "insufficient_clusters",
+   "min_clusters": 20,
+   "q": {
+    "development": null,
+    "validation": null
+   }
+  },
+  {
+   "experiment_id": "R|W1_size|low_act_low_vol|D_1h",
+   "family": "R_interaction",
+   "hypothesis": "W1_size: D_1h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W1_size",
+    "outcome": "D_1h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 12,
+     "diff_est": 0.005374597195712963,
+     "diff_lo": -0.0032335228576456524,
+     "diff_hi": 0.014486990188908604,
+     "diff_p": 0.19109216144481744,
+     "flagged_mean": 0.004895597246120246,
+     "control_mean": -0.0004789999495927164,
+     "n_flagged": 397,
+     "n_matched": 26
+    },
+    "validation": {
+     "diff_n_clusters": 2,
+     "diff_est": 0.005891307382500013,
+     "diff_lo": 0.0037240352700000086,
+     "diff_hi": 0.01333884246000002,
+     "diff_p": 0.07931520625689885,
+     "flagged_mean": 0.00676229508196722,
+     "control_mean": 0.000870987699467208,
+     "n_flagged": 73,
+     "n_matched": 3
+    }
+   },
+   "status": "insufficient_clusters",
+   "min_clusters": 20,
+   "q": {
+    "development": null,
+    "validation": null
+   }
+  },
+  {
+   "experiment_id": "R|W1_size|low_act_low_vol|P_1h",
+   "family": "R_interaction",
+   "hypothesis": "W1_size: P_1h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W1_size",
+    "outcome": "P_1h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 12,
+     "diff_est": 0.010239207234220385,
+     "diff_lo": 0.0020551295498664997,
+     "diff_hi": 0.019130779402690742,
+     "diff_p": 0.01812097367145142,
+     "flagged_mean": 0.01489197222302187,
+     "control_mean": 0.004652764988801484,
+     "n_flagged": 397,
+     "n_matched": 26
+    },
+    "validation": {
+     "diff_n_clusters": 2,
+     "diff_est": 0.013004183375614771,
+     "diff_lo": 0.012868775960000033,
+     "diff_hi": 0.013043587650000011,
+     "diff_p": 0.0,
+     "flagged_mean": 0.01676229508196723,
+     "control_mean": 0.003758111706352459,
+     "n_flagged": 73,
+     "n_matched": 3
+    }
+   },
+   "status": "insufficient_clusters",
+   "min_clusters": 20,
+   "q": {
+    "development": null,
+    "validation": null
+   }
+  },
+  {
+   "experiment_id": "R|W1_size|low_act_high_vol|edge",
+   "family": "R_interaction",
+   "hypothesis": "W1_size: edge differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W1_size",
+    "outcome": "edge",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 9,
+     "diff_est": 0.026398784014129248,
+     "diff_lo": -0.23452289533594864,
+     "diff_hi": 0.36692790499193206,
+     "diff_p": 0.8634091403421974,
+     "flagged_mean": 0.02469972488660477,
+     "control_mean": -0.0016990591275244911,
+     "n_flagged": 536,
+     "n_matched": 24,
+     "edge_net": {
+      "fee0.0": {
+       "est": 0.08308926219955275,
+       "lo": -0.03246226104415908,
+       "hi": 0.16448397890249977,
+       "p": 0.08260127411381794
+      },
+      "fee1.0": {
+       "est": 0.07779121235914836,
+       "lo": -0.03930233670302528,
+       "hi": 0.15883480665921762,
+       "p": 0.10740628514666627
+      },
+      "fee2.0": {
+       "est": 0.07249316251874394,
+       "lo": -0.046336244289094074,
+       "hi": 0.15373907889361546,
+       "p": 0.13731563947976477
+      }
+     }
+    },
+    "validation": {
+     "diff_n_clusters": 2,
+     "diff_est": 0.15095841925476192,
+     "diff_lo": 0.10525017184285711,
+     "diff_hi": 0.1966666666666667,
+     "diff_p": 0.0009577528092468,
+     "flagged_mean": 0.19000000000000003,
+     "control_mean": 0.039041580745238086,
+     "n_flagged": 60,
+     "n_matched": 2,
+     "edge_net": {
+      "fee0.0": {
+       "est": -0.10170640287346744,
+       "lo": -0.3241808246479895,
+       "hi": 0.0625456987199008,
+       "p": 0.3006229064995325
+      },
+      "fee1.0": {
+       "est": -0.10689635683739891,
+       "lo": -0.3307261225680474,
+       "hi": 0.05757297439046272,
+       "p": 0.2796592955398921
+      },
+      "fee2.0": {
+       "est": -0.1120863108013304,
+       "lo": -0.33720257070065346,
+       "hi": 0.052256869747815515,
+       "p": 0.2600601576873859
+      }
+     }
+    }
+   },
+   "status": "insufficient_clusters",
+   "min_clusters": 20,
+   "q": {
+    "development": null,
+    "validation": null
+   }
+  },
+  {
+   "experiment_id": "R|W1_size|low_act_high_vol|D_1h",
+   "family": "R_interaction",
+   "hypothesis": "W1_size: D_1h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W1_size",
+    "outcome": "D_1h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 14,
+     "diff_est": -0.013000395171432325,
+     "diff_lo": -0.034066690250615234,
+     "diff_hi": 0.008249259295419312,
+     "diff_p": 0.23910698497837113,
+     "flagged_mean": -0.009491743484303716,
+     "control_mean": 0.0035086516871286086,
+     "n_flagged": 536,
+     "n_matched": 40
+    },
+    "validation": {
+     "diff_n_clusters": 2,
+     "diff_est": -0.10256315452738092,
+     "diff_lo": -0.2050000000833333,
+     "diff_hi": -0.00012630897142857606,
+     "diff_p": 0.3167141554393976,
+     "flagged_mean": -0.04999999999999999,
+     "control_mean": 0.052563154527380945,
+     "n_flagged": 60,
+     "n_matched": 2
+    }
+   },
+   "status": "insufficient_clusters",
+   "min_clusters": 20,
+   "q": {
+    "development": null,
+    "validation": null
+   }
+  },
+  {
+   "experiment_id": "R|W1_size|low_act_high_vol|P_1h",
+   "family": "R_interaction",
+   "hypothesis": "W1_size: P_1h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W1_size",
+    "outcome": "P_1h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 14,
+     "diff_est": -0.011552364785743528,
+     "diff_lo": -0.03387133315735392,
+     "diff_hi": 0.013609678318141903,
+     "diff_p": 0.35293936559109373,
+     "flagged_mean": 0.0003303282254383391,
+     "control_mean": 0.011882693011181866,
+     "n_flagged": 536,
+     "n_matched": 40
+    },
+    "validation": {
+     "diff_n_clusters": 2,
+     "diff_est": -0.09585419545119048,
+     "diff_lo": -0.18833333341666664,
+     "diff_hi": -0.0033750574857143007,
+     "diff_p": 0.29997111280942945,
+     "flagged_mean": -0.044999999999999984,
+     "control_mean": 0.05085419545119048,
+     "n_flagged": 60,
+     "n_matched": 2
+    }
+   },
+   "status": "insufficient_clusters",
+   "min_clusters": 20,
+   "q": {
+    "development": null,
+    "validation": null
+   }
+  },
+  {
+   "experiment_id": "R|W1_size|high_act_low_vol|edge",
+   "family": "R_interaction",
+   "hypothesis": "W1_size: edge differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W1_size",
+    "outcome": "edge",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 8,
+     "diff_est": -0.009805501778534124,
+     "diff_lo": -0.2224410966259214,
+     "diff_hi": 0.22215769748101702,
+     "diff_p": 0.9323614319803369,
+     "flagged_mean": 0.012363115226702597,
+     "control_mean": 0.022168617005236747,
+     "n_flagged": 106,
+     "n_matched": 10,
+     "edge_net": {
+      "fee0.0": {
+       "est": -0.017178513546738886,
+       "lo": -0.1592661819049388,
+       "hi": 0.0682995307968237,
+       "p": 0.7672052667049036
+      },
+      "fee1.0": {
+       "est": -0.022040099209560158,
+       "lo": -0.16466857232199528,
+       "hi": 0.06282057636262207,
+       "p": 0.7053001756347246
+      },
+      "fee2.0": {
+       "est": -0.026901684872381443,
+       "lo": -0.17056250004357323,
+       "hi": 0.058146294973062986,
+       "p": 0.6458803960930878
+      }
+     }
+    },
+    "validation": {
+     "diff_n_clusters": 1,
+     "diff_est": null,
+     "diff_lo": null,
+     "diff_hi": null,
+     "diff_p": null,
+     "flagged_mean": 0.06000000000000002,
+     "control_mean": -0.028480785271052494,
+     "n_flagged": 34,
+     "n_matched": 3,
+     "edge_net": {
+      "fee0.0": {
+       "est": -0.15660008946582024,
+       "lo": -0.5137950153904914,
+       "hi": 0.0737111844180938,
+       "p": 0.4306988801429593
+      },
+      "fee1.0": {
+       "est": -0.16233529732952906,
+       "lo": -0.5242296280489522,
+       "hi": 0.07171279501757313,
+       "p": 0.4201689083879906
+      },
+      "fee2.0": {
+       "est": -0.16807050519323793,
+       "lo": -0.5346642407074131,
+       "hi": 0.0697144056170525,
+       "p": 0.4100788525211134
+      }
+     }
+    }
+   },
+   "status": "insufficient_clusters",
+   "min_clusters": 20,
+   "q": {
+    "development": null,
+    "validation": null
+   }
+  },
+  {
+   "experiment_id": "R|W1_size|high_act_low_vol|D_1h",
+   "family": "R_interaction",
+   "hypothesis": "W1_size: D_1h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W1_size",
+    "outcome": "D_1h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 7,
+     "diff_est": -0.003735505566917748,
+     "diff_lo": -0.017358130807352278,
+     "diff_hi": 0.009330414321452683,
+     "diff_p": 0.5811663598067918,
+     "flagged_mean": -0.0019853908914846973,
+     "control_mean": 0.0017501146754330503,
+     "n_flagged": 106,
+     "n_matched": 12
+    },
+    "validation": {
+     "diff_n_clusters": 1,
+     "diff_est": null,
+     "diff_lo": null,
+     "diff_hi": null,
+     "diff_p": null,
+     "flagged_mean": 0.005214966902669093,
+     "control_mean": 0.0015598828306268916,
+     "n_flagged": 34,
+     "n_matched": 6
+    }
+   },
+   "status": "insufficient_clusters",
+   "min_clusters": 20,
+   "q": {
+    "development": null,
+    "validation": null
+   }
+  },
+  {
+   "experiment_id": "R|W1_size|high_act_low_vol|P_1h",
+   "family": "R_interaction",
+   "hypothesis": "W1_size: P_1h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W1_size",
+    "outcome": "P_1h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 7,
+     "diff_est": -0.004224628574103703,
+     "diff_lo": -0.01643275284829423,
+     "diff_hi": 0.008029744146642249,
+     "diff_p": 0.5152492532256225,
+     "flagged_mean": 0.0001112765065683104,
+     "control_mean": 0.004335905080672013,
+     "n_flagged": 106,
+     "n_matched": 12
+    },
+    "validation": {
+     "diff_n_clusters": 1,
+     "diff_est": null,
+     "diff_lo": null,
+     "diff_hi": null,
+     "diff_p": null,
+     "flagged_mean": 0.005214966902669093,
+     "control_mean": 0.0043183830697116395,
+     "n_flagged": 34,
+     "n_matched": 6
+    }
+   },
+   "status": "insufficient_clusters",
+   "min_clusters": 20,
+   "q": {
+    "development": null,
+    "validation": null
+   }
+  },
+  {
+   "experiment_id": "R|W1_size|high_act_high_vol|edge",
+   "family": "R_interaction",
+   "hypothesis": "W1_size: edge differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W1_size",
+    "outcome": "edge",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 21,
+     "diff_est": -0.08190181269996293,
+     "diff_lo": -0.34001378394906795,
+     "diff_hi": 0.1665748139945186,
+     "diff_p": 0.550255811047399,
+     "flagged_mean": -0.11923671138364762,
+     "control_mean": -0.037334898683684704,
+     "n_flagged": 782,
+     "n_matched": 160,
+     "edge_net": {
+      "fee0.0": {
+       "est": -0.023082268406382115,
+       "lo": -0.1609231812099619,
+       "hi": 0.08638999478007567,
+       "p": 0.7360561322435104
+      },
+      "fee1.0": {
+       "est": -0.028848095684441983,
+       "lo": -0.16638092619576128,
+       "hi": 0.08106647397639236,
+       "p": 0.6734483412077196
+      },
+      "fee2.0": {
+       "est": -0.03461392296250188,
+       "lo": -0.1713462299548619,
+       "hi": 0.07482548866688508,
+       "p": 0.6130328089427286
+      }
+     }
+    },
+    "validation": {
+     "diff_n_clusters": 4,
+     "diff_est": 0.02004173425649681,
+     "diff_lo": -0.1836286963094233,
+     "diff_hi": 0.3468651977227595,
+     "diff_p": 0.899695907346052,
+     "flagged_mean": 0.21007192278674996,
+     "control_mean": 0.1900301885302532,
+     "n_flagged": 154,
+     "n_matched": 7,
+     "edge_net": {
+      "fee0.0": {
+       "est": 0.08432506366989348,
+       "lo": -0.05881011690461601,
+       "hi": 0.1988446807004352,
+       "p": 0.20756419537919435
+      },
+      "fee1.0": {
+       "est": 0.07804742733393688,
+       "lo": -0.06624113032517133,
+       "hi": 0.19312941802328534,
+       "p": 0.2443361118741323
+      },
+      "fee2.0": {
+       "est": 0.07176979099798034,
+       "lo": -0.07320602880426222,
+       "hi": 0.18821543346597758,
+       "p": 0.2855076138133116
+      }
+     }
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.9995853694867283
+   }
+  },
+  {
+   "experiment_id": "R|W1_size|high_act_high_vol|D_1h",
+   "family": "R_interaction",
+   "hypothesis": "W1_size: D_1h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W1_size",
+    "outcome": "D_1h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 20,
+     "diff_est": -0.023811280045162607,
+     "diff_lo": -0.09286213554585074,
+     "diff_hi": 0.04345182567651104,
+     "diff_p": 0.4838178735989449,
+     "flagged_mean": -0.014155343936395772,
+     "control_mean": 0.009655936108766845,
+     "n_flagged": 782,
+     "n_matched": 148
+    },
+    "validation": {
+     "diff_n_clusters": 4,
+     "diff_est": 0.03219881130698474,
+     "diff_lo": -0.15430799373026682,
+     "diff_hi": 0.19081961250220486,
+     "diff_p": 0.7331288672707488,
+     "flagged_mean": 0.05231563699609604,
+     "control_mean": 0.020116825689111283,
+     "n_flagged": 154,
+     "n_matched": 9
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.9995853694867283
+   }
+  },
+  {
+   "experiment_id": "R|W1_size|high_act_high_vol|P_1h",
+   "family": "R_interaction",
+   "hypothesis": "W1_size: P_1h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W1_size",
+    "outcome": "P_1h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 20,
+     "diff_est": -0.021156108095002672,
+     "diff_lo": -0.09135157582129538,
+     "diff_hi": 0.0467995365253756,
+     "diff_p": 0.5427855634627202,
+     "flagged_mean": -0.002931229732451671,
+     "control_mean": 0.018224878362550993,
+     "n_flagged": 782,
+     "n_matched": 148
+    },
+    "validation": {
+     "diff_n_clusters": 4,
+     "diff_est": 0.03080161933116121,
+     "diff_lo": -0.1574996169121164,
+     "diff_hi": 0.19046017201190416,
+     "diff_p": 0.7459491454646789,
+     "flagged_mean": 0.058592170581830534,
+     "control_mean": 0.027790551250669333,
+     "n_flagged": 154,
+     "n_matched": 9
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.9995853694867283
+   }
+  },
+  {
+   "experiment_id": "R|W1_size|interaction|edge",
+   "family": "R_interaction",
+   "hypothesis": "W1_size: the volatility effect on edge differs by activity level",
+   "params": {
+    "feature_group": "W1_size",
+    "outcome": "edge"
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 54,
+     "diff_est": 0.2685946350815183,
+     "diff_lo": -0.41392111163267675,
+     "diff_hi": 0.9507544887418347,
+     "diff_p": 0.4448110109963802
+    },
+    "validation": {
+     "diff_n_clusters": 23,
+     "diff_est": 0.20338998050681756,
+     "diff_lo": -0.1801423422980003,
+     "diff_hi": 0.3884339929465937,
+     "diff_p": 0.17530684813835418
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.6466748569712985
+   }
+  },
+  {
+   "experiment_id": "R|W1_size|interaction|D_1h",
+   "family": "R_interaction",
+   "hypothesis": "W1_size: the volatility effect on D_1h differs by activity level",
+   "params": {
+    "feature_group": "W1_size",
+    "outcome": "D_1h"
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 54,
+     "diff_est": 0.0017007821110995788,
+     "diff_lo": -0.07139515860177133,
+     "diff_hi": 0.0780498489776608,
+     "diff_p": 0.9646821899499914
+    },
+    "validation": {
+     "diff_n_clusters": 23,
+     "diff_est": -0.13699818914482348,
+     "diff_lo": -0.26383094705569565,
+     "diff_hi": 0.08612417617490552,
+     "diff_p": 0.12504844338547044
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9777184357601264,
+    "validation": 0.6466748569712985
+   }
+  },
+  {
+   "experiment_id": "R|W1_size|interaction|P_1h",
+   "family": "R_interaction",
+   "hypothesis": "W1_size: the volatility effect on P_1h differs by activity level",
+   "params": {
+    "feature_group": "W1_size",
+    "outcome": "P_1h"
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 54,
+     "diff_est": -0.004860092499064942,
+     "diff_lo": -0.0813413602467435,
+     "diff_hi": 0.07217098660213934,
+     "diff_p": 0.9010977112658293
+    },
+    "validation": {
+     "diff_n_clusters": 23,
+     "diff_est": -0.138763414325009,
+     "diff_lo": -0.2681600500504517,
+     "diff_hi": 0.0747338590090006,
+     "diff_p": 0.11179920605723878
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.6466748569712985
+   }
+  },
+  {
+   "experiment_id": "R|W2_size_new_exposure|low_act_low_vol|edge",
+   "family": "R_interaction",
+   "hypothesis": "W2_size_new_exposure: edge differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W2_size_new_exposure",
+    "outcome": "edge",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 7,
+     "diff_est": -0.18670770301358075,
+     "diff_lo": -0.6110722760738816,
+     "diff_hi": 0.22754012778327515,
+     "diff_p": 0.44493275579280356,
+     "flagged_mean": -0.2494262199618185,
+     "control_mean": -0.06271851694823771,
+     "n_flagged": 327,
+     "n_matched": 15,
+     "edge_net": {
+      "fee0.0": {
+       "est": -0.05220987725408522,
+       "lo": -0.2971609245872873,
+       "hi": 0.08082888314194137,
+       "p": 0.5738019160549594
+      },
+      "fee1.0": {
+       "est": -0.05598612293018432,
+       "lo": -0.30253665443581373,
+       "hi": 0.07780684672629613,
+       "p": 0.5491269472916187
+      },
+      "fee2.0": {
+       "est": -0.059762368606283554,
+       "lo": -0.3078301792293979,
+       "hi": 0.07503378903708456,
+       "p": 0.5253342819310989
+      }
+     }
+    },
+    "validation": {
+     "diff_n_clusters": 0,
+     "diff_est": null,
+     "diff_lo": null,
+     "diff_hi": null,
+     "diff_p": null,
+     "flagged_mean": null,
+     "control_mean": null,
+     "n_flagged": 39,
+     "n_matched": 0,
+     "edge_net": {
+      "fee0.0": {
+       "est": -0.06361874629958701,
+       "lo": -0.29952474603255824,
+       "hi": 0.18260105914248037,
+       "p": 0.6163164825100639
+      },
+      "fee1.0": {
+       "est": -0.0692391693508591,
+       "lo": -0.3058418917485762,
+       "hi": 0.17672982188298111,
+       "p": 0.5857800646043203
+      },
+      "fee2.0": {
+       "est": -0.07485959240213116,
+       "lo": -0.31179201213512625,
+       "hi": 0.17116038994831584,
+       "p": 0.5560409859657074
+      }
+     }
+    }
+   },
+   "status": "insufficient_clusters",
+   "min_clusters": 20,
+   "q": {
+    "development": null,
+    "validation": null
+   }
+  },
+  {
+   "experiment_id": "R|W2_size_new_exposure|low_act_low_vol|D_1h",
+   "family": "R_interaction",
+   "hypothesis": "W2_size_new_exposure: D_1h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W2_size_new_exposure",
+    "outcome": "D_1h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 9,
+     "diff_est": 0.005313788855291281,
+     "diff_lo": -0.00037856743536689754,
+     "diff_hi": 0.010312326350782604,
+     "diff_p": 0.04204593874697961,
+     "flagged_mean": 0.005295690924493372,
+     "control_mean": -1.8097930797910966e-05,
+     "n_flagged": 327,
+     "n_matched": 20
+    },
+    "validation": {
+     "diff_n_clusters": 1,
+     "diff_est": null,
+     "diff_lo": null,
+     "diff_hi": null,
+     "diff_p": null,
+     "flagged_mean": 0.030000000000000027,
+     "control_mean": 0.016661157540000006,
+     "n_flagged": 39,
+     "n_matched": 1
+    }
+   },
+   "status": "insufficient_clusters",
+   "min_clusters": 20,
+   "q": {
+    "development": null,
+    "validation": null
+   }
+  },
+  {
+   "experiment_id": "R|W2_size_new_exposure|low_act_low_vol|P_1h",
+   "family": "R_interaction",
+   "hypothesis": "W2_size_new_exposure: P_1h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W2_size_new_exposure",
+    "outcome": "P_1h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 9,
+     "diff_est": 0.0072474002734413635,
+     "diff_lo": 0.000219597061931489,
+     "diff_hi": 0.014035100062291634,
+     "diff_p": 0.042086786763928026,
+     "flagged_mean": 0.012901948767218755,
+     "control_mean": 0.005654548493777391,
+     "n_flagged": 327,
+     "n_matched": 20
+    },
+    "validation": {
+     "diff_n_clusters": 1,
+     "diff_est": null,
+     "diff_lo": null,
+     "diff_hi": null,
+     "diff_p": null,
+     "flagged_mean": 0.040000000000000036,
+     "control_mean": 0.027131224040000002,
+     "n_flagged": 39,
+     "n_matched": 1
+    }
+   },
+   "status": "insufficient_clusters",
+   "min_clusters": 20,
+   "q": {
+    "development": null,
+    "validation": null
+   }
+  },
+  {
+   "experiment_id": "R|W2_size_new_exposure|low_act_high_vol|edge",
+   "family": "R_interaction",
+   "hypothesis": "W2_size_new_exposure: edge differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W2_size_new_exposure",
+    "outcome": "edge",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 6,
+     "diff_est": 0.023443791417629995,
+     "diff_lo": -0.29844206974899085,
+     "diff_hi": 0.5144776275501196,
+     "diff_p": 0.908758092287381,
+     "flagged_mean": -0.0004901790872562689,
+     "control_mean": -0.023933970504886277,
+     "n_flagged": 451,
+     "n_matched": 16,
+     "edge_net": {
+      "fee0.0": {
+       "est": 0.06796976542458667,
+       "lo": -0.08604784058067871,
+       "hi": 0.15000132564333954,
+       "p": 0.21365446330852522
+      },
+      "fee1.0": {
+       "est": 0.06294970558139261,
+       "lo": -0.09248799165417998,
+       "hi": 0.14578874632539215,
+       "p": 0.25462488854839127
+      },
+      "fee2.0": {
+       "est": 0.05792964573819866,
+       "lo": -0.09931749943914174,
+       "hi": 0.14104175997389348,
+       "p": 0.29989145787090343
+      }
+     }
+    },
+    "validation": {
+     "diff_n_clusters": 0,
+     "diff_est": null,
+     "diff_lo": null,
+     "diff_hi": null,
+     "diff_p": null,
+     "flagged_mean": null,
+     "control_mean": null,
+     "n_flagged": 35,
+     "n_matched": 0,
+     "edge_net": {
+      "fee0.0": {
+       "est": -0.11697836513961772,
+       "lo": -0.356895571628568,
+       "hi": 0.06857782025929036,
+       "p": 0.3025751354487105
+      },
+      "fee1.0": {
+       "est": -0.12107027684498163,
+       "lo": -0.3632882323004751,
+       "hi": 0.06602259759760395,
+       "p": 0.28974196124045903
+      },
+      "fee2.0": {
+       "est": -0.12516218855034564,
+       "lo": -0.3687967908890124,
+       "hi": 0.063253342871956,
+       "p": 0.2775020800982758
+      }
+     }
+    }
+   },
+   "status": "insufficient_clusters",
+   "min_clusters": 20,
+   "q": {
+    "development": null,
+    "validation": null
+   }
+  },
+  {
+   "experiment_id": "R|W2_size_new_exposure|low_act_high_vol|D_1h",
+   "family": "R_interaction",
+   "hypothesis": "W2_size_new_exposure: D_1h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W2_size_new_exposure",
+    "outcome": "D_1h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 11,
+     "diff_est": -0.022443561232923737,
+     "diff_lo": -0.04396766413308926,
+     "diff_hi": 0.006160247029764581,
+     "diff_p": 0.07402474211206295,
+     "flagged_mean": -0.018517413748163382,
+     "control_mean": 0.003926147484760349,
+     "n_flagged": 451,
+     "n_matched": 28
+    },
+    "validation": {
+     "diff_n_clusters": 0,
+     "diff_est": null,
+     "diff_lo": null,
+     "diff_hi": null,
+     "diff_p": null,
+     "flagged_mean": null,
+     "control_mean": null,
+     "n_flagged": 35,
+     "n_matched": 0
+    }
+   },
+   "status": "insufficient_clusters",
+   "min_clusters": 20,
+   "q": {
+    "development": null,
+    "validation": null
+   }
+  },
+  {
+   "experiment_id": "R|W2_size_new_exposure|low_act_high_vol|P_1h",
+   "family": "R_interaction",
+   "hypothesis": "W2_size_new_exposure: P_1h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W2_size_new_exposure",
+    "outcome": "P_1h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 11,
+     "diff_est": -0.024902761772976987,
+     "diff_lo": -0.045382483446109255,
+     "diff_hi": 0.003841024790264425,
+     "diff_p": 0.048424662924103426,
+     "flagged_mean": -0.011752775784048299,
+     "control_mean": 0.01314998598892868,
+     "n_flagged": 451,
+     "n_matched": 28
+    },
+    "validation": {
+     "diff_n_clusters": 0,
+     "diff_est": null,
+     "diff_lo": null,
+     "diff_hi": null,
+     "diff_p": null,
+     "flagged_mean": null,
+     "control_mean": null,
+     "n_flagged": 35,
+     "n_matched": 0
+    }
+   },
+   "status": "insufficient_clusters",
+   "min_clusters": 20,
+   "q": {
+    "development": null,
+    "validation": null
+   }
+  },
+  {
+   "experiment_id": "R|W2_size_new_exposure|high_act_low_vol|edge",
+   "family": "R_interaction",
+   "hypothesis": "W2_size_new_exposure: edge differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W2_size_new_exposure",
+    "outcome": "edge",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 5,
+     "diff_est": 0.13074041488140953,
+     "diff_lo": -0.05203405043465474,
+     "diff_hi": 0.4597944355563223,
+     "diff_p": 0.3934173508999329,
+     "flagged_mean": 0.10634952842806941,
+     "control_mean": -0.024390886453340137,
+     "n_flagged": 68,
+     "n_matched": 6,
+     "edge_net": {
+      "fee0.0": {
+       "est": 0.007352819928114337,
+       "lo": -0.10768206208909624,
+       "hi": 0.0798724350157056,
+       "p": 0.8710691031843026
+      },
+      "fee1.0": {
+       "est": 0.002470029576387697,
+       "lo": -0.11327733054843846,
+       "hi": 0.07529945903064622,
+       "p": 0.9566041094018948
+      },
+      "fee2.0": {
+       "est": -0.0024127607753389444,
+       "lo": -0.11730020940246527,
+       "hi": 0.070811282859739,
+       "p": 0.9577106988756409
+      }
+     }
+    },
+    "validation": {
+     "diff_n_clusters": 0,
+     "diff_est": null,
+     "diff_lo": null,
+     "diff_hi": null,
+     "diff_p": null,
+     "flagged_mean": null,
+     "control_mean": null,
+     "n_flagged": 22,
+     "n_matched": 0,
+     "edge_net": {
+      "fee0.0": {
+       "est": -0.2552177231900489,
+       "lo": -0.6071483503382966,
+       "hi": 0.06704908674155632,
+       "p": 0.28453213535206967
+      },
+      "fee1.0": {
+       "est": -0.26144660596162134,
+       "lo": -0.6186090136966879,
+       "hi": 0.06561200329150654,
+       "p": 0.2796213671330062
+      },
+      "fee2.0": {
+       "est": -0.26767548873319374,
+       "lo": -0.6300696770550792,
+       "hi": 0.06417491984145676,
+       "p": 0.27490178126552456
+      }
+     }
+    }
+   },
+   "status": "insufficient_clusters",
+   "min_clusters": 20,
+   "q": {
+    "development": null,
+    "validation": null
+   }
+  },
+  {
+   "experiment_id": "R|W2_size_new_exposure|high_act_low_vol|D_1h",
+   "family": "R_interaction",
+   "hypothesis": "W2_size_new_exposure: D_1h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W2_size_new_exposure",
+    "outcome": "D_1h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 5,
+     "diff_est": 0.006538033835710561,
+     "diff_lo": -0.007782815770929051,
+     "diff_hi": 0.018479627965517217,
+     "diff_p": 0.27348721778978324,
+     "flagged_mean": 0.0066957855007740855,
+     "control_mean": 0.00015775166506352346,
+     "n_flagged": 68,
+     "n_matched": 7
+    },
+    "validation": {
+     "diff_n_clusters": 1,
+     "diff_est": null,
+     "diff_lo": null,
+     "diff_hi": null,
+     "diff_p": null,
+     "flagged_mean": 0.020000000000000014,
+     "control_mean": 0.004390054920000042,
+     "n_flagged": 22,
+     "n_matched": 3
+    }
+   },
+   "status": "insufficient_clusters",
+   "min_clusters": 20,
+   "q": {
+    "development": null,
+    "validation": null
+   }
+  },
+  {
+   "experiment_id": "R|W2_size_new_exposure|high_act_low_vol|P_1h",
+   "family": "R_interaction",
+   "hypothesis": "W2_size_new_exposure: P_1h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W2_size_new_exposure",
+    "outcome": "P_1h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 5,
+     "diff_est": 0.006320969816059805,
+     "diff_lo": -0.010392260900480737,
+     "diff_hi": 0.01844535335082463,
+     "diff_p": 0.31146439706775897,
+     "flagged_mean": 0.008665172606210516,
+     "control_mean": 0.0023442027901507093,
+     "n_flagged": 68,
+     "n_matched": 7
+    },
+    "validation": {
+     "diff_n_clusters": 1,
+     "diff_est": null,
+     "diff_lo": null,
+     "diff_hi": null,
+     "diff_p": null,
+     "flagged_mean": 0.020000000000000014,
+     "control_mean": 0.008665555420000026,
+     "n_flagged": 22,
+     "n_matched": 3
+    }
+   },
+   "status": "insufficient_clusters",
+   "min_clusters": 20,
+   "q": {
+    "development": null,
+    "validation": null
+   }
+  },
+  {
+   "experiment_id": "R|W2_size_new_exposure|high_act_high_vol|edge",
+   "family": "R_interaction",
+   "hypothesis": "W2_size_new_exposure: edge differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W2_size_new_exposure",
+    "outcome": "edge",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 20,
+     "diff_est": -0.07887176237383925,
+     "diff_lo": -0.37080621322218427,
+     "diff_hi": 0.1995913147679181,
+     "diff_p": 0.610203313932413,
+     "flagged_mean": -0.14213439120890706,
+     "control_mean": -0.06326262883506782,
+     "n_flagged": 466,
+     "n_matched": 93,
+     "edge_net": {
+      "fee0.0": {
+       "est": -0.038928898861617066,
+       "lo": -0.18840175707561538,
+       "hi": 0.07528256135259997,
+       "p": 0.5796240172379088
+      },
+      "fee1.0": {
+       "est": -0.04476266269212557,
+       "lo": -0.19375425612039507,
+       "hi": 0.06881792938409616,
+       "p": 0.5233754150170771
+      },
+      "fee2.0": {
+       "est": -0.050596426522634075,
+       "lo": -0.19939979719872453,
+       "hi": 0.062278902588428504,
+       "p": 0.46993039041755424
+      }
+     }
+    },
+    "validation": {
+     "diff_n_clusters": 3,
+     "diff_est": 0.08519935162100144,
+     "diff_lo": -0.22199999999999998,
+     "diff_hi": 0.492818535493773,
+     "diff_p": 0.731853451025981,
+     "flagged_mean": 0.2654801345142688,
+     "control_mean": 0.18028078289326738,
+     "n_flagged": 75,
+     "n_matched": 4,
+     "edge_net": {
+      "fee0.0": {
+       "est": 0.06679410293745625,
+       "lo": -0.1896252333444515,
+       "hi": 0.2683831410460772,
+       "p": 0.5899063316636173
+      },
+      "fee1.0": {
+       "est": 0.05956442677887914,
+       "lo": -0.19756307795740974,
+       "hi": 0.2612800159722062,
+       "p": 0.6323226900106791
+      },
+      "fee2.0": {
+       "est": 0.05233475062030201,
+       "lo": -0.2049653511382488,
+       "hi": 0.25589181058744764,
+       "p": 0.6756320072395746
+      }
+     }
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.9995853694867283
+   }
+  },
+  {
+   "experiment_id": "R|W2_size_new_exposure|high_act_high_vol|D_1h",
+   "family": "R_interaction",
+   "hypothesis": "W2_size_new_exposure: D_1h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W2_size_new_exposure",
+    "outcome": "D_1h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 20,
+     "diff_est": 0.0039655060963862685,
+     "diff_lo": -0.1073344888951374,
+     "diff_hi": 0.09816830073339342,
+     "diff_p": 0.9361835280016102,
+     "flagged_mean": -0.0016472090447356739,
+     "control_mean": -0.005612715141121945,
+     "n_flagged": 466,
+     "n_matched": 82
+    },
+    "validation": {
+     "diff_n_clusters": 3,
+     "diff_est": -0.023717307960056676,
+     "diff_lo": -0.23902769813406596,
+     "diff_hi": 0.2940565728875001,
+     "diff_p": 0.8620750833145021,
+     "flagged_mean": 0.023879165401065723,
+     "control_mean": 0.047596473361122396,
+     "n_flagged": 75,
+     "n_matched": 4
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.9995853694867283
+   }
+  },
+  {
+   "experiment_id": "R|W2_size_new_exposure|high_act_high_vol|P_1h",
+   "family": "R_interaction",
+   "hypothesis": "W2_size_new_exposure: P_1h differs from matched ordinary trades",
+   "params": {
+    "feature_group": "W2_size_new_exposure",
+    "outcome": "P_1h",
+    "thresholds": {
+     "size_z_p95": 1.833288670487347,
+     "conc_event_p95": 1.0,
+     "freq_ratio_p95": 27.87878787878788
+    }
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 20,
+     "diff_est": 0.00737202135435801,
+     "diff_lo": -0.10525516160987818,
+     "diff_hi": 0.10418374857982139,
+     "diff_p": 0.8855228162568111,
+     "flagged_mean": 0.009027759230266188,
+     "control_mean": 0.0016557378759081791,
+     "n_flagged": 466,
+     "n_matched": 82
+    },
+    "validation": {
+     "diff_n_clusters": 3,
+     "diff_est": -0.03167287166933379,
+     "diff_lo": -0.24410431313052508,
+     "diff_hi": 0.2703868434250001,
+     "diff_p": 0.8119066435868723,
+     "flagged_mean": 0.022905527686678515,
+     "control_mean": 0.054578399356012296,
+     "n_flagged": 75,
+     "n_matched": 4
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": 0.9995853694867283
+   }
+  },
+  {
+   "experiment_id": "R|W2_size_new_exposure|interaction|edge",
+   "family": "R_interaction",
+   "hypothesis": "W2_size_new_exposure: the volatility effect on edge differs by activity level",
+   "params": {
+    "feature_group": "W2_size_new_exposure",
+    "outcome": "edge"
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 50,
+     "diff_est": 0.41976367168645956,
+     "diff_lo": -0.3526886656415876,
+     "diff_hi": 1.3449323158562354,
+     "diff_p": 0.33430490855369654
+    },
+    "validation": {
+     "diff_n_clusters": 22,
+     "diff_est": null,
+     "diff_lo": null,
+     "diff_hi": null,
+     "diff_p": null
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": null
+   }
+  },
+  {
+   "experiment_id": "R|W2_size_new_exposure|interaction|D_1h",
+   "family": "R_interaction",
+   "hypothesis": "W2_size_new_exposure: the volatility effect on D_1h differs by activity level",
+   "params": {
+    "feature_group": "W2_size_new_exposure",
+    "outcome": "D_1h"
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 50,
+     "diff_est": -0.025184822348890717,
+     "diff_lo": -0.12867664188069985,
+     "diff_hi": 0.09570390636748309,
+     "diff_p": 0.660360352087553
+    },
+    "validation": {
+     "diff_n_clusters": 22,
+     "diff_est": null,
+     "diff_lo": null,
+     "diff_hi": null,
+     "diff_p": null
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": null
+   }
+  },
+  {
+   "experiment_id": "R|W2_size_new_exposure|interaction|P_1h",
+   "family": "R_interaction",
+   "hypothesis": "W2_size_new_exposure: the volatility effect on P_1h differs by activity level",
+   "params": {
+    "feature_group": "W2_size_new_exposure",
+    "outcome": "P_1h"
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 50,
+     "diff_est": -0.033201213584716546,
+     "diff_lo": -0.14023639921669107,
+     "diff_hi": 0.09053802439867378,
+     "diff_p": 0.5716164216480846
+    },
+    "validation": {
+     "diff_n_clusters": 22,
+     "diff_est": null,
+     "diff_lo": null,
+     "diff_hi": null,
+     "diff_p": null
+    }
+   },
+   "status": "executed",
+   "min_clusters": 20,
+   "q": {
+    "development": 0.9618323917824763,
+    "validation": null
+   }
+  }
+ ],
+ "coverage": {
+  "trades": 202475,
+  "wallets": 49844,
+  "trades_with_5_prior_trades": 100345,
+  "base_trades_mid_range": 49539,
+  "median_prior_trades_of_flagged_base": 103.0,
+  "markets": 252,
+  "clusters": 231
+ },
+ "assumptions": {
+  "info_lag_ms": 2000,
+  "latency_ms": 2000,
+  "max_wait_ms": 300000,
+  "book_matching": "spread and depth are NOT observable in dataset B and are not matched"
+ },
+ "wallet_skill_vs_accounting": {
+  "wallets_with_min_events": 412,
+  "min_events": 5,
+  "spearman_skill_vs_pnl": 0.5710295632118768,
+  "spearman_p": 5.033561266182437e-37,
+  "share_positive_skill": 0.6019417475728155,
+  "share_positive_pnl": 0.6116504854368932,
+  "share_positive_pnl_but_nonpositive_skill": 0.0970873786407767,
+  "share_positive_skill_but_nonpositive_pnl": 0.08737864077669903,
+  "median_pnl_usd": 3.3061490018451893,
+  "top_decile_pnl_share_of_positive_total": 0.8100481252241387,
+  "caveat": "taker fills only; no maker fills, fees or transfers; in-sample descriptive statistic, not a forecast test"
+ },
+ "run_id": "20261127T211649Z",
+ "prereg_v2_hash": "a3264508ef59b931",
+ "seed": 20261126
+}

@@ -32,4 +32,25 @@ def test_pipeline_from_raw_to_report(tmp_path):
     assert "—" not in text and "EXECUTION" in text and "No order was placed" in text
     assert (tmp_path / "reports" / "v2_calibration_curves.html").exists()
     reg = (tmp_path / "experiments" / "results" / "registry.jsonl").read_text().splitlines()
-    assert all(json.loads(x)["campaign"] == "V2" for x in reg) and len(reg) == f["n_registered"]
+    rows = [json.loads(x) for x in reg]
+    assert all(r["campaign"] == "V2" for r in rows)
+    assert len([r for r in rows if r.get("kind") != "finalize"]) == f["n_registered"]
+    assert [r for r in rows if r.get("kind") == "finalize"]          # the correction is audited in the registry
+
+
+def test_global_correction_ignores_splits_with_too_few_clusters(tmp_path):
+    """Regression (V2-A5): a validation test with 3 clusters and a tiny robust p must not enter the correction."""
+    import shutil
+    shutil.copytree(project_root() / "config", tmp_path / "config")
+    cfg = Config(tmp_path)
+    d = tmp_path / "experiments" / "results"
+    d.mkdir(parents=True)
+    def rec(eid, dev_p, dev_n, val_p, val_n):
+        return {"experiment_id": eid, "family": "W_wallet", "status": "executed", "min_clusters": 20, "hypothesis": "h", "params": {},
+                "results": {"development": {"diff_p": dev_p, "diff_n_clusters": dev_n}, "validation": {"diff_p": val_p, "diff_n_clusters": val_n}}}
+    recs = [rec("tiny_val", 0.5, 40, 1e-9, 3)] + [rec(f"r{i}", 0.4 + i / 100, 40, 0.5, 40) for i in range(20)]
+    (d / "v2_wallet.json").write_text(json.dumps({"records": recs}))
+    f = v2.finalize(cfg)
+    q = f["global_bh"]["validation"]["q_by_id"]
+    assert "tiny_val" not in q and f["global_bh"]["validation"]["n_tests"] == 20
+    assert f["global_bh"]["validation"]["n_q_below_0.10"] == 0

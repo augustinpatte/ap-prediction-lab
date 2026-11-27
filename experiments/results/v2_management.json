@@ -1,0 +1,2593 @@
+{
+ "records": [
+  {
+   "experiment_id": "P|E1|full_exit|EV",
+   "family": "P_management",
+   "hypothesis": "E1: policy full_exit changes EV relative to hold on identical entries",
+   "params": {
+    "entry_set": "E1",
+    "policy": "full_exit",
+    "metric": "EV"
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 1051,
+     "diff_est": -0.012498547410006345,
+     "diff_lo": -0.021724800637195726,
+     "diff_hi": -0.003996458728631466,
+     "diff_p": 0.006740733757352916,
+     "n_positions": 3048,
+     "n_clusters": 1051,
+     "ev_policy": -0.017574469552608638,
+     "ev_hold": -0.0050759221426022955,
+     "es5_policy_usd": -10.009386135096369,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 631.7109850950318,
+     "maxdd_hold_usd": 429.1100795793843,
+     "turnover_share": 0.23064304461942256,
+     "exit_failed_share": 0.005905511811023622,
+     "profit_given_up_per_share": 0.2159306691642959,
+     "mean_extra_capital_per_share": 0.0,
+     "mean_gap_below_stop_level": null
+    },
+    "validation": {
+     "diff_n_clusters": 615,
+     "diff_est": -0.023655216389905153,
+     "diff_lo": -0.03318678444926322,
+     "diff_hi": -0.012895082904437676,
+     "diff_p": 4.0815938613459655e-05,
+     "n_positions": 1826,
+     "n_clusters": 615,
+     "ev_policy": -0.024970403662601642,
+     "ev_hold": -0.0013151872726964884,
+     "es5_policy_usd": -9.945526018699242,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 539.8513337789158,
+     "maxdd_hold_usd": 182.98002605162202,
+     "turnover_share": 0.27163198247535597,
+     "exit_failed_share": 0.004928806133625411,
+     "profit_given_up_per_share": 0.2194803513155242,
+     "mean_extra_capital_per_share": 0.0,
+     "mean_gap_below_stop_level": null
+    }
+   },
+   "status": "executed",
+   "min_clusters": 30,
+   "q": {
+    "development": 0.03466663075210071,
+    "validation": 0.0003673434475211369
+   }
+  },
+  {
+   "experiment_id": "P|E1|full_exit|ES5",
+   "family": "P_management",
+   "hypothesis": "E1: policy full_exit changes ES5 relative to hold on identical entries",
+   "params": {
+    "entry_set": "E1",
+    "policy": "full_exit",
+    "metric": "ES5"
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 1051,
+     "diff_est": -0.009386135096368875,
+     "diff_lo": -0.015872639767630713,
+     "diff_hi": 0.20568306086922433,
+     "diff_p": 0.39665559246954596,
+     "n_positions": 3048,
+     "n_clusters": 1051,
+     "ev_policy": -0.017574469552608638,
+     "ev_hold": -0.0050759221426022955,
+     "es5_policy_usd": -10.009386135096369,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 631.7109850950318,
+     "maxdd_hold_usd": 429.1100795793843,
+     "turnover_share": 0.23064304461942256,
+     "exit_failed_share": 0.005905511811023622,
+     "profit_given_up_per_share": 0.2159306691642959,
+     "mean_extra_capital_per_share": 0.0,
+     "mean_gap_below_stop_level": null
+    },
+    "validation": {
+     "diff_n_clusters": 615,
+     "diff_est": 0.05447398130075776,
+     "diff_lo": -0.0116182277929902,
+     "diff_hi": 0.4039759213612558,
+     "diff_p": 0.576655592469546,
+     "n_positions": 1826,
+     "n_clusters": 615,
+     "ev_policy": -0.024970403662601642,
+     "ev_hold": -0.0013151872726964884,
+     "es5_policy_usd": -9.945526018699242,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 539.8513337789158,
+     "maxdd_hold_usd": 182.98002605162202,
+     "turnover_share": 0.27163198247535597,
+     "exit_failed_share": 0.004928806133625411,
+     "profit_given_up_per_share": 0.2194803513155242,
+     "mean_extra_capital_per_share": 0.0,
+     "mean_gap_below_stop_level": null
+    }
+   },
+   "status": "executed",
+   "min_clusters": 30,
+   "q": {
+    "development": 0.6777121234519276,
+    "validation": 0.7452901271577922
+   }
+  },
+  {
+   "experiment_id": "P|E1|full_exit|MAXDD",
+   "family": "P_management",
+   "hypothesis": "E1: policy full_exit changes MAXDD relative to hold on identical entries",
+   "params": {
+    "entry_set": "E1",
+    "policy": "full_exit",
+    "metric": "MAXDD"
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 1051,
+     "diff_est": 202.60090551564747,
+     "diff_lo": -43.55410191620139,
+     "diff_hi": 426.2064416777112,
+     "diff_p": 0.14332225913621263,
+     "n_positions": 3048,
+     "n_clusters": 1051,
+     "ev_policy": -0.017574469552608638,
+     "ev_hold": -0.0050759221426022955,
+     "es5_policy_usd": -10.009386135096369,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 631.7109850950318,
+     "maxdd_hold_usd": 429.1100795793843,
+     "turnover_share": 0.23064304461942256,
+     "exit_failed_share": 0.005905511811023622,
+     "profit_given_up_per_share": 0.2159306691642959,
+     "mean_extra_capital_per_share": 0.0,
+     "mean_gap_below_stop_level": null
+    },
+    "validation": {
+     "diff_n_clusters": 615,
+     "diff_est": 356.87130772729375,
+     "diff_lo": 52.34970480876219,
+     "diff_hi": 525.3746477860793,
+     "diff_p": 0.0033222591362126247,
+     "n_positions": 1826,
+     "n_clusters": 615,
+     "ev_policy": -0.024970403662601642,
+     "ev_hold": -0.0013151872726964884,
+     "es5_policy_usd": -9.945526018699242,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 539.8513337789158,
+     "maxdd_hold_usd": 182.98002605162202,
+     "turnover_share": 0.27163198247535597,
+     "exit_failed_share": 0.004928806133625411,
+     "profit_given_up_per_share": 0.2194803513155242,
+     "mean_extra_capital_per_share": 0.0,
+     "mean_gap_below_stop_level": null
+    }
+   },
+   "status": "executed",
+   "min_clusters": 30,
+   "q": {
+    "development": 0.3685429520645468,
+    "validation": 0.013289036544850499
+   }
+  },
+  {
+   "experiment_id": "P|E1|half_exit|EV",
+   "family": "P_management",
+   "hypothesis": "E1: policy half_exit changes EV relative to hold on identical entries",
+   "params": {
+    "entry_set": "E1",
+    "policy": "half_exit",
+    "metric": "EV"
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 1051,
+     "diff_est": -0.006249273705003173,
+     "diff_lo": -0.010862400318597863,
+     "diff_hi": -0.0019982293643157336,
+     "diff_p": 0.006740733757352916,
+     "n_positions": 3048,
+     "n_clusters": 1051,
+     "ev_policy": -0.011325195847605468,
+     "ev_hold": -0.0050759221426022955,
+     "es5_policy_usd": -10.004693067548184,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 494.85192583599894,
+     "maxdd_hold_usd": 429.1100795793843,
+     "turnover_share": 0.23064304461942256,
+     "exit_failed_share": 0.005905511811023622,
+     "profit_given_up_per_share": 0.10796533458214795,
+     "mean_extra_capital_per_share": 0.0,
+     "mean_gap_below_stop_level": null
+    },
+    "validation": {
+     "diff_n_clusters": 615,
+     "diff_est": -0.011827608194952577,
+     "diff_lo": -0.01659339222463161,
+     "diff_hi": -0.006447541452218838,
+     "diff_p": 4.0815938613459655e-05,
+     "n_positions": 1826,
+     "n_clusters": 615,
+     "ev_policy": -0.013142795467649064,
+     "ev_hold": -0.0013151872726964884,
+     "es5_policy_usd": -9.972130838785352,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 319.7977413864309,
+     "maxdd_hold_usd": 182.98002605162202,
+     "turnover_share": 0.27163198247535597,
+     "exit_failed_share": 0.004928806133625411,
+     "profit_given_up_per_share": 0.1097401756577621,
+     "mean_extra_capital_per_share": 0.0,
+     "mean_gap_below_stop_level": null
+    }
+   },
+   "status": "executed",
+   "min_clusters": 30,
+   "q": {
+    "development": 0.03466663075210071,
+    "validation": 0.0003673434475211369
+   }
+  },
+  {
+   "experiment_id": "P|E1|half_exit|ES5",
+   "family": "P_management",
+   "hypothesis": "E1: policy half_exit changes ES5 relative to hold on identical entries",
+   "params": {
+    "entry_set": "E1",
+    "policy": "half_exit",
+    "metric": "ES5"
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 1051,
+     "diff_est": -0.004693067548183549,
+     "diff_lo": -0.007936319883816711,
+     "diff_hi": 0.10988668679203023,
+     "diff_p": 0.39665559246954596,
+     "n_positions": 3048,
+     "n_clusters": 1051,
+     "ev_policy": -0.011325195847605468,
+     "ev_hold": -0.0050759221426022955,
+     "es5_policy_usd": -10.004693067548184,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 494.85192583599894,
+     "maxdd_hold_usd": 429.1100795793843,
+     "turnover_share": 0.23064304461942256,
+     "exit_failed_share": 0.005905511811023622,
+     "profit_given_up_per_share": 0.10796533458214795,
+     "mean_extra_capital_per_share": 0.0,
+     "mean_gap_below_stop_level": null
+    },
+    "validation": {
+     "diff_n_clusters": 615,
+     "diff_est": 0.027869161214647775,
+     "diff_lo": -0.005809113896494677,
+     "diff_hi": 0.24301118792670537,
+     "diff_p": 0.576655592469546,
+     "n_positions": 1826,
+     "n_clusters": 615,
+     "ev_policy": -0.013142795467649064,
+     "ev_hold": -0.0013151872726964884,
+     "es5_policy_usd": -9.972130838785352,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 319.7977413864309,
+     "maxdd_hold_usd": 182.98002605162202,
+     "turnover_share": 0.27163198247535597,
+     "exit_failed_share": 0.004928806133625411,
+     "profit_given_up_per_share": 0.1097401756577621,
+     "mean_extra_capital_per_share": 0.0,
+     "mean_gap_below_stop_level": null
+    }
+   },
+   "status": "executed",
+   "min_clusters": 30,
+   "q": {
+    "development": 0.6777121234519276,
+    "validation": 0.7452901271577922
+   }
+  },
+  {
+   "experiment_id": "P|E1|half_exit|MAXDD",
+   "family": "P_management",
+   "hypothesis": "E1: policy half_exit changes MAXDD relative to hold on identical entries",
+   "params": {
+    "entry_set": "E1",
+    "policy": "half_exit",
+    "metric": "MAXDD"
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 1051,
+     "diff_est": 65.74184625661462,
+     "diff_lo": -74.66773204005122,
+     "diff_hi": 180.22433072703294,
+     "diff_p": 0.36332225913621263,
+     "n_positions": 3048,
+     "n_clusters": 1051,
+     "ev_policy": -0.011325195847605468,
+     "ev_hold": -0.0050759221426022955,
+     "es5_policy_usd": -10.004693067548184,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 494.85192583599894,
+     "maxdd_hold_usd": 429.1100795793843,
+     "turnover_share": 0.23064304461942256,
+     "exit_failed_share": 0.005905511811023622,
+     "profit_given_up_per_share": 0.10796533458214795,
+     "mean_extra_capital_per_share": 0.0,
+     "mean_gap_below_stop_level": null
+    },
+    "validation": {
+     "diff_n_clusters": 615,
+     "diff_est": 136.8177153348089,
+     "diff_lo": -17.62745111781762,
+     "diff_hi": 244.40846372201725,
+     "diff_p": 0.14332225913621263,
+     "n_positions": 1826,
+     "n_clusters": 615,
+     "ev_policy": -0.013142795467649064,
+     "ev_hold": -0.0013151872726964884,
+     "es5_policy_usd": -9.972130838785352,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 319.7977413864309,
+     "maxdd_hold_usd": 182.98002605162202,
+     "turnover_share": 0.27163198247535597,
+     "exit_failed_share": 0.004928806133625411,
+     "profit_given_up_per_share": 0.1097401756577621,
+     "mean_extra_capital_per_share": 0.0,
+     "mean_gap_below_stop_level": null
+    }
+   },
+   "status": "executed",
+   "min_clusters": 30,
+   "q": {
+    "development": 0.6777121234519276,
+    "validation": 0.32247508305647843
+   }
+  },
+  {
+   "experiment_id": "P|E1|hedge_full|EV",
+   "family": "P_management",
+   "hypothesis": "E1: policy hedge_full changes EV relative to hold on identical entries",
+   "params": {
+    "entry_set": "E1",
+    "policy": "hedge_full",
+    "metric": "EV"
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 1051,
+     "diff_est": -0.012498547410006345,
+     "diff_lo": -0.021724800637195726,
+     "diff_hi": -0.003996458728631467,
+     "diff_p": 0.006740733757352916,
+     "n_positions": 3048,
+     "n_clusters": 1051,
+     "ev_policy": -0.017574469552608638,
+     "ev_hold": -0.0050759221426022955,
+     "es5_policy_usd": -10.009386135096369,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 631.710985095032,
+     "maxdd_hold_usd": 429.1100795793843,
+     "turnover_share": 0.23064304461942256,
+     "exit_failed_share": 0.005905511811023622,
+     "profit_given_up_per_share": 0.21593066916429587,
+     "mean_extra_capital_per_share": 0.09133336923556429,
+     "mean_gap_below_stop_level": null
+    },
+    "validation": {
+     "diff_n_clusters": 615,
+     "diff_est": -0.023655216389905153,
+     "diff_lo": -0.03318678444926322,
+     "diff_hi": -0.012895082904437676,
+     "diff_p": 4.0815938613459655e-05,
+     "n_positions": 1826,
+     "n_clusters": 615,
+     "ev_policy": -0.024970403662601635,
+     "ev_hold": -0.0013151872726964884,
+     "es5_policy_usd": -9.945526018699242,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 539.8513337789159,
+     "maxdd_hold_usd": 182.98002605162202,
+     "turnover_share": 0.27163198247535597,
+     "exit_failed_share": 0.004928806133625411,
+     "profit_given_up_per_share": 0.2194803513155242,
+     "mean_extra_capital_per_share": 0.1085273019003286,
+     "mean_gap_below_stop_level": null
+    }
+   },
+   "status": "executed",
+   "min_clusters": 30,
+   "q": {
+    "development": 0.03466663075210071,
+    "validation": 0.0003673434475211369
+   }
+  },
+  {
+   "experiment_id": "P|E1|hedge_full|ES5",
+   "family": "P_management",
+   "hypothesis": "E1: policy hedge_full changes ES5 relative to hold on identical entries",
+   "params": {
+    "entry_set": "E1",
+    "policy": "hedge_full",
+    "metric": "ES5"
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 1051,
+     "diff_est": -0.009386135096368875,
+     "diff_lo": -0.015872639767630713,
+     "diff_hi": 0.2056830608692234,
+     "diff_p": 0.39665559246954596,
+     "n_positions": 3048,
+     "n_clusters": 1051,
+     "ev_policy": -0.017574469552608638,
+     "ev_hold": -0.0050759221426022955,
+     "es5_policy_usd": -10.009386135096369,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 631.710985095032,
+     "maxdd_hold_usd": 429.1100795793843,
+     "turnover_share": 0.23064304461942256,
+     "exit_failed_share": 0.005905511811023622,
+     "profit_given_up_per_share": 0.21593066916429587,
+     "mean_extra_capital_per_share": 0.09133336923556429,
+     "mean_gap_below_stop_level": null
+    },
+    "validation": {
+     "diff_n_clusters": 615,
+     "diff_est": 0.05447398130075776,
+     "diff_lo": -0.0116182277929902,
+     "diff_hi": 0.40397592136125665,
+     "diff_p": 0.576655592469546,
+     "n_positions": 1826,
+     "n_clusters": 615,
+     "ev_policy": -0.024970403662601635,
+     "ev_hold": -0.0013151872726964884,
+     "es5_policy_usd": -9.945526018699242,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 539.8513337789159,
+     "maxdd_hold_usd": 182.98002605162202,
+     "turnover_share": 0.27163198247535597,
+     "exit_failed_share": 0.004928806133625411,
+     "profit_given_up_per_share": 0.2194803513155242,
+     "mean_extra_capital_per_share": 0.1085273019003286,
+     "mean_gap_below_stop_level": null
+    }
+   },
+   "status": "executed",
+   "min_clusters": 30,
+   "q": {
+    "development": 0.6777121234519276,
+    "validation": 0.7452901271577922
+   }
+  },
+  {
+   "experiment_id": "P|E1|hedge_full|MAXDD",
+   "family": "P_management",
+   "hypothesis": "E1: policy hedge_full changes MAXDD relative to hold on identical entries",
+   "params": {
+    "entry_set": "E1",
+    "policy": "hedge_full",
+    "metric": "MAXDD"
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 1051,
+     "diff_est": 202.6009055156477,
+     "diff_lo": -43.55410191620133,
+     "diff_hi": 426.20644167771127,
+     "diff_p": 0.14332225913621263,
+     "n_positions": 3048,
+     "n_clusters": 1051,
+     "ev_policy": -0.017574469552608638,
+     "ev_hold": -0.0050759221426022955,
+     "es5_policy_usd": -10.009386135096369,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 631.710985095032,
+     "maxdd_hold_usd": 429.1100795793843,
+     "turnover_share": 0.23064304461942256,
+     "exit_failed_share": 0.005905511811023622,
+     "profit_given_up_per_share": 0.21593066916429587,
+     "mean_extra_capital_per_share": 0.09133336923556429,
+     "mean_gap_below_stop_level": null
+    },
+    "validation": {
+     "diff_n_clusters": 615,
+     "diff_est": 356.87130772729387,
+     "diff_lo": 52.34970480876219,
+     "diff_hi": 525.3746477860791,
+     "diff_p": 0.0033222591362126247,
+     "n_positions": 1826,
+     "n_clusters": 615,
+     "ev_policy": -0.024970403662601635,
+     "ev_hold": -0.0013151872726964884,
+     "es5_policy_usd": -9.945526018699242,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 539.8513337789159,
+     "maxdd_hold_usd": 182.98002605162202,
+     "turnover_share": 0.27163198247535597,
+     "exit_failed_share": 0.004928806133625411,
+     "profit_given_up_per_share": 0.2194803513155242,
+     "mean_extra_capital_per_share": 0.1085273019003286,
+     "mean_gap_below_stop_level": null
+    }
+   },
+   "status": "executed",
+   "min_clusters": 30,
+   "q": {
+    "development": 0.3685429520645468,
+    "validation": 0.013289036544850499
+   }
+  },
+  {
+   "experiment_id": "P|E1|hedge_half|EV",
+   "family": "P_management",
+   "hypothesis": "E1: policy hedge_half changes EV relative to hold on identical entries",
+   "params": {
+    "entry_set": "E1",
+    "policy": "hedge_half",
+    "metric": "EV"
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 1051,
+     "diff_est": -0.006249273705003173,
+     "diff_lo": -0.010862400318597863,
+     "diff_hi": -0.001998229364315733,
+     "diff_p": 0.006740733757352916,
+     "n_positions": 3048,
+     "n_clusters": 1051,
+     "ev_policy": -0.011325195847605468,
+     "ev_hold": -0.0050759221426022955,
+     "es5_policy_usd": -10.004693067548184,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 494.85192583599905,
+     "maxdd_hold_usd": 429.1100795793843,
+     "turnover_share": 0.23064304461942256,
+     "exit_failed_share": 0.005905511811023622,
+     "profit_given_up_per_share": 0.10796533458214794,
+     "mean_extra_capital_per_share": 0.045666684617782144,
+     "mean_gap_below_stop_level": null
+    },
+    "validation": {
+     "diff_n_clusters": 615,
+     "diff_est": -0.011827608194952577,
+     "diff_lo": -0.01659339222463161,
+     "diff_hi": -0.006447541452218839,
+     "diff_p": 4.0815938613459655e-05,
+     "n_positions": 1826,
+     "n_clusters": 615,
+     "ev_policy": -0.013142795467649068,
+     "ev_hold": -0.0013151872726964884,
+     "es5_policy_usd": -9.972130838785352,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 319.797741386431,
+     "maxdd_hold_usd": 182.98002605162202,
+     "turnover_share": 0.27163198247535597,
+     "exit_failed_share": 0.004928806133625411,
+     "profit_given_up_per_share": 0.1097401756577621,
+     "mean_extra_capital_per_share": 0.0542636509501643,
+     "mean_gap_below_stop_level": null
+    }
+   },
+   "status": "executed",
+   "min_clusters": 30,
+   "q": {
+    "development": 0.03466663075210071,
+    "validation": 0.0003673434475211369
+   }
+  },
+  {
+   "experiment_id": "P|E1|hedge_half|ES5",
+   "family": "P_management",
+   "hypothesis": "E1: policy hedge_half changes ES5 relative to hold on identical entries",
+   "params": {
+    "entry_set": "E1",
+    "policy": "hedge_half",
+    "metric": "ES5"
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 1051,
+     "diff_est": -0.004693067548183549,
+     "diff_lo": -0.007936319883816711,
+     "diff_hi": 0.10988668679203023,
+     "diff_p": 0.39665559246954596,
+     "n_positions": 3048,
+     "n_clusters": 1051,
+     "ev_policy": -0.011325195847605468,
+     "ev_hold": -0.0050759221426022955,
+     "es5_policy_usd": -10.004693067548184,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 494.85192583599905,
+     "maxdd_hold_usd": 429.1100795793843,
+     "turnover_share": 0.23064304461942256,
+     "exit_failed_share": 0.005905511811023622,
+     "profit_given_up_per_share": 0.10796533458214794,
+     "mean_extra_capital_per_share": 0.045666684617782144,
+     "mean_gap_below_stop_level": null
+    },
+    "validation": {
+     "diff_n_clusters": 615,
+     "diff_est": 0.027869161214647775,
+     "diff_lo": -0.005809113896494677,
+     "diff_hi": 0.24301118792670537,
+     "diff_p": 0.576655592469546,
+     "n_positions": 1826,
+     "n_clusters": 615,
+     "ev_policy": -0.013142795467649068,
+     "ev_hold": -0.0013151872726964884,
+     "es5_policy_usd": -9.972130838785352,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 319.797741386431,
+     "maxdd_hold_usd": 182.98002605162202,
+     "turnover_share": 0.27163198247535597,
+     "exit_failed_share": 0.004928806133625411,
+     "profit_given_up_per_share": 0.1097401756577621,
+     "mean_extra_capital_per_share": 0.0542636509501643,
+     "mean_gap_below_stop_level": null
+    }
+   },
+   "status": "executed",
+   "min_clusters": 30,
+   "q": {
+    "development": 0.6777121234519276,
+    "validation": 0.7452901271577922
+   }
+  },
+  {
+   "experiment_id": "P|E1|hedge_half|MAXDD",
+   "family": "P_management",
+   "hypothesis": "E1: policy hedge_half changes MAXDD relative to hold on identical entries",
+   "params": {
+    "entry_set": "E1",
+    "policy": "hedge_half",
+    "metric": "MAXDD"
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 1051,
+     "diff_est": 65.74184625661474,
+     "diff_lo": -74.6677320400512,
+     "diff_hi": 180.2243307270329,
+     "diff_p": 0.36332225913621263,
+     "n_positions": 3048,
+     "n_clusters": 1051,
+     "ev_policy": -0.011325195847605468,
+     "ev_hold": -0.0050759221426022955,
+     "es5_policy_usd": -10.004693067548184,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 494.85192583599905,
+     "maxdd_hold_usd": 429.1100795793843,
+     "turnover_share": 0.23064304461942256,
+     "exit_failed_share": 0.005905511811023622,
+     "profit_given_up_per_share": 0.10796533458214794,
+     "mean_extra_capital_per_share": 0.045666684617782144,
+     "mean_gap_below_stop_level": null
+    },
+    "validation": {
+     "diff_n_clusters": 615,
+     "diff_est": 136.817715334809,
+     "diff_lo": -17.627451117817593,
+     "diff_hi": 244.4084637220173,
+     "diff_p": 0.14332225913621263,
+     "n_positions": 1826,
+     "n_clusters": 615,
+     "ev_policy": -0.013142795467649068,
+     "ev_hold": -0.0013151872726964884,
+     "es5_policy_usd": -9.972130838785352,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 319.797741386431,
+     "maxdd_hold_usd": 182.98002605162202,
+     "turnover_share": 0.27163198247535597,
+     "exit_failed_share": 0.004928806133625411,
+     "profit_given_up_per_share": 0.1097401756577621,
+     "mean_extra_capital_per_share": 0.0542636509501643,
+     "mean_gap_below_stop_level": null
+    }
+   },
+   "status": "executed",
+   "min_clusters": 30,
+   "q": {
+    "development": 0.6777121234519276,
+    "validation": 0.32247508305647843
+   }
+  },
+  {
+   "experiment_id": "P|E1|stop_loss|EV",
+   "family": "P_management",
+   "hypothesis": "E1: policy stop_loss changes EV relative to hold on identical entries",
+   "params": {
+    "entry_set": "E1",
+    "policy": "stop_loss",
+    "metric": "EV"
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 1051,
+     "diff_est": -0.010063947920432921,
+     "diff_lo": -0.016934373025719554,
+     "diff_hi": -0.0038389313842075038,
+     "diff_p": 0.005813627795204347,
+     "n_positions": 3048,
+     "n_clusters": 1051,
+     "ev_policy": -0.015139870063035214,
+     "ev_hold": -0.0050759221426022955,
+     "es5_policy_usd": -10.0120750222492,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 558.6182834326928,
+     "maxdd_hold_usd": 429.1100795793843,
+     "turnover_share": 0.14304461942257218,
+     "exit_failed_share": 0.005249343832020997,
+     "profit_given_up_per_share": 0.2176921371559633,
+     "mean_extra_capital_per_share": 0.0,
+     "mean_gap_below_stop_level": -0.035985091743119264
+    },
+    "validation": {
+     "diff_n_clusters": 615,
+     "diff_est": -0.015869784642276424,
+     "diff_lo": -0.023381414572857386,
+     "diff_hi": -0.00685058873816057,
+     "diff_p": 0.0009685706707035753,
+     "n_positions": 1826,
+     "n_clusters": 615,
+     "ev_policy": -0.017184971914972914,
+     "ev_hold": -0.0013151872726964884,
+     "es5_policy_usd": -10.006656536513436,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 388.63890039821786,
+     "maxdd_hold_usd": 182.98002605162202,
+     "turnover_share": 0.19167579408543264,
+     "exit_failed_share": 0.004928806133625411,
+     "profit_given_up_per_share": 0.21969830486428574,
+     "mean_extra_capital_per_share": 0.0,
+     "mean_gap_below_stop_level": -0.062220000000000004
+    }
+   },
+   "status": "executed",
+   "min_clusters": 30,
+   "q": {
+    "development": 0.03466663075210071,
+    "validation": 0.006973708829065742
+   }
+  },
+  {
+   "experiment_id": "P|E1|stop_loss|ES5",
+   "family": "P_management",
+   "hypothesis": "E1: policy stop_loss changes ES5 relative to hold on identical entries",
+   "params": {
+    "entry_set": "E1",
+    "policy": "stop_loss",
+    "metric": "ES5"
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 1051,
+     "diff_est": -0.012075022249199208,
+     "diff_lo": -0.019357719789881767,
+     "diff_hi": -0.0060099011868718155,
+     "diff_p": 0.0033222591362126247,
+     "n_positions": 3048,
+     "n_clusters": 1051,
+     "ev_policy": -0.015139870063035214,
+     "ev_hold": -0.0050759221426022955,
+     "es5_policy_usd": -10.0120750222492,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 558.6182834326928,
+     "maxdd_hold_usd": 429.1100795793843,
+     "turnover_share": 0.14304461942257218,
+     "exit_failed_share": 0.005249343832020997,
+     "profit_given_up_per_share": 0.2176921371559633,
+     "mean_extra_capital_per_share": 0.0,
+     "mean_gap_below_stop_level": -0.035985091743119264
+    },
+    "validation": {
+     "diff_n_clusters": 615,
+     "diff_est": -0.006656536513435896,
+     "diff_lo": -0.013550802789574634,
+     "diff_hi": 0.07048179520001041,
+     "diff_p": 0.256655592469546,
+     "n_positions": 1826,
+     "n_clusters": 615,
+     "ev_policy": -0.017184971914972914,
+     "ev_hold": -0.0013151872726964884,
+     "es5_policy_usd": -10.006656536513436,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 388.63890039821786,
+     "maxdd_hold_usd": 182.98002605162202,
+     "turnover_share": 0.19167579408543264,
+     "exit_failed_share": 0.004928806133625411,
+     "profit_given_up_per_share": 0.21969830486428574,
+     "mean_extra_capital_per_share": 0.0,
+     "mean_gap_below_stop_level": -0.062220000000000004
+    }
+   },
+   "status": "executed",
+   "min_clusters": 30,
+   "q": {
+    "development": 0.03466663075210071,
+    "validation": 0.5435059605237446
+   }
+  },
+  {
+   "experiment_id": "P|E1|stop_loss|MAXDD",
+   "family": "P_management",
+   "hypothesis": "E1: policy stop_loss changes MAXDD relative to hold on identical entries",
+   "params": {
+    "entry_set": "E1",
+    "policy": "stop_loss",
+    "metric": "MAXDD"
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 1051,
+     "diff_est": 129.5082038533085,
+     "diff_lo": -80.63864007527314,
+     "diff_hi": 285.0241764129988,
+     "diff_p": 0.23665559246954596,
+     "n_positions": 3048,
+     "n_clusters": 1051,
+     "ev_policy": -0.015139870063035214,
+     "ev_hold": -0.0050759221426022955,
+     "es5_policy_usd": -10.0120750222492,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 558.6182834326928,
+     "maxdd_hold_usd": 429.1100795793843,
+     "turnover_share": 0.14304461942257218,
+     "exit_failed_share": 0.005249343832020997,
+     "profit_given_up_per_share": 0.2176921371559633,
+     "mean_extra_capital_per_share": 0.0,
+     "mean_gap_below_stop_level": -0.035985091743119264
+    },
+    "validation": {
+     "diff_n_clusters": 615,
+     "diff_est": 205.65887434659584,
+     "diff_lo": -36.410129055404845,
+     "diff_hi": 343.1980775943015,
+     "diff_p": 0.1299889258028793,
+     "n_positions": 1826,
+     "n_clusters": 615,
+     "ev_policy": -0.017184971914972914,
+     "ev_hold": -0.0013151872726964884,
+     "es5_policy_usd": -10.006656536513436,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 388.63890039821786,
+     "maxdd_hold_usd": 182.98002605162202,
+     "turnover_share": 0.19167579408543264,
+     "exit_failed_share": 0.004928806133625411,
+     "profit_given_up_per_share": 0.21969830486428574,
+     "mean_extra_capital_per_share": 0.0,
+     "mean_gap_below_stop_level": -0.062220000000000004
+    }
+   },
+   "status": "executed",
+   "min_clusters": 30,
+   "q": {
+    "development": 0.5679734219269102,
+    "validation": 0.32247508305647843
+   }
+  },
+  {
+   "experiment_id": "P|E1|risk_cap|EV",
+   "family": "P_management",
+   "hypothesis": "E1: policy risk_cap changes EV relative to hold on identical entries",
+   "params": {
+    "entry_set": "E1",
+    "policy": "risk_cap",
+    "metric": "EV"
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 1051,
+     "diff_est": 0.0007568793347143847,
+     "diff_lo": -0.0027806560034967435,
+     "diff_hi": 0.0043132407611521,
+     "diff_p": 0.7084219144926034,
+     "n_positions": 3048,
+     "n_clusters": 1051,
+     "ev_policy": -0.004319042807887912,
+     "ev_hold": -0.0050759221426022955,
+     "es5_policy_usd": -9.02570902190056,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 371.1736090249572,
+     "maxdd_hold_usd": 429.1100795793843,
+     "turnover_share": 0.0,
+     "exit_failed_share": 0.0,
+     "profit_given_up_per_share": 0.0,
+     "mean_extra_capital_per_share": 0.0,
+     "mean_gap_below_stop_level": null
+    },
+    "validation": {
+     "diff_n_clusters": 615,
+     "diff_est": 0.0012434555021943769,
+     "diff_lo": -0.003417067937555469,
+     "diff_hi": 0.006186547354274251,
+     "diff_p": 0.6280573104916477,
+     "n_positions": 1826,
+     "n_clusters": 615,
+     "ev_policy": -7.17317705021125e-05,
+     "ev_hold": -0.0013151872726964884,
+     "es5_policy_usd": -9.191805894759545,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 138.49684672334763,
+     "maxdd_hold_usd": 182.98002605162202,
+     "turnover_share": 0.0,
+     "exit_failed_share": 0.0,
+     "profit_given_up_per_share": 0.0,
+     "mean_extra_capital_per_share": 0.0,
+     "mean_gap_below_stop_level": null
+    }
+   },
+   "status": "executed",
+   "min_clusters": 30,
+   "q": {
+    "development": 0.8226835136043137,
+    "validation": 0.7452901271577922
+   }
+  },
+  {
+   "experiment_id": "P|E1|risk_cap|ES5",
+   "family": "P_management",
+   "hypothesis": "E1: policy risk_cap changes ES5 relative to hold on identical entries",
+   "params": {
+    "entry_set": "E1",
+    "policy": "risk_cap",
+    "metric": "ES5"
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 1051,
+     "diff_est": 0.9742909780994395,
+     "diff_lo": 0.7581462554423941,
+     "diff_hi": 1.2345187728306093,
+     "diff_p": 0.0033222591362126247,
+     "n_positions": 3048,
+     "n_clusters": 1051,
+     "ev_policy": -0.004319042807887912,
+     "ev_hold": -0.0050759221426022955,
+     "es5_policy_usd": -9.02570902190056,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 371.1736090249572,
+     "maxdd_hold_usd": 429.1100795793843,
+     "turnover_share": 0.0,
+     "exit_failed_share": 0.0,
+     "profit_given_up_per_share": 0.0,
+     "mean_extra_capital_per_share": 0.0,
+     "mean_gap_below_stop_level": null
+    },
+    "validation": {
+     "diff_n_clusters": 615,
+     "diff_est": 0.8081941052404549,
+     "diff_lo": 0.5682549966341196,
+     "diff_hi": 1.1116407670271637,
+     "diff_p": 0.0033222591362126247,
+     "n_positions": 1826,
+     "n_clusters": 615,
+     "ev_policy": -7.17317705021125e-05,
+     "ev_hold": -0.0013151872726964884,
+     "es5_policy_usd": -9.191805894759545,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 138.49684672334763,
+     "maxdd_hold_usd": 182.98002605162202,
+     "turnover_share": 0.0,
+     "exit_failed_share": 0.0,
+     "profit_given_up_per_share": 0.0,
+     "mean_extra_capital_per_share": 0.0,
+     "mean_gap_below_stop_level": null
+    }
+   },
+   "status": "executed",
+   "min_clusters": 30,
+   "q": {
+    "development": 0.03466663075210071,
+    "validation": 0.013289036544850499
+   }
+  },
+  {
+   "experiment_id": "P|E1|risk_cap|MAXDD",
+   "family": "P_management",
+   "hypothesis": "E1: policy risk_cap changes MAXDD relative to hold on identical entries",
+   "params": {
+    "entry_set": "E1",
+    "policy": "risk_cap",
+    "metric": "MAXDD"
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 1051,
+     "diff_est": -57.9364705544271,
+     "diff_lo": -186.63577283055403,
+     "diff_hi": -15.082626184695012,
+     "diff_p": 0.023322259136212626,
+     "n_positions": 3048,
+     "n_clusters": 1051,
+     "ev_policy": -0.004319042807887912,
+     "ev_hold": -0.0050759221426022955,
+     "es5_policy_usd": -9.02570902190056,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 371.1736090249572,
+     "maxdd_hold_usd": 429.1100795793843,
+     "turnover_share": 0.0,
+     "exit_failed_share": 0.0,
+     "profit_given_up_per_share": 0.0,
+     "mean_extra_capital_per_share": 0.0,
+     "mean_gap_below_stop_level": null
+    },
+    "validation": {
+     "diff_n_clusters": 615,
+     "diff_est": -44.48317932827439,
+     "diff_lo": -148.22517492679484,
+     "diff_hi": -24.420777022305263,
+     "diff_p": 0.0033222591362126247,
+     "n_positions": 1826,
+     "n_clusters": 615,
+     "ev_policy": -7.17317705021125e-05,
+     "ev_hold": -0.0013151872726964884,
+     "es5_policy_usd": -9.191805894759545,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 138.49684672334763,
+     "maxdd_hold_usd": 182.98002605162202,
+     "turnover_share": 0.0,
+     "exit_failed_share": 0.0,
+     "profit_given_up_per_share": 0.0,
+     "mean_extra_capital_per_share": 0.0,
+     "mean_gap_below_stop_level": null
+    }
+   },
+   "status": "executed",
+   "min_clusters": 30,
+   "q": {
+    "development": 0.10495016611295682,
+    "validation": 0.013289036544850499
+   }
+  },
+  {
+   "experiment_id": "P|E2|full_exit|EV",
+   "family": "P_management",
+   "hypothesis": "E2: policy full_exit changes EV relative to hold on identical entries",
+   "params": {
+    "entry_set": "E2",
+    "policy": "full_exit",
+    "metric": "EV"
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 52,
+     "diff_est": -0.015543029032565188,
+     "diff_lo": -0.05699169672374285,
+     "diff_hi": 0.031475641613151216,
+     "diff_p": 0.5082840925889456,
+     "n_positions": 1250,
+     "n_clusters": 52,
+     "ev_policy": -0.043418755887618884,
+     "ev_hold": -0.02787572685505369,
+     "es5_policy_usd": -8.662034414929737,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 1111.0942617003836,
+     "maxdd_hold_usd": 699.0490253932411,
+     "turnover_share": 0.9008,
+     "exit_failed_share": 0.0,
+     "profit_given_up_per_share": 0.16272630324307205,
+     "mean_extra_capital_per_share": 0.0,
+     "mean_gap_below_stop_level": null
+    },
+    "validation": {
+     "diff_n_clusters": 24,
+     "diff_est": 0.015078563738741113,
+     "diff_lo": -0.04385619880879717,
+     "diff_hi": 0.07588536876333725,
+     "diff_p": 0.6417776094969878,
+     "n_positions": 164,
+     "n_clusters": 24,
+     "ev_policy": 0.022799206078586775,
+     "ev_hold": 0.00772064233984564,
+     "es5_policy_usd": -9.003109448402604,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 94.26727128419144,
+     "maxdd_hold_usd": 235.24847446420245,
+     "turnover_share": 0.7804878048780488,
+     "exit_failed_share": 0.0,
+     "profit_given_up_per_share": 0.18203469409899622,
+     "mean_extra_capital_per_share": 0.0,
+     "mean_gap_below_stop_level": null
+    }
+   },
+   "status": "executed",
+   "min_clusters": 30,
+   "q": {
+    "development": 0.6777121234519276,
+    "validation": 0.7452901271577922
+   }
+  },
+  {
+   "experiment_id": "P|E2|full_exit|ES5",
+   "family": "P_management",
+   "hypothesis": "E2: policy full_exit changes ES5 relative to hold on identical entries",
+   "params": {
+    "entry_set": "E2",
+    "policy": "full_exit",
+    "metric": "ES5"
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 52,
+     "diff_est": 1.337965585070263,
+     "diff_lo": 0.02694329605782132,
+     "diff_hi": 3.76518387709582,
+     "diff_p": 0.043322259136212626,
+     "n_positions": 1250,
+     "n_clusters": 52,
+     "ev_policy": -0.043418755887618884,
+     "ev_hold": -0.02787572685505369,
+     "es5_policy_usd": -8.662034414929737,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 1111.0942617003836,
+     "maxdd_hold_usd": 699.0490253932411,
+     "turnover_share": 0.9008,
+     "exit_failed_share": 0.0,
+     "profit_given_up_per_share": 0.16272630324307205,
+     "mean_extra_capital_per_share": 0.0,
+     "mean_gap_below_stop_level": null
+    },
+    "validation": {
+     "diff_n_clusters": 24,
+     "diff_est": 0.9968905515973958,
+     "diff_lo": 0.0,
+     "diff_hi": 3.6146909029876415,
+     "diff_p": 0.4699889258028793,
+     "n_positions": 164,
+     "n_clusters": 24,
+     "ev_policy": 0.022799206078586775,
+     "ev_hold": 0.00772064233984564,
+     "es5_policy_usd": -9.003109448402604,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 94.26727128419144,
+     "maxdd_hold_usd": 235.24847446420245,
+     "turnover_share": 0.7804878048780488,
+     "exit_failed_share": 0.0,
+     "profit_given_up_per_share": 0.18203469409899622,
+     "mean_extra_capital_per_share": 0.0,
+     "mean_gap_below_stop_level": null
+    }
+   },
+   "status": "executed",
+   "min_clusters": 30,
+   "q": {
+    "development": 0.12996677740863788,
+    "validation": 0.7452901271577922
+   }
+  },
+  {
+   "experiment_id": "P|E2|full_exit|MAXDD",
+   "family": "P_management",
+   "hypothesis": "E2: policy full_exit changes MAXDD relative to hold on identical entries",
+   "params": {
+    "entry_set": "E2",
+    "policy": "full_exit",
+    "metric": "MAXDD"
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 52,
+     "diff_est": 412.04523630714255,
+     "diff_lo": -824.4429793552792,
+     "diff_hi": 842.156148153903,
+     "diff_p": 0.6633222591362127,
+     "n_positions": 1250,
+     "n_clusters": 52,
+     "ev_policy": -0.043418755887618884,
+     "ev_hold": -0.02787572685505369,
+     "es5_policy_usd": -8.662034414929737,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 1111.0942617003836,
+     "maxdd_hold_usd": 699.0490253932411,
+     "turnover_share": 0.9008,
+     "exit_failed_share": 0.0,
+     "profit_given_up_per_share": 0.16272630324307205,
+     "mean_extra_capital_per_share": 0.0,
+     "mean_gap_below_stop_level": null
+    },
+    "validation": {
+     "diff_n_clusters": 24,
+     "diff_est": -140.981203180011,
+     "diff_lo": -412.48331078334087,
+     "diff_hi": -9.435918303071698,
+     "diff_p": 0.03665559246954596,
+     "n_positions": 164,
+     "n_clusters": 24,
+     "ev_policy": 0.022799206078586775,
+     "ev_hold": 0.00772064233984564,
+     "es5_policy_usd": -9.003109448402604,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 94.26727128419144,
+     "maxdd_hold_usd": 235.24847446420245,
+     "turnover_share": 0.7804878048780488,
+     "exit_failed_share": 0.0,
+     "profit_given_up_per_share": 0.18203469409899622,
+     "mean_extra_capital_per_share": 0.0,
+     "mean_gap_below_stop_level": null
+    }
+   },
+   "status": "executed",
+   "min_clusters": 30,
+   "q": {
+    "development": 0.7959867109634552,
+    "validation": 0.10150779453105035
+   }
+  },
+  {
+   "experiment_id": "P|E2|half_exit|EV",
+   "family": "P_management",
+   "hypothesis": "E2: policy half_exit changes EV relative to hold on identical entries",
+   "params": {
+    "entry_set": "E2",
+    "policy": "half_exit",
+    "metric": "EV"
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 52,
+     "diff_est": -0.007771514516282593,
+     "diff_lo": -0.028495848361871426,
+     "diff_hi": 0.01573782080657561,
+     "diff_p": 0.5082840925889456,
+     "n_positions": 1250,
+     "n_clusters": 52,
+     "ev_policy": -0.03564724137133627,
+     "ev_hold": -0.02787572685505369,
+     "es5_policy_usd": -9.331017207464871,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 675.4986876439883,
+     "maxdd_hold_usd": 699.0490253932411,
+     "turnover_share": 0.9008,
+     "exit_failed_share": 0.0,
+     "profit_given_up_per_share": 0.08136315162153603,
+     "mean_extra_capital_per_share": 0.0,
+     "mean_gap_below_stop_level": null
+    },
+    "validation": {
+     "diff_n_clusters": 24,
+     "diff_est": 0.007539281869370559,
+     "diff_lo": -0.021928099404398584,
+     "diff_hi": 0.03794268438166863,
+     "diff_p": 0.6417776094969878,
+     "n_positions": 164,
+     "n_clusters": 24,
+     "ev_policy": 0.015259924209216213,
+     "ev_hold": 0.00772064233984564,
+     "es5_policy_usd": -9.501554724201302,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 162.30298743005565,
+     "maxdd_hold_usd": 235.24847446420245,
+     "turnover_share": 0.7804878048780488,
+     "exit_failed_share": 0.0,
+     "profit_given_up_per_share": 0.09101734704949811,
+     "mean_extra_capital_per_share": 0.0,
+     "mean_gap_below_stop_level": null
+    }
+   },
+   "status": "executed",
+   "min_clusters": 30,
+   "q": {
+    "development": 0.6777121234519276,
+    "validation": 0.7452901271577922
+   }
+  },
+  {
+   "experiment_id": "P|E2|half_exit|ES5",
+   "family": "P_management",
+   "hypothesis": "E2: policy half_exit changes ES5 relative to hold on identical entries",
+   "params": {
+    "entry_set": "E2",
+    "policy": "half_exit",
+    "metric": "ES5"
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 52,
+     "diff_est": 0.6689827925351288,
+     "diff_lo": 0.013471648028910283,
+     "diff_hi": 2.1151032608595783,
+     "diff_p": 0.043322259136212626,
+     "n_positions": 1250,
+     "n_clusters": 52,
+     "ev_policy": -0.03564724137133627,
+     "ev_hold": -0.02787572685505369,
+     "es5_policy_usd": -9.331017207464871,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 675.4986876439883,
+     "maxdd_hold_usd": 699.0490253932411,
+     "turnover_share": 0.9008,
+     "exit_failed_share": 0.0,
+     "profit_given_up_per_share": 0.08136315162153603,
+     "mean_extra_capital_per_share": 0.0,
+     "mean_gap_below_stop_level": null
+    },
+    "validation": {
+     "diff_n_clusters": 24,
+     "diff_est": 0.4984452757986979,
+     "diff_lo": 0.0,
+     "diff_hi": 1.8522094481012397,
+     "diff_p": 0.4699889258028793,
+     "n_positions": 164,
+     "n_clusters": 24,
+     "ev_policy": 0.015259924209216213,
+     "ev_hold": 0.00772064233984564,
+     "es5_policy_usd": -9.501554724201302,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 162.30298743005565,
+     "maxdd_hold_usd": 235.24847446420245,
+     "turnover_share": 0.7804878048780488,
+     "exit_failed_share": 0.0,
+     "profit_given_up_per_share": 0.09101734704949811,
+     "mean_extra_capital_per_share": 0.0,
+     "mean_gap_below_stop_level": null
+    }
+   },
+   "status": "executed",
+   "min_clusters": 30,
+   "q": {
+    "development": 0.12996677740863788,
+    "validation": 0.7452901271577922
+   }
+  },
+  {
+   "experiment_id": "P|E2|half_exit|MAXDD",
+   "family": "P_management",
+   "hypothesis": "E2: policy half_exit changes MAXDD relative to hold on identical entries",
+   "params": {
+    "entry_set": "E2",
+    "policy": "half_exit",
+    "metric": "MAXDD"
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 52,
+     "diff_est": -23.550337749252776,
+     "diff_lo": -455.75007961509834,
+     "diff_hi": 145.3641020959036,
+     "diff_p": 0.45665559246954596,
+     "n_positions": 1250,
+     "n_clusters": 52,
+     "ev_policy": -0.03564724137133627,
+     "ev_hold": -0.02787572685505369,
+     "es5_policy_usd": -9.331017207464871,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 675.4986876439883,
+     "maxdd_hold_usd": 699.0490253932411,
+     "turnover_share": 0.9008,
+     "exit_failed_share": 0.0,
+     "profit_given_up_per_share": 0.08136315162153603,
+     "mean_extra_capital_per_share": 0.0,
+     "mean_gap_below_stop_level": null
+    },
+    "validation": {
+     "diff_n_clusters": 24,
+     "diff_est": -72.9454870341468,
+     "diff_lo": -221.97604693228985,
+     "diff_hi": -11.264049415911742,
+     "diff_p": 0.016655592469545958,
+     "n_positions": 164,
+     "n_clusters": 24,
+     "ev_policy": 0.015259924209216213,
+     "ev_hold": 0.00772064233984564,
+     "es5_policy_usd": -9.501554724201302,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 162.30298743005565,
+     "maxdd_hold_usd": 235.24847446420245,
+     "turnover_share": 0.7804878048780488,
+     "exit_failed_share": 0.0,
+     "profit_given_up_per_share": 0.09101734704949811,
+     "mean_extra_capital_per_share": 0.0,
+     "mean_gap_below_stop_level": null
+    }
+   },
+   "status": "executed",
+   "min_clusters": 30,
+   "q": {
+    "development": 0.6777121234519276,
+    "validation": 0.05450921171851404
+   }
+  },
+  {
+   "experiment_id": "P|E2|hedge_full|EV",
+   "family": "P_management",
+   "hypothesis": "E2: policy hedge_full changes EV relative to hold on identical entries",
+   "params": {
+    "entry_set": "E2",
+    "policy": "hedge_full",
+    "metric": "EV"
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 52,
+     "diff_est": -0.015543029032565195,
+     "diff_lo": -0.05699169672374286,
+     "diff_hi": 0.031475641613151216,
+     "diff_p": 0.5082840925889454,
+     "n_positions": 1250,
+     "n_clusters": 52,
+     "ev_policy": -0.04341875588761889,
+     "ev_hold": -0.02787572685505369,
+     "es5_policy_usd": -8.662034414929737,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 1111.0942617003836,
+     "maxdd_hold_usd": 699.0490253932411,
+     "turnover_share": 0.9008,
+     "exit_failed_share": 0.0,
+     "profit_given_up_per_share": 0.16272630324307202,
+     "mean_extra_capital_per_share": 0.2909455898019449,
+     "mean_gap_below_stop_level": null
+    },
+    "validation": {
+     "diff_n_clusters": 24,
+     "diff_est": 0.015078563738741115,
+     "diff_lo": -0.04385619880879717,
+     "diff_hi": 0.07588536876333725,
+     "diff_p": 0.6417776094969878,
+     "n_positions": 164,
+     "n_clusters": 24,
+     "ev_policy": 0.022799206078586775,
+     "ev_hold": 0.00772064233984564,
+     "es5_policy_usd": -9.003109448402604,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 94.26727128419142,
+     "maxdd_hold_usd": 235.24847446420245,
+     "turnover_share": 0.7804878048780488,
+     "exit_failed_share": 0.0,
+     "profit_given_up_per_share": 0.18203469409899622,
+     "mean_extra_capital_per_share": 0.35783770610051063,
+     "mean_gap_below_stop_level": null
+    }
+   },
+   "status": "executed",
+   "min_clusters": 30,
+   "q": {
+    "development": 0.6777121234519276,
+    "validation": 0.7452901271577922
+   }
+  },
+  {
+   "experiment_id": "P|E2|hedge_full|ES5",
+   "family": "P_management",
+   "hypothesis": "E2: policy hedge_full changes ES5 relative to hold on identical entries",
+   "params": {
+    "entry_set": "E2",
+    "policy": "hedge_full",
+    "metric": "ES5"
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 52,
+     "diff_est": 1.337965585070263,
+     "diff_lo": 0.026943296057816833,
+     "diff_hi": 3.7651838770958177,
+     "diff_p": 0.043322259136212626,
+     "n_positions": 1250,
+     "n_clusters": 52,
+     "ev_policy": -0.04341875588761889,
+     "ev_hold": -0.02787572685505369,
+     "es5_policy_usd": -8.662034414929737,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 1111.0942617003836,
+     "maxdd_hold_usd": 699.0490253932411,
+     "turnover_share": 0.9008,
+     "exit_failed_share": 0.0,
+     "profit_given_up_per_share": 0.16272630324307202,
+     "mean_extra_capital_per_share": 0.2909455898019449,
+     "mean_gap_below_stop_level": null
+    },
+    "validation": {
+     "diff_n_clusters": 24,
+     "diff_est": 0.9968905515973958,
+     "diff_lo": 0.0,
+     "diff_hi": 3.614690902987641,
+     "diff_p": 0.4699889258028793,
+     "n_positions": 164,
+     "n_clusters": 24,
+     "ev_policy": 0.022799206078586775,
+     "ev_hold": 0.00772064233984564,
+     "es5_policy_usd": -9.003109448402604,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 94.26727128419142,
+     "maxdd_hold_usd": 235.24847446420245,
+     "turnover_share": 0.7804878048780488,
+     "exit_failed_share": 0.0,
+     "profit_given_up_per_share": 0.18203469409899622,
+     "mean_extra_capital_per_share": 0.35783770610051063,
+     "mean_gap_below_stop_level": null
+    }
+   },
+   "status": "executed",
+   "min_clusters": 30,
+   "q": {
+    "development": 0.12996677740863788,
+    "validation": 0.7452901271577922
+   }
+  },
+  {
+   "experiment_id": "P|E2|hedge_full|MAXDD",
+   "family": "P_management",
+   "hypothesis": "E2: policy hedge_full changes MAXDD relative to hold on identical entries",
+   "params": {
+    "entry_set": "E2",
+    "policy": "hedge_full",
+    "metric": "MAXDD"
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 52,
+     "diff_est": 412.04523630714255,
+     "diff_lo": -824.4429793552788,
+     "diff_hi": 842.1561481539035,
+     "diff_p": 0.6633222591362127,
+     "n_positions": 1250,
+     "n_clusters": 52,
+     "ev_policy": -0.04341875588761889,
+     "ev_hold": -0.02787572685505369,
+     "es5_policy_usd": -8.662034414929737,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 1111.0942617003836,
+     "maxdd_hold_usd": 699.0490253932411,
+     "turnover_share": 0.9008,
+     "exit_failed_share": 0.0,
+     "profit_given_up_per_share": 0.16272630324307202,
+     "mean_extra_capital_per_share": 0.2909455898019449,
+     "mean_gap_below_stop_level": null
+    },
+    "validation": {
+     "diff_n_clusters": 24,
+     "diff_est": -140.98120318001102,
+     "diff_lo": -412.4833107833408,
+     "diff_hi": -9.435918303071691,
+     "diff_p": 0.03665559246954596,
+     "n_positions": 164,
+     "n_clusters": 24,
+     "ev_policy": 0.022799206078586775,
+     "ev_hold": 0.00772064233984564,
+     "es5_policy_usd": -9.003109448402604,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 94.26727128419142,
+     "maxdd_hold_usd": 235.24847446420245,
+     "turnover_share": 0.7804878048780488,
+     "exit_failed_share": 0.0,
+     "profit_given_up_per_share": 0.18203469409899622,
+     "mean_extra_capital_per_share": 0.35783770610051063,
+     "mean_gap_below_stop_level": null
+    }
+   },
+   "status": "executed",
+   "min_clusters": 30,
+   "q": {
+    "development": 0.7959867109634552,
+    "validation": 0.10150779453105035
+   }
+  },
+  {
+   "experiment_id": "P|E2|hedge_half|EV",
+   "family": "P_management",
+   "hypothesis": "E2: policy hedge_half changes EV relative to hold on identical entries",
+   "params": {
+    "entry_set": "E2",
+    "policy": "hedge_half",
+    "metric": "EV"
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 52,
+     "diff_est": -0.007771514516282595,
+     "diff_lo": -0.028495848361871426,
+     "diff_hi": 0.01573782080657561,
+     "diff_p": 0.5082840925889456,
+     "n_positions": 1250,
+     "n_clusters": 52,
+     "ev_policy": -0.03564724137133628,
+     "ev_hold": -0.02787572685505369,
+     "es5_policy_usd": -9.331017207464873,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 675.4986876439883,
+     "maxdd_hold_usd": 699.0490253932411,
+     "turnover_share": 0.9008,
+     "exit_failed_share": 0.0,
+     "profit_given_up_per_share": 0.08136315162153601,
+     "mean_extra_capital_per_share": 0.14547279490097245,
+     "mean_gap_below_stop_level": null
+    },
+    "validation": {
+     "diff_n_clusters": 24,
+     "diff_est": 0.007539281869370561,
+     "diff_lo": -0.021928099404398584,
+     "diff_hi": 0.037942684381668625,
+     "diff_p": 0.6417776094969878,
+     "n_positions": 164,
+     "n_clusters": 24,
+     "ev_policy": 0.01525992420921621,
+     "ev_hold": 0.00772064233984564,
+     "es5_policy_usd": -9.501554724201302,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 162.30298743005565,
+     "maxdd_hold_usd": 235.24847446420245,
+     "turnover_share": 0.7804878048780488,
+     "exit_failed_share": 0.0,
+     "profit_given_up_per_share": 0.09101734704949811,
+     "mean_extra_capital_per_share": 0.17891885305025532,
+     "mean_gap_below_stop_level": null
+    }
+   },
+   "status": "executed",
+   "min_clusters": 30,
+   "q": {
+    "development": 0.6777121234519276,
+    "validation": 0.7452901271577922
+   }
+  },
+  {
+   "experiment_id": "P|E2|hedge_half|ES5",
+   "family": "P_management",
+   "hypothesis": "E2: policy hedge_half changes ES5 relative to hold on identical entries",
+   "params": {
+    "entry_set": "E2",
+    "policy": "hedge_half",
+    "metric": "ES5"
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 52,
+     "diff_est": 0.668982792535127,
+     "diff_lo": 0.013471648028908507,
+     "diff_hi": 2.1151032608595774,
+     "diff_p": 0.043322259136212626,
+     "n_positions": 1250,
+     "n_clusters": 52,
+     "ev_policy": -0.03564724137133628,
+     "ev_hold": -0.02787572685505369,
+     "es5_policy_usd": -9.331017207464873,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 675.4986876439883,
+     "maxdd_hold_usd": 699.0490253932411,
+     "turnover_share": 0.9008,
+     "exit_failed_share": 0.0,
+     "profit_given_up_per_share": 0.08136315162153601,
+     "mean_extra_capital_per_share": 0.14547279490097245,
+     "mean_gap_below_stop_level": null
+    },
+    "validation": {
+     "diff_n_clusters": 24,
+     "diff_est": 0.4984452757986979,
+     "diff_lo": 0.0,
+     "diff_hi": 1.8522094481012397,
+     "diff_p": 0.4699889258028793,
+     "n_positions": 164,
+     "n_clusters": 24,
+     "ev_policy": 0.01525992420921621,
+     "ev_hold": 0.00772064233984564,
+     "es5_policy_usd": -9.501554724201302,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 162.30298743005565,
+     "maxdd_hold_usd": 235.24847446420245,
+     "turnover_share": 0.7804878048780488,
+     "exit_failed_share": 0.0,
+     "profit_given_up_per_share": 0.09101734704949811,
+     "mean_extra_capital_per_share": 0.17891885305025532,
+     "mean_gap_below_stop_level": null
+    }
+   },
+   "status": "executed",
+   "min_clusters": 30,
+   "q": {
+    "development": 0.12996677740863788,
+    "validation": 0.7452901271577922
+   }
+  },
+  {
+   "experiment_id": "P|E2|hedge_half|MAXDD",
+   "family": "P_management",
+   "hypothesis": "E2: policy hedge_half changes MAXDD relative to hold on identical entries",
+   "params": {
+    "entry_set": "E2",
+    "policy": "hedge_half",
+    "metric": "MAXDD"
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 52,
+     "diff_est": -23.550337749252776,
+     "diff_lo": -455.75007961509823,
+     "diff_hi": 145.36410209590395,
+     "diff_p": 0.45665559246954596,
+     "n_positions": 1250,
+     "n_clusters": 52,
+     "ev_policy": -0.03564724137133628,
+     "ev_hold": -0.02787572685505369,
+     "es5_policy_usd": -9.331017207464873,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 675.4986876439883,
+     "maxdd_hold_usd": 699.0490253932411,
+     "turnover_share": 0.9008,
+     "exit_failed_share": 0.0,
+     "profit_given_up_per_share": 0.08136315162153601,
+     "mean_extra_capital_per_share": 0.14547279490097245,
+     "mean_gap_below_stop_level": null
+    },
+    "validation": {
+     "diff_n_clusters": 24,
+     "diff_est": -72.9454870341468,
+     "diff_lo": -221.97604693228985,
+     "diff_hi": -11.264049415911739,
+     "diff_p": 0.016655592469545958,
+     "n_positions": 164,
+     "n_clusters": 24,
+     "ev_policy": 0.01525992420921621,
+     "ev_hold": 0.00772064233984564,
+     "es5_policy_usd": -9.501554724201302,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 162.30298743005565,
+     "maxdd_hold_usd": 235.24847446420245,
+     "turnover_share": 0.7804878048780488,
+     "exit_failed_share": 0.0,
+     "profit_given_up_per_share": 0.09101734704949811,
+     "mean_extra_capital_per_share": 0.17891885305025532,
+     "mean_gap_below_stop_level": null
+    }
+   },
+   "status": "executed",
+   "min_clusters": 30,
+   "q": {
+    "development": 0.6777121234519276,
+    "validation": 0.05450921171851404
+   }
+  },
+  {
+   "experiment_id": "P|E2|stop_loss|EV",
+   "family": "P_management",
+   "hypothesis": "E2: policy stop_loss changes EV relative to hold on identical entries",
+   "params": {
+    "entry_set": "E2",
+    "policy": "stop_loss",
+    "metric": "EV"
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 52,
+     "diff_est": 0.00798804287619089,
+     "diff_lo": -0.04298196080142667,
+     "diff_hi": 0.06860316918629016,
+     "diff_p": 0.7715615450337334,
+     "n_positions": 1250,
+     "n_clusters": 52,
+     "ev_policy": -0.0198876839788628,
+     "ev_hold": -0.02787572685505369,
+     "es5_policy_usd": -10.036223216561828,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 833.6186149368168,
+     "maxdd_hold_usd": 699.0490253932411,
+     "turnover_share": 0.2656,
+     "exit_failed_share": 0.0,
+     "profit_given_up_per_share": 0.18413321161288182,
+     "mean_extra_capital_per_share": 0.0,
+     "mean_gap_below_stop_level": -0.01542856258283132
+    },
+    "validation": {
+     "diff_n_clusters": 24,
+     "diff_est": -0.005190191753928111,
+     "diff_lo": -0.07948631453526946,
+     "diff_hi": 0.0674182175432157,
+     "diff_p": 0.8952786348194439,
+     "n_positions": 164,
+     "n_clusters": 24,
+     "ev_policy": 0.0025304505859175355,
+     "ev_hold": 0.00772064233984564,
+     "es5_policy_usd": -10.00795162559483,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 209.14280014041165,
+     "maxdd_hold_usd": 235.24847446420245,
+     "turnover_share": 0.4695121951219512,
+     "exit_failed_share": 0.0,
+     "profit_given_up_per_share": 0.17685414914653214,
+     "mean_extra_capital_per_share": 0.0,
+     "mean_gap_below_stop_level": -0.035712896858441534
+    }
+   },
+   "status": "executed",
+   "min_clusters": 30,
+   "q": {
+    "development": 0.853702895111533,
+    "validation": 0.9479420839264701
+   }
+  },
+  {
+   "experiment_id": "P|E2|stop_loss|ES5",
+   "family": "P_management",
+   "hypothesis": "E2: policy stop_loss changes ES5 relative to hold on identical entries",
+   "params": {
+    "entry_set": "E2",
+    "policy": "stop_loss",
+    "metric": "ES5"
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 52,
+     "diff_est": -0.0362232165618277,
+     "diff_lo": -0.11190036360416888,
+     "diff_hi": 0.9381914704053218,
+     "diff_p": 0.5433222591362127,
+     "n_positions": 1250,
+     "n_clusters": 52,
+     "ev_policy": -0.0198876839788628,
+     "ev_hold": -0.02787572685505369,
+     "es5_policy_usd": -10.036223216561828,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 833.6186149368168,
+     "maxdd_hold_usd": 699.0490253932411,
+     "turnover_share": 0.2656,
+     "exit_failed_share": 0.0,
+     "profit_given_up_per_share": 0.18413321161288182,
+     "mean_extra_capital_per_share": 0.0,
+     "mean_gap_below_stop_level": -0.01542856258283132
+    },
+    "validation": {
+     "diff_n_clusters": 24,
+     "diff_est": -0.007951625594829537,
+     "diff_lo": -0.0090724065987704,
+     "diff_hi": 0.0,
+     "diff_p": 0.6899889258028793,
+     "n_positions": 164,
+     "n_clusters": 24,
+     "ev_policy": 0.0025304505859175355,
+     "ev_hold": 0.00772064233984564,
+     "es5_policy_usd": -10.00795162559483,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 209.14280014041165,
+     "maxdd_hold_usd": 235.24847446420245,
+     "turnover_share": 0.4695121951219512,
+     "exit_failed_share": 0.0,
+     "profit_given_up_per_share": 0.17685414914653214,
+     "mean_extra_capital_per_share": 0.0,
+     "mean_gap_below_stop_level": -0.035712896858441534
+    }
+   },
+   "status": "executed",
+   "min_clusters": 30,
+   "q": {
+    "development": 0.6985571903179878,
+    "validation": 0.7762375415282392
+   }
+  },
+  {
+   "experiment_id": "P|E2|stop_loss|MAXDD",
+   "family": "P_management",
+   "hypothesis": "E2: policy stop_loss changes MAXDD relative to hold on identical entries",
+   "params": {
+    "entry_set": "E2",
+    "policy": "stop_loss",
+    "metric": "MAXDD"
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 52,
+     "diff_est": 134.56958954357572,
+     "diff_lo": -751.789277591381,
+     "diff_hi": 621.9690065153228,
+     "diff_p": 0.8299889258028793,
+     "n_positions": 1250,
+     "n_clusters": 52,
+     "ev_policy": -0.0198876839788628,
+     "ev_hold": -0.02787572685505369,
+     "es5_policy_usd": -10.036223216561828,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 833.6186149368168,
+     "maxdd_hold_usd": 699.0490253932411,
+     "turnover_share": 0.2656,
+     "exit_failed_share": 0.0,
+     "profit_given_up_per_share": 0.18413321161288182,
+     "mean_extra_capital_per_share": 0.0,
+     "mean_gap_below_stop_level": -0.01542856258283132
+    },
+    "validation": {
+     "diff_n_clusters": 24,
+     "diff_est": -26.105674323790794,
+     "diff_lo": -102.97727354030033,
+     "diff_hi": 123.14078880708205,
+     "diff_p": 0.796655592469546,
+     "n_positions": 164,
+     "n_clusters": 24,
+     "ev_policy": 0.0025304505859175355,
+     "ev_hold": 0.00772064233984564,
+     "es5_policy_usd": -10.00795162559483,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 209.14280014041165,
+     "maxdd_hold_usd": 235.24847446420245,
+     "turnover_share": 0.4695121951219512,
+     "exit_failed_share": 0.0,
+     "profit_given_up_per_share": 0.17685414914653214,
+     "mean_extra_capital_per_share": 0.0,
+     "mean_gap_below_stop_level": -0.035712896858441534
+    }
+   },
+   "status": "executed",
+   "min_clusters": 30,
+   "q": {
+    "development": 0.853702895111533,
+    "validation": 0.8690788281485956
+   }
+  },
+  {
+   "experiment_id": "P|E2|risk_cap|EV",
+   "family": "P_management",
+   "hypothesis": "E2: policy risk_cap changes EV relative to hold on identical entries",
+   "params": {
+    "entry_set": "E2",
+    "policy": "risk_cap",
+    "metric": "EV"
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 52,
+     "diff_est": 0.003107987521569586,
+     "diff_lo": -0.019532841018274887,
+     "diff_hi": 0.03341192424913647,
+     "diff_p": 0.8072864386491593,
+     "n_positions": 1250,
+     "n_clusters": 52,
+     "ev_policy": -0.024767739333484102,
+     "ev_hold": -0.02787572685505369,
+     "es5_policy_usd": -10.0,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 700.7779348732287,
+     "maxdd_hold_usd": 699.0490253932411,
+     "turnover_share": 0.0,
+     "exit_failed_share": 0.0,
+     "profit_given_up_per_share": 0.0,
+     "mean_extra_capital_per_share": 0.0,
+     "mean_gap_below_stop_level": null
+    },
+    "validation": {
+     "diff_n_clusters": 24,
+     "diff_est": -0.0008012959803795211,
+     "diff_lo": -0.024775019647027174,
+     "diff_hi": 0.02720959705185988,
+     "diff_p": 0.9540848677402266,
+     "n_positions": 164,
+     "n_clusters": 24,
+     "ev_policy": 0.006919346359466121,
+     "ev_hold": 0.00772064233984564,
+     "es5_policy_usd": -10.0,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 172.60258713012573,
+     "maxdd_hold_usd": 235.24847446420245,
+     "turnover_share": 0.0,
+     "exit_failed_share": 0.0,
+     "profit_given_up_per_share": 0.0,
+     "mean_extra_capital_per_share": 0.0,
+     "mean_gap_below_stop_level": null
+    }
+   },
+   "status": "executed",
+   "min_clusters": 30,
+   "q": {
+    "development": 0.853702895111533,
+    "validation": 0.9813444353899474
+   }
+  },
+  {
+   "experiment_id": "P|E2|risk_cap|ES5",
+   "family": "P_management",
+   "hypothesis": "E2: policy risk_cap changes ES5 relative to hold on identical entries",
+   "params": {
+    "entry_set": "E2",
+    "policy": "risk_cap",
+    "metric": "ES5"
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 52,
+     "diff_est": 0.0,
+     "diff_lo": 0.0,
+     "diff_hi": 0.07947598964376754,
+     "diff_p": 1.0,
+     "n_positions": 1250,
+     "n_clusters": 52,
+     "ev_policy": -0.024767739333484102,
+     "ev_hold": -0.02787572685505369,
+     "es5_policy_usd": -10.0,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 700.7779348732287,
+     "maxdd_hold_usd": 699.0490253932411,
+     "turnover_share": 0.0,
+     "exit_failed_share": 0.0,
+     "profit_given_up_per_share": 0.0,
+     "mean_extra_capital_per_share": 0.0,
+     "mean_gap_below_stop_level": null
+    },
+    "validation": {
+     "diff_n_clusters": 24,
+     "diff_est": 0.0,
+     "diff_lo": 0.0,
+     "diff_hi": 0.0,
+     "diff_p": 1.0,
+     "n_positions": 164,
+     "n_clusters": 24,
+     "ev_policy": 0.006919346359466121,
+     "ev_hold": 0.00772064233984564,
+     "es5_policy_usd": -10.0,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 172.60258713012573,
+     "maxdd_hold_usd": 235.24847446420245,
+     "turnover_share": 0.0,
+     "exit_failed_share": 0.0,
+     "profit_given_up_per_share": 0.0,
+     "mean_extra_capital_per_share": 0.0,
+     "mean_gap_below_stop_level": null
+    }
+   },
+   "status": "executed",
+   "min_clusters": 30,
+   "q": {
+    "development": 1.0,
+    "validation": 1.0
+   }
+  },
+  {
+   "experiment_id": "P|E2|risk_cap|MAXDD",
+   "family": "P_management",
+   "hypothesis": "E2: policy risk_cap changes MAXDD relative to hold on identical entries",
+   "params": {
+    "entry_set": "E2",
+    "policy": "risk_cap",
+    "metric": "MAXDD"
+   },
+   "results": {
+    "development": {
+     "diff_n_clusters": 52,
+     "diff_est": 1.7289094799875784,
+     "diff_lo": -570.3109585956197,
+     "diff_hi": 147.96092236655792,
+     "diff_p": 0.796655592469546,
+     "n_positions": 1250,
+     "n_clusters": 52,
+     "ev_policy": -0.024767739333484102,
+     "ev_hold": -0.02787572685505369,
+     "es5_policy_usd": -10.0,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 700.7779348732287,
+     "maxdd_hold_usd": 699.0490253932411,
+     "turnover_share": 0.0,
+     "exit_failed_share": 0.0,
+     "profit_given_up_per_share": 0.0,
+     "mean_extra_capital_per_share": 0.0,
+     "mean_gap_below_stop_level": null
+    },
+    "validation": {
+     "diff_n_clusters": 24,
+     "diff_est": -62.64588733407672,
+     "diff_lo": -152.33670654155915,
+     "diff_hi": 21.050108559030864,
+     "diff_p": 0.5699889258028793,
+     "n_positions": 164,
+     "n_clusters": 24,
+     "ev_policy": 0.006919346359466121,
+     "ev_hold": 0.00772064233984564,
+     "es5_policy_usd": -10.0,
+     "es5_hold_usd": -10.0,
+     "maxdd_policy_usd": 172.60258713012573,
+     "maxdd_hold_usd": 235.24847446420245,
+     "turnover_share": 0.0,
+     "exit_failed_share": 0.0,
+     "profit_given_up_per_share": 0.0,
+     "mean_extra_capital_per_share": 0.0,
+     "mean_gap_below_stop_level": null
+    }
+   },
+   "status": "executed",
+   "min_clusters": 30,
+   "q": {
+    "development": 0.853702895111533,
+    "validation": 0.7452901271577922
+   }
+  }
+ ],
+ "stress_exit_spread_E1_development": {
+  "exit_spread_x1.0": {
+   "full_exit": {
+    "est": -0.012498547410006345,
+    "lo": -0.02086275980822332,
+    "hi": -0.004316341980797068,
+    "p": 0.006740733757352916
+   },
+   "stop_loss": {
+    "est": -0.010063947920432921,
+    "lo": -0.016911933781676186,
+    "hi": -0.0034210463037731946,
+    "p": 0.005813627795204347
+   },
+   "hedge_full": {
+    "est": -0.012498547410006345,
+    "lo": -0.020862759808223323,
+    "hi": -0.004316341980797069,
+    "p": 0.006740733757352916
+   }
+  },
+  "exit_spread_x2.0": {
+   "full_exit": {
+    "est": -0.014862962253013007,
+    "lo": -0.023346485624905843,
+    "hi": -0.006624798212956916,
+    "p": 0.0013187932221671093
+   },
+   "stop_loss": {
+    "est": -0.011518118551577864,
+    "lo": -0.018421369510644627,
+    "hi": -0.0048194763703764305,
+    "p": 0.0016804477019264105
+   },
+   "hedge_full": {
+    "est": -0.014862962253013005,
+    "lo": -0.023346485624905846,
+    "hi": -0.006624798212956917,
+    "p": 0.0013187932221671132
+   }
+  },
+  "exit_spread_x4.0": {
+   "full_exit": {
+    "est": -0.01959179193902633,
+    "lo": -0.028057156355955643,
+    "hi": -0.011241710677276612,
+    "p": 2.646466996266626e-05
+   },
+   "stop_loss": {
+    "est": -0.014426459813867747,
+    "lo": -0.021476379693684586,
+    "hi": -0.007616336503582901,
+    "p": 9.925476784932431e-05
+   },
+   "hedge_full": {
+    "est": -0.019591791939026326,
+    "lo": -0.02805715635595564,
+    "hi": -0.011241710677276608,
+    "p": 2.646466996266626e-05
+   }
+  }
+ },
+ "n_positions": {
+  "E1": {
+   "development": 3048,
+   "validation": 1826
+  },
+  "E2": {
+   "development": 1250,
+   "validation": 164
+  }
+ },
+ "assumptions": {
+  "stake_usd": 10.0,
+  "latency_s_E1": 60.0,
+  "trigger_drop": 0.1,
+  "drawdown": "sequential by close time, no concurrency model: a lower bound",
+  "actual_execution_evidence": "none"
+ },
+ "safeguards": {
+  "development": {
+   "controlled_comparison": {
+    "none": {
+     "pnl": -215.0831989740117,
+     "max_drawdown": 433.04422386822205,
+     "worst_day": -97.78309298370122,
+     "positions": 3014,
+     "refused": {
+      "no_cash": 34
+     },
+     "mean_utilisation": 0.7115712624998847,
+     "return_on_capital": -0.2150831989740117
+    },
+    "event_limit": {
+     "pnl": -180.29831093202057,
+     "max_drawdown": 406.6065127995937,
+     "worst_day": -64.59324690118152,
+     "positions": 1848,
+     "refused": {
+      "event_limit": 1200
+     },
+     "mean_utilisation": 0.4725706586667807,
+     "return_on_capital": -0.18029831093202056,
+     "d_pnl_vs_none": {
+      "est": 34.78488804199114,
+      "lo": -228.19918097921354,
+      "hi": 452.2722544858152
+     },
+     "d_max_drawdown_vs_none": {
+      "est": -26.437711068628346,
+      "lo": -291.8039710092044,
+      "hi": 189.9739348694962
+     }
+    },
+    "category_limit": {
+     "pnl": -199.4607626011804,
+     "max_drawdown": 426.7224042530032,
+     "worst_day": -97.78309298370122,
+     "positions": 2930,
+     "refused": {
+      "category_limit": 86,
+      "no_cash": 32
+     },
+     "mean_utilisation": 0.6900930607484841,
+     "return_on_capital": -0.1994607626011804,
+     "d_pnl_vs_none": {
+      "est": 15.622436372831316,
+      "lo": -131.52397893760013,
+      "hi": 297.7178093249253
+     },
+     "d_max_drawdown_vs_none": {
+      "est": -6.321819615218828,
+      "lo": -176.36210938173994,
+      "hi": 60.209590478557594
+     }
+    },
+    "correlated_limit": {
+     "pnl": -214.8909486622483,
+     "max_drawdown": 433.2233750506351,
+     "worst_day": -97.78309298370122,
+     "positions": 3012,
+     "refused": {
+      "correlated_limit": 4,
+      "no_cash": 32
+     },
+     "mean_utilisation": 0.7112684266102899,
+     "return_on_capital": -0.21489094866224828,
+     "d_pnl_vs_none": {
+      "est": 0.19225031176341645,
+      "lo": -144.42182535616095,
+      "hi": 333.57894352826014
+     },
+     "d_max_drawdown_vs_none": {
+      "est": 0.17915118241307937,
+      "lo": -227.8554389094873,
+      "hi": 82.108102351309
+     }
+    },
+    "quote_freshness": {
+     "pnl": -208.23067905911975,
+     "max_drawdown": 406.13270132411606,
+     "worst_day": -97.78309298370122,
+     "positions": 2886,
+     "refused": {
+      "stale_quote": 144,
+      "no_cash": 18
+     },
+     "mean_utilisation": 0.6945399889615929,
+     "return_on_capital": -0.20823067905911974,
+     "d_pnl_vs_none": {
+      "est": 6.852519914891957,
+      "lo": -151.5072285402218,
+      "hi": 208.74653477772102
+     },
+     "d_max_drawdown_vs_none": {
+      "est": -26.911522544105992,
+      "lo": -157.95254992680236,
+      "hi": 104.25283239350253
+     }
+    },
+    "complete_features": {
+     "pnl": -78.59549326336449,
+     "max_drawdown": 370.3608754769127,
+     "worst_day": -97.78309298370122,
+     "positions": 2840,
+     "refused": {
+      "missing_features": 208
+     },
+     "mean_utilisation": 0.6348981486829586,
+     "return_on_capital": -0.07859549326336449,
+     "d_pnl_vs_none": {
+      "est": 136.48770571064722,
+      "lo": 14.76313014410567,
+      "hi": 367.7927963213365
+     },
+     "d_max_drawdown_vs_none": {
+      "est": -62.68334839130932,
+      "lo": -228.98235917764407,
+      "hi": 8.718050008781823
+     }
+    },
+    "thin_activity": {
+     "pnl": -84.67622871952166,
+     "max_drawdown": 343.22592435820377,
+     "worst_day": -87.78309298370122,
+     "positions": 2668,
+     "refused": {
+      "thin_activity": 380
+     },
+     "mean_utilisation": 0.6016858332838407,
+     "return_on_capital": -0.08467622871952166,
+     "d_pnl_vs_none": {
+      "est": 130.40697025449003,
+      "lo": -23.600993074311347,
+      "hi": 381.4030977662108
+     },
+     "d_max_drawdown_vs_none": {
+      "est": -89.81829951001828,
+      "lo": -287.35464955140327,
+      "hi": 10.71430548432063
+     }
+    },
+    "drawdown_halt": {
+     "pnl": -83.79441094546311,
+     "max_drawdown": 116.59132431076065,
+     "worst_day": -46.36917757798486,
+     "positions": 139,
+     "refused": {
+      "drawdown_halt": 2909
+     },
+     "mean_utilisation": 0.257682003656359,
+     "return_on_capital": -0.08379441094546311,
+     "d_pnl_vs_none": {
+      "est": 131.2887880285486,
+      "lo": -262.286943565725,
+      "hi": 730.5536647950139
+     },
+     "d_max_drawdown_vs_none": {
+      "est": -316.45289955746136,
+      "lo": -771.6711713661917,
+      "hi": -160.25757156493756
+     }
+    },
+    "all_safeguards": {
+     "pnl": -28.735565661172096,
+     "max_drawdown": 62.65252397568685,
+     "worst_day": -31.53741562376156,
+     "positions": 121,
+     "refused": {
+      "missing_features": 139,
+      "event_limit": 60,
+      "thin_activity": 170,
+      "drawdown_halt": 2414,
+      "stale_quote": 144
+     },
+     "mean_utilisation": 0.16047358803066472,
+     "return_on_capital": -0.028735565661172097,
+     "d_pnl_vs_none": {
+      "est": 186.3476333128396,
+      "lo": -193.1879234355448,
+      "hi": 774.2277482682078
+     },
+     "d_max_drawdown_vs_none": {
+      "est": -370.3916998925352,
+      "lo": -791.8240402655039,
+      "hi": -214.50786934123983
+     }
+    }
+   },
+   "stress": {
+    "rare_adverse_outcome": {
+     "none": -974.8025328110979,
+     "all_safeguards": -57.91708258674436,
+     "max_drawdown_none": 980.5057081753897,
+     "max_drawdown_all": 76.26396710309794
+    },
+    "correlated_loss_one_category": {
+     "none": -1000.0000000000002,
+     "all_safeguards": -113.71816946249255,
+     "max_drawdown_none": 1022.9336859162146,
+     "max_drawdown_all": 126.80202868499502
+    },
+    "price_gap_everywhere": {
+     "none": -996.5228221394741,
+     "all_safeguards": -50.36959358371263,
+     "max_drawdown_none": 1004.1631394640668,
+     "max_drawdown_all": 61.081450878819346
+    }
+   },
+   "n_signals": 3048
+  },
+  "validation": {
+   "controlled_comparison": {
+    "none": {
+     "pnl": -16.501119186800636,
+     "max_drawdown": 183.44049379255256,
+     "worst_day": -64.05642905565037,
+     "positions": 1826,
+     "refused": {},
+     "mean_utilisation": 0.5493818074135294,
+     "return_on_capital": -0.016501119186800636
+    },
+    "event_limit": {
+     "pnl": -16.083911967726163,
+     "max_drawdown": 156.2388528770582,
+     "worst_day": -44.80313003511324,
+     "positions": 1096,
+     "refused": {
+      "event_limit": 730
+     },
+     "mean_utilisation": 0.338849350543572,
+     "return_on_capital": -0.016083911967726162,
+     "d_pnl_vs_none": {
+      "est": 0.41720721907447356,
+      "lo": -202.0138388937815,
+      "hi": 225.34680306397223
+     },
+     "d_max_drawdown_vs_none": {
+      "est": -27.20164091549435,
+      "lo": -151.1563829224568,
+      "hi": 64.50786780467342
+     }
+    },
+    "category_limit": {
+     "pnl": -21.02272828521804,
+     "max_drawdown": 188.18139254009986,
+     "worst_day": -64.05642905565037,
+     "positions": 1777,
+     "refused": {
+      "category_limit": 49
+     },
+     "mean_utilisation": 0.5322949383875241,
+     "return_on_capital": -0.02102272828521804,
+     "d_pnl_vs_none": {
+      "est": -4.521609098417404,
+      "lo": -91.57197440496995,
+      "hi": 143.1909033096636
+     },
+     "d_max_drawdown_vs_none": {
+      "est": 4.7408987475473054,
+      "lo": -94.07329362879577,
+      "hi": 55.77891194603321
+     }
+    },
+    "correlated_limit": {
+     "pnl": -6.406964155141294,
+     "max_drawdown": 183.4404937925526,
+     "worst_day": -64.05642905565037,
+     "positions": 1824,
+     "refused": {
+      "correlated_limit": 2
+     },
+     "mean_utilisation": 0.540783976982183,
+     "return_on_capital": -0.006406964155141294,
+     "d_pnl_vs_none": {
+      "est": 10.094155031659342,
+      "lo": -178.02842588749743,
+      "hi": 152.79416261484184
+     },
+     "d_max_drawdown_vs_none": {
+      "est": 2.842170943040401e-14,
+      "lo": -116.09216504725774,
+      "hi": 75.97198122253033
+     }
+    },
+    "quote_freshness": {
+     "pnl": 1.2213662548173532,
+     "max_drawdown": 182.9425766634423,
+     "worst_day": -64.05642905565037,
+     "positions": 1811,
+     "refused": {
+      "stale_quote": 15
+     },
+     "mean_utilisation": 0.5370308134839645,
+     "return_on_capital": 0.0012213662548173532,
+     "d_pnl_vs_none": {
+      "est": 17.72248544161799,
+      "lo": -7.985746904254208,
+      "hi": 53.071621975249634
+     },
+     "d_max_drawdown_vs_none": {
+      "est": -0.4979171291102489,
+      "lo": -31.094870114112133,
+      "hi": 5.5079523329455835
+     }
+    },
+    "complete_features": {
+     "pnl": -41.498481402001495,
+     "max_drawdown": 187.71845733752275,
+     "worst_day": -64.05642905565037,
+     "positions": 1809,
+     "refused": {
+      "missing_features": 17
+     },
+     "mean_utilisation": 0.5563344332849203,
+     "return_on_capital": -0.0414984814020015,
+     "d_pnl_vs_none": {
+      "est": -24.99736221520086,
+      "lo": -67.91703650384292,
+      "hi": 21.55329246543148
+     },
+     "d_max_drawdown_vs_none": {
+      "est": 4.277963544970191,
+      "lo": -24.075758376051787,
+      "hi": 42.940140656224635
+     }
+    },
+    "thin_activity": {
+     "pnl": 4.224301800526128,
+     "max_drawdown": 175.71172286264812,
+     "worst_day": -63.962274023990915,
+     "positions": 1663,
+     "refused": {
+      "thin_activity": 163
+     },
+     "mean_utilisation": 0.48670918864001966,
+     "return_on_capital": 0.004224301800526128,
+     "d_pnl_vs_none": {
+      "est": 20.725420987326764,
+      "lo": -81.62411447328392,
+      "hi": 138.02017955858727
+     },
+     "d_max_drawdown_vs_none": {
+      "est": -7.728770929904442,
+      "lo": -98.76529755462795,
+      "hi": 39.18725040855672
+     }
+    },
+    "drawdown_halt": {
+     "pnl": -1.3709862693895603,
+     "max_drawdown": 76.64174548578674,
+     "worst_day": -39.79440048574325,
+     "positions": 232,
+     "refused": {
+      "drawdown_halt": 1594
+     },
+     "mean_utilisation": 0.41834402843028745,
+     "return_on_capital": -0.0013709862693895602,
+     "d_pnl_vs_none": {
+      "est": 15.130132917411077,
+      "lo": -294.54971959733973,
+      "hi": 325.77640598211866
+     },
+     "d_max_drawdown_vs_none": {
+      "est": -106.79874830676582,
+      "lo": -407.7409031446553,
+      "hi": -31.133298267685102
+     }
+    },
+    "all_safeguards": {
+     "pnl": -16.841317822732773,
+     "max_drawdown": 73.37101237816117,
+     "worst_day": -36.36991431726038,
+     "positions": 280,
+     "refused": {
+      "thin_activity": 145,
+      "event_limit": 170,
+      "missing_features": 16,
+      "drawdown_halt": 1200,
+      "stale_quote": 15
+     },
+     "mean_utilisation": 0.24811250855541667,
+     "return_on_capital": -0.016841317822732772,
+     "d_pnl_vs_none": {
+      "est": -0.3401986359321363,
+      "lo": -274.73259624122693,
+      "hi": 366.1633641746995
+     },
+     "d_max_drawdown_vs_none": {
+      "est": -110.06948141439139,
+      "lo": -418.7494824872266,
+      "hi": -54.845328928573984
+     }
+    }
+   },
+   "stress": {
+    "rare_adverse_outcome": {
+     "none": -643.6024286941008,
+     "all_safeguards": -54.18124497600492,
+     "max_drawdown_none": 650.2985984785922,
+     "max_drawdown_all": 84.91049326613965
+    },
+    "correlated_loss_one_category": {
+     "none": -999.5928992207312,
+     "all_safeguards": -181.21614065386325,
+     "max_drawdown_none": 1009.7677200257355,
+     "max_drawdown_all": 190.1474472615641
+    },
+    "price_gap_everywhere": {
+     "none": -949.9114786377572,
+     "all_safeguards": -63.706207851692334,
+     "max_drawdown_none": 953.2689042515821,
+     "max_drawdown_all": 74.91822826804949
+    }
+   },
+   "n_signals": 1826
+  }
+ },
+ "run_id": "20261127T211705Z",
+ "prereg_v2_hash": "a3264508ef59b931",
+ "seed": 20261126
+}

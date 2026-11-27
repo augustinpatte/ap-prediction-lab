@@ -58,3 +58,22 @@ prices, could be tested only with a new pre-registration on new days.
    to study a comparable question there.
 5. **Prospective paper observation** only after a frozen candidate exists.
 6. **Do not** add more rule variants on the current sample. It adds false positives, not knowledge.
+
+## 2026-11-27 V2 campaign (see reports/v2_report.md for every number)
+
+1. Verified the public price-history, listing and batch endpoints and read both platforms' documentation
+   (docs/feasibility.md). The batch POST endpoint is not used (GET only rule).
+2. Pre-registered V2 (config/preregistration_v2.yaml), then built dataset A (listing by tag and day, price
+   history) and dataset B (taker trades with wallets). Final-period events are stored under data/protected and were never opened.
+3. Found and fixed before real results: named-outcome markets dropped (A1), coarse price at the decision time (A2),
+   collapsed intervals on all-win cells (A4), a safety test caught a stray `httpx` import (re-exported from the single client).
+4. Found after the first full run: validation tests with 3 to 8 clusters entering the correction (A5), fixed with a regression test.
+5. Outcome of the campaign is in the report: no calibration candidate, holdout sealed, wallet and model families under-powered.
+6. Dataset A, B and downloads: see the report's resource table. Remaining budget is large; the binding constraint is sample size, not bytes.
+
+## Prioritized next steps (after V2)
+1. **More independent events** for dataset B and for the 85 to 99 percent calibration cells, as a NEW pre-registered dataset
+   (new splits, new holdout), because widening the sample after looking is only clean when registered first.
+2. **Real order books** (dataset C) for the exhaustive-set screen: it is the only place a positive net number appears, and only without quotes.
+3. **Prospective observation** (dataset D) only for a frozen candidate. None exists.
+4. **Owner decision:** whether the public, unauthenticated US price-history host may be added to the allowlist for a US-specific dataset.
