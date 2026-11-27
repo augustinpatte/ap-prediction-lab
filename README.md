@@ -23,7 +23,7 @@ bash scripts/setup.sh
 
 The first command installs everything into a private `.venv` folder. The second downloads the public
 sample from GitHub (about 230 MB, pinned to one exact version), checks it, runs every experiment and
-writes the reports. It took a few minutes on a 2-core machine. If you stop it, run it again: finished
+writes the reports. A fresh clone took about 6 minutes on the 2-core build machine (download speed will change this). If you stop it, run it again: finished
 steps are skipped.
 
 Then open `reports/dashboard.html` in a web browser. It is a single local file.

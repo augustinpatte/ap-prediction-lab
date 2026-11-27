@@ -37,6 +37,9 @@
   subsets (S19) and the audit.
 - Reconciliation reaches the raw files and a Binance price tape, not Polymarket or the chain.
 - The official API adapter and live paper observation never contacted the real services.
+- Specification gap: per-wallet ranking and skill persistence views are not built. The point-in-time
+  wallet history and the wallet rules S05 to S09 exist and are tested on synthetic data and fixtures
+  only. Without wallet data the dashboard smart money section reports that wallets are unavailable.
 - The dry-run replay profit or loss is meaningless: it reuses development data.
 - The hash-chained ledger and the holdout lock are tamper-evident or procedural, not tamper-proof.
 
@@ -49,4 +52,5 @@
 | Added outcome-peeking positive control and pre-trade-quote bias measurement | after first real results | extra checks; no rule or gate changed |
 | Added disclosure of validation-only outliers and an esports-only follow-up | after results (post hoc, exploratory) | not evidence for or against any gate |
 | HTTP retry bug fixed; unknown execution config keys now rejected; budgets enforced | after first results | no effect on numbers |
+| Trades-only path fixed: `validate-data` required order books, so the documented official-API route would have crashed on first run. Report, dashboard and audit had similar assumptions, and the truncation audit was skipped without books. Earlier tests called internal functions, not the commands; a command-line end-to-end test on a fake server now covers it | after first real results | no effect on the real-data numbers; says nothing about whether the real API matches the fake one |
 | Campaign run several times while building the tooling | all runs are in the registry; rules and parameters unchanged | recomputation matched with 0 differences |

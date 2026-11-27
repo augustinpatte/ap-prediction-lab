@@ -35,6 +35,15 @@ S10-n10-w60 (about +9c to +12c, 9 to 10 matches). All three failed development. 
 The simplest reading is noise. A different idea, that in-play order flow sometimes leads esports
 prices, could be tested only with a new pre-registration on new days.
 
+## Final verification (2026-11-26)
+
+- Found while writing the report: the command-line path for trades-only data (official API) crashed.
+  Fixed, with an end-to-end command test against a fake server. Lesson: test the commands a user
+  runs, not only the functions behind them.
+- Fresh clone, setup script, `research-all --force`: 628 compared values identical to the committed
+  campaign, same dataset version, feature version and holdout hash, 72 tests passed, 5.6 minutes.
+  Same machine and same Python interpreter, so this does not show cross-platform reproduction.
+
 ## Prioritized next research
 1. **Get wallet data where access is permitted.** The core question is untested. Run the official
    API smoke profile on your own machine, fix any schema assumption, then pre-register wallet

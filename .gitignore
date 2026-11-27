@@ -15,3 +15,4 @@ reports/dashboard.html
 *.pem
 .pytest_cache/
 data/paper/
+reports/dashboard_*.html
