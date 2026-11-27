@@ -1,0 +1,20 @@
+import numpy as np
+import pytest
+
+from appl.v3 import power as W
+
+
+def test_known_value_and_monotonicity():
+    # sd 0.5, edge 0.1: ((1.96+0.8416)*5)^2 = 196.2
+    assert W.n_required(0.5, 0.1) == pytest.approx(196.2, rel=0.01)
+    assert W.n_required(0.5, 0.05) == pytest.approx(4 * W.n_required(0.5, 0.1))
+    assert W.power_at(W.n_required(0.5, 0.1), 0.5, 0.1) == pytest.approx(0.80, abs=0.01)
+    assert W.power_at(50, 0.5, 0.1) < W.power_at(500, 0.5, 0.1)
+    assert W.power_at(1000, 0.5, 0.0) == pytest.approx(0.05, abs=0.001)           # no edge: size of the test
+
+
+def test_event_sd_uses_event_means_not_trades():
+    vals = [1, 1, 1, 1, 0, 0]
+    ev = ["a", "a", "a", "a", "b", "b"]            # one heavy event must not look like four independent trades
+    assert W.event_sd(vals, ev) == pytest.approx(np.std([1.0, 0.0], ddof=1))
+    assert W.effective_events([1, 1, 1, 1, 1, 1], ev) == pytest.approx(36 / (16 + 4))

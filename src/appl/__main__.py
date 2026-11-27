@@ -407,6 +407,35 @@ def cmd_research_all(cfg: Config, args) -> int:
     return 0
 
 
+def cmd_v3_collect(cfg, args) -> int:
+    """Dataset D: bounded foreground REST polling of public order books. Started by hand, stops by itself."""
+    import json as _j
+    from .collectors import book_poller as B
+    from .ingestion.http import ReadOnlyClient
+    client = ReadOnlyClient(args.rps)
+    out = cfg.path("data", "prospective")
+    out.mkdir(parents=True, exist_ok=True)
+    label = args.label or time.strftime("run_%Y%m%dT%H%M%SZ", time.gmtime())
+    toks = B.select_tokens(client, cfg.seed, per_band=args.per_band)
+    (out / f"tokens_{label}.json").write_text(_j.dumps(toks))
+    print(f"{len(toks)} tokens selected; polling every {args.interval}s for {args.minutes} minutes. Ctrl-C stops safely.")
+    res = B.Collector(client, out, interval_s=args.interval, max_bytes=int(args.max_mb * 1e6)).run(toks, args.minutes, label, progress=print)
+    print(_j.dumps(res)[:800])
+    return 0
+
+
+def cmd_chain_check(cfg, args) -> int:
+    """Read the latest Polygon block number through the read-only RPC client (POLYGON_RPC_URL)."""
+    from .ingestion import rpc
+    try:
+        c = rpc.RpcClient()
+    except rpc.RpcNotConfigured as e:
+        print(str(e), "See docs/polygon_rpc_setup.md")
+        return 1
+    print("endpoint", c.label, "latest block", int(c.call("eth_blockNumber"), 16))
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="appl", description="AP Prediction Lab (research and simulation only)")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -433,6 +462,14 @@ def main(argv=None) -> int:
     p.add_argument("--steps", default="build-wallets,wallet,consistency,management,models,finalize")
     p.add_argument("--resamples", type=int, default=2000)
     add("report-v2", cmd_report_v2)
+    p = add("v3-collect", cmd_v3_collect)
+    p.add_argument("--minutes", type=float, default=30)
+    p.add_argument("--interval", type=float, default=30)
+    p.add_argument("--rps", type=float, default=4)
+    p.add_argument("--per-band", type=int, default=12)
+    p.add_argument("--max-mb", type=float, default=100)
+    p.add_argument("--label", default=None)
+    add("chain-check", cmd_chain_check)
     add("validate-data", cmd_validate_data, True)
     add("build-features", cmd_build_features, True)
     p = add("run-experiments", cmd_run_experiments, True)

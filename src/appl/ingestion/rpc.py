@@ -89,7 +89,7 @@ class RpcClient:
             over = self.bytes_downloaded > self.max_download_bytes
         if over:
             raise RuntimeError("RPC download budget exceeded")
-        if r.status_code in (401, 403, 429, 451):
+        if r.status_code in (401, 403, 410, 429, 451):
             raise RpcRefused(f"HTTP {r.status_code} from {self.label}. Not retried, not bypassed.")
         r.raise_for_status()
         doc = r.json()
@@ -111,22 +111,42 @@ def topic_address(topic: str) -> str:
     return "0x" + topic[-40:]
 
 
+# Event signatures of the exchange at 0xE111180000d2663C0091e4f400237545B87B996B (docs.polymarket.com/resources/contracts,
+# read 2026-11-27). The layouts below were VERIFIED on live receipts on 2026-11-27: the keccak256 of each signature equals
+# the topic0 seen in real logs of recent Polymarket trades (see docs/api_verification.md). They are NOT assumed to hold
+# for older exchange versions: historical receipts could not be fetched from the free endpoint (pruned).
+ORDER_FILLED_V2_SIG = "OrderFilled(bytes32,address,address,uint8,uint256,uint256,uint256,uint256,bytes32,bytes32)"
+ORDERS_MATCHED_V2_SIG = "OrdersMatched(bytes32,address,uint8,uint256,uint256,uint256)"
+FEE_CHARGED_SIG = "FeeCharged(address,uint256)"
+ORDER_FILLED_V1_SIG = "OrderFilled(bytes32,address,address,uint256,uint256,uint256,uint256,uint256)"   # old layout, unverified here
+EXCHANGE_ADDRESS = "0xe111180000d2663c0091e4f400237545b87b996b"
+
+
+def _words(data: str) -> list[int]:
+    d = data[2:]
+    return [int(d[i:i + 64], 16) for i in range(0, len(d), 64)]
+
+
 def decode_order_filled(log: dict) -> dict:
-    """Decode a CTF-Exchange style OrderFilled log.
-    event OrderFilled(bytes32 indexed orderHash, address indexed maker, address indexed taker,
-                      uint256 makerAssetId, uint256 takerAssetId, uint256 makerAmountFilled,
-                      uint256 takerAmountFilled, uint256 fee)
-    ASSUMPTION: the V2 exchange (ExchangeV3) keeps this layout; the decoder is checked against real receipts in the
-    reconciliation step and any mismatch is reported, never silently coerced."""
-    t = log["topics"]
-    data = log["data"][2:]
-    words = [int(data[i:i + 64], 16) for i in range(0, len(data), 64)]
-    if len(t) != 4 or len(words) < 5:
+    """event OrderFilled(bytes32 indexed orderHash, address indexed maker, address indexed taker, uint8 side,
+    uint256 tokenId, uint256 makerAmountFilled, uint256 takerAmountFilled, uint256 fee, bytes32 builder, bytes32 metadata).
+    Amounts are in 6-decimal units (USDC-like collateral and shares)."""
+    t, w = log["topics"], _words(log["data"])
+    if len(t) != 4 or len(w) != 7:
         raise ValueError("unexpected OrderFilled layout")
-    return {"order_hash": t[1], "maker": topic_address(t[2]), "taker": topic_address(t[3]),
-            "maker_asset_id": words[0], "taker_asset_id": words[1], "maker_amount": words[2],
-            "taker_amount": words[3], "fee": words[4], "block_number": hex_to_int(log["blockNumber"]),
+    return {"order_hash": t[1], "maker": topic_address(t[2]), "taker": topic_address(t[3]), "side": w[0], "token_id": w[1],
+            "maker_amount": w[2], "taker_amount": w[3], "fee": w[4], "block_number": hex_to_int(log["blockNumber"]),
             "log_index": hex_to_int(log["logIndex"]), "tx_hash": log["transactionHash"], "address": log["address"].lower()}
+
+
+def decode_orders_matched(log: dict) -> dict:
+    """event OrdersMatched(bytes32 indexed takerOrderHash, address indexed takerOrderMaker, uint8 side, uint256 tokenId,
+    uint256 makerAmountFilled, uint256 takerAmountFilled)."""
+    t, w = log["topics"], _words(log["data"])
+    if len(t) != 3 or len(w) != 4:
+        raise ValueError("unexpected OrdersMatched layout")
+    return {"taker_order_hash": t[1], "taker": topic_address(t[2]), "side": w[0], "token_id": w[1], "maker_amount": w[2],
+            "taker_amount": w[3], "log_index": hex_to_int(log["logIndex"]), "tx_hash": log["transactionHash"]}
 
 
 def _rotl(x, n):
@@ -169,4 +189,3 @@ def topic0(signature: str) -> str:
     return "0x" + keccak256(signature.encode()).hex()
 
 
-ORDER_FILLED_SIG = "OrderFilled(bytes32,address,address,uint256,uint256,uint256,uint256,uint256)"

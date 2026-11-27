@@ -2,6 +2,8 @@
 import copy
 import pathlib
 
+import pytest
+
 import numpy as np
 
 from appl.calibration import observations as ob
@@ -89,4 +91,17 @@ def test_only_the_outcome_gateway_reads_the_outcome_file():
         text = f.read_text()
         if "OUTCOME_FILE" in text:
             bad.append(f.name)
-    assert sorted(bad) == ["build.py", "cal_outcomes.py"]
+    # V3: v3/a2_gate.py is the one sanctioned reader of the A2 (independent test) outcome file, behind a frozen-manifest gate
+    assert sorted(bad) == ["a2_gate.py", "build.py", "cal_outcomes.py"]
+    gate = (root / "v3" / "a2_gate.py").read_text()
+    assert 'NAME = "priceset_a2"' in gate and "processed_dir(cfg, NAME)" in gate
+
+
+def test_v2_outcome_reader_cannot_see_the_a2_outcome_file(tmp_cfg):
+    import polars as pl
+    from appl.validation import cal_outcomes
+    d = tmp_cfg.path("data", "processed", "priceset_a2")
+    d.mkdir(parents=True)
+    pl.DataFrame({"cid": ["a"], "y_first": [1], "status": ["ok"]}).write_parquet(d / "outcomes_research.parquet")
+    with pytest.raises(FileNotFoundError):
+        cal_outcomes.load(tmp_cfg)               # looks only in data/processed/priceset

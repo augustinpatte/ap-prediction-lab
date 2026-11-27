@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- OPTIONAL and NOT INSTALLED. Template for a macOS launchd job that runs one bounded Dataset D collection at login or on
+     a schedule. Installing it is the owner's decision (see docs/v3_collector.md). It only runs while the Mac is on and
+     awake. It places nothing, reads public endpoints only, and stops by itself after --minutes. -->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.appl.v3collect</string>
+  <key>WorkingDirectory</key><string>__PROJECT_DIR__</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>__PROJECT_DIR__/.venv/bin/python</string>
+    <string>-m</string><string>appl</string>
+    <string>v3-collect</string>
+    <string>--minutes</string><string>55</string>
+    <string>--max-mb</string><string>40</string>
+  </array>
+  <key>StartCalendarInterval</key>
+  <dict><key>Minute</key><integer>5</integer></dict>   <!-- minute 5 of every hour; remove this key for manual use only -->
+  <key>StandardOutPath</key><string>__PROJECT_DIR__/logs/v3collect.out.log</string>
+  <key>StandardErrorPath</key><string>__PROJECT_DIR__/logs/v3collect.err.log</string>
+  <key>RunAtLoad</key><false/>
+</dict>
+</plist>

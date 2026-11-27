@@ -60,3 +60,26 @@ def test_http_client_allowlist_still_blocks_rpc_and_write_endpoints():
                 "https://data-api.polymarket.com/v2/trades/../../auth"):
         with pytest.raises(ForbiddenRequest):
             assert_allowed(bad)
+
+
+def _log(topics, words, idx=1):
+    return {"topics": topics, "data": "0x" + "".join(f"{w:064x}" for w in words), "blockNumber": "0x5", "logIndex": hex(idx),
+            "transactionHash": "0xabc", "address": rpc.EXCHANGE_ADDRESS}
+
+
+def test_event_signatures_match_the_topics_seen_in_live_receipts_on_2026_11_27():
+    assert rpc.topic0(rpc.ORDER_FILLED_V2_SIG).startswith("0xd543adfd945773f1a62f74f0ee55a5e3b9b1a28262980ba90b1a89f2ea84d8ee"[:18])
+    assert rpc.topic0(rpc.ORDERS_MATCHED_V2_SIG).startswith("0x174b38116906")
+    assert rpc.topic0(rpc.FEE_CHARGED_SIG).startswith("0x55bb3cade9d4")
+    assert rpc.topic0(rpc.ORDER_FILLED_V1_SIG).startswith("0xd0a08e8c493f")
+
+
+def test_v2_order_filled_and_orders_matched_decode():
+    pad = lambda a: "0x" + "0" * 24 + a
+    t0 = "0x" + "d5" * 32
+    f = _log([t0, "0x" + "aa" * 32, pad("11" * 20), pad("22" * 20)], [0, 12345, 3_000_000, 5_000_000, 60_000, 0, 0])
+    d = rpc.decode_order_filled(f)
+    assert d["maker"] == "0x" + "11" * 20 and d["taker"] == "0x" + "22" * 20 and d["token_id"] == 12345
+    assert d["maker_amount"] / 1e6 == 3.0 and d["taker_amount"] / 1e6 == 5.0 and d["fee"] == 60_000
+    m = rpc.decode_orders_matched(_log([t0, "0x" + "bb" * 32, pad("22" * 20)], [0, 12345, 2_000_000, 5_000_000]))
+    assert m["taker"] == "0x" + "22" * 20 and m["taker_amount"] == 5_000_000
