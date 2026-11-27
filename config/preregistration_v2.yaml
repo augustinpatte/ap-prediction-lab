@@ -251,4 +251,15 @@ reporting:
   numbers_from_result_files: true
   distinguish: [observed_historical_fact, statistical_estimate, hypothetical_sensitivity_simulation, actual_execution_evidence]
   actual_execution_evidence: "none exists. No order was placed, previewed or authenticated."
-amendments: []
+amendments:
+  - id: V2-A1
+    date: "2026-11-27"
+    results_seen: false     # only listing counts and API shapes had been looked at
+    change: >
+      (a) Two-outcome markets whose labels are not Yes/No (teams, players) are kept. Their FIRST listed
+      outcome is the 'A contract' (YES role); a flag records whether labels were Yes/No. outcome_definition
+      reads outcomePrices [1,0] as A wins and [0,1] as B wins. Both sides are tabulated, so the arbitrary
+      choice of A does not change any result, but sports are dominated by such markets.
+      (b) Phase 2 (history download) processes events in sha256 hash order, not slice order, so a byte-budget
+      stop is not date-dependent. The listing phase is complete before history starts.
+    reason: "A rule that silently dropped named-outcome markets would have removed most sports. Found while writing tests."

@@ -66,6 +66,9 @@ class Config:
         self.risk = yaml.safe_load((c / "risk.yaml").read_text())
         self.sources = yaml.safe_load((c / "data_sources.yaml").read_text())
         self.prereg = yaml.safe_load((c / "preregistration.yaml").read_text())
+        v2 = c / "preregistration_v2.yaml"
+        self.prereg_v2 = yaml.safe_load(v2.read_text()) if v2.exists() else {}
+        self.prereg_v2_hash = hashlib.sha256(v2.read_bytes()).hexdigest()[:16] if v2.exists() else None
         self.seed = int(self.research["seed"])
 
     def path(self, *parts: str) -> Path:

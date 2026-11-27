@@ -134,6 +134,26 @@ def cmd_ingest(cfg: Config, args) -> int:
     return 0
 
 
+def cmd_ingest_priceset(cfg: Config, args) -> int:
+    """Dataset A (V2): listing by (tag, day) then price history. Foreground, resumable, byte-budgeted."""
+    from .ingestion import priceset
+    from .ingestion.http import AccessRefused
+    from .ingestion.storage import BudgetExceeded
+    say("Dataset A download (read-only GET). Progress prints every 5 seconds. Ctrl-C is safe: run again to resume.")
+    try:
+        priceset.ingest(cfg, progress=say, phases=tuple(args.phases.split(",")))
+    except AccessRefused as e:
+        say(f"Access refused: {e}\nStopping. Do not route around this.")
+        return 2
+    except (BudgetExceeded, priceset.RuntimeStop) as e:
+        say(f"Stopped: {e}")
+        return 3
+    except KeyboardInterrupt:
+        say("Interrupted. Everything downloaded so far is saved. Run the same command to resume.")
+        return 130
+    return 0
+
+
 def _name(args) -> str:
     return getattr(args, "dataset", None) or "marketlens"
 
@@ -325,6 +345,8 @@ def main(argv=None) -> int:
     p = add("ingest", cmd_ingest)
     p.add_argument("--profile", choices=["smoke", "research"], required=True)
     p.add_argument("--source", choices=["marketlens", "polymarket"], default="marketlens")
+    p = add("ingest-priceset", cmd_ingest_priceset)
+    p.add_argument("--phases", default="listing,history")
     add("validate-data", cmd_validate_data, True)
     add("build-features", cmd_build_features, True)
     p = add("run-experiments", cmd_run_experiments, True)
