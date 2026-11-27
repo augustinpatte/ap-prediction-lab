@@ -263,3 +263,14 @@ amendments:
       (b) Phase 2 (history download) processes events in sha256 hash order, not slice order, so a byte-budget
       stop is not date-dependent. The listing phase is complete before history starts.
     reason: "A rule that silently dropped named-outcome markets would have removed most sports. Found while writing tests."
+  - id: V2-A2
+    date: "2026-11-27"
+    results_seen: false     # no calibration or outcome-versus-price number had been computed
+    change: >
+      (a) Observation price uses the FINEST series that covers t: five-minute if t >= E-2d, hourly if
+      t >= E-14d, else daily. This replaces 'daily for 30d, 14d, 7d, 72h', which would have given the primary
+      72-hour test a price up to a day old. (b) Primary and secondary tables use the calibration subset
+      (4 markets per event, hash ranked) for ALL horizons so that the market set is identical across
+      horizons; a daily-grid table over all sampled markets is a sensitivity analysis. (c) The maximum
+      accepted age of the grid value used at t is: five-minute 15 min, hourly 2 h, daily 36 h.
+    reason: "Precision of the price at the decision time; found while designing the observation builder."

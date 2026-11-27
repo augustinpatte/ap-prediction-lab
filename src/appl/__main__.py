@@ -154,6 +154,27 @@ def cmd_ingest_priceset(cfg: Config, args) -> int:
     return 0
 
 
+def cmd_build_priceset(cfg: Config, args) -> int:
+    from .calibration import observations
+    from .priceset import build
+    build.build(cfg, say)
+    observations.build_all(cfg, say)
+    return 0
+
+
+def cmd_run_calibration(cfg: Config, args) -> int:
+    from .calibration import run
+    say("Calibration campaign (families C1 to C5) on development and validation only. The final period is not loaded.")
+    c = run.Campaign(cfg, B=args.resamples)
+    result = c.run()
+    run.save(cfg, result)
+    ex = [r for r in result["records"] if r["status"] == "executed"]
+    say(f"{len(result['records'])} experiments registered, {len(ex)} with enough clusters")
+    say(f"candidates after development screen: {len(result['candidates'])}; "
+        f"passing validation too: {len(result['frozen_candidates_passing_both'])}")
+    return 0
+
+
 def _name(args) -> str:
     return getattr(args, "dataset", None) or "marketlens"
 
@@ -347,6 +368,9 @@ def main(argv=None) -> int:
     p.add_argument("--source", choices=["marketlens", "polymarket"], default="marketlens")
     p = add("ingest-priceset", cmd_ingest_priceset)
     p.add_argument("--phases", default="listing,history")
+    add("build-priceset", cmd_build_priceset)
+    p = add("run-calibration", cmd_run_calibration)
+    p.add_argument("--resamples", type=int, default=2000)
     add("validate-data", cmd_validate_data, True)
     add("build-features", cmd_build_features, True)
     p = add("run-experiments", cmd_run_experiments, True)
