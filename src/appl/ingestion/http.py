@@ -46,8 +46,9 @@ def assert_allowed(url: str) -> None:
 class ReadOnlyClient:
     def __init__(self, requests_per_second: float = 5.0, transport: httpx.BaseTransport | None = None,
                  max_retries: int = 4, max_download_bytes: int = 5_000_000_000):
+        # Explicit timeouts: a hung connection fails in seconds and is retried, never silent for minutes.
         self._client = httpx.Client(
-            transport=transport, timeout=30.0, follow_redirects=False,
+            transport=transport, timeout=httpx.Timeout(30.0, connect=10.0), follow_redirects=False,
             headers={"User-Agent": "appl-research/0.1 (read-only)"},
         )
         self._min_interval = 1.0 / requests_per_second
@@ -55,7 +56,23 @@ class ReadOnlyClient:
         self.max_retries = max_retries
         self.max_download_bytes = max_download_bytes
         self.bytes_downloaded = 0
-        self.requests_made = 0
+        self.requests_made = 0          # responses received (any status)
+        self.retries = 0                # attempts repeated after a timeout, 429 or 5xx
+        self.by_host: dict[str, int] = {}
+
+    def stats(self) -> dict:
+        return {"requests": self.requests_made, "retries": self.retries,
+                "bytes_downloaded": self.bytes_downloaded, "by_host": dict(self.by_host)}
+
+    def _backoff(self, attempt: int, retry_after: str | None = None) -> None:
+        self.retries += 1
+        delay = min(2 ** attempt, 20)
+        if retry_after:
+            try:  # honour the server's own request to slow down (never speed up, never bypass)
+                delay = max(delay, min(float(retry_after), 60.0))
+            except ValueError:
+                pass
+        time.sleep(delay)
 
     def get_json(self, url: str, params: dict | None = None):
         assert_allowed(url)
@@ -73,15 +90,17 @@ class ReadOnlyClient:
             except httpx.TransportError as exc:
                 error = exc
                 if attempt + 1 < attempts:
-                    time.sleep(min(2 ** attempt, 20))
+                    self._backoff(attempt)
                 continue
             self.requests_made += 1
+            host = urlsplit(url).hostname or ""
+            self.by_host[host] = self.by_host.get(host, 0) + 1
             if r.status_code in (401, 403, 451):
                 raise AccessRefused(f"HTTP {r.status_code} for {url}. Not retried, not bypassed.")
             if r.status_code == 429 or r.status_code >= 500:
                 error = RuntimeError(f"HTTP {r.status_code}")
                 if attempt + 1 < attempts:
-                    time.sleep(min(2 ** attempt, 20))
+                    self._backoff(attempt, r.headers.get("retry-after"))
                 continue
             r.raise_for_status()
             self.bytes_downloaded += len(r.content)

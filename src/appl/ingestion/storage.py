@@ -41,6 +41,34 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
+def write_json_atomic(path: Path, obj) -> None:
+    """Write to a temporary file, then rename, so an interruption never leaves a half-written file."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(json.dumps(obj, sort_keys=True))
+    tmp.replace(path)
+
+
+class DownloadLedger:
+    """Cumulative bytes downloaded across ALL runs. The 5 GB download budget is a project budget,
+    not a per-process one, so every run appends what it actually transferred, even if it was interrupted."""
+
+    def __init__(self, path: Path):
+        self.path = path
+        self.entries: list[dict] = json.loads(path.read_text())["entries"] if path.exists() else []
+
+    def total(self) -> int:
+        return sum(e["bytes"] for e in self.entries)
+
+    def add(self, label: str, nbytes: int, note: str = "") -> None:
+        import time
+        self.entries.append({"unix": int(time.time()), "label": label, "bytes": int(nbytes), "note": note})
+        write_json_atomic(self.path, {"entries": self.entries})
+
+    def remaining(self, max_gb: float) -> int:
+        return int(max_gb * 1e9) - self.total()
+
+
 class Checkpoint:
     """Small JSON checkpoint with atomic writes, so interrupted work can resume."""
 

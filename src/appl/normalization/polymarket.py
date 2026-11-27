@@ -66,7 +66,8 @@ def category(m: dict) -> str:
 
 def normalize_trades(market_id: str, token_ids: list[str], trades: list[dict]) -> tuple[list[tuple], dict]:
     """One canonical taker order per (transaction, wallet, direction)."""
-    stats = {"raw": len(trades), "exact_duplicates": 0, "unmappable_outcome": 0, "invalid": 0}
+    stats = {"raw": len(trades), "exact_duplicates": 0, "unmappable_outcome": 0, "invalid": 0,
+             "outcome_index_disagrees_with_token": 0, "outcome_index_unreliable": 0}
     seen, fills = set(), []
     for t in trades:
         key = tuple(t.get(k) for k in ("transaction_hash", "proxy_wallet", "token_id", "side", "price", "size",
@@ -75,12 +76,17 @@ def normalize_trades(market_id: str, token_ids: list[str], trades: list[dict]) -
             stats["exact_duplicates"] += 1
             continue
         seen.add(key)
-        idx = t.get("outcome_index")
-        if idx not in (0, 1):
-            idx = token_ids.index(t["token_id"]) if t.get("token_id") in token_ids else None
+        # The token id, matched against the market's own clobTokenIds, is the ONLY authority for which
+        # outcome a trade is on. The feed's outcome_index is 999 in the live global feed and is never trusted.
+        idx = token_ids.index(t["token_id"]) if t.get("token_id") in token_ids else None
         if idx is None:
             stats["unmappable_outcome"] += 1
             continue
+        reported = t.get("outcome_index")
+        if reported not in (0, 1):
+            stats["outcome_index_unreliable"] += 1
+        elif reported != idx:
+            stats["outcome_index_disagrees_with_token"] += 1
         price, size = float(t["price"]), float(t["size"])
         if not (0 < price < 1) or size <= 0 or t.get("side") not in ("BUY", "SELL"):
             stats["invalid"] += 1
@@ -117,6 +123,7 @@ def normalize(raw: Path, out: Path, progress=print) -> dict:
     ck = json.loads((raw / "checkpoint.json").read_text())
     markets, outcomes, rows = [], [], []
     total = {"markets": 0, "raw": 0, "exact_duplicates": 0, "unmappable_outcome": 0, "invalid": 0,
+             "outcome_index_disagrees_with_token": 0, "outcome_index_unreliable": 0,
              "excluded_truncated": 0, "excluded_not_two_outcomes": 0, "excluded_no_trades": 0}
     for m in sample:
         cid = m["conditionId"]

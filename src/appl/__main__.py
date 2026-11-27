@@ -113,12 +113,20 @@ def cmd_ingest(cfg: Config, args) -> int:
         from .normalization.polymarket import normalize
         from .validation import dataset
         from .validation.splits import build_split_manifest
-        say("NOTE: the official-API adapter was never run against the live service. Check its output.")
+        from .ingestion.storage import BudgetExceeded
+        say("Downloading public data (read-only). Progress prints every 5 seconds. Ctrl-C is safe: "
+            "run the same command again to resume.")
         try:
             raw = api.ingest(cfg, args.profile, progress=say)
         except AccessRefused as e:
             say(f"Access refused: {e}\nStopping. Do not route around this.")
             return 2
+        except (BudgetExceeded, api.RuntimeBudgetExceeded) as e:
+            say(f"Stopped by a budget: {e}")
+            return 3
+        except KeyboardInterrupt:
+            say("Interrupted. Everything downloaded so far is saved. Run the same command to resume.")
+            return 130
         name = raw.name
         out = cfg.path("data", "processed", name)
         normalize(raw, out, progress=say)
