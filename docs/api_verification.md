@@ -57,3 +57,17 @@ see only part of each wallet's activity. This is a limitation, not yet a decisio
 `data/download_ledger.json` now records bytes downloaded by every run, interrupted or not, and refuses to
 start when the 5 GB budget is used up. After this session it holds about 2.2 GB, two entries marked as
 estimates (the stopped run and the manual probes).
+
+## V2 additions, 2026-11-27 (live probes through `ingestion/http.py`, GET only)
+
+| Item | Result |
+|---|---|
+| `GET clob /prices-history`, `interval=max&fidelity=1440` | Whole market life, about one point per day (113 points for a 108-day market). Works for closed markets |
+| Same with `fidelity=60` and `interval=max` | Empty for closed markets. Fine grids need `startTs` and `endTs` |
+| Window size with `startTs`/`endTs`, `fidelity=60` | 1, 3, 7 and 14 day windows worked. 30 and 90 day windows returned HTTP 400. Fidelity 1, 5, 15, 60, 360 all worked inside a 7 day window |
+| Grid shape | Filled at every interval (167 points for a 7 day window at fidelity 60; 10,056 at fidelity 1), so a flat run means "no price change", not "no trade" |
+| Complement | In four markets the NO token history equalled 1 minus the YES history at the sampled points (assumption in general; a separate check is run in the V2 campaign) |
+| Price meaning | Not documented (trade-derived versus midpoint). Labelled an assumption wherever it matters |
+| `GET gamma /events/keyset` | Honours `closed`, `end_date_min`, `end_date_max`, `tag_slug`, `limit`. Default order is ascending event id. About 60 KB per event because markets are nested. `volume` ordering is accepted but is never used for selection |
+| Documented rate limits (docs, not measured) | `/prices-history` 1,000 requests per 10 s, Gamma `/events` 500 per 10 s, `/v2/trades` 300 per 10 s. The project paces itself at 12 requests per second in total |
+| `POST /batch-prices-history` | Documented (up to 20 tokens). It is a read-only POST, but the permanent rule is GET only, so it is NOT used. It would need an explicit decision from the owner |
