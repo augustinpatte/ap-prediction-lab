@@ -21,6 +21,7 @@ from __future__ import annotations
 import gzip
 import hashlib
 import json
+import threading
 import time
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -212,9 +213,23 @@ def history_path(cfg: Config, split: str, cid: str) -> Path:
     return _dirs(cfg)[_bucket(split)] / "series" / f"{cid}.json.gz"
 
 
+def _fetch_market(client: ReadOnlyClient, e: dict, m: dict) -> dict:
+    tok = m.get("token_yes")
+    if not tok:
+        return {"cid": m["conditionId"], "no_token": True}
+    end_ts = (parse_time_ms(m.get("endDate")) or parse_time_ms(e.get("endDate"))) // 1000
+    doc = {"cid": m["conditionId"], "E": end_ts, "daily": fetch_series(client, tok, {"interval": "max", "fidelity": 1440})}
+    if m.get("calib"):
+        doc["hourly"] = fetch_series(client, tok, {"startTs": end_ts - 14 * 86400, "endTs": end_ts, "fidelity": 60})
+        doc["five"] = fetch_series(client, tok, {"startTs": end_ts - 2 * 86400, "endTs": end_ts, "fidelity": 5})
+    return doc
+
+
 def run_history(cfg: Config, client: ReadOnlyClient, meter: ProgressMeter, deadline: float,
-                byte_limit: int) -> dict:
-    p2 = cfg.prereg_v2
+                byte_limit: int, workers: int = 4) -> dict:
+    """Daily grid for every sampled market, hourly and five-minute windows for the calibration subset.
+    A few worker threads share ONE client, so the request pace limit applies to the total."""
+    from concurrent.futures import ThreadPoolExecutor
     dirs = _dirs(cfg)
     events = []
     for d in dirs.values():
@@ -222,47 +237,46 @@ def run_history(cfg: Config, client: ReadOnlyClient, meter: ProgressMeter, deadl
         if f.exists():
             events += [json.loads(x) for x in f.read_text().splitlines() if x.strip()]
     events.sort(key=lambda e: rank(cfg.seed, str(e["id"])))     # hash order: a budget stop is not date-dependent
-    jobs = [(e, m) for e in events for m in e["markets"]]
-    stats = {"markets": len(jobs), "fetched": 0, "skipped_existing": 0, "no_token": 0, "errors": 0,
-             "fine_requests": 0}
-    consecutive_errors = 0
+    jobs = [(e, m) for e in events for m in e["markets"] if not history_path(cfg, e["split"], m["conditionId"]).exists()]
+    stats = {"markets_total": sum(len(e["markets"]) for e in events), "to_fetch": len(jobs), "fetched": 0,
+             "no_token": 0, "errors": 0, "fine_requests": 0}
     start_bytes = client.bytes_downloaded
-    for i, (e, m) in enumerate(jobs):
-        cid = m["conditionId"]
-        out = history_path(cfg, e["split"], cid)
-        if out.exists():
-            stats["skipped_existing"] += 1
-            continue
-        if time.monotonic() > deadline:
-            raise RuntimeStop("runtime budget reached during history. Run the same command to resume.")
+    state = {"consecutive_errors": 0, "stop": None}
+
+    def work(job):
+        e, m = job
+        if state["stop"] or time.monotonic() > deadline:
+            state["stop"] = state["stop"] or "runtime budget reached during history. Run the same command to resume."
+            return
         if client.bytes_downloaded - start_bytes > byte_limit:
-            raise BudgetExceeded(f"dataset A history budget of {byte_limit / 1e9:.2f} GB reached "
-                                 "(events are processed in hash order, so the stopping point is not selective)")
-        tok = m.get("token_yes")
-        if not tok:
-            stats["no_token"] += 1
-            doc = {"cid": cid, "no_token": True}
-        else:
-            end_ts = (parse_time_ms(m.get("endDate")) or parse_time_ms(e.get("endDate"))) // 1000
-            doc = {"cid": cid, "E": end_ts,
-                   "daily": fetch_series(client, tok, {"interval": "max", "fidelity": 1440})}
-            if m.get("calib"):
-                doc["hourly"] = fetch_series(client, tok, {"startTs": end_ts - 14 * 86400, "endTs": end_ts, "fidelity": 60})
-                doc["five"] = fetch_series(client, tok, {"startTs": end_ts - 2 * 86400, "endTs": end_ts, "fidelity": 5})
-                stats["fine_requests"] += 2
-            bad = [k for k in ("daily", "hourly", "five") if k in doc and doc[k].get("error")]
-            stats["errors"] += bool(bad)
-            consecutive_errors = consecutive_errors + 1 if bad else 0
-            if consecutive_errors >= 25:
-                raise RuntimeError("25 consecutive prices-history errors: stopping, the endpoint changed or is refusing")
+            state["stop"] = state["stop"] or (f"dataset A history budget of {byte_limit / 1e9:.2f} GB reached "
+                                              "(events are processed in hash order, so the stopping point is not selective)")
+            return
+        doc = _fetch_market(client, e, m)
+        bad = [k for k in ("daily", "hourly", "five") if k in doc and isinstance(doc[k], dict) and doc[k].get("error")]
+        stats["errors"] += bool(bad)
+        stats["no_token"] += bool(doc.get("no_token"))
+        stats["fine_requests"] += 2 * bool(m.get("calib") and not doc.get("no_token"))
+        state["consecutive_errors"] = state["consecutive_errors"] + 1 if bad else 0
+        if state["consecutive_errors"] >= 25:
+            state["stop"] = "25 consecutive prices-history errors: the endpoint changed or is refusing"
+            return
+        out = history_path(cfg, e["split"], m["conditionId"])
         out.parent.mkdir(parents=True, exist_ok=True)
-        tmp = out.with_name(out.name + ".tmp")
+        tmp = out.with_name(out.name + f".{threading.get_ident()}.tmp")
         with gzip.open(tmp, "wt") as f:
             f.write(json.dumps(doc))
         tmp.replace(out)
         stats["fetched"] += 1
-        meter.tick(f"history: market {i + 1}/{len(jobs)} ({stats['fetched']} fetched)", done=i + 1, total=len(jobs))
+        meter.tick(f"history: {stats['fetched']}/{len(jobs)} markets", done=stats["fetched"], total=len(jobs))
+
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        list(ex.map(work, jobs))
     write_json_atomic(dirs["research"] / "history_stats.json", stats)
+    if state["stop"]:
+        if "budget of" in state["stop"]:
+            raise BudgetExceeded(state["stop"])
+        raise RuntimeStop(state["stop"])
     return stats
 
 

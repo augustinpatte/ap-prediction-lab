@@ -135,3 +135,18 @@ def test_first_token_keeps_named_outcome_markets_and_flags_yes_no_labels():
     assert priceset._first_token({"outcomes": '["Lakers", "Celtics"]', "clobTokenIds": '["a", "b"]'}) == ("a", False)
     assert priceset._first_token({"outcomes": '["No", "Yes"]', "clobTokenIds": '["a", "b"]'}) == ("a", False)
     assert priceset._first_token({"outcomes": '["A", "B", "C"]', "clobTokenIds": '["a", "b", "c"]'}) == (None, False)
+
+
+def test_client_counters_and_pacing_are_exact_across_threads():
+    import time as _t
+    from concurrent.futures import ThreadPoolExecutor
+    def handler(req):
+        return httpx.Response(200, json={"history": []})
+    c = ReadOnlyClient(200.0, transport=httpx.MockTransport(handler), max_retries=0)
+    t0 = _t.monotonic()
+    with ThreadPoolExecutor(8) as ex:
+        list(ex.map(lambda i: c.get_json("https://clob.polymarket.com/prices-history", {"market": str(i)}), range(100)))
+    el = _t.monotonic() - t0
+    assert c.requests_made == 100 and c.by_host["clob.polymarket.com"] == 100
+    assert c.bytes_downloaded == 100 * len(b'{"history":[]}')
+    assert el >= 0.45          # 100 requests at 200 per second cannot finish faster than the shared pace allows
