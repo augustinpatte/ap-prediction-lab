@@ -103,3 +103,14 @@ def test_gates():
     assert gates.classify(res(0.05, 80), res(0.02, 30), 0.01, CFG, {})[0] == "PROMISING_RESEARCH"
     assert gates.final_decision(["FAILED"], False, False, False)[0] == "A"
     assert gates.final_decision(["FAILED"], True, False, False)[0] == "B"
+
+
+def test_degenerate_trials_do_not_inflate_the_deflated_sharpe_benchmark():
+    """Regression: tiny-sample trials produced an expected null Sharpe of 3.7 per cluster."""
+    from appl.validation.analyses import overfitting_diagnostics
+    rng = np.random.default_rng(0)
+    order = [f"c{i}" for i in range(40)]
+    contribs = {f"s{j}": (np.array(order), rng.normal(0, 1, 40), np.ones(40)) for j in range(10)}
+    contribs["tiny"] = (np.array(order[:2]), np.array([1.0, 1.0001]), np.ones(2))
+    out = overfitting_diagnostics(contribs, order, 20)
+    assert out["deflated_sharpe"]["expected_max_sharpe_null"] < 1.0

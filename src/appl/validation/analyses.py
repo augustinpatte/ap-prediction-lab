@@ -133,7 +133,9 @@ def overfitting_diagnostics(contribs: dict[str, tuple], cluster_order: list[str]
     result = {"pbo": st.pbo_cscv(M)}
     if eligible:
         best = max(eligible, key=lambda j: sharpes[j])
-        d = st.deflated_sharpe(series[names[best]], sharpes)
+        # The luck benchmark uses the spread of ELIGIBLE trials only. A trial seen in 2-4 clusters can
+        # have a near-zero variance and an absurd Sharpe, which made the benchmark meaningless.
+        d = st.deflated_sharpe(series[names[best]], sharpes[eligible])
         d["strategy"] = names[best]
         result["deflated_sharpe"] = {k: (None if isinstance(v, float) and v != v else v) for k, v in d.items()}
     else:

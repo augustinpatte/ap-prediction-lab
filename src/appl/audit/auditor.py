@@ -186,6 +186,47 @@ def placebo_random_direction(campaign, eid: str = "S02-pct95", replays: int = 20
                    {"timing_taken_from": eid, "replays": replays, "share_p_below_05": rate})
 
 
+def positive_control_oracle(campaign) -> dict:
+    """A deliberately cheating signal that knows the outcome MUST look very profitable. If it did
+    not, a null result could simply mean the scoring or the outcome join is broken."""
+    ctx = campaign.ctx
+    grid = campaign.grid[(ctx.split[campaign.grid] == "development") & ~np.isnan(ctx.y[campaign.grid])]
+    d = np.where(ctx.y[grid] == 1, 1, -1).astype(np.int8)
+    rec = per_signal(ctx, campaign.ex, grid, d, model_limit=np.ones(len(grid)))
+    net = st.weighted_mean(rec["net"], rec["cluster"], rec["weight"])
+    anti = per_signal(ctx, campaign.ex, grid, -d, model_limit=np.ones(len(grid)))
+    anti_net = st.weighted_mean(anti["net"], anti["cluster"], anti["weight"])
+    return _result("positive control: an outcome-peeking signal scores a large profit and its mirror a large loss",
+                   net > 0.10 and anti_net < -0.10,
+                   {"label": "CHEATING ON PURPOSE, not a strategy", "oracle_net_per_share": net,
+                    "mirror_net_per_share": anti_net, "signals": int(len(grid))})
+
+
+def pre_trade_quote_bias(campaign, variant_ids=("S01-abs1000", "S02-pct99", "S03-PRIMARY", "S04-pct95-rv1800",
+                                                "S10-isolated-large", "S16-w300-60")) -> dict:
+    """The common shortcut: assume the copier gets the quote shown just BEFORE the signal order."""
+    ds, ctx = campaign.ds, campaign.ctx
+    bid, ask = ds.features["pre_bid"].to_numpy(), ds.features["pre_ask"].to_numpy()
+    out = {}
+    for eid in variant_ids:
+        if eid not in campaign.signals:
+            continue
+        rows, d, limit = campaign.signals[eid]
+        rec = per_signal(ctx, campaign.ex, rows, d, model_limit=limit)
+        m = (rec["split"] == "development") & rec["filled"] & rec["live"]
+        shortcut = np.where(d == 1, ask[rows], 1 - bid[rows])
+        m &= ~np.isnan(shortcut)
+        if not m.any():
+            continue
+        rate = ctx.fee_rate[rows][m]
+        px, cl, w = shortcut[m], rec["cluster"][m], rec["weight"][m]
+        net_short = rec["payoff"][m] - px - rate * px * (1 - px)
+        a, b = st.weighted_mean(rec["net"][m], cl, w), st.weighted_mean(net_short, cl, w)
+        out[eid] = {"signals": int(m.sum()), "net_causal": a, "net_pre_trade_quote_shortcut": b,
+                    "optimism_cents_per_share": 100 * (b - a)}
+    return out
+
+
 def thin_books(store: BookStore, obs: pl.DataFrame, share: float, seed: int) -> BookStore:
     rng = np.random.default_rng(seed)
     keep = rng.random(obs.height) >= share
@@ -335,6 +376,7 @@ def run(campaign, result: dict) -> dict:
     checks.extend(check_splits(ds))
     if "S02-pct95" in campaign.signals:
         checks.append(placebo_random_direction(campaign))
+    checks.append(positive_control_oracle(campaign))
     bad_costs = []
     for e in result["experiments"]:
         for split, r in (e.get("results") or {}).items():
@@ -365,4 +407,5 @@ def run(campaign, result: dict) -> dict:
     return {"checks": checks, "all_passed": all(c["passed"] for c in checks), "robustness": rob,
             "top_development_ids": [e["experiment_id"] for e in top],
             "stale_fill_bias": stale_fill_bias(campaign) if ds.store is not None else {},
+            "pre_trade_quote_bias": pre_trade_quote_bias(campaign) if ds.store is not None else {},
             "weighting_bias_on_real_data": weighting_bias_on_real_data(campaign)}

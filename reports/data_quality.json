@@ -3,8 +3,8 @@
   "markets_without_orders": 686,
   "orders": 1117125,
   "share_orders_crossed_book": 0.12119950766476446,
-  "share_side_consistent": 0.8750838088844131,
-  "median_completeness": 0.029333333333333336,
+  "share_side_consistent_two_sided_books": 0.8615421396922293,
+  "median_completeness": 0.020000000000000004,
   "research_outcome_status": {
     "resolved": 2161,
     "non_binary": 27
@@ -19,57 +19,57 @@
       "chapter": "apple-weekly-2026-06-12",
       "markets": 11,
       "orders": 68,
-      "share_crossed": 0.018181818181818184,
-      "share_side_consistent": 0.295021645021645,
+      "crossed_orders": 1.0,
+      "share_side_consistent": 0.5925925925925926,
       "completeness_score": 0.08000000000000002
     },
     {
       "chapter": "bitcoin-5m-15m-hourly-2026-06-15",
       "markets": 408,
       "orders": 818587,
-      "share_crossed": 0.14894182414571508,
-      "share_side_consistent": 0.8855070716840999,
-      "completeness_score": 0.8629340646991173
+      "crossed_orders": 117028.0,
+      "share_side_consistent": 0.8744140251233304,
+      "completeness_score": 0.861975403914357
     },
     {
       "chapter": "counter-strike-2026-09-10",
       "markets": 385,
       "orders": 51724,
-      "share_crossed": 0.03306684861692215,
-      "share_side_consistent": 0.688456168591595,
+      "crossed_orders": 2495.0,
+      "share_side_consistent": 0.702391904323827,
       "completeness_score": 0.08
     },
     {
       "chapter": "mlb-2026-07-05",
       "markets": 814,
       "orders": 44072,
-      "share_crossed": 0.005542440667962316,
-      "share_side_consistent": 0.2876316703763601,
+      "crossed_orders": 1300.0,
+      "share_side_consistent": 0.7908080881112477,
       "completeness_score": 0.0
     },
     {
       "chapter": "nyc-weather-2026-07-16",
       "markets": 33,
       "orders": 17820,
-      "share_crossed": 0.013840838348032684,
-      "share_side_consistent": 0.7803864608511532,
-      "completeness_score": 0.9454921740083879
+      "crossed_orders": 389.0,
+      "share_side_consistent": 0.7932915029613558,
+      "completeness_score": 0.9450261780104712
     },
     {
       "chapter": "ufc-330-2026-08-16",
       "markets": 69,
       "orders": 12538,
-      "share_crossed": 0.01997697050888123,
-      "share_side_consistent": 0.6711822739868056,
+      "crossed_orders": 1332.0,
+      "share_side_consistent": 0.8528163580246914,
       "completeness_score": 0.34
     },
     {
       "chapter": "world-cup-final-2026-07-19",
       "markets": 558,
       "orders": 172316,
-      "share_crossed": 0.023252014475205057,
-      "share_side_consistent": 0.6547832070128714,
-      "completeness_score": 0.022
+      "crossed_orders": 12850.0,
+      "share_side_consistent": 0.879227985203715,
+      "completeness_score": 0.02
     }
   ],
   "passes_gate_a": true
