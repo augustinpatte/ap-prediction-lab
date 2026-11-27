@@ -1,0 +1,254 @@
+# PRE-REGISTRATION V2. Written and committed BEFORE any calibration, wallet, consistency or management
+# result was computed on the V2 datasets.
+#
+# What had been looked at before this file (structural facts only, no outcome-versus-price result):
+#   - the shape of /prices-history responses for 4 closed markets (daily grid works, hourly and finer grids
+#     only for windows of about 14 days or less, grids are filled every interval, NO price = 1 - YES price),
+#   - the Gamma events listing order (ascending event id) and which tag slugs return events,
+#   - the 2026-11-27 official documentation for both platforms (see docs/feasibility.md).
+# Nothing about whether prices were calibrated was computed. The first-campaign wallet-free results
+# (config/preregistration.yaml) are NOT reused as evidence here: new datasets, new splits, new holdout.
+registered_on: "2026-11-27"
+supersedes_priority_order: true
+research_priority:    # owner mandate, 2026-11-27
+  1: broad statistical calibration on inexpensive price history (dataset A)
+  2: wallet accounting and abnormal position changes (dataset B)
+  3: interaction of wallet activity, liquidity, volatility and calibration
+  4: dynamic simulated position management
+  5: mathematical consistency and arbitrage feasibility
+  6: combined deterministic models
+  7: independent historical and prospective validation
+owner_belief_note: >
+  The owner believes an advantage may exist. That belief carries no weight. Every relationship below is an
+  unproven hypothesis and each experiment is an attempt to invalidate it. A negative result is a valid result.
+
+datasets:
+  A:
+    purpose: broad calibration, volatility and activity regimes, consistency screening, management paths
+    source: "Gamma /events/keyset (listing) and CLOB /prices-history (GET only)"
+    unit_of_inference: event cluster (Gamma event id)
+  B:
+    purpose: wallet accounting, abnormal position changes, event study, wallet-based models
+    source: "Data API /v2/trades with condition=<id> and taker_only=true (GET only)"
+    unit_of_inference: event cluster
+    known_limit: "taker side only; maker wallets are absent (docs/api_verification.md)"
+  C:
+    purpose: execution validation on real order books (hours, not months)
+    source: "pinned Marketlens sample (already evaluated in the first campaign); no wallet ids"
+    status: "used only where a policy needs real quotes; no new download unless the budget allows it"
+  D:
+    purpose: prospective read-only observation
+    status: "NOT STARTED. Starts by hand, in the foreground, only for a frozen candidate. None exists."
+
+sampling_A:
+  window_scheduled_end: ["2026-01-01", "2026-11-15"]   # market scheduled end (Gamma endDate), UTC
+  listing: "events/keyset, closed=true, one request per (listing tag, UTC calendar day of event endDate)"
+  slice: day          # day slices limit the creation-order bias of an id-ordered listing
+  take: "the first K events in the API's default order (ascending event id) for each (tag, day)"
+  listing_order_assumption: >
+    ASSUMPTION: default order (ascending event id) is unrelated to outcomes. It is related to creation time
+    (older events first). Day slices make this a minor effect; it is disclosed as a limitation.
+  listing_tags_and_K:
+    sports: 2
+    crypto: 2
+    politics: 2
+    geopolitics: 1
+    economy: 1
+    finance: 1
+    tech: 1
+    weather: 1
+    pop-culture: 1
+  never_used_for_selection: [volume, liquidity, outcome, final price, closedTime]
+  row_checks: "event endDate must fall inside the day slice; events with no markets or no resolved market are counted and dropped"
+  markets_per_event_cap: 12          # ranked by sha256(seed:conditionId); events above the cap are flagged partial=true
+  calibration_subset_per_event: 4    # first 4 by the same ranking receive hourly and 5-minute windows
+  category_rule:                     # first match in this order, from the event's tag slugs
+    - [sports, sports]
+    - [crypto, crypto]
+    - [weather, weather]
+    - [politics, politics]
+    - [elections, politics]
+    - [geopolitics, geopolitics]
+    - [economy, economy]
+    - [finance, finance]
+    - [tech, tech]
+    - [ai, tech]
+    - [pop-culture, pop-culture]
+    - ["*", other]
+  price_series:
+    daily: "interval=max, fidelity=1440, YES token, whole life"
+    hourly: "startTs=E-14d, endTs=E, fidelity=60"
+    five_min: "startTs=E-2d, endTs=E, fidelity=5"
+    E: "scheduled end (Gamma endDate) as recorded in the listing"
+    complement: "NO price is defined as 1 - YES price. Verified equal on a sample, assumed in general."
+    semantics_assumption: >
+      ASSUMPTION (not documented): history prices are trade-derived. Grids are filled at every interval, so a
+      flat run means no price change, not necessarily no trade, and a spread cannot be recovered.
+  resource_budget:
+    dataset_A_download_max_gb: 1.0
+    stop_rule: "stop at the byte budget in slice order; the stopping point cannot depend on outcomes"
+  endpoints_not_used: "POST /batch-prices-history is a read-only POST. It is NOT used: the permanent rule allows GET only and the GET limit (1000 per 10 s) is ample."
+
+splits_A:      # by event scheduled end date, whole events only
+  development: ["2026-01-01", "2026-06-30"]
+  validation:  ["2026-07-01", "2026-09-30"]
+  final:       ["2026-10-01", "2026-11-15"]    # sealed. Outcomes stored apart. Opened once, only for frozen candidates.
+  note: "events are assigned by the scheduled end of the event; a market never changes split"
+
+outcome_definition:
+  yes_wins: "outcomePrices parses to exactly [1, 0] for outcomes [Yes, No]"
+  no_wins: "outcomePrices parses to exactly [0, 1]"
+  excluded: "anything else (50-50, cancelled, unresolved, multi-outcome labels): counted and reported, never imputed"
+  reading_rule: "outcome fields are read as strings and parsed explicitly; no type-guessing readers"
+
+observation_design:
+  horizons: ["30d", "14d", "7d", "72h", "24h", "6h", "1h"]
+  decision_time: "t = E - horizon, where E is the scheduled end recorded in the listing"
+  E_limitation: >
+    The listing shows the LATEST scheduled end. If it was edited after t, t is not exactly what a trader saw.
+    Disclosed. No actual resolution time (closedTime) is used to build any observation or rule.
+  point_in_time_price: "last grid value at or before t. Series needed: daily for 30d, 14d, 7d, 72h; hourly for 24h; five-minute for 6h and 1h."
+  eligibility_at_t:
+    - "the market existed and had a price at t, at least 24 hours of history before t"
+    - "the market had not yet closed at t (closedTime > t). Knowable at t because a closed market stops trading."
+  excluded_counts: "every exclusion reason is counted per horizon and reported"
+  weights: "w = 1 / (number of eligible sampled markets of the same event at that horizon). Fixed by sampling design and by t, never by later price or outcome."
+  sensitivity: "unweighted (every market weight 1) and one-market-per-event (first by hash rank)"
+  extreme_price_flag: >
+    Prices at or above 0.97 or at or below 0.03 are reported with a flag showing whether the price had been
+    in that range for the previous 24 hours. A market whose event already happened looks 'certain' to everyone.
+
+probability_regions:
+  levels: [0.05, 0.10, 0.20, 0.30, 0.40, 0.50, 0.60, 0.70, 0.80, 0.85, 0.90, 0.95, 0.97, 0.98, 0.99]
+  edges: [0.0, 0.075, 0.15, 0.25, 0.35, 0.45, 0.55, 0.65, 0.75, 0.825, 0.875, 0.925, 0.96, 0.975, 0.985, 1.0]
+  primary_region_090: [0.875, 0.925]
+  sides: "YES contract at price p; NO contract at price 1-p with outcome 1-y. Both are tabulated; NO(level) mirrors YES(1-level) up to bin edges."
+  coarse_regions: {longshot: [0.0, 0.15], middle: [0.15, 0.85], favorite: [0.85, 0.95], heavy_favorite: [0.95, 1.0]}
+
+primary_hypothesis:
+  id: C1-P1
+  statement: >
+    At the 72-hour horizon, YES contracts priced in [0.875, 0.925) do not resolve YES at a frequency equal to
+    their average price.
+  statistic: "weighted mean of (y - p) over observations, inference by whole-event bootstrap (2000 resamples)"
+  economic_companion: >
+    Net return per share of buying the contract at p + assumed half-spread + fee. Reported separately from
+    the accuracy statistic. A calibration difference is NOT an edge until it exceeds costs.
+  success_requires:
+    - "development: two-sided cluster-bootstrap CI for (y - p) excludes zero"
+    - "validation: same sign, CI excludes zero"
+    - "economic: net return CI lower bound above zero at the base cost assumption in BOTH splits"
+  note: "If the CI excludes zero but net return does not, the finding is recorded as miscalibration without an exploitable edge."
+
+costs_for_sensitivity:    # HYPOTHETICAL SENSITIVITY (dataset A has no spreads or quotes)
+  half_spread_grid: [0.0, 0.005, 0.01, 0.02]
+  base_half_spread: 0.01
+  fee: "rate * p * (1 - p) per share, taker, rate by category"
+  fee_rate_by_category: {sports: 0.05, crypto: 0.05, politics: 0.01, geopolitics: 0.0, economy: 0.01, finance: 0.05, tech: 0.05, weather: 0.01, pop-culture: 0.01, other: 0.05}
+  fee_rate_source: "docs.polymarket.com/trading/fees.md as read on 2026-11-27. ASSUMPTION: the current schedule applies to the whole window (conservative for older periods). Crypto uses the higher short-term rate."
+  fee_multiplier_grid: [0.0, 1.0, 2.0]
+
+experiment_families:
+  C1_cells: {description: "calibration difference per horizon x level x side", n_max: 210, min_clusters: 30}
+  C2_category: {description: "coarse region x category x horizons 7d,72h,24h", n_max: 108, min_clusters: 30}
+  C3_drift: {description: "month-index slope of (y - p) per coarse region x horizons 7d,72h,24h", n_max: 12}
+  C4_regimes: {description: "activity x volatility quadrants, coarse region x horizons 7d,72h,24h; plus interaction", n_max: 60, min_clusters: 30}
+  C5_models: {description: "5 calibration models vs market price, per horizon, out of sample", n_max: 35}
+  W_wallet: {description: "abnormal wallet behaviour vs matched ordinary activity (dataset B)", n_max: 80}
+  R_interaction: {description: "wallet feature x liquidity x volatility regime", n_max: 30}
+  P_management: {description: "position management policies on identical entries", n_max: 40}
+  K_consistency: {description: "complement, exhaustive-set and nested-contract screens", n_max: 20}
+  F_models: {description: "ablation of market, calibration, wallet, microstructure, combined, nonlinear models", n_max: 30}
+  total_hard_cap: 700
+multiple_testing:
+  method: "Benjamini-Hochberg, per split, across every executed experiment of every family (global), plus per-family BH reported"
+  fdr_q: 0.10
+  p_values: "cluster sign-flip or bootstrap p, two-sided unless stated"
+candidate_selection:
+  development: "BH q < 0.10 AND economic net return at base cost > 0 AND at least 30 clusters"
+  validation: "same sign AND p < 0.05 AND net return at base cost > 0 AND at least 20 clusters"
+  max_candidates: 5
+final_holdout:
+  rule: "Opened once, only if at least one candidate passes development and validation. Otherwise it stays sealed."
+
+calibration_models:     # fitted on development only, frozen before validation
+  identity: "p_hat = market price"
+  logistic: "logit(p_hat) = a + b * logit(p), 2 parameters, ridge on (b - 1) and a with weight 1.0"
+  isotonic: "monotone non-decreasing map of p, pool-adjacent-violators, weights as above"
+  hierarchical: "logistic with category-specific a_c, b_c shrunk toward the global a, b (ridge lambda chosen by 5-fold event-grouped CV on development)"
+  regime_logistic: "logistic plus terms for activity and volatility tercile of the same horizon"
+  clip: [0.001, 0.999]
+  evaluation: "Brier and log loss on validation, difference to identity with whole-event bootstrap CI"
+
+regime_definitions:      # engine 2, dataset A (price series only)
+  liquidity_proxy_label: "ACTIVITY PROXY, not order-book liquidity: hours with a price change in the previous 72 hours"
+  volatility: "standard deviation of hourly price changes (probability units) over the previous 72 hours; secondary windows 1h, 6h, 24h, 7d where the grid allows it"
+  high_low_cut: "median of the same measure among DEVELOPMENT observations in the same coarse region and horizon (relative to peers at the same price level)"
+  quadrants: [low_act_low_vol, low_act_high_vol, high_act_low_vol, high_act_high_vol]
+  stale: "no price change at all in the previous 24 hours"
+  genuine_stable: "low volatility with high activity"
+  limits: >
+    Spreads, depth and price impact are not observable in dataset A. Stale display cannot be separated from
+    stable consensus without trades. Dataset B adds turnover from trades. Order-book liquidity exists only in
+    dataset C. None of these are described as measured liquidity unless they come from a book.
+
+wallet_study:            # dataset B
+  market_selection: "calibration-subset markets of dataset A ranked by sha256(seed:conditionId), quotas by category: sports 60, crypto 60, politics 60, others 120 in total, in rank order until the 0.7 GB byte budget"
+  trades_cap_pages: 60   # 60000 trades per market. Truncated markets are flagged and excluded from wallet studies.
+  dataset_B_download_max_gb: 0.7
+  availability_time: "trade timestamp plus the API-reported time. No wallet feature may use a trade before it was observable."
+  wallet_history: "only markets resolved strictly before the decision time, inside dataset B. Coverage (number of prior markets, trades, days) is a feature and is always reported."
+  not_inferred: "A wallet's total wealth or capital at risk is never inferred. Relative size is relative to the wallet's own observed history in the sample."
+  features:
+    - size_deviation: "log trade size minus the wallet's trailing mean log size, divided by trailing std, min 5 prior trades"
+    - accumulation_vs_reduction: "trade increases or decreases the wallet's existing net position in that outcome token"
+    - concentration: "share of the wallet's trailing notional in this event"
+    - direction_change: "trade opposes the wallet's previous net direction in this market"
+    - frequency_change: "trades in last hour divided by the wallet's trailing hourly rate"
+    - category_exposure: "wallet's trailing notional share in this category"
+  abnormal_rule: "feature above its development 95th percentile among all trades with enough history"
+  controls_matched_on: [starting_probability_bin, category, time_to_scheduled_end_bin, prior_market_activity_bin, trailing_volatility_bin, transaction_size_bin]
+  not_matchable_on: "observed spread and available depth (no books in dataset B). Disclosed."
+  event_study_horizons_seconds: [60, 300, 900, 3600, 21600, 86400]
+  decomposition: "immediate impact = price after the trade minus price before; temporary = reversal over later horizons; persistent = remaining displacement; plus resolution accuracy"
+  causal_language: "association only"
+  roles_not_separable: "market making, inventory rebalancing, hedging and manipulation cannot be told apart from these data; stated as a limitation"
+
+management_study:        # engine 4, simulated
+  entry_sets: ["E1: every calibration-subset market at 72h before scheduled end, buy the favorite side (hypothetical, non-informative)", "E2: dataset B markets with an abnormal-wallet entry signal"]
+  policies: [hold, full_exit_on_trigger, half_exit_on_trigger, complement_hedge_full, complement_hedge_half, fixed_stop_loss, risk_limit_cap]
+  triggers: ["adverse price move of 0.10 (probability units)", "opposite abnormal wallet flow (dataset B only)"]
+  exit_price_rule: "first grid value strictly AFTER the trigger time plus latency. A stop is never filled at its trigger price."
+  costs: "half-spread grid and fee schedule above (sensitivity). No real quotes for A and B."
+  metrics: [net_ev, max_drawdown, expected_shortfall_5pct, adverse_outcome_exposure, turnover, profit_given_up_by_exits, extra_capital]
+  separation: "the same entries are run under every policy. Entry quality never enters the comparison."
+  forbidden: [martingale, loss_recovery_escalation, leverage]
+
+consistency_study:       # engine 3
+  contract_representation: "typed settlement record per market: resolution source text hash, scheduled end, outcome labels, negRisk flag, event structure"
+  checks:
+    - "complement: YES + NO prices equal 1 (grid identity, expected to hold by construction in dataset A)"
+    - "exhaustive sets: sum of YES prices over a complete negRisk event deviates from 1"
+    - "nested contracts: a 'by earlier date' contract must not be priced above the same 'by later date' contract of one event"
+    - "cross-venue and different-resolution contracts: out of scope, no second venue is on the allowlist"
+  classification: "theoretical (synchronized quotes missing) unless dataset C quotes exist for every leg at one time; never labelled risk-free"
+  costs_to_apply: [bid_ask, quantity, fees, partial_fill, timing_gap, settlement_condition, capital_lockup, counterparty_and_platform_risk]
+
+model_study:             # engine 7
+  models: [market_baseline, calibration_only, wallet_only, microstructure, combined_logistic, regularized_nonlinear]
+  nonlinear: "lightgbm, shallow, strong regularization, deterministic seed, no early stopping on validation"
+  ablation: "wallet block added after market and calibration blocks. Incremental Brier and log loss with whole-event bootstrap CI"
+  rule: "a more complex model is preferred only if validation shows a meaningful gain over the simpler one (lower CI bound of loss reduction above zero)"
+  no_llm_in_pipeline: true
+
+safeguards:              # engine 8, simulated
+  configurable: [max_exposure_per_event, max_correlated_exposure, max_category_concentration, max_portfolio_drawdown, min_data_quality, quote_freshness, data_availability, missing_features, cost_uncertainty, liquidity_constraint, cash_availability]
+  no_position_when_evidence_insufficient: true
+  evaluation: "controlled comparison with and without each safeguard on identical signals"
+  stress_tests: [rare_adverse_outcome, correlated_loss, price_gap, data_outage, liquidity_vanishes]
+
+reporting:
+  numbers_from_result_files: true
+  distinguish: [observed_historical_fact, statistical_estimate, hypothetical_sensitivity_simulation, actual_execution_evidence]
+  actual_execution_evidence: "none exists. No order was placed, previewed or authenticated."
+amendments: []
