@@ -1,0 +1,9 @@
+portfolio:
+  capital_scenarios_usd: [100, 250, 500, 1000, 2500, 5000, 10000]
+  stake_fraction: 0.02       # of INITIAL capital per signal (no compounding)
+  min_stake_usd: 1.0
+  max_stake_usd: 200.0
+  max_cluster_exposure_fraction: 0.10
+  max_total_exposure_fraction: 0.80
+  max_market_positions: 1
+operating_cost_usd_per_month_scenarios: [0, 10, 50, 200]

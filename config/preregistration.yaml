@@ -1,0 +1,34 @@
+# PRE-REGISTRATION. Written and committed BEFORE any signal-versus-outcome result was computed.
+# Allowed before this point: structural checks only (schema, side semantics, event timestamps,
+# outcome label mapping against final prints, close_time semantics, market counts).
+registered_on: "2026-11-26"
+primary_hypothesis:
+  id: S03-PRIMARY
+  statement: >
+    Large taker orders arriving in stable but active markets carry more directional information
+    than equally defined large orders in volatile markets and than matched normal-sized orders.
+  large: {measure: size_percentile, threshold: 0.95}
+  stable: {vol_window_s: 1800, vol_percentile_max: 0.3333}
+  volatile: {vol_window_s: 1800, vol_percentile_min: 0.6667}
+  activity: {min_orders_in_window: 10, max_spread: 0.05}
+  mid_range: [0.05, 0.95]
+  primary_metrics:
+    - "gross edge = d * (y - mid at first book >= t0 + latency), averaged per event cluster"
+    - "interaction = (large-stable minus normal-stable) minus (large-volatile minus normal-volatile)"
+    - "net P&L per share after book walk and fees, averaged per event cluster"
+  success_requires:
+    - "gross edge 95% cluster bootstrap CI above zero"
+    - "large-stable minus matched control CI above zero"
+    - "interaction CI above zero"
+    - "net P&L 95% CI above zero"
+  evaluated_on: [development, validation]
+candidate_selection:
+  development: "economic BH q < 0.10 AND net per share > 0 AND filled clusters >= 20"
+  validation: "net per share > 0 AND gross edge > 0 AND filled clusters >= 10"
+  max_candidates: 5
+final_holdout:
+  rule: >
+    Opened once, only if at least one candidate passes development and validation.
+    If none passes, it stays sealed so that it can still serve as a clean test later.
+multiple_testing: "Benjamini-Hochberg across ALL executed experiments, per metric, per split"
+units: "event cluster is the unit of inference, not the trade"

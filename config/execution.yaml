@@ -1,0 +1,32 @@
+# All execution is SIMULATED. There is no real-order code path in this project.
+mode: simulated
+base:
+  latency_seconds: 2.0
+  max_wait_seconds: 300      # reject if no book observation this long after decision time
+  max_spread: 0.10
+  limit_offset: 0.05         # limit = signal order's last price (in traded direction) + offset
+  reference_stake_usd: 25.0  # size used for per-share statistics
+  min_shares: 5              # ASSUMPTION based on CLOB min_order_size field; verify per market
+  liquidity_factor: 1.0      # fraction of displayed depth assumed obtainable
+  book_levels: 10
+  fee_multiplier: 1.0
+latency_scenarios_seconds: [0.5, 2.0, 10.0, 60.0]
+fee_multiplier_scenarios: [0.0, 1.0, 2.0]
+liquidity_scenarios: [1.0, 0.5, 0.25]
+# Current public schedule (docs.polymarket.com/trading/fees.md, read 2026-11-26).
+# The page gives NO effective dates, so rates for Jun-Sep 2026 are ASSUMED equal. Hence the scenarios.
+fee_rates:
+  crypto: 0.07
+  sports: 0.05
+  esports: 0.05              # ASSUMPTION: no esports row in the schedule, sports rate used
+  weather: 0.05
+  finance: 0.04
+  politics: 0.04
+  economics: 0.05
+  tech: 0.04
+  culture: 0.05
+  geopolitics: 0.0
+  other: 0.05
+# Trades-only data (no order books): NOT executable, preliminary signal study only
+no_book:
+  extra_slippage: 0.01

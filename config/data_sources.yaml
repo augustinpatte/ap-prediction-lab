@@ -1,0 +1,22 @@
+marketlens_sample:
+  repo: https://github.com/marketlenstrade/polymarket-historical-data
+  commit: 6eb9b8efda545eddafb2a8f75acb4bcbca6db019
+  license: CC-BY-4.0 (attribution "Marketlens, https://marketlens.trade")
+  wallet_identifiers: false
+  order_books: true
+polymarket_public:           # official unauthenticated read-only APIs
+  gamma: https://gamma-api.polymarket.com
+  data: https://data-api.polymarket.com
+  clob: https://clob.polymarket.com
+  # Selection is by close-date window only. Never filter on outcome or on later performance.
+  research:
+    end_date_min: "2026-01-01T00:00:00Z"
+    end_date_max: "2026-09-30T00:00:00Z"
+    max_markets: 1500
+    max_trades_per_market: 20000
+  smoke:
+    end_date_min: "2026-09-01T00:00:00Z"
+    end_date_max: "2026-09-30T00:00:00Z"
+    max_markets: 100
+    max_trades_per_market: 5000
+  requests_per_second: 5     # far below documented limits

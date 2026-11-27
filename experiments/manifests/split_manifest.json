@@ -1,0 +1,36 @@
+{
+  "created_utc": "2026-11-27T04:36:58.777902+00:00",
+  "dataset_version": "96e87fdbd8a07a8b",
+  "holdout_sha256": "0fbab80f5b4491801af016f9bd02736efe42db322c0f895384705401a6613196",
+  "markets_sha256": "66393309c3396fb7fe28567396dc368419e9270fe491609a42136fe068a6d0cd",
+  "splits": {
+    "development": {
+      "clusters": 86,
+      "first_cluster_open_ms": 1780697073000,
+      "last_cluster_resolved_ms": 1789056795000,
+      "markets_by_category": {
+        "crypto": 408,
+        "esports": 198,
+        "finance": 11,
+        "sports": 1441,
+        "weather": 33
+      }
+    },
+    "final": {
+      "clusters": 28,
+      "first_cluster_open_ms": 1789038000000,
+      "last_cluster_resolved_ms": 1789084225000,
+      "markets_by_category": {
+        "esports": 90
+      }
+    },
+    "validation": {
+      "clusters": 29,
+      "first_cluster_open_ms": 1789027200000,
+      "last_cluster_resolved_ms": 1789069740000,
+      "markets_by_category": {
+        "esports": 97
+      }
+    }
+  }
+}

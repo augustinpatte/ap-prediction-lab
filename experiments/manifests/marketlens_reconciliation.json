@@ -1,0 +1,63 @@
+{
+  "commit": "6eb9b8efda545eddafb2a8f75acb4bcbca6db019",
+  "bytes_on_disk": 232070783,
+  "all_match": true,
+  "chapters": [
+    {
+      "folder": "bitcoin-5m-15m-hourly-2026-06-15",
+      "markets_manifest": 408,
+      "market_files": 408,
+      "rows_manifest": 12641833,
+      "rows_on_disk": 12641833,
+      "match": true
+    },
+    {
+      "folder": "mlb-2026-07-05",
+      "markets_manifest": 814,
+      "market_files": 814,
+      "rows_manifest": 994332,
+      "rows_on_disk": 994332,
+      "match": true
+    },
+    {
+      "folder": "world-cup-final-2026-07-19",
+      "markets_manifest": 558,
+      "market_files": 558,
+      "rows_manifest": 1813340,
+      "rows_on_disk": 1813340,
+      "match": true
+    },
+    {
+      "folder": "ufc-330-2026-08-16",
+      "markets_manifest": 69,
+      "market_files": 69,
+      "rows_manifest": 118566,
+      "rows_on_disk": 118566,
+      "match": true
+    },
+    {
+      "folder": "counter-strike-2026-09-10",
+      "markets_manifest": 385,
+      "market_files": 385,
+      "rows_manifest": 1278333,
+      "rows_on_disk": 1278333,
+      "match": true
+    },
+    {
+      "folder": "nyc-weather-2026-07-16",
+      "markets_manifest": 33,
+      "market_files": 33,
+      "rows_manifest": 319831,
+      "rows_on_disk": 319831,
+      "match": true
+    },
+    {
+      "folder": "apple-weekly-2026-06-12",
+      "markets_manifest": 11,
+      "market_files": 11,
+      "rows_manifest": 151639,
+      "rows_on_disk": 151639,
+      "match": true
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+seed: 20261126
+budgets:
+  max_storage_gb: 5.0        # raw + processed + cache. Never raise without explicit authorization.
+  max_download_gb: 5.0
+  max_experiments: 1000
+  max_workers: 2
+  max_runtime_minutes: 120
+splits:                      # strictly chronological, by event cluster resolution time
+  development: 0.60
+  validation: 0.20
+  final: 0.20
+statistics:
+  bootstrap_resamples: 2000
+  permutations: 4000
+  fdr_q: 0.10
+  min_clusters_conclusive: 20
+  min_clusters_validated: 200
+signals:
+  cooldown_seconds: 300      # per market and direction
+  min_prior_orders: 50
+  percentile_window: 500
+  mid_range: [0.05, 0.95]    # primary analysis excludes near-certain contracts
+  vol_reference_window: 2000 # trailing same-category observations for vol percentiles
+  min_orders_in_vol_window: 10

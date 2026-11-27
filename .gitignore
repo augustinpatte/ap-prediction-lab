@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+data/raw/
+data/processed/
+data/cache/
+data/protected/
+logs/
+experiments/results/*.parquet
+experiments/results/*.npz
+reports/dashboard.html
+.env
+*.key
+*.pem
+.pytest_cache/
