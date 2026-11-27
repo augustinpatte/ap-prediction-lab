@@ -142,8 +142,8 @@ def _month(ts: float) -> str:
     return dt.datetime.fromtimestamp(ts, dt.timezone.utc).strftime("%Y-%m")
 
 
-def build_all(cfg, progress=print) -> pl.DataFrame:
-    d = processed_dir(cfg)
+def build_all(cfg, progress=print, name: str = "priceset") -> pl.DataFrame:
+    d = processed_dir(cfg, name)
     mk = pl.read_parquet(d / "markets.parquet")
     raw = {k: pl.read_parquet(d / f"series_{n}.parquet").partition_by("cid", as_dict=True)
            for k, n in (("d", "daily"), ("h", "hourly"), ("m", "five"))}

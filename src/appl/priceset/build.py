@@ -22,8 +22,8 @@ from ..normalization.polymarket import parse_time_ms
 OUTCOME_FILE = "outcomes_research.parquet"
 
 
-def processed_dir(cfg: Config) -> Path:
-    return cfg.path("data", "processed", "priceset")
+def processed_dir(cfg: Config, name: str = "priceset") -> Path:
+    return cfg.path("data", "processed", name)
 
 
 def parse_outcome(raw_prices, closed) -> tuple[int | None, str]:
@@ -44,21 +44,21 @@ def parse_outcome(raw_prices, closed) -> tuple[int | None, str]:
     return None, "ambiguous_or_split"
 
 
-def load_raw_events(cfg: Config) -> list[dict]:
-    f = cfg.path("data", "raw", "priceset", "events.jsonl")
+def load_raw_events(cfg: Config, name: str = "priceset") -> list[dict]:
+    f = cfg.path("data", "raw", name, "events.jsonl")
     return [json.loads(x) for x in f.read_text().splitlines() if x.strip()] if f.exists() else []
 
 
-def build(cfg: Config, progress=print) -> dict:
-    out = processed_dir(cfg)
+def build(cfg: Config, progress=print, name: str = "priceset") -> dict:
+    out = processed_dir(cfg, name)
     out.mkdir(parents=True, exist_ok=True)
-    events = load_raw_events(cfg)
+    events = load_raw_events(cfg, name)
     assert all(e["split"] != "final" for e in events), "protected events leaked into the research directory"
     ev_rows, mk_rows, oc_rows = [], [], []
     ser = {"d": [], "h": [], "m": []}
     stats = {"events": len(events), "markets": 0, "no_series_file": 0, "no_token": 0, "series_error": 0,
              "outcome_reasons": {}}
-    series_dir = cfg.path("data", "raw", "priceset", "series")
+    series_dir = cfg.path("data", "raw", name, "series")
     for e in events:
         ev_rows.append({"event_id": e["id"], "category": e["category"], "split": e["split"],
                         "end_ts": (parse_time_ms(e.get("endDate")) or 0) // 1000, "partial": bool(e["partial"]),

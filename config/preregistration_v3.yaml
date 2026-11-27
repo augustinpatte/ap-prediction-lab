@@ -171,4 +171,24 @@ infrastructure:
   service: "an optional launchd plist is provided and NOT installed. Collection is started by hand in the foreground."
   international_vs_us: "retained from V2: international findings are not assumed to transfer to Polymarket US (no public wallet data there, different price semantics and fees)"
 
-amendments: []
+amendments:
+  - id: V3-A1
+    date: "2026-11-27"
+    results_seen: false       # written before any V3 entry model, A2 outcome, or management result exists
+    change: >
+      Fixes the management parameters and the model-selection mechanics that the main text left open, so that no
+      parameter is chosen after seeing a result. (a) Management parameters: M02 and M03 act when the net liquidation
+      value has covered a fraction f = 0.50 of the distance from the entry cost c0 to the payoff 1 (sensitivity
+      f = 0.25 and 0.75, reported, never selected). M03 sells half. M04 scratch activates after the net liquidation
+      value has reached c0 + 0.25 * (1 - c0) (sensitivity 0.15 and 0.40) and exits when it falls back to
+      c0 + round-trip costs. M05 exits when the updated entry-rule ceiling (p_hat' - k * se') falls below c0 (the
+      original entry condition no longer holds). M08 exits when updated p_hat_side < net liquidation value (holding
+      has no better expected value than selling). M07 reuses the V2 hedge simulator with its 0.10 adverse-move
+      trigger. (b) Updates for M05 and M08 use the EM1 parameters FROZEN at entry, applied to the later price grid
+      values of the same market at the preregistered horizons; no refit after entry. (c) Model choice: EM2 replaces
+      EM1 only if its walk-forward incremental Brier gain has a 95% CI lower bound above zero. (d) Training for
+      the A2 test uses ALL V2 development and validation observations whose outcome was known (closed_ts + 2 days)
+      before 2026-10-01; the embargo grid 0 and 7 days is reported. (e) A2 entry latency scenarios: 5 s, 60 s, 600 s
+      added to the price-observation delay; the primary scenario is 600 s because the grid is hourly or five-minute
+      and trade-derived prices are an assumption. (f) Stake per position: 1% of INITIAL capital, per-share economics
+      are reported unscaled.
