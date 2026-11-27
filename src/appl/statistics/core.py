@@ -19,6 +19,58 @@ def cluster_means(values, clusters) -> tuple[np.ndarray, np.ndarray]:
     return uniq, np.bincount(inv, weights=v) / np.bincount(inv)
 
 
+def causal_weights(clusters, m: float = 10.0) -> np.ndarray:
+    """w_i = m / (m + number of EARLIER signals in the same cluster). Input must be in time order.
+
+    Why not give every cluster equal weight? Dividing by a cluster's total signal count makes a
+    signal's weight depend on how many signals fire LATER, which depends on the future price path.
+    On efficient synthetic markets that produced a +2.5c fake momentum edge (see
+    docs/methodology.md). A weight that is known when the signal fires keeps E[sum w*edge] = 0
+    under the null, while still stopping very busy events from dominating."""
+    seen: dict = {}
+    out = np.empty(len(clusters))
+    for i, c in enumerate(np.asarray(clusters).tolist()):
+        n = seen.get(c, 0)
+        out[i] = m / (m + n)
+        seen[c] = n + 1
+    return out
+
+
+def cluster_sums(values, clusters, weights) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """(unique clusters, S = sum w*v, W = sum w) per cluster, ignoring NaN values."""
+    v = np.asarray(values, dtype=float)
+    c = np.asarray(clusters)
+    w = np.asarray(weights, dtype=float)
+    ok = ~np.isnan(v)
+    if not ok.any():
+        return np.array([]), np.array([]), np.array([])
+    uniq, inv = np.unique(c[ok], return_inverse=True)
+    return uniq, np.bincount(inv, weights=w[ok] * v[ok]), np.bincount(inv, weights=w[ok])
+
+
+def weighted_mean(values, clusters, weights) -> float:
+    _, s, w = cluster_sums(values, clusters, weights)
+    return float(s.sum() / w.sum()) if s.size else np.nan
+
+
+def ratio_bootstrap_ci(s: np.ndarray, w: np.ndarray, resamples: int = 2000, seed: int = 0, alpha: float = 0.05):
+    """Percentile CI of sum(S)/sum(W), resampling whole clusters."""
+    if len(s) < 2:
+        return (np.nan, np.nan)
+    rng = np.random.default_rng(seed)
+    idx = rng.integers(0, len(s), size=(resamples, len(s)))
+    draws = s[idx].sum(axis=1) / w[idx].sum(axis=1)
+    return (float(np.quantile(draws, alpha / 2)), float(np.quantile(draws, 1 - alpha / 2)))
+
+
+def ratio_mde(s: np.ndarray, w: np.ndarray, power: float = 0.8, alpha: float = 0.05) -> float:
+    if len(s) < 2:
+        return np.nan
+    est = s.sum() / w.sum()
+    se = np.std(s - est * w, ddof=1) * np.sqrt(len(s)) / w.sum()
+    return float((sps.norm.ppf(1 - alpha / 2) + sps.norm.ppf(power)) * se)
+
+
 def bootstrap_ci(cm: np.ndarray, resamples: int = 2000, seed: int = 0, alpha: float = 0.05):
     """Percentile CI for the mean of cluster means (resampling whole clusters)."""
     cm = np.asarray(cm, dtype=float)

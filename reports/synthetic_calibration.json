@@ -1,0 +1,121 @@
+{
+  "label": "SYNTHETIC DATA - instrument calibration only, not market results",
+  "null": {
+    "S03-PRIMARY": {
+      "seeds": 100,
+      "evaluable": 100,
+      "mean_gross": 0.0017664146257617879,
+      "mean_net": -0.012555360933415288,
+      "share_p_gross_below_05": 0.04,
+      "share_p_net_below_05": 0.03
+    },
+    "S02-pct99": {
+      "seeds": 100,
+      "evaluable": 100,
+      "mean_gross": 0.000604170794695535,
+      "mean_net": -0.014579080325968257,
+      "share_p_gross_below_05": 0.02,
+      "share_p_net_below_05": 0.0
+    },
+    "S01-abs1000": {
+      "seeds": 100,
+      "evaluable": 100,
+      "mean_gross": 0.0013966791652358606,
+      "mean_net": -0.014069935914154105,
+      "share_p_gross_below_05": 0.03,
+      "share_p_net_below_05": 0.0
+    },
+    "S11-L300-7c": {
+      "seeds": 100,
+      "evaluable": 100,
+      "mean_gross": 0.0014428707992322134,
+      "mean_net": -0.014395300823691908,
+      "share_p_gross_below_05": 0.06,
+      "share_p_net_below_05": 0.0
+    },
+    "S16-w300-60": {
+      "seeds": 100,
+      "evaluable": 100,
+      "mean_gross": 0.0007654139754752175,
+      "mean_net": -0.014663199591724215,
+      "share_p_gross_below_05": 0.07,
+      "share_p_net_below_05": 0.0
+    },
+    "S06-skill5-ev10": {
+      "seeds": 100,
+      "evaluable": 100,
+      "mean_gross": -0.0019995845976748246,
+      "mean_net": -0.01722422176857525,
+      "share_p_gross_below_05": 0.04,
+      "share_p_net_below_05": 0.0
+    },
+    "S08-consensus2-w3600": {
+      "seeds": 100,
+      "evaluable": 100,
+      "mean_gross": -0.013341233463537246,
+      "mean_net": -0.03062936076161937,
+      "share_p_gross_below_05": 0.05,
+      "share_p_net_below_05": 0.03
+    }
+  },
+  "planted_informed_whales_q0.35": {
+    "S03-PRIMARY": {
+      "seeds": 20,
+      "evaluable": 20,
+      "mean_gross": 0.034246425764691404,
+      "mean_net": 0.0201066438125749,
+      "share_p_gross_below_05": 0.25,
+      "share_p_net_below_05": 0.25
+    },
+    "S02-pct99": {
+      "seeds": 20,
+      "evaluable": 20,
+      "mean_gross": 0.10627430582953072,
+      "mean_net": 0.09071048318003236,
+      "share_p_gross_below_05": 1.0,
+      "share_p_net_below_05": 0.95
+    },
+    "S01-abs1000": {
+      "seeds": 20,
+      "evaluable": 20,
+      "mean_gross": 0.13415163805259386,
+      "mean_net": 0.11937545390174915,
+      "share_p_gross_below_05": 1.0,
+      "share_p_net_below_05": 1.0
+    },
+    "S11-L300-7c": {
+      "seeds": 20,
+      "evaluable": 20,
+      "mean_gross": -0.002912033305957824,
+      "mean_net": -0.018100180674775045,
+      "share_p_gross_below_05": 0.0,
+      "share_p_net_below_05": 0.0
+    },
+    "S16-w300-60": {
+      "seeds": 20,
+      "evaluable": 20,
+      "mean_gross": 0.048511755325729655,
+      "mean_net": 0.03308719262097113,
+      "share_p_gross_below_05": 0.75,
+      "share_p_net_below_05": 0.45
+    }
+  },
+  "planted_skilled_wallets_q0.35": {
+    "S06-skill5-ev10": {
+      "seeds": 20,
+      "evaluable": 20,
+      "mean_gross": 0.058113238514319834,
+      "mean_net": 0.04277149646708897,
+      "share_p_gross_below_05": 0.7,
+      "share_p_net_below_05": 0.65
+    },
+    "S08-consensus2-w3600": {
+      "seeds": 20,
+      "evaluable": 20,
+      "mean_gross": 0.09118674262094,
+      "mean_net": 0.07379769295413609,
+      "share_p_gross_below_05": 0.15,
+      "share_p_net_below_05": 0.15
+    }
+  }
+}

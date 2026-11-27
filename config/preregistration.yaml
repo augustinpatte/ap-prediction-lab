@@ -32,3 +32,17 @@ final_holdout:
     If none passes, it stays sealed so that it can still serve as a clean test later.
 multiple_testing: "Benjamini-Hochberg across ALL executed experiments, per metric, per split"
 units: "event cluster is the unit of inference, not the trade"
+amendments:
+  - id: A1
+    date: "2026-11-26"
+    timing: >
+      Made BEFORE any signal-versus-outcome result was computed on real data. Trigger: the synthetic
+      instrument calibration.
+    change: >
+      "Averaged per event cluster" (equal weight per cluster) is replaced by the causal weighting
+      w_i = 10 / (10 + number of earlier signals in the same cluster), with estimate sum(w*x)/sum(w)
+      and inference still by whole clusters. Applies to every metric, including matched controls.
+    reason: >
+      Equal cluster weighting divides by the cluster's total signal count, which depends on the future
+      price path. On efficient synthetic markets (60 seeds) it reported a +0.0247 momentum edge
+      (t = +16.9). The causal weighting reported +0.0003 (t = +0.2).

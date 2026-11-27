@@ -114,7 +114,7 @@ def build_variants() -> list[Variant]:
                     {"rel_volume_1h": th}))
     for th in (0.5, 1.0):
         add(Variant("S02", f"depth{int(th * 100)}", f"Orders above {th:g}x displayed depth within 5c",
-                    lambda F, th=th: _follow(F, F["rel_depth"] >= th), {"rel_depth": th}))
+                    lambda F, th=th: _follow(F, F["rel_depth"] >= th), {"rel_depth": th}, requires=("book",)))
     add(Variant("S02", "pct95-min500", "95th percentile and at least $500",
                 lambda F: _follow(F, (F["size_pct"] >= 0.95) & (F["notional"] >= 500)),
                 {"size_pct": 0.95, "min_notional": 500}))
@@ -219,7 +219,7 @@ def build_variants() -> list[Variant]:
                         np.where(imb > 0, 1, -1).astype(np.int8))
             add(Variant("S17", f"imb{int(th * 100)}-sp{int(sp * 100)}",
                         f"Displayed depth imbalance of {th} (spread <= {sp}) predicts direction",
-                        rule, {"min_abs_imbalance": th, "max_spread": sp}, cooldown_s=600))
+                        rule, {"min_abs_imbalance": th, "max_spread": sp}, cooldown_s=600, requires=("book",)))
 
     # ---- wallet families (need wallet identifiers) ----
     W = ("wallet",)

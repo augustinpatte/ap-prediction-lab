@@ -78,7 +78,7 @@ def per_signal(ctx: Context, ex: dict, rows: np.ndarray, d: np.ndarray, fee_mult
     filled = live & (status == OK)
     after_exec = np.where(filled, payoff - fill, np.nan)
     net = after_exec - np.where(filled, fee_per_share(np.nan_to_num(fill), rate, fee_multiplier), 0.0)
-    rec = {"rows": rows, "d": d, "cluster": ctx.cluster[rows], "category": ctx.category[rows],
+    rec = {"weight": st.causal_weights(ctx.cluster[rows]), "rows": rows, "d": d, "cluster": ctx.cluster[rows], "category": ctx.category[rows],
            "split": ctx.split[rows], "market": ctx.market[rows], "t": ctx.t[rows], "y": y, "mid": mid,
            "token_mid": token_mid, "payoff": payoff, "gross": gross, "after_fee_mid": after_fee_mid,
            "after_exec": after_exec, "net": net, "status": status, "filled": filled, "live": live,
@@ -110,63 +110,67 @@ def build_control_pool(ctx: Context, ex: dict, split: str, mid_range=(0.05, 0.95
                           & (ctx.mid_pre >= mid_range[0]) & (ctx.mid_pre <= mid_range[1]))
     rec = per_signal(ctx, ex, rows, ctx.side[rows].astype(np.int8))
     keys = strata_keys(rec["category"], rec["token_mid"], rec["secs_close"], rec["spread"])
-    return ControlPool(keys, rec["cluster"], rec["gross"])
+    return ControlPool(keys, rec["cluster"], rec["gross"], rec["weight"])
 
 
-def _stat(values, clusters, B, P, seed, alternative="two-sided") -> dict:
-    _, cm = st.cluster_means(values, clusters)
-    if cm.size == 0:
+def _stat(values, clusters, weights, B, P, seed, alternative="two-sided") -> dict:
+    _, s, w = st.cluster_sums(values, clusters, weights)
+    if s.size == 0:
         return {"mean": None, "ci": [None, None], "p": None, "clusters": 0, "mde80": None}
-    lo, hi = st.bootstrap_ci(cm, B, seed)
-    p = st.sign_flip_pvalue(cm, P, seed + 1, alternative)
+    lo, hi = st.ratio_bootstrap_ci(s, w, B, seed)
+    p = st.sign_flip_pvalue(s, P, seed + 1, alternative)
     f = lambda x: None if x != x else float(x)  # noqa: E731
-    return {"mean": float(cm.mean()), "ci": [f(lo), f(hi)], "p": f(p), "clusters": int(cm.size),
-            "mde80": f(st.mde(cm))}
+    return {"mean": float(s.sum() / w.sum()), "ci": [f(lo), f(hi)], "p": f(p), "clusters": int(s.size),
+            "mde80": f(st.ratio_mde(s, w))}
+
+
+def _wm(values, clusters, weights):
+    m = st.weighted_mean(values, clusters, weights)
+    return None if m != m else m
 
 
 def score(rec: dict, pool: ControlPool | None, B: int = 2000, P: int = 4000, seed: int = 0,
           shift_beta: float | None = None, breakdowns: bool = False) -> dict:
     n = len(rec["rows"])
     live, filled = rec["live"], rec["filled"]
-    cl = rec["cluster"]
+    cl, wt = rec["cluster"], rec["weight"]
     out = {"n_signals": int(n), "n_scored": int(live.sum()), "n_filled": int(filled.sum()),
            "fill_rate": float(filled.sum() / live.sum()) if live.sum() else None}
     reasons = rec["status"][live & ~filled]
     out["rejects"] = {REASONS[int(k)]: int(v) for k, v in zip(*np.unique(reasons, return_counts=True))}
-    out["gross"] = _stat(rec["gross"], cl, B, P, seed)
-    out["net"] = _stat(rec["net"], cl, B, P, seed + 10, "greater")
+    out["gross"] = _stat(rec["gross"], cl, wt, B, P, seed)
+    out["net"] = _stat(rec["net"], cl, wt, B, P, seed + 10, "greater")
     for key in ("after_fee_mid", "after_exec", "random_net"):
-        _, cm = st.cluster_means(rec[key], cl)
-        out[key] = float(cm.mean()) if cm.size else None
+        out[key] = _wm(rec[key], cl, wt)
     if pool is not None:
         keys = strata_keys(rec["category"], rec["token_mid"], rec["secs_close"], rec["spread"])
         diff = rec["gross"] - pool.expected(keys, cl)
-        out["vs_matched_control"] = _stat(diff, cl, B, P, seed + 20)
-    out["subsequent_move"] = {str(h): _stat(rec[f"drift_{h}"], cl, B, P, seed + 30 + i)
+        out["vs_matched_control"] = _stat(diff, cl, wt, B, P, seed + 20)
+    out["subsequent_move"] = {str(h): _stat(rec[f"drift_{h}"], cl, wt, B, P, seed + 30 + i)
                               for i, h in enumerate(HORIZONS_S)}
     for label, vals in (("hit_rate", rec["payoff"]), ("implied_rate", rec["token_mid"])):
-        _, cm = st.cluster_means(np.where(live & ~np.isnan(rec["mid"]), vals, np.nan), cl)
-        out[label] = float(cm.mean()) if cm.size else None
+        out[label] = _wm(np.where(live & ~np.isnan(rec["mid"]), vals, np.nan), cl, wt)
     usable = live & ~np.isnan(rec["mid"])
     if shift_beta is not None and usable.sum() > 1:
         p_mkt, y, d = rec["mid"][usable], rec["y"][usable], rec["d"][usable]
         p_mod = st.sigmoid(st.logit(p_mkt) + shift_beta * d)
-        w = st.inverse_cluster_weights(cl[usable])
+        w = wt[usable]
         out["probability"] = {
             "beta": shift_beta,
             "brier_market": float(np.average(st.brier(p_mkt, y), weights=w)),
             "brier_signal": float(np.average(st.brier(p_mod, y), weights=w)),
-            "brier_improvement": _stat(st.brier(p_mkt, y) - st.brier(p_mod, y), cl[usable], B, P, seed + 40),
+            "brier_improvement": _stat(st.brier(p_mkt, y) - st.brier(p_mod, y), cl[usable], wt[usable], B, P, seed + 40),
             "logloss_market": float(np.average(st.log_loss_terms(p_mkt, y), weights=w)),
             "logloss_signal": float(np.average(st.log_loss_terms(p_mod, y), weights=w)),
             "ece_market": st.ece(st.reliability(p_mkt, y, w)),
             "ece_signal": st.ece(st.reliability(p_mod, y, w)),
         }
-    _, cm_net = st.cluster_means(rec["net"], cl)
-    if cm_net.size > 5:
-        s = np.sort(cm_net)
-        out["net_without_top1_cluster"] = float(s[:-1].mean())
-        out["net_without_top5_clusters"] = float(s[:-5].mean())
+    _, s_net, w_net = st.cluster_sums(rec["net"], cl, wt)
+    if s_net.size > 5:
+        order = np.argsort(s_net)  # drop the clusters contributing the most profit
+        for k, name in ((1, "net_without_top1_cluster"), (5, "net_without_top5_clusters")):
+            keep = order[:-k]
+            out[name] = float(s_net[keep].sum() / w_net[keep].sum())
     vals = rec["net"][filled]
     out["median_net_per_share"] = float(np.median(vals)) if vals.size else None
     out["win_rate_filled"] = float((rec["payoff"][filled] == 1).mean()) if vals.size else None
@@ -183,9 +187,8 @@ def score(rec: dict, pool: ControlPool | None, B: int = 2000, P: int = 4000, see
             table = {}
             for g in np.unique(lab[live]) if live.any() else []:
                 m = lab == g
-                _, a = st.cluster_means(rec["gross"][m], cl[m])
-                _, b = st.cluster_means(rec["net"][m], cl[m])
-                table[str(g)] = {"clusters": int(a.size), "gross": float(a.mean()) if a.size else None,
-                                 "net": float(b.mean()) if b.size else None}
+                _, a, _wa = st.cluster_sums(rec["gross"][m], cl[m], wt[m])
+                table[str(g)] = {"clusters": int(a.size), "gross": _wm(rec["gross"][m], cl[m], wt[m]),
+                                 "net": _wm(rec["net"][m], cl[m], wt[m])}
             out[name] = table
     return out
