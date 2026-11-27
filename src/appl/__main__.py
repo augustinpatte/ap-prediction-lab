@@ -154,6 +154,27 @@ def cmd_ingest_priceset(cfg: Config, args) -> int:
     return 0
 
 
+def cmd_ingest_walletset(cfg: Config, args) -> int:
+    """Dataset B (V2): taker-side trades for a hash-ranked, quota-limited market sample."""
+    from .ingestion import polymarket as pm
+    from .ingestion import walletset
+    from .ingestion.http import AccessRefused
+    from .ingestion.storage import BudgetExceeded
+    say("Dataset B download (read-only GET). Ctrl-C is safe: run again to resume.")
+    try:
+        say(json.dumps(walletset.ingest(cfg, progress=say)))
+    except AccessRefused as e:
+        say(f"Access refused: {e}\nStopping. Do not route around this.")
+        return 2
+    except (BudgetExceeded, pm.RuntimeBudgetExceeded) as e:
+        say(f"Stopped: {e}")
+        return 3
+    except KeyboardInterrupt:
+        say("Interrupted. Everything downloaded so far is saved. Run the same command to resume.")
+        return 130
+    return 0
+
+
 def cmd_build_priceset(cfg: Config, args) -> int:
     from .calibration import observations
     from .priceset import build
@@ -368,6 +389,7 @@ def main(argv=None) -> int:
     p.add_argument("--source", choices=["marketlens", "polymarket"], default="marketlens")
     p = add("ingest-priceset", cmd_ingest_priceset)
     p.add_argument("--phases", default="listing,history")
+    add("ingest-walletset", cmd_ingest_walletset)
     add("build-priceset", cmd_build_priceset)
     p = add("run-calibration", cmd_run_calibration)
     p.add_argument("--resamples", type=int, default=2000)

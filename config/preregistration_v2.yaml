@@ -193,6 +193,7 @@ regime_definitions:      # engine 2, dataset A (price series only)
     dataset C. None of these are described as measured liquidity unless they come from a book.
 
 wallet_study:            # dataset B
+  market_selection_quotas: {sports: 60, crypto: 60, politics: 60, others: 120}
   market_selection: "calibration-subset markets of dataset A ranked by sha256(seed:conditionId), quotas by category: sports 60, crypto 60, politics 60, others 120 in total, in rank order until the 0.7 GB byte budget"
   trades_cap_pages: 60   # 60000 trades per market. Truncated markets are flagged and excluded from wallet studies.
   dataset_B_download_max_gb: 0.7
@@ -274,3 +275,25 @@ amendments:
       horizons; a daily-grid table over all sampled markets is a sensitivity analysis. (c) The maximum
       accepted age of the grid value used at t is: five-minute 15 min, hourly 2 h, daily 36 h.
     reason: "Precision of the price at the decision time; found while designing the observation builder."
+  - id: V2-A3
+    date: "2026-11-27"
+    results_seen: false     # dataset B had not been downloaded; no wallet result existed
+    change: >
+      (a) Wallet features are six registered groups: W1 size_z at or above its development 95th percentile;
+      W2 the same large size AND the trade opens or adds to a visible position (new directional exposure);
+      W3 the same large size AND the trade reduces, closes or flips a visible position; W4 conc_event at or
+      above its development 95th percentile; W5 direction change against the wallet's previous trade in the
+      market (any size, controls matched on size); W6 freq_ratio at or above its development 95th percentile.
+      Thresholds come from development trades with at least 5 earlier trades of the wallet and are frozen.
+      (b) Per feature 13 outcomes: gross edge to resolution (fill = first trade at or after decision time +
+      2 s, decision time = trade time + 2 s information lag, both ASSUMED), plus persistent displacement
+      P(h) and post-impact drift D(h) for h in 1 min, 5 min, 15 min, 1 h, 6 h, 24 h. 6 x 13 = 78 tests.
+      (c) Controls: ordinary trades (not flagged) of OTHER event clusters in the same split and stratum
+      (starting probability decile, category, time to scheduled end, prior market activity, trailing price
+      range, transaction size). Inference uses the causal cluster weights of amendment A1 of the first
+      pre-registration. (d) Fee schedule: the repo's execution.yaml schedule and the schedule read from the
+      docs on 2026-11-27 differ (for example crypto 0.07 versus 0.01 or 0.05), so the fee multiplier grid
+      [0, 1, 2] is part of every economic statement. (e) Machine-readable quotas key added to wallet_study
+      (the same numbers as the text). (f) Dataset B has no sealed holdout of its own: any wallet candidate
+      must go to dataset D (prospective) or to new final-period downloads, never to a re-use of B.
+    reason: "Binary position features cannot be 'above the 95th percentile'; the registered form makes the new-exposure versus reduction question testable."
