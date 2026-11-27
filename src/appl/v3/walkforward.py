@@ -1,0 +1,132 @@
+"""Purged walk-forward re-evaluation of the V2 recalibration models (audit defect C).
+
+V2 split by SCHEDULED event end and trained every validation prediction on all development rows. A validation
+decision is made at t = E - horizon (up to 30 days before E), so a development row whose outcome was only known
+after t was used in the past of that decision. Here a training row is allowed only if its outcome was KNOWN
+strictly before the decision block starts:
+
+    known_ts(row) = closed_ts(market) + embargo        (closed_ts: when the market stopped trading)
+
+ASSUMPTION (labelled): the market close time is the earliest moment the outcome was publicly knowable. Official
+settlement can lag it. The embargo grid (0, 2, 7 days) is a sensitivity for that lag. closed_ts is the value in
+the latest Gamma metadata, not a historical snapshot; it cannot be reconstructed point in time (disclosed).
+
+Folds are weekly decision blocks. Training pool = every non-final observation, development or validation, whose
+outcome was known before the block. Whole events are never split across train and test because a row enters
+the pool only when ITS market is closed, and the event cluster is the inference unit in the test.
+"""
+from __future__ import annotations
+
+import json
+import time
+
+import numpy as np
+import polars as pl
+
+from ..calibration import models as M
+from ..calibration import tables as T
+from ..calibration.observations import HORIZONS
+from ..calibration.stats import ratio_summary
+from ..priceset.build import processed_dir
+from ..statistics.core import brier, log_loss_terms
+from ..validation.cal_outcomes import join_outcomes
+
+WEEK = 7 * 86400
+EMBARGO_DAYS = (0, 2, 7)
+
+
+def load(cfg) -> pl.DataFrame:
+    obs = pl.read_parquet(processed_dir(cfg) / "observations.parquet")
+    obs, _ = join_outcomes(cfg, obs.filter(pl.col("calib")))
+    mk = pl.read_parquet(processed_dir(cfg) / "markets.parquet").select("cid", "closed_ts")
+    obs = obs.join(mk, on="cid", how="left")
+    assert set(obs["split"].unique().to_list()) <= {"development", "validation"}, "final-period rows reached research"
+    return obs
+
+
+def leakage_audit(obs: pl.DataFrame) -> dict:
+    """How much V2's training set contained outcomes not yet known at the validation decision time."""
+    out = {}
+    for h in HORIZONS:
+        d = obs.filter(pl.col("horizon") == h)
+        dev = d.filter(pl.col("split") == "development")
+        val = d.filter(pl.col("split") == "validation")
+        if dev.height == 0 or val.height == 0:
+            continue
+        known = dev["closed_ts"].to_numpy()
+        t = np.sort(val["t"].to_numpy())
+        unknown_counts = np.array([(known >= x).sum() for x in t])
+        out[h] = {"validation_decisions": int(len(t)), "dev_rows": int(dev.height),
+                  "share_decisions_with_any_unknown_dev_outcome": float((unknown_counts > 0).mean()),
+                  "mean_share_of_dev_rows_unknown": float(unknown_counts.mean() / dev.height)}
+    return out
+
+
+def known_before(pool: pl.DataFrame, cutoff_ts: int, embargo_days: int) -> pl.DataFrame:
+    """Rows whose outcome was already knowable strictly before `cutoff_ts`: closed_ts + embargo < cutoff."""
+    return pool.filter((pl.col("closed_ts") + embargo_days * 86400) < cutoff_ts)
+
+
+def _fit_predict(name: str, train: pl.DataFrame, test: pl.DataFrame) -> np.ndarray:
+    mdl = M.MODELS[name]().fit(train, T.event_weights(train))
+    return mdl.predict(test)
+
+
+def evaluate(cfg, embargo_days: int, B: int = 2000, models=("logistic", "isotonic", "hierarchical", "regime"),
+             min_train: int = 50) -> dict:
+    obs = load(cfg)
+    res = {}
+    for h in HORIZONS:
+        d = obs.filter(pl.col("horizon") == h).sort("t")
+        val = d.filter(pl.col("split") == "validation")
+        if val.height < 20:
+            continue
+        pool = d
+        t0 = int(val["t"].min())
+        edges = np.arange(t0, int(val["t"].max()) + WEEK, WEEK)
+        preds = {m: np.full(val.height, np.nan) for m in models}
+        used = np.zeros(val.height, bool)
+        vt = val["t"].to_numpy()
+        for a, b in zip(edges[:-1], edges[1:]):
+            blk = (vt >= a) & (vt < b)
+            if not blk.any():
+                continue
+            train = known_before(pool, int(a), embargo_days)
+            if train.height < min_train:
+                continue
+            test = val.filter(pl.Series(blk))
+            used |= blk
+            for m in models:
+                preds[m][blk] = _fit_predict(m, train, test)
+        keep = used
+        v = val.filter(pl.Series(keep))
+        wv, yv = T.event_weights(v), v["y"].to_numpy()
+        base = M.Identity().predict(v)
+        for m in models:
+            ph = preds[m][keep]
+            entry = {"n_obs": int(v.height), "embargo_days": embargo_days}
+            for metric, fn in (("brier", brier), ("logloss", log_loss_terms)):
+                r = ratio_summary(fn(ph, yv) - fn(base, yv), wv, v["event_id"].to_numpy(), B, 6)
+                entry[metric] = {k: r[k] for k in ("est", "lo", "hi", "p", "n_clusters")}
+            res[f"{h}|{m}"] = entry
+    return res
+
+
+def run(cfg, B: int = 2000) -> dict:
+    t0 = time.time()
+    obs = load(cfg)
+    out = {"kind": "v3_purged_walk_forward", "created": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+           "is_independent_validation": False,
+           "note": ("Same V2 validation outcomes, now with outcome-availability-aware training. Validation was seen in V2, "
+                    "so this removes a leakage defect but is not new independent evidence."),
+           "leakage_audit_v2_design": leakage_audit(obs), "by_embargo_days": {}}
+    for e in EMBARGO_DAYS:
+        out["by_embargo_days"][str(e)] = evaluate(cfg, e, B)
+    out["runtime_seconds"] = round(time.time() - t0, 1)
+    from ..validation.runner import clean
+    p = cfg.path("experiments", "results") / "v3_walkforward.json"
+    p.write_text(json.dumps(clean(out), indent=1))
+    with (cfg.path("experiments", "results") / "registry.jsonl").open("a") as f:
+        f.write(json.dumps({"campaign": "V3", "kind": "purged_walk_forward_c5", "created": out["created"],
+                            "is_independent_validation": False, "n_experiments": sum(len(v) for v in out["by_embargo_days"].values())}) + "\n")
+    return out

@@ -80,7 +80,62 @@ def test_all_wins_in_a_cell_does_not_produce_a_hairline_interval_or_a_tiny_p():
     assert r["n_eff_events"] == 9
 
 
-def test_wilson_widening_never_narrows_a_normal_midrange_cell():
-    base = tables.region_table(synth(bias=0.0), "72h", "A", 0.875, 0.925, COSTS)
-    assert base["wilson_lo"] <= base["diff_lo"] + 1e-12 or base["diff_lo"] <= base["wilson_lo"]
-    assert base["diff_hi"] - base["diff_lo"] > 0.0
+def test_interval_is_never_narrower_than_the_bootstrap_it_is_built_on():
+    # Real property (the V2 version of this test was a tautology): the reported interval contains the plain
+    # cluster-bootstrap interval, so the extra method can only widen it.
+    df = synth(bias=0.0)
+    r = tables.region_table(df, "72h", "A", 0.875, 0.925, COSTS)
+    d = df.filter(pl.col("horizon") == "72h")
+    w = tables.event_weights(d)
+    v = tables.contract_view(d, "A")
+    m = tables.region_mask(v["q"].to_numpy(), 0.875, 0.925)
+    boot = ratio_summary((v["z"].to_numpy() - v["q"].to_numpy())[m], w[m], v["event_id"].to_numpy()[m], 2000, 0)
+    assert r["diff_lo"] <= boot["lo"] + 1e-12 and r["diff_hi"] >= boot["hi"] - 1e-12
+    assert r["diff_hi"] - r["diff_lo"] > boot["hi"] - boot["lo"] - 1e-12
+
+
+def test_score_interval_equals_wilson_for_equal_probability_independent_events():
+    from scipy import stats as sps
+    from appl.calibration.stats import event_level_binary
+    n, k, q0 = 40, 31, 0.9
+    z = np.array([1.0] * k + [0.0] * (n - k))
+    r = event_level_binary(np.full(n, q0), z, np.ones(n), np.arange(n), B=200)
+    ci = sps.binomtest(k, n).proportion_ci(confidence_level=0.95, method="wilson")
+    assert abs(r["score_lo"] - (ci.low - q0)) < 2e-3 and abs(r["score_hi"] - (ci.high - q0)) < 2e-3
+
+
+def _null_world(rng, n_events=60, heterogeneous=True, clustered=True):
+    q, z, w, cl = [], [], [], []
+    for e in range(n_events):
+        k = 1 + int(rng.integers(0, 4 if clustered else 1))
+        base = rng.uniform(0.6, 0.98) if heterogeneous else 0.9
+        u = rng.random()                                   # one draw per event: comonotone dependence
+        for _ in range(k):
+            qi = float(np.clip(base + rng.normal(0, 0.02), 0.5, 0.99))
+            q.append(qi), z.append(float(u < qi)), w.append(1.0 / k), cl.append(e)
+    return np.array(q), np.array(z), np.array(w), np.array(cl)
+
+
+def test_event_level_test_is_not_anticonservative_under_a_calibrated_clustered_null():
+    # Simulation: heterogeneous prices, calibrated by construction, markets of an event perfectly dependent.
+    # The false-positive rate at 5% must not be materially above 5%, and the interval must cover the true 0.
+    from appl.calibration.stats import event_level_binary
+    rng = np.random.default_rng(11)
+    rej = cover = 0
+    reps = 150
+    for i in range(reps):
+        q, z, w, cl = _null_world(rng)
+        r = event_level_binary(q, z, w, cl, B=400, seed=i)
+        rej += r["p"] < 0.05
+        cover += r["lo"] <= 0 <= r["hi"]
+    assert rej / reps <= 0.09          # nominal 0.05, binomial noise at 150 reps
+    assert cover / reps >= 0.93
+
+
+def test_event_level_test_has_power_against_a_real_bias():
+    from appl.calibration.stats import event_level_binary
+    rng = np.random.default_rng(5)
+    q, z, w, cl = _null_world(rng, n_events=400, clustered=False)
+    z = (rng.random(len(q)) < np.clip(q - 0.08, 0, 1)).astype(float)       # contracts win 8 cents less than priced
+    r = event_level_binary(q, z, w, cl, B=1000)
+    assert r["p"] < 0.01 and r["hi"] < 0

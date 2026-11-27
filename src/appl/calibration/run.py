@@ -41,10 +41,13 @@ class Campaign:
     def split(self, df, name):
         return df.filter(pl.col("split") == name)
 
-    def add(self, eid, family, hypothesis, params, results, min_clusters=None):
+    def add(self, eid, family, hypothesis, params, results, min_clusters=None, eval_split="development"):
+        """eval_split: the split whose cluster count decides eligibility. Models fitted on development and
+        evaluated on validation (C5) have NO development result by design, so they are judged on validation
+        (V3 correction of audit defect A)."""
         mc = min_clusters or self.min_cl.get(family, 30)
-        n_dev = (results.get("development") or {}).get("diff_n_clusters", 0) or 0
-        status = "executed" if n_dev >= mc else "insufficient_clusters"
+        n_ev = (results.get(eval_split) or {}).get("diff_n_clusters", 0) or 0
+        status = "executed" if n_ev >= mc else "insufficient_clusters"
         self.records.append({"experiment_id": eid, "family": family, "hypothesis": hypothesis, "params": params,
                              "results": results, "status": status, "min_clusters": mc})
 
@@ -175,7 +178,7 @@ class Campaign:
                                          "diff_lo": res["brier"]["lo"], "diff_hi": res["brier"]["hi"],
                                          "diff_p": res["brier"]["p"], "brier_diff": res["brier"],
                                          "logloss_diff": res["logloss"], "lower_is_better": True}},
-                         min_clusters=20)
+                         min_clusters=20, eval_split="validation")
 
     def primary(self):
         """C1-P1 and its sensitivity variants, identical code path."""

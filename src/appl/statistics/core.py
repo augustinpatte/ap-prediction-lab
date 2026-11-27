@@ -193,7 +193,8 @@ def logit(p):
 
 
 def sigmoid(z):
-    return 1 / (1 + np.exp(-np.asarray(z, dtype=float)))
+    from scipy.special import expit      # no overflow warning for large |z|
+    return expit(np.asarray(z, dtype=float))
 
 
 def brier(p, y):

@@ -168,3 +168,52 @@ def _mask(m):
 
 MODELS = {"identity": Identity, "logistic": Logistic, "isotonic": Isotonic, "hierarchical": Hierarchical,
           "regime": Regime}
+
+
+# ---------------------------------------------------------------------------------------------------------
+# Serialization (audit defect G). A fitted model is fully described by plain JSON: coefficients, category
+# encodings, standardization constants, the isotonic breakpoints, the clip range. Loading rebuilds an object
+# whose predictions are bit-identical to the fitted one on the same inputs.
+# ---------------------------------------------------------------------------------------------------------
+def _arr(x):
+    return None if x is None else np.asarray(x, float).tolist()
+
+
+def model_state(m) -> dict:
+    st = {"name": m.name, "clip": list(CLIP)}
+    if m.name == "logistic":
+        st.update(lam=m.lam, beta=_arr(m.beta))
+    elif m.name == "isotonic":
+        st.update(x=_arr(m.iso.X_thresholds_), y=_arr(m.iso.y_thresholds_))
+    elif m.name == "hierarchical":
+        st.update(cats=list(m.cats), beta=_arr(m.beta), lam_c=float(m.lam_c))
+    elif m.name == "regime":
+        st.update(mu_v=float(m.mu_v), sd_v=float(m.sd_v), mu_a=float(m.mu_a), sd_a=float(m.sd_a), beta=_arr(m.beta))
+    elif m.name != "identity":
+        raise ValueError(f"cannot serialize model {m.name}")
+    return st
+
+
+def model_from_state(st: dict):
+    name = st["name"]
+    m = MODELS[name]()
+    if name == "logistic":
+        m.lam, m.beta = st["lam"], np.asarray(st["beta"], float)
+    elif name == "isotonic":
+        m.iso = _FrozenIsotonic(np.asarray(st["x"], float), np.asarray(st["y"], float))
+    elif name == "hierarchical":
+        m.cats, m.beta, m.lam_c = list(st["cats"]), np.asarray(st["beta"], float), st["lam_c"]
+    elif name == "regime":
+        m.mu_v, m.sd_v, m.mu_a, m.sd_a = st["mu_v"], st["sd_v"], st["mu_a"], st["sd_a"]
+        m.beta = np.asarray(st["beta"], float)
+    return m
+
+
+class _FrozenIsotonic:
+    """Piecewise-linear interpolation through the stored breakpoints, clipped outside (sklearn's rule)."""
+
+    def __init__(self, x, y):
+        self.x, self.y = x, y
+
+    def predict(self, p):
+        return np.interp(np.asarray(p, float), self.x, self.y)

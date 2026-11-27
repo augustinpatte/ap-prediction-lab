@@ -99,7 +99,11 @@ def models(cfg: Config, st, B: int = 1000):
 
 
 def finalize(cfg: Config) -> dict:
-    """Global Benjamini-Hochberg across EVERY registered V2 experiment (per split), candidate list, holdout status."""
+    """LEGACY V2 rule, kept so the published V2 numbers reproduce. It drops out-of-sample comparisons (C5) and
+    decides validation eligibility from development (audit defects A and E). Use appl.v3.corrections.run for the
+    corrected correction families.
+
+    Global Benjamini-Hochberg across EVERY registered V2 experiment (per split), candidate list, holdout status."""
     d = cfg.path("experiments", "results")
     recs = []
     for f in sorted(d.glob("v2_*.json")):

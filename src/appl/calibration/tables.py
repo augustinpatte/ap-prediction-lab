@@ -8,7 +8,7 @@ import numpy as np
 import polars as pl
 
 from ..statistics.core import brier, log_loss_terms
-from .stats import ratio_summary
+from .stats import event_level_binary, ratio_summary
 
 LEVELS = [0.05, 0.10, 0.20, 0.30, 0.40, 0.50, 0.60, 0.70, 0.80, 0.85, 0.90, 0.95, 0.97, 0.98, 0.99]
 EDGES = [0.0, 0.075, 0.15, 0.25, 0.35, 0.45, 0.55, 0.65, 0.75, 0.825, 0.875, 0.925, 0.96, 0.975, 0.985, 1.0]
@@ -39,14 +39,10 @@ def unit_cost(q: np.ndarray, cat: np.ndarray, fee_rates: dict, half_spread: floa
 
 
 def conservative_binary(q, z, w, cl, boot: dict) -> dict:
-    """Widen a bootstrap result for a binary outcome when it is too optimistic.
+    """LEGACY V2-A4 method, kept only so V2 numbers can be reproduced (cell_stats(inference="v2")).
 
-    The cluster bootstrap and the robust normal p-value collapse when nearly every outcome in a cell is the
-    same (9 wins out of 9 gives a hairline interval around a positive difference). The honest uncertainty
-    about a frequency near 0 or 1 is that of a binomial with the EFFECTIVE number of independent events.
-    Effective n = (sum of cluster weights)^2 / sum of squared cluster weights. The Wilson score interval and an
-    exact binomial test use it; the reported interval is the UNION of the bootstrap and Wilson intervals and
-    the reported p-value is the LARGER of the robust and the exact p-values."""
+    Rounded effective-sample binomial approximation. It is NOT exact inference for heterogeneous,
+    correlated event probabilities (audit defect E). The V3 default is stats.event_level_binary."""
     from scipy import stats as sps
     uniq, inv = np.unique(cl, return_inverse=True)
     Wc = np.bincount(inv, weights=w)
@@ -69,15 +65,18 @@ def conservative_binary(q, z, w, cl, boot: dict) -> dict:
     return out
 
 
-def cell_stats(v: pl.DataFrame, w: np.ndarray, costs: dict, B: int = 2000, seed: int = 0) -> dict:
+def cell_stats(v: pl.DataFrame, w: np.ndarray, costs: dict, B: int = 2000, seed: int = 0, inference: str = "v3") -> dict:
     """v has columns q, z, event_id, category, month. Returns accuracy and economics, separately."""
     q, z = v["q"].to_numpy(), v["z"].to_numpy()
     cl = v["event_id"].to_numpy()
     diff = ratio_summary(z - q, w, cl, B, seed)
     if len(q) >= 2:
-        diff = conservative_binary(q, z, w, cl, diff)
+        if inference == "v2":
+            diff = conservative_binary(q, z, w, cl, diff)
+        else:
+            diff = event_level_binary(q, z, w, cl, seed=seed)
     out = {"n_obs": int(len(q)), **{f"diff_{k}": diff[k] for k in ("n_clusters", "est", "lo", "hi", "se", "p")}}
-    for k in ("n_eff_events", "wilson_lo", "wilson_hi", "p_exact"):
+    for k in ("n_eff_events", "wilson_lo", "wilson_hi", "p_exact", "score_lo", "score_hi", "p_robust_normal"):
         if k in diff:
             out[k] = diff[k]
     if len(q) == 0:
@@ -118,10 +117,10 @@ def cell_stats(v: pl.DataFrame, w: np.ndarray, costs: dict, B: int = 2000, seed:
 
 
 def region_table(df: pl.DataFrame, horizon: str, side: str, lo: float, hi: float, costs: dict,
-                 B: int = 2000, seed: int = 0) -> dict:
+                 B: int = 2000, seed: int = 0, inference: str = "v3") -> dict:
     d = df.filter(pl.col("horizon") == horizon)
     w_all = event_weights(d)
     v = contract_view(d, side).with_columns(pl.Series("_w", w_all))
     m = region_mask(v["q"].to_numpy(), lo, hi)
     sub = v.filter(pl.Series(m))
-    return cell_stats(sub, sub["_w"].to_numpy(), costs, B, seed)
+    return cell_stats(sub, sub["_w"].to_numpy(), costs, B, seed, inference)
