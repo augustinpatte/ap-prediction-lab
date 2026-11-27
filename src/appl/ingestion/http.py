@@ -22,6 +22,9 @@ ALLOWED: dict[str, tuple[str, ...]] = {
 }
 
 
+HTTPStatusError = httpx.HTTPStatusError   # re-exported so that no other module needs to import httpx
+
+
 class ForbiddenRequest(RuntimeError):
     pass
 

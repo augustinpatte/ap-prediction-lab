@@ -25,11 +25,9 @@ import time
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-import httpx
-
 from ..config import Config
 from ..normalization.polymarket import parse_time_ms
-from .http import AccessRefused, ReadOnlyClient
+from .http import AccessRefused, HTTPStatusError, ReadOnlyClient
 from .progress import ProgressMeter
 from .storage import BudgetExceeded, DownloadLedger, write_json_atomic
 
@@ -202,7 +200,7 @@ def fetch_series(client: ReadOnlyClient, token: str, params: dict) -> dict:
     """One prices-history GET. A 400 is recorded, not retried and not worked around."""
     try:
         r = client.get_json(f"{CLOB}/prices-history", {"market": token, **params})
-    except httpx.HTTPStatusError as exc:
+    except HTTPStatusError as exc:
         return {"error": exc.response.status_code, "pts": []}
     hist = r.get("history") if isinstance(r, dict) else None
     if hist is None:
