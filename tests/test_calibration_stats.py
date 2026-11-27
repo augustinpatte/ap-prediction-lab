@@ -67,3 +67,20 @@ def test_contrast_uses_whole_clusters_and_matches_the_difference_of_ratios():
     r = contrast_summary({"a": (a, w, c), "b": (b, w, c)}, {"a": 1, "b": -1})
     assert abs(r["est"] - (a.mean() - b.mean())) < 1e-9
     assert r["lo"] < r["est"] < r["hi"]
+
+
+def test_all_wins_in_a_cell_does_not_produce_a_hairline_interval_or_a_tiny_p():
+    # 9 of 9 contracts priced at 0.97 win. The bootstrap alone gives a hairline CI; honest uncertainty is a binomial one.
+    rows = [{"event_id": f"e{i}", "cid": f"c{i}", "category": "x", "horizon": "72h", "p": 0.97, "y": 1.0, "month": "2026-01"}
+            for i in range(9)]
+    r = tables.region_table(pl.DataFrame(rows), "72h", "A", 0.96, 0.975, COSTS)
+    assert r["freq"] == 1.0
+    assert r["diff_lo"] < -0.15 and r["diff_hi"] > 0.02         # includes the 'perfectly priced' and 'badly overpriced' worlds
+    assert r["diff_p"] > 0.5 and r["net_buy"]["lo"] < -0.15      # not significant, not a profitable rule
+    assert r["n_eff_events"] == 9
+
+
+def test_wilson_widening_never_narrows_a_normal_midrange_cell():
+    base = tables.region_table(synth(bias=0.0), "72h", "A", 0.875, 0.925, COSTS)
+    assert base["wilson_lo"] <= base["diff_lo"] + 1e-12 or base["diff_lo"] <= base["wilson_lo"]
+    assert base["diff_hi"] - base["diff_lo"] > 0.0

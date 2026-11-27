@@ -38,12 +38,48 @@ def unit_cost(q: np.ndarray, cat: np.ndarray, fee_rates: dict, half_spread: floa
     return half_spread + fee_mult * rate * q * (1 - q)
 
 
+def conservative_binary(q, z, w, cl, boot: dict) -> dict:
+    """Widen a bootstrap result for a binary outcome when it is too optimistic.
+
+    The cluster bootstrap and the robust normal p-value collapse when nearly every outcome in a cell is the
+    same (9 wins out of 9 gives a hairline interval around a positive difference). The honest uncertainty
+    about a frequency near 0 or 1 is that of a binomial with the EFFECTIVE number of independent events.
+    Effective n = (sum of cluster weights)^2 / sum of squared cluster weights. The Wilson score interval and an
+    exact binomial test use it; the reported interval is the UNION of the bootstrap and Wilson intervals and
+    the reported p-value is the LARGER of the robust and the exact p-values."""
+    from scipy import stats as sps
+    uniq, inv = np.unique(cl, return_inverse=True)
+    Wc = np.bincount(inv, weights=w)
+    n_eff = float(Wc.sum() ** 2 / np.sum(Wc ** 2))
+    if not np.isfinite(boot["est"]) or n_eff < 1:
+        return boot
+    mq = float((w * q).sum() / w.sum())
+    f = float((w * z).sum() / w.sum())
+    k = f * n_eff
+    zc = 1.959964
+    den = 1 + zc ** 2 / n_eff
+    ctr = (f + zc ** 2 / (2 * n_eff)) / den
+    half = zc * np.sqrt(f * (1 - f) / n_eff + zc ** 2 / (4 * n_eff ** 2)) / den
+    w_lo, w_hi = ctr - half - mq, ctr + half - mq
+    p_exact = float(sps.binomtest(int(round(k)), int(round(n_eff)), min(max(mq, 1e-9), 1 - 1e-9)).pvalue) if n_eff >= 1 else 1.0
+    out = dict(boot)
+    out["lo"], out["hi"] = min(boot["lo"], w_lo), max(boot["hi"], w_hi)
+    out["p"] = max(boot["p"], p_exact) if np.isfinite(boot["p"]) else p_exact
+    out["n_eff_events"], out["wilson_lo"], out["wilson_hi"], out["p_exact"] = n_eff, w_lo, w_hi, p_exact
+    return out
+
+
 def cell_stats(v: pl.DataFrame, w: np.ndarray, costs: dict, B: int = 2000, seed: int = 0) -> dict:
     """v has columns q, z, event_id, category, month. Returns accuracy and economics, separately."""
     q, z = v["q"].to_numpy(), v["z"].to_numpy()
     cl = v["event_id"].to_numpy()
     diff = ratio_summary(z - q, w, cl, B, seed)
+    if len(q) >= 2:
+        diff = conservative_binary(q, z, w, cl, diff)
     out = {"n_obs": int(len(q)), **{f"diff_{k}": diff[k] for k in ("n_clusters", "est", "lo", "hi", "se", "p")}}
+    for k in ("n_eff_events", "wilson_lo", "wilson_hi", "p_exact"):
+        if k in diff:
+            out[k] = diff[k]
     if len(q) == 0:
         return out
     W = w.sum()
@@ -63,9 +99,13 @@ def cell_stats(v: pl.DataFrame, w: np.ndarray, costs: dict, B: int = 2000, seed:
     # economics: buy the contract itself, or buy its complement (the only way to bet on overpricing)
     cat = v["category"].to_numpy()
     c_base = unit_cost(q, cat, costs["fee_rate_by_category"], costs["base_half_spread"], 1.0)
+    cbar = float((w * c_base).sum() / w.sum())
     for name, sgn in (("net_buy", 1.0), ("net_complement", -1.0)):
         s = ratio_summary(sgn * (z - q) - c_base, w, cl, B, seed)
-        out[name] = {k: s[k] for k in ("est", "lo", "hi", "p")}
+        # interval widened consistently with the (conservative) difference interval
+        lo_c = (out["diff_lo"] if sgn > 0 else -out["diff_hi"]) - cbar
+        hi_c = (out["diff_hi"] if sgn > 0 else -out["diff_lo"]) - cbar
+        out[name] = {"est": s["est"], "lo": min(s["lo"], lo_c), "hi": max(s["hi"], hi_c), "p": s["p"]}
     grid = {}
     for hs in costs["half_spread_grid"]:
         for fm in costs["fee_multiplier_grid"]:

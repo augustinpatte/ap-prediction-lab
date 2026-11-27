@@ -297,3 +297,15 @@ amendments:
       (the same numbers as the text). (f) Dataset B has no sealed holdout of its own: any wallet candidate
       must go to dataset D (prospective) or to new final-period downloads, never to a re-use of B.
     reason: "Binary position features cannot be 'above the 95th percentile'; the registered form makes the new-exposure versus reduction question testable."
+  - id: V2-A4
+    date: "2026-11-27"
+    results_seen: false     # found on SYNTHETIC data while checking the report; no real calibration number existed
+    change: >
+      Inference for every calibration cell (binary outcomes): the reported 95% interval is the UNION of the
+      event-cluster bootstrap interval and the Wilson score interval computed with the effective number of
+      events (Kish size of the cluster weights); the reported p-value is the LARGER of the cluster-robust normal
+      p-value and an exact binomial p-value on the same effective count. Net-return intervals are widened the
+      same way. This only ever widens intervals and never narrows them.
+    reason: >
+      Nine wins out of nine produced a hairline bootstrap interval around a positive difference. Cells near 97
+      to 99 percent are exactly where that failure matters. Regression tests added.

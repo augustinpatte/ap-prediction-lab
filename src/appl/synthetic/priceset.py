@@ -46,14 +46,14 @@ def generate(cfg, n_events: int = 900, seed: int = 0, bias=lambda p: 0.0, per_ev
                    "five": {"pts": grid(E - 2 * 86400, E - 600, 300)}}
             with gzip.open(raw / "series" / f"{cid}.json.gz", "wt") as f:
                 f.write(json.dumps(doc))
-            mks.append({"conditionId": cid, "question": "q", "outcomes": '["Yes", "No"]',
+            mks.append({"conditionId": cid, "question": f"Will thing {e} happen by {['March', 'April', 'May'][k % 3]} 10, 2026?", "outcomes": '["Yes", "No"]',
                         "outcomePrices": '["1", "0"]' if y == 1 else '["0", "1"]', "clobTokenIds": '["a", "b"]',
                         "closed": True, "closedTime": datetime.fromtimestamp(E + 3600, timezone.utc).strftime("%Y-%m-%d %H:%M:%S+00"),
                         "startDate": datetime.fromtimestamp(start, timezone.utc).isoformat(),
                         "endDate": datetime.fromtimestamp(E, timezone.utc).isoformat(),
                         "calib": True, "yes_no_labels": True, "token_yes": "a"})
         ev_lines.append(json.dumps({"id": str(e), "category": cats[e % 4], "split": split, "partial": False,
-                                    "n_markets_listed": per_event, "negRisk": False, "listing_tag": cats[e % 4],
+                                    "n_markets_listed": per_event, "negRisk": True, "listing_tag": cats[e % 4],
                                     "title": f"E{e}", "endDate": datetime.fromtimestamp(E, timezone.utc).isoformat(),
                                     "markets": mks}))
     (raw / "events.jsonl").write_text("\n".join(ev_lines) + "\n")

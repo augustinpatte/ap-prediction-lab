@@ -196,6 +196,42 @@ def cmd_run_calibration(cfg: Config, args) -> int:
     return 0
 
 
+def cmd_run_v2(cfg: Config, args) -> int:
+    """Wallet, management, consistency and model families on datasets A and B, then the global correction."""
+    from . import v2
+    from .wallets import dataset_b
+    steps = args.steps.split(",")
+    st = None
+    if "build-wallets" in steps:
+        dataset_b.build(cfg, say)
+    if "wallet" in steps or "management" in steps or "models" in steps:
+        from .validation.wallet_outcomes import load as load_outcomes
+        st, res = v2.wallet_study(cfg, B=args.resamples) if "wallet" in steps else (None, None)
+        if "wallet" in steps:
+            say(f"wallet families: {len(res['records'])} experiments registered")
+    if "consistency" in steps:
+        r = v2.consistency(cfg, B=args.resamples)
+        say(f"consistency: {len(r['records'])} experiments registered")
+    if st is None and ("management" in steps or "models" in steps):
+        raise SystemExit("management and models need the wallet step in the same run")
+    if "management" in steps:
+        r = v2.management(cfg, st)
+        say(f"management: {len(r['records'])} experiments registered")
+    if "models" in steps:
+        r = v2.models(cfg, st, B=args.resamples)
+        say(f"models: {len(r.get('records', []))} experiments registered")
+    if "finalize" in steps:
+        f = v2.finalize(cfg)
+        say(f"finalized: {f['n_registered']} experiments; holdout: {f['holdout']['status']}")
+    return 0
+
+
+def cmd_report_v2(cfg: Config, args) -> int:
+    from .reporting import report_v2
+    say(f"wrote {report_v2.build(cfg)}")
+    return 0
+
+
 def _name(args) -> str:
     return getattr(args, "dataset", None) or "marketlens"
 
@@ -393,6 +429,10 @@ def main(argv=None) -> int:
     add("build-priceset", cmd_build_priceset)
     p = add("run-calibration", cmd_run_calibration)
     p.add_argument("--resamples", type=int, default=2000)
+    p = add("run-v2", cmd_run_v2)
+    p.add_argument("--steps", default="build-wallets,wallet,consistency,management,models,finalize")
+    p.add_argument("--resamples", type=int, default=2000)
+    add("report-v2", cmd_report_v2)
     add("validate-data", cmd_validate_data, True)
     add("build-features", cmd_build_features, True)
     p = add("run-experiments", cmd_run_experiments, True)
