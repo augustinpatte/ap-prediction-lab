@@ -39,6 +39,7 @@ class ExecutionBase(BaseModel):
 
 
 class ExecutionConfig(BaseModel):
+    model_config = ConfigDict(extra="forbid")  # unknown keys (e.g. credentials) are an error
     mode: str
     base: ExecutionBase
     latency_scenarios_seconds: list[float]

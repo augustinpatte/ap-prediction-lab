@@ -19,19 +19,39 @@ from .evaluate import build_control_pool, make_context, per_signal, score, subse
 from .splits import Holdout, freeze
 
 SPLITS = ("development", "validation")
-LIMITATIONS = (
-    "Vendor-selected sample of 7 showcase chapters between 2026-06-05 and 2026-09-10; not random.",
-    "Validation (and final) splits contain only Counter-Strike matches from about one day.",
-    "No wallet identifiers. Taker orders reconstructed from same-millisecond fills.",
-    "Book changes are stamped at the next trade, so effective execution delay exceeds nominal latency.",
-    "Historical fee schedule dates unknown: current rates assumed.",
-    "Queue position, market impact on other participants and order rejection by the venue are not modeled.",
-)
+def limitations_for(ds: Dataset) -> list[str]:
+    """Only limitations that are true of THIS dataset."""
+    common = [
+        "Splits are ordered by event RESOLUTION time, so trading windows overlap between splits. Model "
+        "training is purged; rules need no training.",
+        "Historical fee schedule dates unknown: current rates assumed.",
+        "Queue position, market impact on other participants and venue rejections are not modeled.",
+    ]
+    if ds.name.startswith("marketlens"):
+        own = [
+            "Vendor-selected sample of 7 showcase chapters between 2026-06-05 and 2026-09-10; not random.",
+            "Validation (and final) splits contain only Counter-Strike matches from about one day.",
+            "Taker orders reconstructed from same-millisecond fills.",
+            "Book changes are stamped at the next trade, so effective execution delay exceeds nominal latency.",
+            "Orders with a crossed pre-trade book match no rule.",
+        ]
+    else:
+        own = ["Official-API adapter written from documentation and not yet validated against the live service.",
+               "Block timestamps have one-second resolution."]
+    if not ds.wallets:
+        own.append("No wallet identifiers.")
+    else:
+        own.append("A wallet address is not a person; one actor may control many wallets.")
+    if ds.store is None:
+        own.append("No historical order books: fills are proxies and NOT executable. Preliminary signal study.")
+    return own + common
 
 
 class Campaign:
     def __init__(self, cfg: Config, ds: Dataset, progress=print):
         self.cfg, self.ds, self.log = cfg, ds, progress
+        self.deadline = time.monotonic() + 60 * cfg.budgets.max_runtime_minutes
+        models.N_THREADS = cfg.budgets.max_workers
         s = cfg.research["statistics"]
         self.B, self.P = s["bootstrap_resamples"], s["permutations"]
         sig = cfg.research["signals"]
@@ -43,6 +63,10 @@ class Campaign:
         self.pools = {s_: build_control_pool(self.ctx, self.ex, s_, self.mid_range) for s_ in SPLITS}
         self.dev_contribs: dict[str, tuple] = {}
         self.signals: dict[str, tuple] = {}
+
+    def _check_runtime(self) -> None:
+        if time.monotonic() > self.deadline:
+            raise RuntimeError("runtime budget exceeded (budgets.max_runtime_minutes)")
 
     # ------------------------------------------------------------------
     def evaluate_signals(self, eid: str, rows, d, model_limit=None, full=False) -> dict:
@@ -68,6 +92,7 @@ class Campaign:
         results = []
         full_for = {"S03-PRIMARY"}
         for v in build_variants():
+            self._check_runtime()
             t0 = time.time()
             base = {"experiment_id": v.experiment_id, "family": v.family, "family_name": FAMILIES[v.family],
                     "hypothesis": v.hypothesis, "params": {**v.params, "cooldown_s": v.cooldown_s or self.cooldown,
@@ -94,6 +119,7 @@ class Campaign:
         X = models.design_matrix(F)
         results = []
         for family, name, kind, cols, params in models.SPECS:
+            self._check_runtime()
             t0 = time.time()
             eid = f"{family}-{name}"
             pred = models.out_of_sample_predictions(kind, params, cols, X, ctx, grid, self.cfg.seed)
@@ -270,7 +296,7 @@ class Campaign:
             "execution_assumptions": self.cfg.execution.model_dump(),
             "experiments": experiments, "primary_two_by_two": primary, "calibration": calibration,
             "overfitting": overfit, "holdout": {"opened": False, "status": "NOT_YET_EVALUATED"},
-            "limitations": list(LIMITATIONS),
+            "limitations": limitations_for(self.ds),
             "runtime_seconds": round(time.time() - t_start, 1),
         }
 

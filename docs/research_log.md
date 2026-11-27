@@ -1,0 +1,51 @@
+# Research log
+
+## 2026-11-26
+(Run ids use UTC and may show the following date.)
+
+1. Environment: 2 vCPU, 7.8 GB RAM, Python 3.12. Data hosts blocked by network policy; GitHub allowed.
+2. Chose the pinned Marketlens sample. Found: `volume_usd` unreliable; a type-guessing CSV reader
+   turned "Yes"/"No" winners into booleans; book deltas carry the next trade's timestamp.
+3. Pre-registered the primary hypothesis and gates (commit before any strategy result).
+4. Synthetic calibration showed the pre-registered estimator was biased (momentum "significant" in
+   58% of efficient-market seeds). Amendment A1. Regression test added.
+5. First real campaign: 132 executed, no candidate, holdout sealed.
+6. Fixed the Deflated Sharpe benchmark. Added positive control: knowing the outcome yields about
+   +39c per share, its mirror about -44c, so scoring and outcome joins are wired correctly.
+7. Built portfolio simulation, paper trading, reports, CLI, tests, reconciliation.
+
+8. Independent recomputation of the best development rule first disagreed by 1c (gross). Cause: two
+   crossed-book filters that were not written down. With them applied, gross and net match exactly.
+   Now documented.
+
+## Findings worth remembering
+- Development gross edge: raw p < 0.05 in 7 of 124 tests, about what chance gives. None survives BH.
+- The market price beat every model out of sample; several models were significantly worse.
+- Primary: gross +0.9c, net -0.8c in development; interaction near zero with a wide interval.
+- S18: apparent bucket arbitrage of about 1c is smaller than fees on the legs and the price at
+  execution. Complete baskets lost money.
+- The portfolio simulation of the primary rule shows a small development profit despite a negative
+  per-share edge. It is noise: wide interval, negative without the best event, better with a slower
+  fill.
+
+## Post hoc, exploratory (not evidence)
+Three rules had net BH q about 0.09 on validation: S04-pct95-rv300, S04-pct95-rv1800 and
+S10-n10-w60 (about +9c to +12c, 9 to 10 matches). All three failed development. On development
+**esports matches only**, over overlapping hours, they lost 2.6c, 5.3c and 3.7c (15 to 18 matches).
+The simplest reading is noise. A different idea, that in-play order flow sometimes leads esports
+prices, could be tested only with a new pre-registration on new days.
+
+## Prioritized next research
+1. **Get wallet data where access is permitted.** The core question is untested. Run the official
+   API smoke profile on your own machine, fix any schema assumption, then pre-register wallet
+   hypotheses (S05 to S09) before the research profile. Trades only: signal study first.
+2. **Many more independent events, many days.** For the primary rule's current variance, detecting
+   2c needs about 370 clusters and 1c about 1,500. Spread them over weeks and categories.
+3. **Execution validation on real books** for anything that survives step 1 and 2. Archive licenses
+   (one is non-commercial) and size (about 1.26 GiB per hour) need a filtered download plan or an
+   explicit budget increase.
+4. **Check tradability early.** Before investing in an international-platform signal, decide what you
+   could legally use it for from the United States. Check whether Polymarket US publishes enough data
+   to study a comparable question there.
+5. **Prospective paper observation** only after a frozen candidate exists.
+6. **Do not** add more rule variants on the current sample. It adds false positives, not knowledge.

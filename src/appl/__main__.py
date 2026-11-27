@@ -1,0 +1,355 @@
+"""Command line interface: python -m appl <command>"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import platform
+import shutil
+import subprocess
+import sys
+import time
+
+from . import __version__
+from .config import Config, load
+
+
+def say(msg="") -> None:
+    print(msg, flush=True)
+
+
+def cmd_doctor(cfg: Config, args) -> int:
+    ok = True
+    say(f"appl {__version__}, Python {platform.python_version()} on {platform.system()} {platform.machine()}")
+    if sys.version_info < (3, 11):
+        say("FAIL: Python 3.11 or newer is required")
+        ok = False
+    for mod in ("polars", "pyarrow", "numpy", "scipy", "sklearn", "lightgbm", "httpx", "pydantic", "yaml",
+                "plotly"):
+        try:
+            m = __import__(mod)
+            say(f"  ok   {mod} {getattr(m, '__version__', '')}")
+        except Exception as e:  # noqa: BLE001
+            say(f"  FAIL {mod}: {e}")
+            ok = False
+    say(f"execution mode: {cfg.execution.mode} (only a simulated executor exists)")
+    free = shutil.disk_usage(cfg.root).free / 1e9
+    from .ingestion.storage import dir_size_bytes
+    used = dir_size_bytes(cfg.path("data")) / 1e9 if cfg.path("data").exists() else 0.0
+    say(f"disk free {free:.1f} GB; project data {used:.2f} GB of {cfg.budgets.max_storage_gb} GB budget")
+    ok &= used <= cfg.budgets.max_storage_gb
+    for name in ("marketlens", "polymarket"):
+        present = cfg.path("data", "processed", name, "markets.parquet").exists()
+        say(f"dataset {name}: {'present' if present else 'not ingested'}")
+    say("OK" if ok else "PROBLEMS FOUND")
+    return 0 if ok else 1
+
+
+def cmd_audit_sources(cfg: Config, args) -> int:
+    """One minimal request to each allowlisted official endpoint. No retries around refusals."""
+    from .ingestion.http import ReadOnlyClient
+    spec = cfg.sources["polymarket_public"]
+    probes = {"gamma": (f"{spec['gamma']}/markets", {"limit": 1}),
+              "data_v2": (f"{spec['data']}/v2/trades", {"limit": 1}),
+              "clob_time": (f"{spec['clob']}/time", None)}
+    client = ReadOnlyClient(1, max_retries=0)
+    results = {}
+    for name, (url, params) in probes.items():
+        try:
+            client.get_json(url, params)
+            results[name] = {"reachable": True}
+        except Exception as e:  # noqa: BLE001
+            results[name] = {"reachable": False, "error": f"{type(e).__name__}: {e}"[:200]}
+        say(f"  {name}: {results[name]}")
+    out = cfg.path("reports", "source_reachability.json")
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(json.dumps({"checked_unix": int(time.time()), "results": results}, indent=2))
+    say("Documented details for every source: docs/source_audit.md")
+    return 0
+
+
+def _marketlens_full(cfg: Config) -> None:
+    from .ingestion import marketlens as ing
+    from .normalization.marketlens import normalize
+    from .validation import dataset
+    from .validation.splits import build_split_manifest
+    processed = cfg.path("data", "processed", "marketlens")
+    if (processed / "splits.parquet").exists():
+        say("  marketlens already ingested and normalized (checkpoint)")
+        return
+    r = ing.ingest(cfg)
+    if not r["all_match"]:
+        raise SystemExit("reconciliation against the publisher manifest failed: stopping")
+    normalize(ing.raw_dir(cfg), processed, progress=say)
+    build_split_manifest(cfg, processed, dataset.protected_dir(cfg, "marketlens"),
+                         dataset.manifest_path(cfg, "marketlens"))
+
+
+def cmd_ingest(cfg: Config, args) -> int:
+    if args.source == "marketlens":
+        _marketlens_full(cfg)
+        if args.profile == "smoke":
+            import polars as pl
+            from .ingestion import marketlens as ing
+            from .normalization.marketlens import normalize
+            from .validation import dataset
+            from .validation.splits import build_split_manifest
+            main = cfg.path("data", "processed", "marketlens")
+            # Drawn only from main DEVELOPMENT markets, so a smoke run can never reveal holdout outcomes.
+            dev = pl.read_parquet(main / "splits.parquet").filter(pl.col("split") == "development")["market_id"]
+            busy = (pl.concat([pl.read_parquet(p, columns=["market_id"]) for p in sorted(main.glob("orders_*.parquet"))])
+                    ["market_id"].unique())
+            pool = [m for m in dev.to_list() if m in set(busy.to_list())]
+            pick = sorted(pool, key=lambda m: hashlib.sha256(f"{cfg.seed}:{m}".encode()).hexdigest())[:100]
+            out = cfg.path("data", "processed", "marketlens_smoke")
+            normalize(ing.raw_dir(cfg), out, set(pick), progress=say)
+            build_split_manifest(cfg, out, dataset.protected_dir(cfg, "marketlens_smoke"),
+                                 dataset.manifest_path(cfg, "marketlens_smoke"))
+            say(f"  smoke dataset: {len(pick)} markets in {out}")
+    else:
+        from .ingestion import polymarket as api
+        from .ingestion.http import AccessRefused
+        from .normalization.polymarket import normalize
+        from .validation import dataset
+        from .validation.splits import build_split_manifest
+        say("NOTE: the official-API adapter was never run against the live service. Check its output.")
+        try:
+            raw = api.ingest(cfg, args.profile, progress=say)
+        except AccessRefused as e:
+            say(f"Access refused: {e}\nStopping. Do not route around this.")
+            return 2
+        name = raw.name
+        out = cfg.path("data", "processed", name)
+        normalize(raw, out, progress=say)
+        build_split_manifest(cfg, out, dataset.protected_dir(cfg, name), dataset.manifest_path(cfg, name))
+    return 0
+
+
+def _name(args) -> str:
+    return getattr(args, "dataset", None) or "marketlens"
+
+
+def cmd_validate_data(cfg: Config, args) -> int:
+    from .data_quality.checks import run
+    q = run(cfg.path("data", "processed", _name(args)), cfg.path("reports") if _name(args) == "marketlens"
+            else cfg.path("reports", _name(args)))
+    say(json.dumps({k: v for k, v in q.items() if k != "by_chapter"}, indent=2))
+    say(f"Gate A (data integrity): {'PASS' if q['passes_gate_a'] else 'FAIL'}")
+    if _name(args) == "marketlens":
+        from .data_quality.reconcile import run as reconcile
+        r = reconcile(cfg)
+        say(f"reconciliation: {json.dumps(r)}")
+        if r["raw_vs_processed"]["mismatching_markets"]:
+            return 1
+    return 0 if q["passes_gate_a"] else 1
+
+
+def cmd_build_features(cfg: Config, args) -> int:
+    from .validation import dataset
+    ds = dataset.build(cfg, _name(args), progress=say)
+    say(f"features: {ds.features.height:,} rows x {ds.features.width} columns, version {ds.feature_version}")
+    return 0
+
+
+def _campaign(cfg: Config, name: str):
+    from .audit import auditor
+    from .validation import dataset, runner
+    if name == "polymarket_smoke":
+        raise SystemExit("polymarket_smoke is for pipeline checks only: its date window overlaps the research "
+                         "holdout, so experiments are not run on it.")
+    ds = dataset.build(cfg, name, progress=say)
+    camp = runner.Campaign(cfg, ds, progress=say)
+    result = camp.run()
+    return camp, result, auditor, runner
+
+
+def cmd_run_experiments(cfg: Config, args) -> int:
+    from .backtesting.viability import simulate
+    from .data_quality.checks import run as quality
+    name = _name(args)
+    processed = cfg.path("data", "processed", name)
+    if not (processed / "market_quality.parquet").exists():
+        quality(processed, cfg.path("reports") if name == "marketlens" else cfg.path("reports", name))
+    camp, result, auditor, runner = _campaign(cfg, name)
+    say("independent audit (runs BEFORE any holdout access) ...")
+    audit = auditor.run(camp, result)
+    result["holdout"] = camp.final_holdout(result["experiments"], result["run_id"])
+    audit["questions"] = auditor.questions(audit["checks"], result, audit["robustness"])
+    result["audit"] = audit
+    say("portfolio simulations ...")
+    from .reporting.summary import summarize
+    s = summarize(cfg, runner.clean(result))
+    show = {"S03-PRIMARY": "Pre-registered primary hypothesis (chosen before any result)."}
+    if s["best_dev"] and s["best_dev"]["experiment_id"] in camp.signals:
+        show[s["best_dev"]["experiment_id"]] = ("Best development net edge. SELECTED AFTER LOOKING at development: "
+                                                "its development column is optimistic by construction.")
+    result["portfolio"] = simulate(camp, show)
+    runner.save(cfg, result)
+    say(f"statuses: {s['status_counts']}")
+    say(f"holdout: {result['holdout']['status']}")
+    say(f"audit checks: {'all passed' if audit['all_passed'] else 'FAILURES: results marked INVALID_DATA'}")
+    say(f"conclusion: {s['decision']}. {s['decision_text']}")
+    return 0 if audit["all_passed"] else 1
+
+
+def cmd_audit_results(cfg: Config, args) -> int:
+    """Recompute the campaign and the audit from data, then compare with the saved numbers.
+    Writes nothing to the registry and never opens the holdout."""
+    from .reporting.summary import load_campaign
+    name = _name(args)
+    saved = load_campaign(cfg, name)
+    camp, result, auditor, runner = _campaign(cfg, name)
+    audit = auditor.run(camp, result)
+    fresh = {e["experiment_id"]: e for e in runner.clean(result)["experiments"]}
+    diffs = []
+    for e in saved["experiments"]:
+        f = fresh.get(e["experiment_id"])
+        if f is None:
+            diffs.append(f"{e['experiment_id']}: missing")
+            continue
+        for split in ("development", "validation"):
+            for metric in ("gross", "net"):
+                a = ((e["results"].get(split) or {}).get(metric) or {}).get("mean")
+                b = ((f["results"].get(split) or {}).get(metric) or {}).get("mean")
+                if (a is None) != (b is None) or (a is not None and abs(a - b) > 1e-9):
+                    diffs.append(f"{e['experiment_id']} {split} {metric}: saved {a} recomputed {b}")
+    for k in audit["checks"]:
+        say(f"  {'PASS' if k['passed'] else 'FAIL'}  {k['check']}")
+    say(f"reproducibility: {len(saved['experiments'])} experiments compared, {len(diffs)} differences")
+    for d in diffs[:20]:
+        say(f"  {d}")
+    out = {"saved_run_id": saved["run_id"], "checks": runner.clean(audit["checks"]),
+           "experiments_compared": len(saved["experiments"]), "differences": diffs}
+    suffix = "" if name == "marketlens" else f"_{name}"
+    cfg.path("reports").mkdir(parents=True, exist_ok=True)
+    cfg.path("reports", f"audit_rerun{suffix}.json").write_text(json.dumps(out, indent=2))
+    return 0 if audit["all_passed"] and not diffs else 1
+
+
+def cmd_generate_report(cfg: Config, args) -> int:
+    from .reporting import dashboard, report
+    cfg.path("reports").mkdir(parents=True, exist_ok=True)
+    say(f"wrote {report.build(cfg, _name(args))}")
+    say(f"wrote {dashboard.build(cfg, _name(args))}  (open it in a browser)")
+    return 0
+
+
+def cmd_calibrate(cfg: Config, args) -> int:
+    from .synthetic.calibration import run
+    run(cfg, null_seeds=args.null_seeds, effect_seeds=args.effect_seeds)
+    say("wrote reports/synthetic_calibration.json")
+    return 0
+
+
+def cmd_paper(cfg: Config, args) -> int:
+    from .paper_trading import observer
+    if args.stop:
+        d = cfg.path("data", "paper")
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "STOP").touch()
+        say("stop requested: a running observer will exit after its current cycle")
+        return 0
+    if args.dry_run:
+        from .validation import dataset
+        ds = dataset.build(cfg, "marketlens", progress=say)
+        observer.replay(cfg, ds, cfg.path("data", "paper", "replay_ledger.jsonl"), progress=say)
+        return 0
+    if args.live:
+        if not args.confirm_access_permitted:
+            say("Live observation reads Polymarket's public international endpoints. The build did not retrieve "
+                "the terms of use. Read them and the geographic restrictions yourself. If read-only access is "
+                "permitted for you, add --confirm-access-permitted. This never places orders.")
+            return 2
+        observer.live(cfg, cfg.path("data", "paper", "live_ledger.jsonl"), args.minutes, args.markets,
+                      args.poll_seconds, progress=say)
+        return 0
+    say("choose --dry-run, --live or --stop")
+    return 2
+
+
+def cmd_research_all(cfg: Config, args) -> int:
+    """Whole pipeline, resumable. Finished stages are skipped."""
+    t0 = time.time()
+    say("[1/6] doctor")
+    if cmd_doctor(cfg, args):
+        return 1
+    say("[2/6] ingest + normalize")
+    _marketlens_full(cfg)
+    say("[3/6] validate data")
+    if cmd_validate_data(cfg, args):
+        say("data integrity gate failed: stopping")
+        return 1
+    say("[4/6] features")
+    cmd_build_features(cfg, args)
+    say("[5/6] experiments + audit")
+    from .validation import dataset
+    result_file = cfg.path("experiments", "results", "campaign.json")
+    skip = False
+    if result_file.exists() and not args.force:
+        saved = json.loads(result_file.read_text())
+        ds = dataset.build(cfg, "marketlens", progress=say)
+        skip = (saved["config_hash"] == cfg.config_hash() and saved["feature_version"] == ds.feature_version)
+    if skip:
+        say("  campaign already computed for this data, features and config (use --force to rerun)")
+    elif cmd_run_experiments(cfg, args):
+        return 1
+    say("[6/6] report")
+    cmd_generate_report(cfg, args)
+    minutes = (time.time() - t0) / 60
+    say(f"done in {minutes:.1f} minutes")
+    return 0
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(prog="appl", description="AP Prediction Lab (research and simulation only)")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    def add(name, fn, dataset_arg=False):
+        p = sub.add_parser(name)
+        p.set_defaults(fn=fn)
+        if dataset_arg:
+            p.add_argument("--dataset", default="marketlens")
+        return p
+
+    add("doctor", cmd_doctor)
+    add("audit-sources", cmd_audit_sources)
+    p = add("ingest", cmd_ingest)
+    p.add_argument("--profile", choices=["smoke", "research"], required=True)
+    p.add_argument("--source", choices=["marketlens", "polymarket"], default="marketlens")
+    add("validate-data", cmd_validate_data, True)
+    add("build-features", cmd_build_features, True)
+    p = add("run-experiments", cmd_run_experiments, True)
+    p.add_argument("--profile", choices=["initial"], default="initial")
+    add("audit-results", cmd_audit_results, True)
+    add("generate-report", cmd_generate_report, True)
+    p = add("calibrate", cmd_calibrate)
+    p.add_argument("--null-seeds", type=int, default=100)
+    p.add_argument("--effect-seeds", type=int, default=20)
+    p = add("paper", cmd_paper)
+    p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--live", action="store_true")
+    p.add_argument("--stop", action="store_true")
+    p.add_argument("--confirm-access-permitted", action="store_true")
+    p.add_argument("--minutes", type=float, default=60)
+    p.add_argument("--markets", type=int, default=10)
+    p.add_argument("--poll-seconds", type=float, default=15)
+    p = add("research-all", cmd_research_all, True)
+    p.add_argument("--force", action="store_true")
+    args = ap.parse_args(argv)
+    cfg = load()
+    os.environ.setdefault("POLARS_MAX_THREADS", str(cfg.budgets.max_workers))  # before polars is imported
+    started, code = time.time(), 1
+    try:
+        code = args.fn(cfg, args)
+        return code
+    finally:  # local run log, one line per command
+        log = cfg.path("logs", "commands.jsonl")
+        log.parent.mkdir(exist_ok=True)
+        with log.open("a") as f:
+            f.write(json.dumps({"started_unix": int(started), "argv": argv or sys.argv[1:], "exit_code": code,
+                                "seconds": round(time.time() - started, 1)}) + "\n")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,67 @@
+{
+  "markets": 100,
+  "markets_without_orders": 0,
+  "orders": 71464,
+  "share_orders_crossed_book": 0.1485643121011978,
+  "share_side_consistent_two_sided_books": 0.8623070948569885,
+  "median_completeness": 0.36,
+  "research_outcome_status": {
+    "resolved": 89
+  },
+  "outcome_mapping_check_research_splits": {
+    "checked": 78,
+    "agree": 78,
+    "disagree": 0
+  },
+  "by_chapter": [
+    {
+      "chapter": "bitcoin-5m-15m-hourly-2026-06-15",
+      "markets": 29,
+      "orders": 62065,
+      "crossed_orders": 10329.0,
+      "share_side_consistent": 0.8748637237606296,
+      "completeness_score": 0.8
+    },
+    {
+      "chapter": "counter-strike-2026-09-10",
+      "markets": 12,
+      "orders": 1647,
+      "crossed_orders": 113.0,
+      "share_side_consistent": 0.6659498207885305,
+      "completeness_score": 0.4
+    },
+    {
+      "chapter": "mlb-2026-07-05",
+      "markets": 26,
+      "orders": 452,
+      "crossed_orders": 5.999999999999999,
+      "share_side_consistent": 0.7027707808564232,
+      "completeness_score": 0.009999999999999998
+    },
+    {
+      "chapter": "nyc-weather-2026-07-16",
+      "markets": 3,
+      "orders": 1820,
+      "crossed_orders": 25.0,
+      "share_side_consistent": 0.7215909090909091,
+      "completeness_score": 0.9678638941398866
+    },
+    {
+      "chapter": "ufc-330-2026-08-16",
+      "markets": 2,
+      "orders": 206,
+      "crossed_orders": 3.0,
+      "share_side_consistent": 0.7817258883248731,
+      "completeness_score": 0.9558094312105008
+    },
+    {
+      "chapter": "world-cup-final-2026-07-19",
+      "markets": 28,
+      "orders": 5274,
+      "crossed_orders": 141.0,
+      "share_side_consistent": 0.8558074781225139,
+      "completeness_score": 0.07
+    }
+  ],
+  "passes_gate_a": true
+}

@@ -1,0 +1,27 @@
+{
+  "decision": "A",
+  "decision_text": "No credible informational advantage discovered with the available data.",
+  "status_counts": {
+    "FAILED": 89,
+    "INCONCLUSIVE": 43,
+    "INVALID_DATA": 25
+  },
+  "n_registered": 157,
+  "n_executed": 132,
+  "families_implemented": 20,
+  "families_executed": 15,
+  "n_eligible": 118,
+  "n_eligible_dev_net_positive": 29,
+  "n_dev_net_q_below_10": 0,
+  "n_dev_gross_q_below_10": 0,
+  "n_gross_tests": 124,
+  "n_gross_raw_p_below_05": 7,
+  "predictive_replicated": [],
+  "median_mde80_net_eligible": 0.06293828658203007,
+  "clusters_needed_primary": {
+    "1c": 1471,
+    "2c": 368,
+    "3c": 164
+  },
+  "median_random_direction_net": -0.023968566312152786
+}

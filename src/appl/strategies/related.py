@@ -2,8 +2,8 @@
 
 A group qualifies only if it contains both open-ended buckets in its question texts (checked
 without looking at outcomes). Exactly one leg should pay 1, so:
-  sum(YES asks) < 1      -> buying every YES leg costs less than the guaranteed payout
-  sum(YES bids) > 1      -> buying every NO leg costs less than the guaranteed n - 1
+  sum(YES asks) < 1      -> buying every YES leg costs less than the fixed payout of 1
+  sum(YES bids) > 1      -> buying every NO leg costs less than the fixed payout of n - 1
 Apparent violations computed from the LAST KNOWN books may be stale. Every leg is therefore
 executed causally on its first book after detection + latency. Unfilled legs leave the filled legs
 held to settlement (leg risk is counted, not assumed away).

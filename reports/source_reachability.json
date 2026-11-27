@@ -1,0 +1,17 @@
+{
+  "checked_unix": 1795756192,
+  "results": {
+    "gamma": {
+      "reachable": false,
+      "error": "AccessRefused: network policy refused https://gamma-api.polymarket.com/markets: 403 Forbidden (agent proxy: no rule or network setting allows this host)"
+    },
+    "data_v2": {
+      "reachable": false,
+      "error": "AccessRefused: network policy refused https://data-api.polymarket.com/v2/trades: 403 Forbidden (agent proxy: no rule or network setting allows this host)"
+    },
+    "clob_time": {
+      "reachable": false,
+      "error": "AccessRefused: network policy refused https://clob.polymarket.com/time: 403 Forbidden (agent proxy: no rule or network setting allows this host)"
+    }
+  }
+}

@@ -22,7 +22,12 @@ def market_quality(processed: Path) -> pl.DataFrame:
         two_sided.fill_null(False).sum().alias("n_two_sided"),
         side_ok.filter(two_sided).sum().alias("n_side_consistent"),
     )
-    obs = pl.concat([pl.read_parquet(p, columns=["market_id", "t_ms"]) for p in sorted(processed.glob("obs_*.parquet"))])
+    obs_files = sorted(processed.glob("obs_*.parquet"))
+    has_books = bool(obs_files)
+    if has_books:
+        obs = pl.concat([pl.read_parquet(p, columns=["market_id", "t_ms"]) for p in obs_files])
+    else:
+        obs = pl.DataFrame(schema={"market_id": pl.Utf8, "t_ms": pl.Int64})
     per_obs = obs.sort(["market_id", "t_ms"]).group_by("market_id", maintain_order=True).agg(
         pl.len().alias("observations"),
         pl.col("t_ms").diff().max().alias("max_gap_ms"),
@@ -30,6 +35,10 @@ def market_quality(processed: Path) -> pl.DataFrame:
     markets = pl.read_parquet(processed / "markets.parquet", columns=["market_id", "chapter", "category"])
     q = markets.join(per_order, on="market_id", how="left").join(per_obs, on="market_id", how="left")
     q = q.with_columns(pl.col("orders").fill_null(0), pl.col("observations").fill_null(0))
+    if not has_books:  # trades-only: "quotes" are the previous trade price, so nothing is two-sided
+        q = q.with_columns(pl.lit(0, pl.UInt32).alias("n_two_sided"), pl.lit(0, pl.UInt32).alias("n_side_consistent"),
+                           pl.lit(1.0).alias("share_two_sided_uncrossed"))
+        return q.with_columns(((pl.col("orders") / 50).clip(0, 1)).alias("completeness_score"))
     return q.with_columns(
         (pl.col("share_two_sided_uncrossed").fill_null(0)
          * (pl.col("orders") / 50).clip(0, 1)).alias("completeness_score"))
@@ -57,14 +66,16 @@ def run(processed: Path, report_dir: Path) -> dict:
         "orders": total,
         "share_orders_crossed_book": float(orders["pre_crossed"].mean()),
         "share_side_consistent_two_sided_books": (
-            float(q["n_side_consistent"].sum() / q["n_two_sided"].sum()) if total else None),
+            float(q["n_side_consistent"].sum() / q["n_two_sided"].sum()) if q["n_two_sided"].sum() else None),
         "median_completeness": float(q["completeness_score"].median()),
         "research_outcome_status": dict(outcomes.group_by("status").len().iter_rows()),
         "outcome_mapping_check_research_splits": outcome_mapping_check(processed),
         "by_chapter": q.group_by("chapter").agg(
             pl.len().alias("markets"), pl.col("orders").sum(),
             (pl.col("share_crossed") * pl.col("orders")).sum().alias("crossed_orders"),
-            (pl.col("n_side_consistent").sum() / pl.col("n_two_sided").sum()).alias("share_side_consistent"),
+            pl.when(pl.col("n_two_sided").sum() > 0)
+            .then(pl.col("n_side_consistent").sum() / pl.col("n_two_sided").sum())
+            .alias("share_side_consistent"),
             pl.col("completeness_score").median()).sort("chapter").to_dicts(),
     }
     chk = summary["outcome_mapping_check_research_splits"]

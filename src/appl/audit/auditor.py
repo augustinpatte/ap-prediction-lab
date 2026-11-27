@@ -11,7 +11,7 @@ from ..features.build import FORBIDDEN_COLUMNS, build_features
 from ..normalization.marketlens import load_orders
 from ..statistics import core as st
 from ..strategies.registry import Columns, apply_variant, build_variants
-from ..validation.dataset import Dataset, exec_params, execution_for
+from ..validation.dataset import Dataset, exec_params, execution_for, trades_as_observations
 from ..validation.evaluate import per_signal, score, subset
 
 FRAGILITY_SCENARIOS = ("latency_10s", "fee_x2", "liquidity_50pct", "missing_10pct_books", "without_top1_cluster")
@@ -326,7 +326,9 @@ def questions(checks: list[dict], result: dict, rob: dict) -> list[dict]:
          "a": yn(ok("future is deleted"), "No leakage detected by the truncation test.", "LEAKAGE DETECTED.")},
         {"q": "Were data timestamps accurate?",
          "a": "Partly. Timestamps are monotonic per market, but book changes are stamped at the next trade, "
-              "and the recorder is a third party that could not be reconciled against the exchange."},
+              "and the recorder is a third party that could not be reconciled against the exchange."
+         if result["dataset"].startswith("marketlens") else
+         "Block times with one-second resolution; not independently verified."},
         {"q": "Were market outcomes actually available when used?",
          "a": "Outcomes are used only for settlement and scoring. Wallet history and model training require "
               "resolved_ms strictly before the decision."},
@@ -335,7 +337,9 @@ def questions(checks: list[dict], result: dict, rob: dict) -> list[dict]:
          else "Wallet history only includes markets resolved before each decision (unit tested)."},
         {"q": "Were simulated prices realistically executable?",
          "a": yn(ok("book observed after"), "Fills use books observed after decision plus latency. Queue "
-                 "position and market impact are NOT modeled.", "CAUSALITY VIOLATION.")},
+                 "position and market impact are NOT modeled.", "CAUSALITY VIOLATION.")
+         if result["data_classification"].startswith("EXECUTION") else
+         "NO. There are no order books: fills are proxies from later trades."},
         {"q": "Were transaction costs included?",
          "a": "Taker fees at the current published rates, with 0x and 2x scenarios. Historical rates unverified."},
         {"q": "Was enough liquidity available?",
@@ -367,11 +371,13 @@ def run(campaign, result: dict) -> dict:
     probe = [v for v in build_variants() if v.experiment_id in (
         "S01-abs1000", "S02-pct95", "S02-vol1h10", "S03-PRIMARY", "S10-n5-w60", "S11-L300-7c", "S13-band65-75",
         "S16-w300-80")]
-    if ds.obs is not None:
-        campaign.log("  audit: truncation invariance (rebuilds features) ...")
-        checks.append(truncation_invariance(ds.markets, load_orders(ds.processed), ds.obs, ds.features,
-                                            cfg.research["signals"], probe))
-        checks.append(check_causality(ds.features, campaign.ex, cfg.execution.base.latency_seconds))
+    campaign.log("  audit: truncation invariance (rebuilds features) ...")
+    orders = load_orders(ds.processed)
+    feature_obs = ds.obs if ds.obs is not None else trades_as_observations(orders)
+    checks.append(truncation_invariance(ds.markets, orders, feature_obs, ds.features,
+                                        cfg.research["signals"], probe))
+    checks.append(check_causality(ds.features, campaign.ex, cfg.execution.base.latency_seconds))
+    if ds.store is not None:
         checks.append(check_liquidity(ds.features, campaign.ex, ds.store, cfg.execution.base.liquidity_factor))
     checks.extend(check_splits(ds))
     if "S02-pct95" in campaign.signals:

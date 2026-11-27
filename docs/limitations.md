@@ -1,0 +1,52 @@
+# Limitations and disclosures
+
+## The big ones
+1. **No wallet data.** The wallet hypotheses (S05 to S09, 25 experiments) were not tested on real
+   data. Wallet code has only run on synthetic data and a fake API server.
+2. **Too few independent events.** 143 clusters against a target of 200. Development 86,
+   validation 29, final 28.
+3. **Validation is one game on about one day** (Counter-Strike). It cannot show generalization across
+   categories or periods. The final holdout is the same kind of data.
+4. **Low power.** The primary test can detect a net edge of about 5c per share with 80% power. An edge
+   of 1c to 3c would matter and cannot be ruled out.
+5. **Selection bias.** The vendor chose seven showcase chapters. Not a random sample, no long history.
+   Survivorship cannot be measured: the full list of markets that existed is unknown.
+6. **Execution is approximate.** No queue position, no market impact, no venue rejections, third-party
+   books, stale stamps (effective delay: median about 2.2 s, 90th percentile about 6.2 s at 2 s
+   nominal latency), crossed books on part of the data, minimum order size assumed.
+7. **Fees** use the current schedule; historical rates are unverified; esports uses the sports rate.
+
+## Other
+- Orders with a crossed pre-trade book (about 12% overall, 14% on Bitcoin) are outside every rule.
+  This is not random: crossed books cluster in fast markets. In one checked rule it moved gross by 1c.
+- Splits are ordered by event resolution time, so trading windows overlap across splits. Model
+  training is purged. Rules need no training. Matches on the same day may share shocks.
+- Event clustering is a rule based on labels and time. It may miss correlations.
+- Taker orders are inferred; two traders in one millisecond on one side are merged.
+- Time to resolution is a proxy for sports and weather. The "late market" results inherit this.
+- S18 (related markets) has only weather and Apple bucket sets: a handful of clusters.
+- Matched controls match category, price, time and spread. Depth, volume and activity are not
+  separate matching dimensions.
+- Category base rates and price calibration come from few clusters in several categories.
+- Portfolio simulations use one position per market and dollar stakes, a different sample and
+  weighting from per-share statistics, so signs can differ. Calendar span includes gaps. Capital
+  tied up in disputes or delayed settlement is not modeled beyond the recorded resolution time.
+- Robustness scenarios were run for the primary rule and the top development rules, not for all 132.
+  There is no systematic neighbor-parameter test per family beyond the grid itself, and no
+  per-family ablation write-up: families are compared through the grid, the 2x2 table, model feature
+  subsets (S19) and the audit.
+- Reconciliation reaches the raw files and a Binance price tape, not Polymarket or the chain.
+- The official API adapter and live paper observation never contacted the real services.
+- The dry-run replay profit or loss is meaningless: it reuses development data.
+- The hash-chained ledger and the holdout lock are tamper-evident or procedural, not tamper-proof.
+
+## Disclosures: what changed, and when
+| What | When | Effect on conclusions |
+|---|---|---|
+| Amendment A1: estimator weighting changed | before any real signal-vs-outcome result; found on synthetic data | removes a false-positive bias |
+| Outcome-label mapping probe used all markets, including future final-split markets | before the split existed; label integrity only, no strategy | none expected; disclosed because it touched final outcomes |
+| Deflated Sharpe benchmark fixed (tiny-sample trials made it meaningless) | after first real results | reporting statistic only; gates do not use it |
+| Added outcome-peeking positive control and pre-trade-quote bias measurement | after first real results | extra checks; no rule or gate changed |
+| Added disclosure of validation-only outliers and an esports-only follow-up | after results (post hoc, exploratory) | not evidence for or against any gate |
+| HTTP retry bug fixed; unknown execution config keys now rejected; budgets enforced | after first results | no effect on numbers |
+| Campaign run several times while building the tooling | all runs are in the registry; rules and parameters unchanged | recomputation matched with 0 differences |

@@ -1,0 +1,41 @@
+# AP Prediction Lab: permanent rules
+
+Private research lab. Question: does public prediction market data contain a significant,
+reproducible, economically meaningful advantage? A negative answer is a valid result.
+
+## Safety (never negotiable)
+- Read-only public data and simulated execution only. No real orders, wallets, keys or funded accounts.
+- `ingestion/http.py` is the only network client: GET only, allowlist only. Do not add write verbs.
+- Never route around a block (403/451, geoblock, terms, rate limit). No VPN or proxy tricks.
+- No paid services. Storage and download budget: 5 GB unless the owner raises it explicitly.
+- No background daemons. Paper observation runs in the foreground and is started by hand.
+- Do not publish the project or create a remote repository without being asked.
+- Never call a wallet an insider. Say "abnormal activity" or "potentially informed trading".
+- Never write "guaranteed", "risk-free", "proven income" or "passive income".
+
+## Science
+- Outcomes enter only through `validation/evaluate.py`, model training and wallet history, the last two
+  restricted to markets resolved strictly before the decision.
+- A fill uses the first book stamped at or after decision time + latency. Never the last known book.
+- The unit of inference is the event cluster, never the trade.
+- Weights must be known when the signal fires: w = 10/(10+earlier signals in the cluster).
+  Never divide by a count that includes later signals.
+- Write hypotheses and thresholds in `config/preregistration.yaml` BEFORE looking. Changes are
+  appended as dated amendments that state whether results had been seen.
+- Every run is appended to `experiments/results/registry.jsonl`. Never delete failures.
+- The final holdout is opened once, only for frozen candidates. A new idea needs new data.
+- `audit/` runs before any holdout access and its criteria are not edited to make a result pass.
+- New dataset => new splits, new holdout, new pre-registration.
+- Do not use `volume_usd` from the sample's markets.csv (it contradicts the trade tape).
+- Do not read outcome columns with type-guessing CSV readers ("Yes"/"No" become booleans).
+
+## Engineering
+- Every bug found gets a regression test. Run `.venv/bin/python -m pytest -q` before committing.
+- Numbers in reports are generated from result files, not typed.
+- Unverified API behaviour is labelled as an assumption in the code and docs.
+- No em-dashes in written content.
+
+## Working with the owner
+- He does not code: explain changes and commands in plain language.
+- Before building a large new structure, ask about scope and architecture choices.
+- Be direct. Challenge weak reasoning. No flattery.

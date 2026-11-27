@@ -70,6 +70,12 @@ def protected_dir(cfg: Config, name: str) -> Path:
     return cfg.path("data", "protected") if name == "marketlens" else cfg.path("data", "protected", name)
 
 
+def trades_as_observations(orders: pl.DataFrame) -> pl.DataFrame:
+    """Trades-only sources: the previous trade price stands in for both quotes."""
+    return orders.select("market_id", "t_ms", pl.col("pre_bid").alias("bid"), pl.col("pre_ask").alias("ask"),
+                         pl.col("pre_crossed").alias("crossed"))
+
+
 def build(cfg: Config, name: str = "marketlens", progress=print) -> Dataset:
     processed = cfg.path("data", "processed", name)
     if not (processed / "markets.parquet").exists():
@@ -88,10 +94,7 @@ def build(cfg: Config, name: str = "marketlens", progress=print) -> Dataset:
         progress("  building point-in-time features ...")
         s = cfg.research["signals"]
         orders = load_orders(processed)
-        feature_obs = obs
-        if feature_obs is None:  # trades-only source: last trade stands in for the mid
-            feature_obs = orders.select("market_id", "t_ms", pl.col("pre_bid").alias("bid"),
-                                        pl.col("pre_ask").alias("ask"), pl.col("pre_crossed").alias("crossed"))
+        feature_obs = obs if obs is not None else trades_as_observations(orders)
         features = build_features(markets, orders, feature_obs, s["percentile_window"], s["min_prior_orders"],
                                   s["vol_reference_window"])
         features.write_parquet(cache, compression="zstd")

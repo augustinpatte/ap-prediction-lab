@@ -129,3 +129,20 @@ def test_capital_is_locked_until_resolution_and_exposure_limits_apply():
 def test_orders_after_resolution_are_rejected():
     res = run_portfolio([sig("m", 1, resolved=3500)], two_market_store(), ExecParams(), RiskLimits(1000))
     assert res.rejects == {"market_already_resolved": 1} and res.final_equity == 1000
+
+
+def test_http_client_makes_one_attempt_even_with_zero_retries():
+    """Regression: max_retries=0 sent no request at all and hid the real refusal."""
+    import httpx
+
+    from appl.ingestion.http import AccessRefused, ReadOnlyClient
+    seen = []
+
+    def handler(request):
+        seen.append(request.method)
+        return httpx.Response(403)
+
+    client = ReadOnlyClient(1000, transport=httpx.MockTransport(handler), max_retries=0)
+    with pytest.raises(AccessRefused):
+        client.get_json("https://clob.polymarket.com/time")
+    assert seen == ["GET"]

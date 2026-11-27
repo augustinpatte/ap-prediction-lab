@@ -60,7 +60,8 @@ class ReadOnlyClient:
     def get_json(self, url: str, params: dict | None = None):
         assert_allowed(url)
         error: Exception | None = None
-        for attempt in range(self.max_retries):
+        attempts = self.max_retries + 1  # one request plus up to max_retries retries
+        for attempt in range(attempts):
             wait = self._min_interval - (time.monotonic() - self._last)
             if wait > 0:
                 time.sleep(wait)
@@ -71,21 +72,23 @@ class ReadOnlyClient:
                 raise AccessRefused(f"network policy refused {url}: {exc}") from exc
             except httpx.TransportError as exc:
                 error = exc
-                time.sleep(min(2 ** attempt, 20))
+                if attempt + 1 < attempts:
+                    time.sleep(min(2 ** attempt, 20))
                 continue
             self.requests_made += 1
             if r.status_code in (401, 403, 451):
                 raise AccessRefused(f"HTTP {r.status_code} for {url}. Not retried, not bypassed.")
             if r.status_code == 429 or r.status_code >= 500:
                 error = RuntimeError(f"HTTP {r.status_code}")
-                time.sleep(min(2 ** attempt, 20))
+                if attempt + 1 < attempts:
+                    time.sleep(min(2 ** attempt, 20))
                 continue
             r.raise_for_status()
             self.bytes_downloaded += len(r.content)
             if self.bytes_downloaded > self.max_download_bytes:
                 raise RuntimeError("download budget exceeded")
             return r.json()
-        raise RuntimeError(f"GET {url} failed after {self.max_retries} attempts: {error}")
+        raise RuntimeError(f"GET {url} failed after {attempts} attempts: {error}")
 
     def close(self) -> None:
         self._client.close()

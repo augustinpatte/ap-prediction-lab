@@ -1,0 +1,112 @@
+{
+  "saved_run_id": "20261127T052742Z",
+  "checks": [
+    {
+      "check": "no outcome-bearing column in the feature table",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "features and signals unchanged when the future is deleted",
+      "passed": true,
+      "detail": {
+        "rows_compared": 558563,
+        "signals_compared": 12311,
+        "mismatching_columns": {},
+        "mismatching_signal_sets": 0
+      }
+    },
+    {
+      "check": "every fill uses a book observed after decision time + latency",
+      "passed": true,
+      "detail": {
+        "orders": 1117049,
+        "min_delay_s": 2.0,
+        "median_effective_delay_s": 2.164,
+        "p90_effective_delay_s": 6.205
+      }
+    },
+    {
+      "check": "no simulated fill exceeds displayed liquidity inside the limit",
+      "passed": true,
+      "detail": {
+        "sampled": 3000,
+        "violations": 0
+      }
+    },
+    {
+      "check": "each event cluster sits in exactly one split",
+      "passed": true,
+      "detail": {
+        "clusters": 143
+      }
+    },
+    {
+      "check": "splits are ordered by cluster resolution time",
+      "passed": true,
+      "detail": {
+        "development": {
+          "clusters": 86,
+          "first_cluster_open_ms": 1780697073000,
+          "last_cluster_resolved_ms": 1789056795000,
+          "markets_by_category": {
+            "crypto": 408,
+            "esports": 198,
+            "finance": 11,
+            "sports": 1441,
+            "weather": 33
+          }
+        },
+        "final": {
+          "clusters": 28,
+          "first_cluster_open_ms": 1789038000000,
+          "last_cluster_resolved_ms": 1789084225000,
+          "markets_by_category": {
+            "esports": 90
+          }
+        },
+        "validation": {
+          "clusters": 29,
+          "first_cluster_open_ms": 1789027200000,
+          "last_cluster_resolved_ms": 1789069740000,
+          "markets_by_category": {
+            "esports": 97
+          }
+        }
+      }
+    },
+    {
+      "check": "research outcome table contains no final-period outcome",
+      "passed": true,
+      "detail": {
+        "leaked_rows": 0
+      }
+    },
+    {
+      "check": "random-direction placebo stays near the 5% false positive rate",
+      "passed": true,
+      "detail": {
+        "timing_taken_from": "S02-pct95",
+        "replays": 200,
+        "share_p_below_05": 0.045
+      }
+    },
+    {
+      "check": "positive control: an outcome-peeking signal scores a large profit and its mirror a large loss",
+      "passed": true,
+      "detail": {
+        "label": "CHEATING ON PURPOSE, not a strategy",
+        "oracle_net_per_share": 0.3926789653178116,
+        "mirror_net_per_share": -0.43582613310772006,
+        "signals": 6709
+      }
+    },
+    {
+      "check": "net never exceeds the pre-fee result (fees are applied)",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "experiments_compared": 157,
+  "differences": []
+}

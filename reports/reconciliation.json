@@ -1,0 +1,17 @@
+{
+  "raw_vs_processed": {
+    "markets_sampled": 60,
+    "raw_trade_rows_checked": 28468,
+    "mismatching_markets": []
+  },
+  "btc_vs_binance": {
+    "available": true,
+    "checked": 408,
+    "agree": 400,
+    "disagree": 8,
+    "share_agree": 0.9803921568627451,
+    "median_abs_move_bp_all": 7.263510384697969,
+    "median_abs_move_bp_disagreements": 0.6114441140309124,
+    "note": "approximate check against a different price source than the one used for settlement"
+  }
+}

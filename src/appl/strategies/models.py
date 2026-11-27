@@ -35,6 +35,7 @@ SPECS += [
     ("S20", "lgbm-slow", "lgbm", ALL, {"num_leaves": 15, "n_estimators": 100, "learning_rate": 0.01}),
     ("S20", "lgbm-offset", "lgbm_offset", ALL, {"num_leaves": 7, "n_estimators": 60}),
 ]
+N_THREADS = 2  # overwritten from budgets.max_workers by the campaign runner
 EDGE_THRESHOLD = 0.03
 
 
@@ -58,10 +59,10 @@ def fit_predict(kind: str, params: dict, Xtr, ytr, wtr, ptr, Xte, pte, seed: int
         m = DecisionTreeClassifier(max_depth=params["max_depth"], min_weight_fraction_leaf=0.05, random_state=seed)
         return m.fit(Xtr, ytr, sample_weight=w).predict_proba(Xte)[:, 1]
     if kind == "forest":
-        m = RandomForestClassifier(min_weight_fraction_leaf=0.02, random_state=seed, n_jobs=2, **params)
+        m = RandomForestClassifier(min_weight_fraction_leaf=0.02, random_state=seed, n_jobs=N_THREADS, **params)
         return m.fit(Xtr, ytr, sample_weight=w).predict_proba(Xte)[:, 1]
     base = {"objective": "binary", "verbosity": -1, "seed": seed, "deterministic": True,
-            "force_row_wise": True, "num_threads": 2, "min_data_in_leaf": 200, "lambda_l2": 5.0,
+            "force_row_wise": True, "num_threads": N_THREADS, "min_data_in_leaf": 200, "lambda_l2": 5.0,
             "num_leaves": params["num_leaves"], "learning_rate": params.get("learning_rate", 0.03)}
     init = st.logit(ptr) if kind == "lgbm_offset" else None
     booster = lgb.train(base, lgb.Dataset(Xtr, label=ytr, weight=w, init_score=init),

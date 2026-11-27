@@ -14,3 +14,4 @@ reports/dashboard.html
 *.key
 *.pem
 .pytest_cache/
+data/paper/

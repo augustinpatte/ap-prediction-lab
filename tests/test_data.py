@@ -146,3 +146,24 @@ def test_storage_budget_and_checkpoint(tmp_path):
     ck.mark("a")
     assert Checkpoint(tmp_path / "ck.json").done("a")
     assert hasattr(checks, "run")
+
+
+def test_side_consistency_is_order_weighted_and_ignores_one_sided_books(tmp_path):
+    """Regression: an unweighted per-market mean that counted one-sided books reported 29%."""
+    from appl.normalization.schema import MARKETS_SCHEMA
+
+    def order(m, seq, side, px, bid, ask):
+        return (m, 1000 + seq, seq, side, 1, 10.0, px, px, 5.0, bid, ask, 1.0, 1.0, False, None, None)
+
+    rows = [order("big", i, 1, 0.52, 0.50, 0.52) for i in range(99)]       # all consistent buys at the ask
+    rows += [order("small", 0, 1, 0.50, 0.50, 0.52)]                       # one inconsistent
+    rows += [order("onesided", i, 1, 0.99, None, 0.99) for i in range(5)]  # not testable
+    cols = list(zip(*rows))
+    pl.DataFrame({n: pl.Series(n, list(c), dtype=t) for (n, t), c in zip(ORDERS_SCHEMA.items(), cols)}
+                 ).write_parquet(tmp_path / "orders_x.parquet")
+    base = {k: None for k in MARKETS_SCHEMA}
+    pl.DataFrame([{**base, "market_id": m, "chapter": "x"} for m in ("big", "small", "onesided")],
+                 schema=MARKETS_SCHEMA).write_parquet(tmp_path / "markets.parquet")
+    pl.DataFrame({"market_id": ["big"], "t_ms": [1000]}).write_parquet(tmp_path / "obs_x.parquet")
+    q = checks.market_quality(tmp_path)
+    assert q["n_side_consistent"].sum() / q["n_two_sided"].sum() == pytest.approx(0.99)
