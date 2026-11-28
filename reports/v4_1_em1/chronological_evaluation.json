@@ -1,0 +1,7 @@
+{
+  "historical": "L2 exploratory and chronologically reversed; frozen training outcomes available through 2026-10-01 postdate A2 decisions",
+  "chronological_retraining": null,
+  "reason": "actual outcome-known timestamps for earlier training data and a separately frozen candidate have not been established",
+  "new_independent_settled_events": 0,
+  "v2_holdout": "sealed and not accessed"
+}

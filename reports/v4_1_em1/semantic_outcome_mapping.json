@@ -1,0 +1,7 @@
+{
+  "status": "unavailable",
+  "reason": "Authorized derived A2 journal has positional outcomes and y_first but no outcome labels, home/away identities or token identifiers; do not infer YES/NO or home/away frequencies.",
+  "frequency_yes_no": null,
+  "frequency_home_away": null,
+  "side_specific_calibration": null
+}

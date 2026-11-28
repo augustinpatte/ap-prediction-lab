@@ -1,0 +1,15 @@
+{
+  "decision_counts": {
+    "evaluated": 7484,
+    "A_decision_eligible": 0,
+    "B_decision_eligible": 2992,
+    "neither": 4492,
+    "both": 0
+  },
+  "selected_sides": {
+    "B": 2517
+  },
+  "A_results": "no actual A-side executable prices recorded; assumed-price counts only",
+  "AB_results": "identical to R0 under reconstructed historical assumptions where only B qualifies",
+  "independent_evidence": null
+}

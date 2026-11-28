@@ -1,0 +1,6 @@
+{
+  "correct_model_transform": "For x=(1, logit(p), category indicators), D=diag(-1,+1,-1,...); beta_prime=D beta and Sigma_prime=D Sigma D; then prediction complements and standard error is unchanged.",
+  "unchanged_model": "feeding 1-p to original frozen model generally changes its economic predictions",
+  "tests": "tests/test_v4_1_em1_symmetry.py; synthetic transformed probability and covariance, economic token identity, fee, ceiling and P&L",
+  "limitation": "not proof of invariance of original frozen model; no fitted symmetric candidate evaluated"
+}

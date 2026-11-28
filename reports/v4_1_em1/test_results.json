@@ -1,0 +1,9 @@
+{
+  "command": ".venv/bin/pytest -q",
+  "passed": 353,
+  "skipped": 5,
+  "failed": 0,
+  "runtime_seconds": 66.84,
+  "new_tests": "tests/test_v4_1_em1_symmetry.py: transformed model and covariance, economic token relabeling, latency and first-book boundaries",
+  "limitations": "No complete prospective engine exists; end-to-end live, restart and settlement integration cannot be claimed by the passing tests."
+}

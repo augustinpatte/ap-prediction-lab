@@ -1,0 +1,20 @@
+{
+  "status": "NOT OPERATIONAL",
+  "independent_eligible_decisions": 0,
+  "pending_positions": 0,
+  "live_integration_test": "not performed: no complete connected engine exists",
+  "operational_foreground_command": null,
+  "diagnostic_only_command": ".venv/bin/python scripts/v4_em1_live_pilot.py --minutes 60 --markets 5",
+  "missing": [
+    "outcome-blind independent event universe and overlap checks",
+    "scheduled decisions and original reference-price semantics",
+    "live both-token books and verified no-gap state",
+    "model and latency scheduling connected to stream",
+    "idempotent checkpointed decision and position ledger",
+    "evidence-based settlement and risk marks",
+    "financial reports connected to actual portfolio",
+    "end-to-end live test"
+  ],
+  "paper_profit": null,
+  "registration": "proposed only; freeze and use a new future period if readiness is not established before stated start"
+}

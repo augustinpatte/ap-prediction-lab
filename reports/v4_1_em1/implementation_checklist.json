@@ -1,0 +1,13 @@
+{
+  "benchmark_verified": true,
+  "retrospective_reconstruction": true,
+  "monthly_decomposition": "partial: no valid market marks or related-event groups; close timestamps are proxies; decision-month opportunity counts also displayed in settlement cohorts",
+  "risk_comparison": "P0 through P3 historical assumed fills",
+  "side_audit": "partial: no actual complementary outcome quotes or semantic labels",
+  "T300": "primitive and synthetic test only",
+  "preregistration": "proposed; readiness verification and freeze required",
+  "complete_prospective_engine": false,
+  "live_integration_test": false,
+  "market_risk_drawdown": false,
+  "independent_validation": false
+}

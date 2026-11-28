@@ -1,0 +1,38 @@
+{
+  "independent_eligible_decisions": 0,
+  "source": {
+    "source": "Vike no-key sample; https://vike.io/data/polymarket/historical-data; personal use terms",
+    "sample_bytes": 11276686,
+    "rows": 642935,
+    "condition_count": 1,
+    "token_count": 2,
+    "event_types": {
+      "book": 5194,
+      "price_change": 635162,
+      "trade": 2397,
+      "status": 182
+    },
+    "status_counts": {
+      "": 642753,
+      "gap_start": 92,
+      "live_resume": 90
+    },
+    "local_receipt_min_utc": "2026-11-27T15:46:04.067000+00:00",
+    "local_receipt_max_utc": "2026-11-27T22:00:07.896000+00:00",
+    "market_scheduled_end_utc": "2026-11-27T15:55:00Z",
+    "one_hour_decision_utc": "2026-11-27T14:55:00+00:00",
+    "first_record_after_one_hour_decision_seconds": 3064.066999912262,
+    "pre_scheduled_end_book_snapshots": 5182,
+    "pre_end_malformed_one_sided_or_crossed": 78,
+    "pre_end_valid_two_sided": 5104,
+    "pre_end_median_half_spread": 0.0050000000000000044,
+    "pre_end_fraction_half_spread_le_one_cent": 0.8189655172413793,
+    "pre_end_median_ask_depth_within_one_cent_shares": 511.69,
+    "usable_em1_decisions": 0,
+    "reason": "all seven scheduled decision horizons precede start of sample; no causal decision book or original reference price; no trades inferred",
+    "observed_gaps_caveat": "status markers count recorder interruptions, not independent missing observations; snapshots are serially correlated"
+  },
+  "current_engine": "not integrated",
+  "five_minute_result": null,
+  "delay_distribution": "historical proxy: 1153 of 2517 selected settled signals waited over 300 seconds beyond 600-second latency; not observed execution"
+}

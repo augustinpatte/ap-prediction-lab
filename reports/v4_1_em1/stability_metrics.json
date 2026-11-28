@@ -1,0 +1,19 @@
+{
+  "positive_months": 8,
+  "negative_months": 2,
+  "zero_months": 5,
+  "positive_weeks": 27,
+  "negative_weeks": 7,
+  "mean_monthly_return": 0.06730666225194885,
+  "median_monthly_return": 0.00963061296299017,
+  "monthly_return_sd": 0.10793042966068349,
+  "monthly_downside_deviation": 0.015261898967759686,
+  "worst_month": -0.05627656552149296,
+  "worst_week": -0.07565893275728797,
+  "daily_expected_shortfall_5pct": -0.02857062210489272,
+  "trend_slope_usd_per_day": 3.6038638593375563,
+  "trend_residual_sd_usd": 279.84195305841774,
+  "trend_r_squared": 0.7323934396736274,
+  "profit_per_capital_day": 0.0072409567780146455,
+  "risk_basis": "cost-basis equity; incomplete market risk; trend descriptive only"
+}

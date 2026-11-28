@@ -1,0 +1,8 @@
+{
+  "download_ledgered_bytes": 3424057759,
+  "remaining_to_5GB": 1575942241,
+  "local_data_logical_bytes": 274065546,
+  "storage_ceiling_bytes": 5000000000,
+  "incremental_financial_spend_usd": 0,
+  "limits": "prior ledger includes estimates and excludes some wire overhead"
+}

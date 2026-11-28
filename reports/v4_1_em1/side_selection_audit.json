@@ -1,0 +1,34 @@
+{
+  "counts": {
+    "evaluated": 7484,
+    "A_decision_eligible": 0,
+    "B_decision_eligible": 2992,
+    "neither": 4492,
+    "both": 0
+  },
+  "p_hat_minus_p_quantiles": {
+    "min": -0.13114419784945053,
+    "p10": -0.06488481155207534,
+    "median": -0.034372836651103744,
+    "p90": -0.004075819755702925,
+    "max": 0.029031763273661193
+  },
+  "edge_quantiles_by_side": {
+    "A": [
+      -0.21766441505009046,
+      -0.12328905068533103,
+      -0.0761633140828461,
+      -0.026625361210552544,
+      -0.005483218345685142
+    ],
+    "B": [
+      -0.0869910696844581,
+      -0.036348535864553555,
+      -0.002986522368696962,
+      0.016764501825874557,
+      0.07999865463644776
+    ]
+  },
+  "limitation": "assumed complement prices, no actual A/B quotes; eligible only when a later A price and fee exist; compare original side and reconstruction only under same scenario",
+  "selection_rule": "eligibility first, then decision EV; equal ties retain A; execution checked separately"
+}

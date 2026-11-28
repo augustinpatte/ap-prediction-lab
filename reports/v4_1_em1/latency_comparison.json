@@ -1,0 +1,13 @@
+{
+  "T600": {
+    "latency_seconds": 600,
+    "historical_recorded_depth_results": null
+  },
+  "T300": {
+    "latency_seconds": 300,
+    "historical_recorded_depth_results": null
+  },
+  "maximum_additional_wait_seconds": 60,
+  "status": "T300 added to decision primitive and tested synthetically; prospective pipeline not integrated",
+  "reason": "the historical journal has a first price after 600 seconds, not the first valid 300-second book; no valid comparison can be inferred"
+}

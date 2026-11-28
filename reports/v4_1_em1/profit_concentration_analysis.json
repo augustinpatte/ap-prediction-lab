@@ -1,0 +1,125 @@
+{
+  "stress_portfolios": {
+    "2025-10_entry": {
+      "executed": 2037,
+      "realized_net_profit": 1269.500316003595,
+      "total_net_return": 1.2695003160035947,
+      "unique_executed_events": 510
+    },
+    "2025-10_settlement": {
+      "executed": 1986,
+      "realized_net_profit": 1107.4542697707773,
+      "total_net_return": 1.107454269770776,
+      "unique_executed_events": 495
+    },
+    "2025-11_entry": {
+      "executed": 1860,
+      "realized_net_profit": 1059.1492140947566,
+      "total_net_return": 1.0591492140947585,
+      "unique_executed_events": 506
+    },
+    "2025-11_settlement": {
+      "executed": 1899,
+      "realized_net_profit": 1066.7374082507615,
+      "total_net_return": 1.066737408250761,
+      "unique_executed_events": 479
+    },
+    "2025-12_entry": {
+      "executed": 2029,
+      "realized_net_profit": 1184.4398368384068,
+      "total_net_return": 1.1844398368384068,
+      "unique_executed_events": 523
+    },
+    "2025-12_settlement": {
+      "executed": 1917,
+      "realized_net_profit": 991.6386261233467,
+      "total_net_return": 0.9916386261233463,
+      "unique_executed_events": 480
+    },
+    "2025-Q4_entry": {
+      "executed": 1053,
+      "realized_net_profit": 566.4412251709305,
+      "total_net_return": 0.5664412251709308,
+      "unique_executed_events": 305
+    },
+    "2025-Q4_settlement": {
+      "executed": 984,
+      "realized_net_profit": 318.0207500294941,
+      "total_net_return": 0.31802075002949337,
+      "unique_executed_events": 274
+    },
+    "exclude_top_1_original_events": {
+      "executed": 2428,
+      "realized_net_profit": 1355.7086396809987,
+      "total_net_return": 1.355708639681001,
+      "unique_executed_events": 590
+    },
+    "exclude_top_5_original_events": {
+      "executed": 2274,
+      "realized_net_profit": 971.5567983649673,
+      "total_net_return": 0.9715567983649642,
+      "unique_executed_events": 582
+    },
+    "exclude_top_10_original_events": {
+      "executed": 2236,
+      "realized_net_profit": 748.4146271693277,
+      "total_net_return": 0.7484146271693257,
+      "unique_executed_events": 579
+    },
+    "sports": {
+      "executed": 1309,
+      "realized_net_profit": 741.8018012461462,
+      "total_net_return": 0.7418018012461454,
+      "unique_executed_events": 195
+    },
+    "non_sports": {
+      "executed": 1204,
+      "realized_net_profit": 754.1917209920016,
+      "total_net_return": 0.7541917209920008,
+      "unique_executed_events": 404
+    }
+  },
+  "original_top_events": [
+    {
+      "event_id": "64174",
+      "profit": 121.0627255244334
+    },
+    {
+      "event_id": "30369",
+      "profit": 111.44164604004413
+    },
+    {
+      "event_id": "55151",
+      "profit": 107.56927836968393
+    },
+    {
+      "event_id": "24363",
+      "profit": 97.77121063306751
+    },
+    {
+      "event_id": "88511",
+      "profit": 57.6562019928084
+    },
+    {
+      "event_id": "95792",
+      "profit": 56.863202310529104
+    },
+    {
+      "event_id": "39661",
+      "profit": 56.28268920556346
+    },
+    {
+      "event_id": "64622",
+      "profit": 52.50463911844577
+    },
+    {
+      "event_id": "63476",
+      "profit": 51.35819724094523
+    },
+    {
+      "event_id": "95054",
+      "profit": 51.32962101287807
+    }
+  ],
+  "note": "Each exclusion reruns cash-constrained portfolio, removing both cost and payout. Event ranks determined post hoc on P0."
+}

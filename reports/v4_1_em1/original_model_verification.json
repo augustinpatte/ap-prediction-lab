@@ -1,0 +1,22 @@
+{
+  "baseline_commit": "363c21f2888e8fdb9694ea82fca740dc148806a4",
+  "files": {
+    "src/appl/entry_models/em1.py": {
+      "baseline_sha256": "488138b2e49e6edd6ae273cce199ad088eb5d9299d005c70120c7669504f5e65",
+      "current_sha256": "488138b2e49e6edd6ae273cce199ad088eb5d9299d005c70120c7669504f5e65",
+      "matches": true
+    },
+    "src/appl/entry_models/pricing.py": {
+      "baseline_sha256": "8a7dd8eb70337133cd62faa12dedaaf66828ed0131d04fbee7b05c5f2e5a2c9b",
+      "current_sha256": "8a7dd8eb70337133cd62faa12dedaaf66828ed0131d04fbee7b05c5f2e5a2c9b",
+      "matches": true
+    },
+    "reports/v4_em1/frozen_model_manifest.json": {
+      "baseline_sha256": "e9749bf2b25b43aa39b8c0a072cfb229c1f6d0f37fccce05c8e34d3f6927b2d3",
+      "current_sha256": "e9749bf2b25b43aa39b8c0a072cfb229c1f6d0f37fccce05c8e34d3f6927b2d3",
+      "matches": true
+    }
+  },
+  "scope": "byte comparison of model, pricing and frozen manifest, not independent revalidation of input data",
+  "all_match": true
+}
