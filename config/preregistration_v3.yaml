@@ -192,3 +192,46 @@ amendments:
       added to the price-observation delay; the primary scenario is 600 s because the grid is hourly or five-minute
       and trade-derived prices are an assumption. (f) Stake per position: 1% of INITIAL capital, per-share economics
       are reported unscaled.
+  - id: V3-A2
+    date: "2026-11-28"
+    results_seen: false      # no V3 economic result existed
+    change: >
+      Half-spread assumption fixed from the median half-spread of Dataset D live order-book snapshots, by folded
+      price band (distance of the contract price from 0 or 1). Measured medians are applied to BOTH sides of a
+      market through the fold. Adverse scenario = 2x. The measurement is of live books in late November 2026
+      and is an ASSUMPTION for earlier periods.
+    measured_half_spread_bands: [[0.0, 0.1, 0.0115], [0.1, 0.25, 0.045], [0.25, 0.4, 0.225], [0.4, 0.5, 0.25], [0.5, 0.6, 0.25], [0.6, 0.75, 0.225], [0.75, 0.9, 0.045], [0.9, 1.0, 0.0115]]
+    n_snapshots: 5760
+    tokens: 72
+  - id: V3-A3
+    date: "2026-11-28"
+    results_seen: true       # the first A2 access had been made when this bug was found
+    change: >
+      Bug found in the first report: management and portfolio results were keyed by (market, event), but one market can hold
+      positions at several decision horizons, so rows collided and joins duplicated (a portfolio line showed an impossible
+      loss). The ENTRY RULE, the frozen model parameters, the costs and the entry economics are not touched. The fix keys
+      every management row by (market, horizon, event) and has a regression test. Because A2 outcomes can only be opened once
+      per frozen configuration, the configuration was re-frozen with code_revision r2 and A2 was re-read a SECOND time. The
+      first access (revision r1) is in experiments/manifests/a2_access_ledger.jsonl. The r1 entry-economics numbers are kept in
+      data/derived/v3/a2_first_access.json and the report states whether they are bit-identical to r2. No parameter was
+      changed after seeing any A2 result.
+  - id: V3-A4
+    date: "2026-11-28"
+    results_seen: true
+    change: >
+      Second bug in the same management and portfolio layer, found after V3-A3: management rows did not carry the exit value,
+      so the portfolio simulation booked every management exit at $0 (impossible portfolio losses). Fixed, with a regression
+      test that runs the real management function into the portfolio. Re-frozen as code_revision r3 and A2 read a THIRD time
+      (all three accesses are in the access ledger). Entry rule, model parameters, costs and entry economics are unchanged;
+      the report states the check. The holding-time field was ADDED to the economics summary between r1 and r2, which is why
+      a raw dictionary comparison differs; the comparison below ignores that one added key.
+  - id: V3-A5
+    date: "2026-11-28"
+    results_seen: true
+    change: >
+      Third defect found by comparing two runs on identical data (the fresh-A2 estimate of lead L1 differed between runs):
+      weight vectors built from a polars inner join have no ordering guarantee and can be misaligned with the values they
+      weight. All weight vectors are now window expressions (row order preserved by construction), with a regression test.
+      V2 was checked: its left-join weights were identical to the corrected ones on all 55,680 observation rows, so V2 numbers
+      are unaffected. Entry rule, parameters and costs unchanged. Re-frozen as code_revision r4; A2 read a FOURTH time; every
+      access is in the ledger. Reported A2 numbers are those of r4.

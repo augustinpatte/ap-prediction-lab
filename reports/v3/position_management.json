@@ -1,0 +1,273 @@
+{
+ "kind": "v3_position_management",
+ "rule": "identical selected positions under every policy; compared with hold to settlement; evidence L2",
+ "development_validation": {
+  "development": {
+   "M02": {
+    "n_positions": 123,
+    "traded_share": 0.3902439024390244,
+    "failed_exit_share": 0.016260162601626018,
+    "mean_pnl_per_share": -0.04353618737804878,
+    "mean_pnl_hold": -0.01978797670731707,
+    "improvement_vs_hold_per_share": {
+     "est": -0.02980825790364582,
+     "lo": -0.05012079205384114,
+     "hi": -0.013151230521028628,
+     "p": 0.001723713038546936
+    },
+    "mean_extra_capital_per_share": 0.0
+   },
+   "M03": {
+    "n_positions": 123,
+    "traded_share": 0.3902439024390244,
+    "failed_exit_share": 0.016260162601626018,
+    "mean_pnl_per_share": -0.03166208204268293,
+    "mean_pnl_hold": -0.01978797670731707,
+    "improvement_vs_hold_per_share": {
+     "est": -0.01490412895182291,
+     "lo": -0.02506039602692057,
+     "hi": -0.006575615260514314,
+     "p": 0.001723713038546936
+    },
+    "mean_extra_capital_per_share": 0.0
+   },
+   "M04": {
+    "n_positions": 123,
+    "traded_share": 0.3252032520325203,
+    "failed_exit_share": 0.0,
+    "mean_pnl_per_share": -0.0508823544308943,
+    "mean_pnl_hold": -0.01978797670731707,
+    "improvement_vs_hold_per_share": {
+     "est": -0.037426860153645825,
+     "lo": -0.06377265540390625,
+     "hi": -0.015371279741341138,
+     "p": 0.002154389871742052
+    },
+    "mean_extra_capital_per_share": 0.0,
+    "scratch_broke_even_share": 0.35
+   },
+   "M05": {
+    "n_positions": 123,
+    "traded_share": 0.6504065040650406,
+    "failed_exit_share": 0.0,
+    "mean_pnl_per_share": -0.08919859109756094,
+    "mean_pnl_hold": -0.01978797670731707,
+    "improvement_vs_hold_per_share": {
+     "est": -0.06320714468489583,
+     "lo": -0.11490806307317705,
+     "hi": -0.011915558573242179,
+     "p": 0.011756726104390557
+    },
+    "mean_extra_capital_per_share": 0.0
+   },
+   "M07": {
+    "n_positions": 123,
+    "traded_share": 0.4146341463414634,
+    "failed_exit_share": 0.008130081300813009,
+    "mean_pnl_per_share": -0.07771726390243901,
+    "mean_pnl_hold": -0.01978797670731707,
+    "improvement_vs_hold_per_share": {
+     "est": -0.06115603623958332,
+     "lo": -0.10488960506054686,
+     "hi": -0.023656375576171885,
+     "p": 0.002877633617238188
+    },
+    "mean_extra_capital_per_share": 0.2530512384146342
+   },
+   "M08": {
+    "n_positions": 123,
+    "traded_share": 0.016260162601626018,
+    "failed_exit_share": 0.0,
+    "mean_pnl_per_share": -0.02473298270325203,
+    "mean_pnl_hold": -0.01978797670731707,
+    "improvement_vs_hold_per_share": {
+     "est": -0.007602946718749999,
+     "lo": -0.022043062812499997,
+     "hi": 0.0,
+     "p": 0.2684483537821627
+    },
+    "mean_extra_capital_per_share": 0.0
+   }
+  },
+  "validation": {
+   "M02": {
+    "n_positions": 250,
+    "traded_share": 0.444,
+    "failed_exit_share": 0.032,
+    "mean_pnl_per_share": -0.006456954639999964,
+    "mean_pnl_hold": -0.0028673375199999747,
+    "improvement_vs_hold_per_share": {
+     "est": -0.0028522926534926274,
+     "lo": -0.015741134591750902,
+     "hi": 0.015056049275758288,
+     "p": 0.7356664818330187
+    },
+    "mean_extra_capital_per_share": 0.0
+   },
+   "M03": {
+    "n_positions": 250,
+    "traded_share": 0.444,
+    "failed_exit_share": 0.032,
+    "mean_pnl_per_share": -0.004662146079999967,
+    "mean_pnl_hold": -0.0028673375199999747,
+    "improvement_vs_hold_per_share": {
+     "est": -0.0014261463267463137,
+     "lo": -0.007870567295875451,
+     "hi": 0.007528024637879144,
+     "p": 0.7356664818330187
+    },
+    "mean_extra_capital_per_share": 0.0
+   },
+   "M04": {
+    "n_positions": 250,
+    "traded_share": 0.324,
+    "failed_exit_share": 0.004,
+    "mean_pnl_per_share": -0.015716548859999967,
+    "mean_pnl_hold": -0.0028673375199999747,
+    "improvement_vs_hold_per_share": {
+     "est": -0.018522376261773454,
+     "lo": -0.032866240690265,
+     "hi": -0.004391636985812758,
+     "p": 0.016557786700362533
+    },
+    "mean_extra_capital_per_share": 0.0,
+    "scratch_broke_even_share": 0.2962962962962963
+   },
+   "M05": {
+    "n_positions": 250,
+    "traded_share": 0.412,
+    "failed_exit_share": 0.0,
+    "mean_pnl_per_share": -0.03426049968999997,
+    "mean_pnl_hold": -0.0028673375199999747,
+    "improvement_vs_hold_per_share": {
+     "est": -0.03144686495395657,
+     "lo": -0.06258920235303635,
+     "hi": 0.0039571490151129275,
+     "p": 0.07123199628847718
+    },
+    "mean_extra_capital_per_share": 0.0
+   },
+   "M07": {
+    "n_positions": 250,
+    "traded_share": 0.352,
+    "failed_exit_share": 0.0,
+    "mean_pnl_per_share": -0.046024494899999976,
+    "mean_pnl_hold": -0.0028673375199999747,
+    "improvement_vs_hold_per_share": {
+     "est": -0.043166020472907914,
+     "lo": -0.0786437781988139,
+     "hi": -0.005167175925989144,
+     "p": 0.023420430987117064
+    },
+    "mean_extra_capital_per_share": 0.10715715738
+   },
+   "M08": {
+    "n_positions": 250,
+    "traded_share": 0.0,
+    "failed_exit_share": 0.0,
+    "mean_pnl_per_share": -0.0028673375199999747,
+    "mean_pnl_hold": -0.0028673375199999747,
+    "improvement_vs_hold_per_share": {
+     "est": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "p": 1.0
+    },
+    "mean_extra_capital_per_share": 0.0
+   }
+  }
+ },
+ "a2_independent": {
+  "M02": {
+   "n_positions": 331,
+   "traded_share": 0.3564954682779456,
+   "failed_exit_share": 0.00906344410876133,
+   "mean_pnl_per_share": 0.0004934492598187769,
+   "mean_pnl_hold": 0.012760017341389759,
+   "improvement_vs_hold_per_share": {
+    "est": -0.013491122596744098,
+    "lo": -0.01617289080063107,
+    "hi": -0.010829203297346511,
+    "p": 1.5816685948485874e-21
+   },
+   "mean_extra_capital_per_share": 0.0
+  },
+  "M03": {
+   "n_positions": 331,
+   "traded_share": 0.3564954682779456,
+   "failed_exit_share": 0.00906344410876133,
+   "mean_pnl_per_share": 0.006626733300604267,
+   "mean_pnl_hold": 0.012760017341389759,
+   "improvement_vs_hold_per_share": {
+    "est": -0.006745561298372049,
+    "lo": -0.008086445400315535,
+    "hi": -0.0054146016486732555,
+    "p": 1.5816685948485874e-21
+   },
+   "mean_extra_capital_per_share": 0.0
+  },
+  "M04": {
+   "n_positions": 331,
+   "traded_share": 0.20241691842900303,
+   "failed_exit_share": 0.0030211480362537764,
+   "mean_pnl_per_share": 0.0018913153549849303,
+   "mean_pnl_hold": 0.012760017341389759,
+   "improvement_vs_hold_per_share": {
+    "est": -0.011599352186788816,
+    "lo": -0.01865926920705425,
+    "hi": -0.0032551547711774163,
+    "p": 0.00372753398317351
+   },
+   "mean_extra_capital_per_share": 0.0,
+   "scratch_broke_even_share": 0.23880597014925373
+  },
+  "M05": {
+   "n_positions": 331,
+   "traded_share": 0.3474320241691843,
+   "failed_exit_share": 0.0,
+   "mean_pnl_per_share": -0.012066951178247702,
+   "mean_pnl_hold": 0.012760017341389759,
+   "improvement_vs_hold_per_share": {
+    "est": -0.02815258788848847,
+    "lo": -0.051723961377920166,
+    "hi": -0.005606858471108089,
+    "p": 0.020635229427223192
+   },
+   "mean_extra_capital_per_share": 0.0
+  },
+  "M07": {
+   "n_positions": 331,
+   "traded_share": 0.1933534743202417,
+   "failed_exit_share": 0.0,
+   "mean_pnl_per_share": -0.0164153051963746,
+   "mean_pnl_hold": 0.012760017341389759,
+   "improvement_vs_hold_per_share": {
+    "est": -0.030757793809236954,
+    "lo": -0.05576438798181476,
+    "hi": -0.007454826806664165,
+    "p": 0.0128349495670933
+   },
+   "mean_extra_capital_per_share": 0.06542909897280967
+  },
+  "M08": {
+   "n_positions": 331,
+   "traded_share": 0.0,
+   "failed_exit_share": 0.0,
+   "mean_pnl_per_share": 0.012760017341389759,
+   "mean_pnl_hold": 0.012760017341389759,
+   "improvement_vs_hold_per_share": {
+    "est": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "p": 1.0
+   },
+   "mean_extra_capital_per_share": 0.0
+  }
+ },
+ "not_simulated": {
+  "M06": "needs adverse wallet flow after entry for the entry-model universe (not available)",
+  "M09": "needs order-book history",
+  "M10": "only after components show a positive incremental effect (none did unless listed above)"
+ },
+ "parameters_fixed_in": "preregistration_v3 amendment V3-A1"
+}

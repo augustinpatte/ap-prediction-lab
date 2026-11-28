@@ -1,0 +1,832 @@
+{
+ "kind": "v3_hypothesis_results",
+ "evidence_note": "L2 means trade-price sensitivity: no historical order book exists; see execution_audit.json",
+ "hypotheses": {
+  "H01": {
+   "development_validation_period_validation_split": {
+    "n_positions": 27,
+    "n_events": 22,
+    "win_rate": 0.8518518518518519,
+    "mean_gross_per_share": 0.13081481481481483,
+    "mean_spread_cost": 0.0896296296296296,
+    "mean_fee_cost": 0.005212355,
+    "mean_net_per_share": 0.03597283018518514,
+    "net_per_dollar": {
+     "est": 0.007641757227282109,
+     "lo": -0.2174964709750905,
+     "hi": 0.1831294055472664,
+     "p": 0.9415409389588099
+    },
+    "top5_event_profit_share": 2.0690259994215925,
+    "net_per_dollar_without_top5_events": {
+     "est": -0.07122531650070925,
+     "lo": -0.3527953135048689,
+     "hi": 0.14646169545489496
+    },
+    "mean_entry_price": 0.8106666666666666,
+    "entry_price_quantiles": {
+     "0.1": 0.7772,
+     "0.5": 0.8200000000000001,
+     "0.9": 0.8370000000000001
+    },
+    "holding_days_quantiles": {
+     "0.1": 4.727715277777778,
+     "0.5": 14.874895833333333,
+     "0.9": 29.73012037037037
+    }
+   },
+   "a2_independent": {
+    "n_positions": 28,
+    "n_events": 20,
+    "win_rate": 0.8928571428571429,
+    "mean_gross_per_share": 0.13664285714285712,
+    "mean_spread_cost": 0.05964285714285714,
+    "mean_fee_cost": 0.003812278035714284,
+    "mean_net_per_share": 0.07318772196428566,
+    "net_per_dollar": {
+     "est": 0.11623492668665547,
+     "lo": -0.01880949645686217,
+     "hi": 0.20549122805505868,
+     "p": 0.06672329718075999
+    },
+    "top5_event_profit_share": 0.7420059233540013,
+    "net_per_dollar_without_top5_events": {
+     "est": 0.07544208200137197,
+     "lo": -0.09708370236409274,
+     "hi": 0.19693330397360748
+    },
+    "mean_entry_price": 0.8158571428571431,
+    "entry_price_quantiles": {
+     "0.1": 0.795,
+     "0.5": 0.8175000000000001,
+     "0.9": 0.8450000000000001
+    },
+    "holding_days_quantiles": {
+     "0.1": 1.9496122685185184,
+     "0.5": 21.396747685185183,
+     "0.9": 30.28244560185185
+    }
+   },
+   "status_on_a2": "NOT_DISTINGUISHABLE_FROM_ZERO",
+   "events_in_a2_region": 20,
+   "power_context": {
+    "event_sd_net_per_dollar": 0.21721926353936094,
+    "events_available": 166,
+    "edge_0.01": {
+     "events_needed_80pct_power": 3703.4317750477658,
+     "power_with_available_events": 0.09117833146084063
+    },
+    "edge_0.02": {
+     "events_needed_80pct_power": 925.8579437619414,
+     "power_with_available_events": 0.22038455170337973
+    },
+    "edge_0.03": {
+     "events_needed_80pct_power": 411.49241944975176,
+     "power_with_available_events": 0.4284525801808079
+    },
+    "edge_0.05": {
+     "events_needed_80pct_power": 148.13727100191062,
+     "power_with_available_events": 0.8427266598667982
+    },
+    "edge_0.10": {
+     "events_needed_80pct_power": 37.034317750477655,
+     "power_with_available_events": 0.9999642765710456
+    }
+   }
+  },
+  "H02": {
+   "development_validation_period_validation_split": {
+    "n_positions": 222,
+    "n_events": 125,
+    "win_rate": 0.9279279279279279,
+    "mean_gross_per_share": 0.011912162162162161,
+    "mean_spread_cost": 0.018045045045045047,
+    "mean_fee_cost": 0.0012046639977477485,
+    "mean_net_per_share": -0.0073375468806305974,
+    "net_per_dollar": {
+     "est": -0.009130235483306723,
+     "lo": -0.05210684253055914,
+     "hi": 0.02937749299664707,
+     "p": 0.6801960667569882
+    },
+    "top5_event_profit_share": null,
+    "net_per_dollar_without_top5_events": {
+     "est": -0.012790892843761616,
+     "lo": -0.05789793548854701,
+     "hi": 0.029162821992478487
+    },
+    "mean_entry_price": 0.9340608108108107,
+    "entry_price_quantiles": {
+     "0.1": 0.9023,
+     "0.5": 0.9365,
+     "0.9": 0.9684999999999999
+    },
+    "holding_days_quantiles": {
+     "0.1": 0.5102442129629631,
+     "0.5": 13.709409722222222,
+     "0.9": 30.35884259259259
+    }
+   },
+   "a2_independent": {
+    "n_positions": 303,
+    "n_events": 155,
+    "win_rate": 0.9471947194719472,
+    "mean_gross_per_share": 0.02511716171617162,
+    "mean_spread_cost": 0.016627062706270623,
+    "mean_fee_cost": 0.0013141599834983508,
+    "mean_net_per_share": 0.007175939026402673,
+    "net_per_dollar": {
+     "est": 0.008403152250130583,
+     "lo": -0.023743598478563475,
+     "hi": 0.03755358154725017,
+     "p": 0.6055628994321371
+    },
+    "top5_event_profit_share": 0.9569644356407769,
+    "net_per_dollar_without_top5_events": {
+     "est": 0.006139825019389403,
+     "lo": -0.02863330626534773,
+     "hi": 0.03616075702350298
+    },
+    "mean_entry_price": 0.9387046204620463,
+    "entry_price_quantiles": {
+     "0.1": 0.9115,
+     "0.5": 0.938,
+     "0.9": 0.9733999999999999
+    },
+    "holding_days_quantiles": {
+     "0.1": 0.5505694444444444,
+     "0.5": 8.263541666666667,
+     "0.9": 30.49178240740741
+    }
+   },
+   "status_on_a2": "NOT_DISTINGUISHABLE_FROM_ZERO",
+   "events_in_a2_region": 155,
+   "power_context": {
+    "event_sd_net_per_dollar": 0.21721926353936094,
+    "events_available": 166,
+    "edge_0.01": {
+     "events_needed_80pct_power": 3703.4317750477658,
+     "power_with_available_events": 0.09117833146084063
+    },
+    "edge_0.02": {
+     "events_needed_80pct_power": 925.8579437619414,
+     "power_with_available_events": 0.22038455170337973
+    },
+    "edge_0.03": {
+     "events_needed_80pct_power": 411.49241944975176,
+     "power_with_available_events": 0.4284525801808079
+    },
+    "edge_0.05": {
+     "events_needed_80pct_power": 148.13727100191062,
+     "power_with_available_events": 0.8427266598667982
+    },
+    "edge_0.10": {
+     "events_needed_80pct_power": 37.034317750477655,
+     "power_with_available_events": 0.9999642765710456
+    }
+   },
+   "stress_one_in_25": {
+    "mean_net_per_share": -0.03572835140264023,
+    "mean_net_per_share_unstressed": 0.007175939026402671
+   }
+  },
+  "H03": {
+   "status": "ACCOUNTING_PERSISTENCE_ONLY_UNDERPOWERED_FOR_SKILL",
+   "accounting_persistence": {
+    "n_wallets": 34,
+    "spearman_rho_early_vs_late": 0.8682964094728801,
+    "p": 2.8834993453387835e-11,
+    "bootstrap_ci": [
+     0.7158694924335783,
+     0.9486159772412732
+    ],
+    "min_detectable_correlation_80pct_power": 0.4643907542051954,
+    "status": "PERSISTENT_IN_SAMPLE_NOT_SKILL_SMALL_SAMPLE",
+    "caution": "stable accounting returns of heavy wallets are consistent with a fixed strategy (liquidity provision, near-certain contract harvesting, rebates) and say nothing about forecasting skill or about copyability",
+    "metric": "realized pnl / total cost of closed positions (accounting)",
+    "window_note": "wallet windows are the NEWEST 3,000 positions of each wallet (about 1 to 5 weeks): a recent-window result only"
+   },
+   "forecasting_skill_persistence": "NOT_TESTABLE: needs outcomes of each wallet's full history and a pre-signal history window; the newest-3,000-row windows that the budget allowed do not overlap the Jan-Sep events",
+   "coverage": {
+    "dataset_B_wallets_total": 49844,
+    "wallets_with_at_least_1_events": 49844,
+    "wallets_with_at_least_2_events": 3495,
+    "wallets_with_at_least_5_events": 412,
+    "wallets_with_at_least_10_events": 115,
+    "wallets_with_at_least_20_events": 53,
+    "B2_wallets_fetched": 40,
+    "B2_wallets_with_truncated_history": 39,
+    "B2_median_span_days": 36.435399305555556,
+    "B2_max_span_days": 376.96880787037037,
+    "B2_decoded_mb_per_wallet": 11.267867725,
+    "B2_total_decoded_mb": 450.714709,
+    "completeness_score_median": 0.25,
+    "share_wallets_with_split_merge_or_conversion": 0.625,
+    "share_wallets_with_maker_rows": 0.825,
+    "requirement_estimate": {
+     "basis": "decoded MB per wallet for the NEWEST 3,000 rows of each of trades (two feeds), positions and activity; wallets in this cohort trade about 1,000 markets in five weeks",
+     "wallets_with_5plus_events": 412,
+     "gb_for_all_5plus_wallets_with_a_9_month_window": 34.4,
+     "note": "linear extrapolation in time; an order-of-magnitude figure, not a quote. Compare with the 5 GB total ceiling (about 1.8 GB left)."
+    }
+   }
+  },
+  "H04": {
+   "status": "UNDERPOWERED_EXPLORATORY_CARRIED_FROM_V2",
+   "reason": "taker-only dataset B has 252 markets (30 development and 5 validation event clusters in the W1 test); maker records exist only for a 30-market reconciliation sample; wallet histories overlap the sealed period, not the analysis period",
+   "requirement": {
+    "basis": "decoded MB per wallet for the NEWEST 3,000 rows of each of trades (two feeds), positions and activity; wallets in this cohort trade about 1,000 markets in five weeks",
+    "wallets_with_5plus_events": 412,
+    "gb_for_all_5plus_wallets_with_a_9_month_window": 34.4,
+    "note": "linear extrapolation in time; an order-of-magnitude figure, not a quote. Compare with the 5 GB total ceiling (about 1.8 GB left)."
+   }
+  },
+  "H05": {
+   "status": "UNDERPOWERED_EXPLORATORY_CARRIED_FROM_V2",
+   "reason": "taker-only dataset B has 252 markets (30 development and 5 validation event clusters in the W1 test); maker records exist only for a 30-market reconciliation sample; wallet histories overlap the sealed period, not the analysis period",
+   "requirement": {
+    "basis": "decoded MB per wallet for the NEWEST 3,000 rows of each of trades (two feeds), positions and activity; wallets in this cohort trade about 1,000 markets in five weeks",
+    "wallets_with_5plus_events": 412,
+    "gb_for_all_5plus_wallets_with_a_9_month_window": 34.4,
+    "note": "linear extrapolation in time; an order-of-magnitude figure, not a quote. Compare with the 5 GB total ceiling (about 1.8 GB left)."
+   }
+  },
+  "H06": {
+   "status": "UNDERPOWERED_EXPLORATORY_CARRIED_FROM_V2",
+   "reason": "taker-only dataset B has 252 markets (30 development and 5 validation event clusters in the W1 test); maker records exist only for a 30-market reconciliation sample; wallet histories overlap the sealed period, not the analysis period",
+   "requirement": {
+    "basis": "decoded MB per wallet for the NEWEST 3,000 rows of each of trades (two feeds), positions and activity; wallets in this cohort trade about 1,000 markets in five weeks",
+    "wallets_with_5plus_events": 412,
+    "gb_for_all_5plus_wallets_with_a_9_month_window": 34.4,
+    "note": "linear extrapolation in time; an order-of-magnitude figure, not a quote. Compare with the 5 GB total ceiling (about 1.8 GB left)."
+   }
+  },
+  "H07": {
+   "status": "UNDERPOWERED_EXPLORATORY_CARRIED_FROM_V2",
+   "reason": "taker-only dataset B has 252 markets (30 development and 5 validation event clusters in the W1 test); maker records exist only for a 30-market reconciliation sample; wallet histories overlap the sealed period, not the analysis period",
+   "requirement": {
+    "basis": "decoded MB per wallet for the NEWEST 3,000 rows of each of trades (two feeds), positions and activity; wallets in this cohort trade about 1,000 markets in five weeks",
+    "wallets_with_5plus_events": 412,
+    "gb_for_all_5plus_wallets_with_a_9_month_window": 34.4,
+    "note": "linear extrapolation in time; an order-of-magnitude figure, not a quote. Compare with the 5 GB total ceiling (about 1.8 GB left)."
+   }
+  },
+  "H08": {
+   "status": "UNDERPOWERED_EXPLORATORY_CARRIED_FROM_V2",
+   "reason": "taker-only dataset B has 252 markets (30 development and 5 validation event clusters in the W1 test); maker records exist only for a 30-market reconciliation sample; wallet histories overlap the sealed period, not the analysis period",
+   "requirement": {
+    "basis": "decoded MB per wallet for the NEWEST 3,000 rows of each of trades (two feeds), positions and activity; wallets in this cohort trade about 1,000 markets in five weeks",
+    "wallets_with_5plus_events": 412,
+    "gb_for_all_5plus_wallets_with_a_9_month_window": 34.4,
+    "note": "linear extrapolation in time; an order-of-magnitude figure, not a quote. Compare with the 5 GB total ceiling (about 1.8 GB left)."
+   }
+  },
+  "H09": {
+   "status": "UNDERPOWERED_EXPLORATORY_CARRIED_FROM_V2",
+   "reason": "taker-only dataset B has 252 markets (30 development and 5 validation event clusters in the W1 test); maker records exist only for a 30-market reconciliation sample; wallet histories overlap the sealed period, not the analysis period",
+   "requirement": {
+    "basis": "decoded MB per wallet for the NEWEST 3,000 rows of each of trades (two feeds), positions and activity; wallets in this cohort trade about 1,000 markets in five weeks",
+    "wallets_with_5plus_events": 412,
+    "gb_for_all_5plus_wallets_with_a_9_month_window": 34.4,
+    "note": "linear extrapolation in time; an order-of-magnitude figure, not a quote. Compare with the 5 GB total ceiling (about 1.8 GB left)."
+   }
+  },
+  "H10": {
+   "status": "THEORETICAL_PLUS_LIVE_SNAPSHOT",
+   "v2_settlement_compatibility": null,
+   "live_snapshot": {
+    "kind": "v3_h10_live_snapshot",
+    "classification": "observation of live quotes; nothing bought; not a historical result; not a strategy",
+    "events": 10,
+    "events_complete_books": 10,
+    "events_buy_all_below_1_after_fee": 0,
+    "events_exhaustive_candidates_without_other": 10,
+    "median_sum_best_asks": 1.0719999999999998,
+    "fee_rate_assumed": 0.01,
+    "fee_note": "ASSUMPTION: politics and similar category rate 0.01; each leg pays a taker fee"
+   },
+   "classification": "payoff identity; no executable claim; the live snapshot found no basket cheaper than 1 after fees"
+  }
+ },
+ "leads_reanalysis": {
+  "merged_discoveries": {
+   "note": "B near 60% and A near 40% are one market seen from two sides. L1 to L3 are all 'first-listed contract priced 30 to 40 percent wins more often than priced'; L4 and L5 are 'heavy favourites win less often than priced'. At most TWO independent patterns (low-priced A wins too often; favourites win slightly too rarely), each seen at several horizons of the SAME events."
+  },
+  "a2_fresh_events": {
+   "L1_sideB_60_30d": {
+    "n_obs": 30,
+    "n_events": 22,
+    "diff_est": 0.32557861635220126,
+    "diff_lo": 0.1100000000000001,
+    "diff_hi": 0.4106495500782472,
+    "p": 0.004998333888703766
+   },
+   "L2_sideB_70_24h": {
+    "n_obs": 241,
+    "n_events": 174,
+    "diff_est": 0.009213581599123765,
+    "diff_lo": -0.07199999999999995,
+    "diff_hi": 0.07899999999999996,
+    "p": 0.830056647784072
+   },
+   "L3_sideB_70_6h": {
+    "n_obs": 220,
+    "n_events": 177,
+    "diff_est": 0.042803592814371245,
+    "diff_lo": -0.03400000000000003,
+    "diff_hi": 0.10699999999999998,
+    "p": 0.27190936354548484
+   },
+   "L4_sideA_90_72h": {
+    "n_obs": 42,
+    "n_events": 40,
+    "diff_est": 0.022768115942028967,
+    "diff_lo": -0.13,
+    "diff_hi": 0.09515977804504701,
+    "p": 0.7217594135288238
+   },
+   "L5_sideA_98_72h": {
+    "n_obs": 26,
+    "n_events": 25,
+    "diff_est": 0.01965306122448979,
+    "diff_lo": -0.15700000000000003,
+    "diff_hi": 0.02300000000000013,
+    "p": 0.7634121959346885
+   }
+  },
+  "explanations": {
+   "L1_sideB_60_30d": {
+    "yes_no_labels_only": {
+     "n_obs": 121,
+     "diff_n_clusters": 71,
+     "diff_est": 0.18067227722772275,
+     "diff_lo": 0.05600000000000005,
+     "diff_hi": 0.27,
+     "diff_p": 0.003999000249937516,
+     "n_eff_events": 55.963353083168734,
+     "mean_q": 0.5935851485148514,
+     "freq": 0.7742574257425743
+    },
+    "named_outcomes_only(sports_style)": {
+     "n_obs": 5,
+     "diff_n_clusters": 5,
+     "diff_est": 0.2779629629629629,
+     "diff_lo": -0.21299999999999997,
+     "diff_hi": 0.43499999999999994,
+     "diff_p": 0.4078980254936266,
+     "n_eff_events": 3.6268656716417906,
+     "mean_q": 0.5738888888888889,
+     "freq": 0.8518518518518517
+    },
+    "category=economy": {
+     "n_obs": 22,
+     "diff_n_clusters": 14,
+     "diff_est": 0.14167105263157898,
+     "diff_lo": -0.16300000000000003,
+     "diff_hi": 0.31000000000000005,
+     "diff_p": 0.3731567108222944,
+     "n_eff_events": 10.169014084507037,
+     "mean_q": 0.6083289473684211,
+     "freq": 0.75
+    },
+    "category=politics": {
+     "n_obs": 14,
+     "diff_n_clusters": 12,
+     "diff_est": 0.09671874999999999,
+     "diff_lo": -0.20599999999999996,
+     "diff_hi": 0.3184095622119814,
+     "diff_p": 0.5403649087728069,
+     "n_eff_events": 9.952483801295896,
+     "mean_q": 0.6011979166666668,
+     "freq": 0.6979166666666667
+    },
+    "category=sports": {
+     "n_obs": 64,
+     "diff_n_clusters": 35,
+     "diff_est": 0.24846139705882356,
+     "diff_lo": 0.07499999999999996,
+     "diff_hi": 0.34299999999999997,
+     "diff_p": 0.007498125468632842,
+     "n_eff_events": 28.45538461538461,
+     "mean_q": 0.5860974264705883,
+     "freq": 0.8345588235294118
+    },
+    "excluding_stale_or_extreme": {
+     "n_obs": 126,
+     "diff_n_clusters": 76,
+     "diff_est": 0.18560996240601504,
+     "diff_lo": 0.06499999999999995,
+     "diff_hi": 0.272,
+     "diff_p": 0.003749062734316421,
+     "n_eff_events": 59.48381672971836,
+     "mean_q": 0.5925855263157894,
+     "freq": 0.7781954887218044
+    },
+    "excluding_sports": {
+     "n_obs": 62,
+     "diff_n_clusters": 41,
+     "diff_est": 0.11985769230769229,
+     "diff_lo": -0.05399999999999994,
+     "diff_hi": 0.246,
+     "diff_p": 0.1789552611847038,
+     "n_eff_events": 31.325301204819272,
+     "mean_q": 0.599373076923077,
+     "freq": 0.7192307692307693
+    }
+   },
+   "L2_sideB_70_24h": {
+    "yes_no_labels_only": {
+     "n_obs": 302,
+     "diff_n_clusters": 252,
+     "diff_est": 0.12121918941273778,
+     "diff_lo": 0.06099999999999994,
+     "diff_hi": 0.16900000000000004,
+     "diff_p": 0.000999750062484379,
+     "n_eff_events": 185.6574368093484,
+     "mean_q": 0.7026021505376343,
+     "freq": 0.8238213399503721
+    },
+    "named_outcomes_only(sports_style)": {
+     "n_obs": 26,
+     "diff_n_clusters": 23,
+     "diff_est": 0.12324778761061947,
+     "diff_lo": -0.10299999999999998,
+     "diff_hi": 0.2894283623101519,
+     "diff_p": 0.28067983004248936,
+     "n_eff_events": 17.808926080892608,
+     "mean_q": 0.7086106194690266,
+     "freq": 0.8318584070796461
+    },
+    "category=crypto": {
+     "n_obs": 52,
+     "diff_n_clusters": 52,
+     "diff_est": 0.12886718749999998,
+     "diff_lo": -0.02200000000000002,
+     "diff_hi": 0.21799999999999997,
+     "diff_p": 0.09772556860784803,
+     "n_eff_events": 36.57142857142857,
+     "mean_q": 0.6992578125,
+     "freq": 0.828125
+    },
+    "category=economy": {
+     "n_obs": 14,
+     "diff_n_clusters": 13,
+     "diff_est": 0.0804186046511628,
+     "diff_lo": -0.19899999999999995,
+     "diff_hi": 0.28448109090909085,
+     "diff_p": 0.6238440389902524,
+     "n_eff_events": 12.245033112582778,
+     "mean_q": 0.7102790697674419,
+     "freq": 0.7906976744186046
+    },
+    "category=finance": {
+     "n_obs": 20,
+     "diff_n_clusters": 18,
+     "diff_est": 0.19616455696202537,
+     "diff_lo": -0.06999999999999995,
+     "diff_hi": 0.3027559210526315,
+     "diff_p": 0.15471132216945763,
+     "n_eff_events": 12.659229208924947,
+     "mean_q": 0.6899113924050633,
+     "freq": 0.8860759493670886
+    },
+    "category=politics": {
+     "n_obs": 43,
+     "diff_n_clusters": 40,
+     "diff_est": 0.09265254237288136,
+     "diff_lo": -0.07799999999999996,
+     "diff_hi": 0.19794653582317068,
+     "diff_p": 0.28167958010497374,
+     "n_eff_events": 30.56487804878049,
+     "mean_q": 0.7039576271186438,
+     "freq": 0.7966101694915253
+    },
+    "category=pop-culture": {
+     "n_obs": 16,
+     "diff_n_clusters": 13,
+     "diff_est": 0.11149999999999996,
+     "diff_lo": -0.18799999999999994,
+     "diff_hi": 0.2951835972850678,
+     "diff_p": 0.5263684078980255,
+     "n_eff_events": 10.666666666666666,
+     "mean_q": 0.7010000000000001,
+     "freq": 0.8125
+    },
+    "category=sports": {
+     "n_obs": 131,
+     "diff_n_clusters": 91,
+     "diff_est": 0.11263153310104529,
+     "diff_lo": 0.01200000000000001,
+     "diff_hi": 0.18300000000000005,
+     "diff_p": 0.0284928767808048,
+     "n_eff_events": 75.56788990825687,
+     "mean_q": 0.7061837979094078,
+     "freq": 0.818815331010453
+    },
+    "category=tech": {
+     "n_obs": 11,
+     "diff_n_clusters": 10,
+     "diff_est": 0.13682432432432434,
+     "diff_lo": -0.18799999999999994,
+     "diff_hi": 0.2989804054054052,
+     "diff_p": 0.4078980254936266,
+     "n_eff_events": 9.066225165562912,
+     "mean_q": 0.7010135135135136,
+     "freq": 0.8378378378378378
+    },
+    "category=weather": {
+     "n_obs": 35,
+     "diff_n_clusters": 32,
+     "diff_est": 0.14577631578947367,
+     "diff_lo": -0.03700000000000003,
+     "diff_hi": 0.25332067882775117,
+     "diff_p": 0.11697075731067233,
+     "n_eff_events": 25.785714285714285,
+     "mean_q": 0.696328947368421,
+     "freq": 0.8421052631578947
+    },
+    "excluding_stale_or_extreme": {
+     "n_obs": 306,
+     "diff_n_clusters": 259,
+     "diff_est": 0.1148351612903226,
+     "diff_lo": 0.05699999999999994,
+     "diff_hi": 0.16100000000000003,
+     "diff_p": 0.0004998750312421895,
+     "n_eff_events": 206.86240743929744,
+     "mean_q": 0.701293870967742,
+     "freq": 0.8161290322580647
+    },
+    "excluding_sports": {
+     "n_obs": 197,
+     "diff_n_clusters": 183,
+     "diff_est": 0.13303621169916435,
+     "diff_lo": 0.062000000000000055,
+     "diff_hi": 0.18599999999999994,
+     "diff_p": 0.000999750062484379,
+     "n_eff_events": 137.03455608718764,
+     "mean_q": 0.6998328690807799,
+     "freq": 0.8328690807799441
+    }
+   },
+   "L3_sideB_70_6h": {
+    "yes_no_labels_only": {
+     "n_obs": 234,
+     "diff_n_clusters": 188,
+     "diff_est": 0.11820712809917353,
+     "diff_lo": 0.04800000000000004,
+     "diff_hi": 0.17100000000000004,
+     "diff_p": 0.0017495626093476631,
+     "n_eff_events": 142.31834750911304,
+     "mean_q": 0.7072060950413224,
+     "freq": 0.8254132231404959
+    },
+    "named_outcomes_only(sports_style)": {
+     "n_obs": 49,
+     "diff_n_clusters": 46,
+     "diff_est": 0.14634254143646408,
+     "diff_lo": 0.0030000000000001137,
+     "diff_hi": 0.26435430537244553,
+     "diff_p": 0.053236690827293175,
+     "n_eff_events": 39.23473053892216,
+     "mean_q": 0.693436464088398,
+     "freq": 0.839779005524862
+    },
+    "category=crypto": {
+     "n_obs": 20,
+     "diff_n_clusters": 20,
+     "diff_est": 0.035304347826086956,
+     "diff_lo": -0.21599999999999997,
+     "diff_hi": 0.21070344827586202,
+     "diff_p": 0.875781054736316,
+     "n_eff_events": 15.114285714285714,
+     "mean_q": 0.7038260869565217,
+     "freq": 0.7391304347826086
+    },
+    "category=economy": {
+     "n_obs": 14,
+     "diff_n_clusters": 14,
+     "diff_est": 0.30337777777777775,
+     "diff_lo": 0.08499999999999996,
+     "diff_hi": 0.32800000000000007,
+     "diff_p": 0.01324668832791802,
+     "n_eff_events": 13.775510204081634,
+     "mean_q": 0.6966222222222223,
+     "freq": 1.0
+    },
+    "category=finance": {
+     "n_obs": 11,
+     "diff_n_clusters": 11,
+     "diff_est": -0.040558823529411724,
+     "diff_lo": -0.383,
+     "diff_hi": 0.2527892482517435,
+     "diff_p": 0.9092726818295426,
+     "n_eff_events": 7.048780487804878,
+     "mean_q": 0.6876176470588234,
+     "freq": 0.6470588235294118
+    },
+    "category=politics": {
+     "n_obs": 34,
+     "diff_n_clusters": 31,
+     "diff_est": -0.015706896551724123,
+     "diff_lo": -0.21799999999999997,
+     "diff_hi": 0.13200000000000012,
+     "diff_p": 0.8985253686578355,
+     "n_eff_events": 23.33518312985571,
+     "mean_q": 0.7053620689655172,
+     "freq": 0.689655172413793
+    },
+    "category=pop-culture": {
+     "n_obs": 15,
+     "diff_n_clusters": 12,
+     "diff_est": 0.13939473684210524,
+     "diff_lo": -0.20599999999999996,
+     "diff_hi": 0.2943905462184873,
+     "diff_p": 0.4731317170707323,
+     "n_eff_events": 8.022222222222222,
+     "mean_q": 0.7027105263157896,
+     "freq": 0.8421052631578947
+    },
+    "category=sports": {
+     "n_obs": 153,
+     "diff_n_clusters": 114,
+     "diff_est": 0.16424526813880125,
+     "diff_lo": 0.08200000000000007,
+     "diff_hi": 0.21700000000000008,
+     "diff_p": 0.00024993751562109475,
+     "n_eff_events": 93.47813953488372,
+     "mean_q": 0.7048399053627761,
+     "freq": 0.8690851735015773
+    },
+    "category=weather": {
+     "n_obs": 27,
+     "diff_n_clusters": 24,
+     "diff_est": 0.06069148936170212,
+     "diff_lo": -0.16700000000000004,
+     "diff_hi": 0.19500000000000006,
+     "diff_p": 0.6458385403649087,
+     "n_eff_events": 18.256198347107436,
+     "mean_q": 0.7159042553191488,
+     "freq": 0.776595744680851
+    },
+    "excluding_stale_or_extreme": {
+     "n_obs": 269,
+     "diff_n_clusters": 228,
+     "diff_est": 0.09329719484457923,
+     "diff_lo": 0.028999999999999915,
+     "diff_hi": 0.1467891154100529,
+     "diff_p": 0.0069982504373906525,
+     "n_eff_events": 179.63458957150232,
+     "mean_q": 0.7042767247915087,
+     "freq": 0.7975739196360879
+    },
+    "excluding_sports": {
+     "n_obs": 130,
+     "diff_n_clusters": 120,
+     "diff_est": 0.06176073619631902,
+     "diff_lo": -0.03600000000000003,
+     "diff_hi": 0.13744843371251048,
+     "diff_p": 0.20444888777805548,
+     "n_eff_events": 87.68646864686468,
+     "mean_q": 0.7051104294478527,
+     "freq": 0.7668711656441717
+    }
+   },
+   "L4_sideA_90_72h": {
+    "yes_no_labels_only": {
+     "n_obs": 73,
+     "diff_n_clusters": 70,
+     "diff_est": 0.03705936073059359,
+     "diff_lo": -0.06699999999999995,
+     "diff_hi": 0.0851968564451254,
+     "diff_p": 0.39540114971257184,
+     "n_eff_events": 49.039877300613504,
+     "mean_q": 0.899013698630137,
+     "freq": 0.9360730593607307
+    },
+    "named_outcomes_only(sports_style)": {
+     "n_obs": 0,
+     "diff_n_clusters": 0,
+     "diff_est": null,
+     "diff_lo": null,
+     "diff_hi": null,
+     "diff_p": null,
+     "n_eff_events": null,
+     "mean_q": null,
+     "freq": null
+    },
+    "category=crypto": {
+     "n_obs": 18,
+     "diff_n_clusters": 18,
+     "diff_est": 0.10283333333333332,
+     "diff_lo": -0.14800000000000002,
+     "diff_hi": 0.1200000000000001,
+     "diff_p": 0.27243189202699325,
+     "n_eff_events": 11.538461538461538,
+     "mean_q": 0.8971666666666666,
+     "freq": 1.0
+    },
+    "category=finance": {
+     "n_obs": 20,
+     "diff_n_clusters": 20,
+     "diff_est": -0.00013559322033900576,
+     "diff_lo": -0.22799999999999998,
+     "diff_hi": 0.10071393951946969,
+     "diff_p": 1.0,
+     "n_eff_events": 16.190697674418605,
+     "mean_q": 0.8984406779661016,
+     "freq": 0.8983050847457628
+    },
+    "category=politics": {
+     "n_obs": 11,
+     "diff_n_clusters": 10,
+     "diff_est": 0.09778125,
+     "diff_lo": -0.244,
+     "diff_hi": 0.11299999999999999,
+     "diff_p": 0.5101224693826544,
+     "n_eff_events": 7.366906474820143,
+     "mean_q": 0.9022187500000001,
+     "freq": 1.0
+    },
+    "excluding_stale_or_extreme": {
+     "n_obs": 69,
+     "diff_n_clusters": 67,
+     "diff_est": 0.03486249999999998,
+     "diff_lo": -0.06599999999999995,
+     "diff_hi": 0.08504972614259597,
+     "diff_p": 0.4158960259935016,
+     "n_eff_events": 51.72878311629996,
+     "mean_q": 0.9005541666666667,
+     "freq": 0.9354166666666667
+    },
+    "excluding_sports": {
+     "n_obs": 70,
+     "diff_n_clusters": 67,
+     "diff_est": 0.03473176470588234,
+     "diff_lo": -0.07399999999999995,
+     "diff_hi": 0.08565715821062467,
+     "diff_p": 0.4438890277430642,
+     "n_eff_events": 46.90340171384056,
+     "mean_q": 0.8993858823529413,
+     "freq": 0.9341176470588235
+    }
+   },
+   "L5_sideA_98_72h": {
+    "yes_no_labels_only": {
+     "n_obs": 65,
+     "diff_n_clusters": 63,
+     "diff_est": 0.01926425855513306,
+     "diff_lo": -0.061999999999999944,
+     "diff_hi": 0.02200000000000002,
+     "diff_p": 0.4401399650087478,
+     "n_eff_events": 43.042314872433096,
+     "mean_q": 0.9807357414448669,
+     "freq": 1.0
+    },
+    "named_outcomes_only(sports_style)": {
+     "n_obs": 1,
+     "diff_n_clusters": 1,
+     "diff_est": null,
+     "diff_lo": null,
+     "diff_hi": null,
+     "diff_p": null,
+     "n_eff_events": null,
+     "mean_q": 0.9775,
+     "freq": 1.0
+    },
+    "category=crypto": {
+     "n_obs": 45,
+     "diff_n_clusters": 44,
+     "diff_est": 0.01946835443037973,
+     "diff_lo": -0.08099999999999996,
+     "diff_hi": 0.02200000000000002,
+     "diff_p": 0.5276180954761309,
+     "n_eff_events": 34.01089918256131,
+     "mean_q": 0.98053164556962,
+     "freq": 1.0
+    },
+    "excluding_stale_or_extreme": {
+     "n_obs": 37,
+     "diff_n_clusters": 36,
+     "diff_est": 0.020246268656716405,
+     "diff_lo": -0.10599999999999998,
+     "diff_hi": 0.02400000000000002,
+     "diff_p": 0.6503374156460885,
+     "n_eff_events": 26.42315238718116,
+     "mean_q": 0.9797537313432838,
+     "freq": 1.0
+    },
+    "excluding_sports": {
+     "n_obs": 65,
+     "diff_n_clusters": 63,
+     "diff_est": 0.019446768060836485,
+     "diff_lo": -0.061999999999999944,
+     "diff_hi": 0.02200000000000002,
+     "diff_p": 0.44663834041489625,
+     "n_eff_events": 43.042314872433096,
+     "mean_q": 0.9805532319391635,
+     "freq": 1.0
+    }
+   }
+  }
+ }
+}

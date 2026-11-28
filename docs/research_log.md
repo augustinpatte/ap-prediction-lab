@@ -77,3 +77,9 @@ prices, could be tested only with a new pre-registration on new days.
 2. **Real order books** (dataset C) for the exhaustive-set screen: it is the only place a positive net number appears, and only without quotes.
 3. **Prospective observation** (dataset D) only for a frozen candidate. None exists.
 4. **Owner decision:** whether the public, unauthenticated US price-history host may be added to the allowlist for a US-specific dataset.
+
+## 2026-11-27 to 2026-11-28 V3
+- Corrected V2 audit defects A to H (commit 04314a6). Preregistered V3 before any fresh data (261e919), amendments V3-A1 to A5.
+- Probed live APIs: maker rows, book order contradiction, exchange event layout verified on live receipts, free RPC endpoints unreliable.
+- Collected dataset D (5,760 snapshots), A2 (1,260 events), B2 (30 recon markets, 40 wallets, 0.45 GB cap hit).
+- Dev/validation run, freeze, A2 evaluation (four reads, see V3-A3 to A5). Answer: INCONCLUSIVE (L2 only, underpowered).

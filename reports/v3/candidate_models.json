@@ -1,0 +1,317 @@
+{
+ "kind": "v3_candidate_models",
+ "frozen_utc": "2026-11-28T00:13:05.726188+00:00",
+ "frozen_body_sha256": "f839704aafe73f36ba362f9b29d99575a1be201e77addcf16dd23c531bbc1e5c",
+ "prereg_v3_hash": "23aec6f675bd328a",
+ "candidates": [
+  {
+   "name": "V3-EM1-primary",
+   "equation": "logit(p_hat) = a_h + b_h*logit(p) + c_category (per horizon h); ridge toward (0,1) and 0",
+   "uncertainty": "se(p_hat) = p_hat(1-p_hat)*sqrt(x' Sigma x), Sigma = penalized inverse Hessian (delta method)",
+   "required_features": [
+    "price at t of the first-listed outcome (finest grid within the age limit)",
+    "category",
+    "horizon (t = scheduled end - horizon)"
+   ],
+   "signal_timestamp": "t = scheduled end - horizon; information available at t - age of the grid value used",
+   "earliest_simulated_execution": "t + latency (primary 600 s)",
+   "entry_conditions": "limit order: side chosen at t by EV at the decision ask, ceiling p_hat - k*se - fee; fill only if first accessible ask after latency <= ceiling",
+   "k": 1.0,
+   "latency_s": 600.0,
+   "half_spread_bands": [
+    [
+     0.0,
+     0.1,
+     0.0115
+    ],
+    [
+     0.1,
+     0.25,
+     0.045
+    ],
+    [
+     0.25,
+     0.4,
+     0.225
+    ],
+    [
+     0.4,
+     0.5,
+     0.25
+    ],
+    [
+     0.5,
+     0.6,
+     0.25
+    ],
+    [
+     0.6,
+     0.75,
+     0.225
+    ],
+    [
+     0.75,
+     0.9,
+     0.045
+    ],
+    [
+     0.9,
+     1.0,
+     0.0115
+    ]
+   ],
+   "training_window": {
+    "embargo_days": 2,
+    "n_rows_by_horizon": {
+     "14d": 1804,
+     "1h": 5072,
+     "24h": 5468,
+     "30d": 1178,
+     "6h": 5273,
+     "72h": 4818,
+     "7d": 2744
+    },
+    "outcome_known_before": "2026-10-01",
+    "source": "V2 development+validation observations"
+   },
+   "coefficients_by_horizon": {
+    "14d": {
+     "n_train": 1804,
+     "categories": [
+      "crypto",
+      "economy",
+      "finance",
+      "geopolitics",
+      "politics",
+      "pop-culture",
+      "sports",
+      "tech",
+      "weather"
+     ],
+     "a_intercept": -0.285825482076282,
+     "b_slope_on_logit_price": 1.183177450065547,
+     "category_effects": {
+      "crypto": -0.15749236392110727,
+      "economy": 0.10661559845877297,
+      "finance": -0.19979943879512016,
+      "geopolitics": -0.00021623609047192782,
+      "politics": 0.2162722648307946,
+      "pop-culture": -0.05551158820033591,
+      "sports": 0.014465027358362689,
+      "tech": -0.0025872516732059524,
+      "weather": 0.049671439824682896
+     },
+     "ridge_lambda_category": 10.0,
+     "valid_price_range": [
+      0.02,
+      0.98
+     ]
+    },
+    "1h": {
+     "n_train": 5072,
+     "categories": [
+      "crypto",
+      "economy",
+      "finance",
+      "geopolitics",
+      "politics",
+      "pop-culture",
+      "sports",
+      "tech",
+      "weather"
+     ],
+     "a_intercept": -0.32308971215779575,
+     "b_slope_on_logit_price": 1.1087348423799712,
+     "category_effects": {
+      "crypto": -0.013193429845557502,
+      "economy": -0.004140912229494259,
+      "finance": -0.12909984266964733,
+      "geopolitics": 0.05532136832529982,
+      "politics": 0.0856367194119143,
+      "pop-culture": -0.1345193939851881,
+      "sports": 0.08862685107157302,
+      "tech": -0.1907024327554089,
+      "weather": 0.20976210146072727
+     },
+     "ridge_lambda_category": 10.0,
+     "valid_price_range": [
+      0.02,
+      0.98
+     ]
+    },
+    "24h": {
+     "n_train": 5468,
+     "categories": [
+      "crypto",
+      "economy",
+      "finance",
+      "geopolitics",
+      "politics",
+      "pop-culture",
+      "sports",
+      "tech",
+      "weather"
+     ],
+     "a_intercept": -0.140024514482774,
+     "b_slope_on_logit_price": 1.0911920068048084,
+     "category_effects": {
+      "crypto": -0.01082168537417766,
+      "economy": -0.006462493892487969,
+      "finance": 0.014561763229602355,
+      "geopolitics": 0.008233532268600366,
+      "politics": 0.008336546482641692,
+      "pop-culture": -0.02054120593451074,
+      "sports": -0.009453593382126431,
+      "tech": -0.02069077774782373,
+      "weather": 0.035437669205454284
+     },
+     "ridge_lambda_category": 100.0,
+     "valid_price_range": [
+      0.02,
+      0.98
+     ]
+    },
+    "30d": {
+     "n_train": 1178,
+     "categories": [
+      "crypto",
+      "economy",
+      "finance",
+      "geopolitics",
+      "politics",
+      "pop-culture",
+      "sports",
+      "tech",
+      "weather"
+     ],
+     "a_intercept": -0.4910227958584874,
+     "b_slope_on_logit_price": 1.2008119888943378,
+     "category_effects": {
+      "crypto": -0.02321106266541295,
+      "economy": 0.015144501849835694,
+      "finance": 0.01065378580290223,
+      "geopolitics": -0.004071330837283586,
+      "politics": 0.027174307270662855,
+      "pop-culture": -0.001976248007887273,
+      "sports": -0.022067519916679837,
+      "tech": -0.008204560394573908,
+      "weather": 0.0016478989398518813
+     },
+     "ridge_lambda_category": 100.0,
+     "valid_price_range": [
+      0.02,
+      0.98
+     ]
+    },
+    "6h": {
+     "n_train": 5273,
+     "categories": [
+      "crypto",
+      "economy",
+      "finance",
+      "geopolitics",
+      "politics",
+      "pop-culture",
+      "sports",
+      "tech",
+      "weather"
+     ],
+     "a_intercept": -0.20644522328519022,
+     "b_slope_on_logit_price": 1.117230796237629,
+     "category_effects": {
+      "crypto": -0.0022969020565663275,
+      "economy": -0.02154681475885234,
+      "finance": 0.07412091875011344,
+      "geopolitics": 0.030579359615593008,
+      "politics": 0.09433968417881163,
+      "pop-culture": -0.1568789957160652,
+      "sports": -0.014274399382509897,
+      "tech": -0.23840146814552227,
+      "weather": 0.21371409518647763
+     },
+     "ridge_lambda_category": 10.0,
+     "valid_price_range": [
+      0.02,
+      0.98
+     ]
+    },
+    "72h": {
+     "n_train": 4818,
+     "categories": [
+      "crypto",
+      "economy",
+      "finance",
+      "geopolitics",
+      "politics",
+      "pop-culture",
+      "sports",
+      "tech",
+      "weather"
+     ],
+     "a_intercept": -0.12415877647627235,
+     "b_slope_on_logit_price": 1.0662579370681564,
+     "category_effects": {
+      "crypto": -0.0022085321882754972,
+      "economy": 0.0013206788451379722,
+      "finance": 0.007207820926231821,
+      "geopolitics": 0.003128029464383499,
+      "politics": 0.0044532542385516015,
+      "pop-culture": -0.003084460597143988,
+      "sports": -0.03642634167297207,
+      "tech": -0.006605512681969056,
+      "weather": 0.030973475901292895
+     },
+     "ridge_lambda_category": 100.0,
+     "valid_price_range": [
+      0.02,
+      0.98
+     ]
+    },
+    "7d": {
+     "n_train": 2744,
+     "categories": [
+      "crypto",
+      "economy",
+      "finance",
+      "geopolitics",
+      "politics",
+      "pop-culture",
+      "sports",
+      "tech",
+      "weather"
+     ],
+     "a_intercept": -0.16596621389592836,
+     "b_slope_on_logit_price": 1.123536720940288,
+     "category_effects": {
+      "crypto": -0.006397227762312602,
+      "economy": 0.001535032858501558,
+      "finance": -0.0009369693850801274,
+      "geopolitics": 0.00545861537658309,
+      "politics": 0.007477267819474657,
+      "pop-culture": -0.016258757126474906,
+      "sports": -0.03113960341321517,
+      "tech": 0.01611329383211957,
+      "weather": 0.022488685661444657
+     },
+     "ridge_lambda_category": 100.0,
+     "valid_price_range": [
+      0.02,
+      0.98
+     ]
+    }
+   },
+   "management_parameters": {
+    "adverse_move_hedge": 0.1,
+    "f_profit": 0.5,
+    "scratch_activation": 0.25
+   },
+   "state_file": "experiments/manifests/frozen_v3_candidates.json (full serializable state incl. covariance)",
+   "not_a_candidate": [
+    "EM2 (regime controls): selected only if its incremental Brier gain CI excludes zero, see statistical_audit.json",
+    "wallet models (underpowered)",
+    "management policies alone",
+    "H10 payoff identities"
+   ]
+  }
+ ]
+}

@@ -23,7 +23,8 @@ from . import a2_gate, execution_quality as EQ, fingerprint, pipeline as P, powe
 PRIMARY = {"latency_s": 600.0, "k": 1.0, "fee_mult": 1.0, "spread_mult": 1.0}
 SENSITIVITY = {"latency_5s": {"latency_s": 5.0}, "latency_60s": {"latency_s": 60.0}, "no_fees": {"fee_mult": 0.0},
                "fees_x2": {"fee_mult": 2.0}, "no_spread": {"spread_mult": 0.0}, "spread_x2": {"spread_mult": 2.0},
-               "adverse(spread_x2,fees_x2)": {"spread_mult": 2.0, "fee_mult": 2.0}, "k=0": {"k": 0.0}, "k=2": {"k": 2.0}}
+               "adverse(spread_x2,fees_x2)": {"spread_mult": 2.0, "fee_mult": 2.0}, "k=0": {"k": 0.0}, "k=2": {"k": 2.0},
+               "optimistic_flat_half_spread_1c": {"flat_half_spread": 0.01}}
 DERIVED = "data/derived/v3"
 
 
@@ -58,7 +59,7 @@ def amend_half_spread(cfg: Config, summary: dict) -> list:
              "      market through the fold. Adverse scenario = 2x. The measurement is of live books in late November 2026",
              "      and is an ASSUMPTION for earlier periods.",
              "    measured_half_spread_bands: " + json.dumps([[round(a, 3), round(b, 3), round(h, 5)] for a, b, h in bands]),
-             f"    n_snapshots: {summary['n_snapshots']}, tokens: {summary['tokens']}"]
+             f"    n_snapshots: {summary['n_snapshots']}", f"    tokens: {summary['tokens']}"]
     path.write_text(text.rstrip("\n") + "\n" + "\n".join(lines) + "\n")
     return bands
 
@@ -80,7 +81,7 @@ def predictive(J: pl.DataFrame, B: int = 2000) -> dict:
         x = d if h == "ALL" else d.filter(pl.col("horizon") == h)
         if x.height < 20:
             continue
-        w = (1.0 / x.join(x.group_by(["horizon", "event_id"]).len().rename({"len": "_n"}), on=["horizon", "event_id"])["_n"]).to_numpy()
+        w = T.event_weights(x)
         y, ph, p = x["y"].to_numpy(), x["p_hat"].to_numpy(), x["observed_price_at_signal"].to_numpy()
         e = {"n_obs": x.height}
         for name, fn in (("brier", brier), ("logloss", log_loss_terms)):
@@ -116,6 +117,8 @@ def region_split(E_: pl.DataFrame) -> dict:
 
 def run_scenario(cfg: Config, costs: dict, bands: list, name: str, over: dict, regime: bool = False) -> tuple[pl.DataFrame, pl.DataFrame]:
     prm = {**PRIMARY, **over}
+    if "flat_half_spread" in over:
+        bands = [(0.0, 1.0, over["flat_half_spread"])]
     J = P.walk_forward(cfg, costs, bands, latency_s=prm["latency_s"], k=prm["k"], fee_mult=prm["fee_mult"], spread_mult=prm["spread_mult"],
                        regime=regime)
     J = P.attach_outcomes(cfg, J)
@@ -148,7 +151,7 @@ def development(cfg: Config, bands: list, B: int = 1000) -> dict:
     j = J1.select("market_id", "horizon", pl.col("p_hat").alias("p1"), "event_id", "y", "reason").join(
         J2.select("market_id", "horizon", pl.col("p_hat").alias("p2")), on=["market_id", "horizon"])
     j = j.filter(pl.col("p1").is_not_null() & pl.col("p2").is_not_null() & pl.col("y").is_not_null())
-    w = (1.0 / j.join(j.group_by(["horizon", "event_id"]).len().rename({"len": "_n"}), on=["horizon", "event_id"])["_n"]).to_numpy()
+    w = T.event_weights(j)
     r = ratio_summary(brier(j["p2"].to_numpy(), j["y"].to_numpy()) - brier(j["p1"].to_numpy(), j["y"].to_numpy()), w, j["event_id"].to_numpy(), 2000, 4)
     res["em2_vs_em1"] = {"brier_diff_em2_minus_em1": {k: r[k] for k in ("est", "lo", "hi", "p", "n_clusters")}, "em2_selected": bool(r["hi"] < 0),
                          "rule": "EM2 replaces EM1 only if the 95% CI upper bound of (EM2 - EM1) Brier is below zero"}
@@ -162,18 +165,18 @@ def write_journal(cfg: Config, J: pl.DataFrame, M: pl.DataFrame | None, label: s
     mg = {}
     if M is not None and M.height:
         for r in M.iter_rows(named=True):
-            mg.setdefault((r["market_id"], r["event_id"]), {})[r["policy"]] = {k: r[k] for k in ("pnl_per_share", "traded", "failed", "reason", "exit_t", "gap", "broke_even")}
+            mg.setdefault((r["market_id"], r["horizon"], r["event_id"]), {})[r["policy"]] = {k: r[k] for k in ("pnl_per_share", "traded", "failed", "reason", "exit_t", "gap", "broke_even")}
     with path.open("w") as f:
         for r in J.iter_rows(named=True):
             r = dict(r)
-            r["management"] = mg.get((r["market_id"], r["event_id"]))
+            r["management"] = mg.get((r["market_id"], r["horizon"], r["event_id"]))
             r.pop("_updates_json", None)
             f.write(json.dumps(clean(r), default=str) + "\n")
     return path
 
 
 # ---- step 3: freeze --------------------------------------------------------------------------------------------
-def freeze_candidate(cfg: Config, bands: list, embargo_days: int = 2, cutoff: str = "2026-10-01") -> dict:
+def freeze_candidate(cfg: Config, bands: list, embargo_days: int = 2, cutoff: str = "2026-10-01", revision: str = "r1") -> dict:
     import calendar
     import datetime as dt
     cut = int(dt.datetime.fromisoformat(cutoff).replace(tzinfo=dt.timezone.utc).timestamp())
@@ -185,6 +188,7 @@ def freeze_candidate(cfg: Config, bands: list, embargo_days: int = 2, cutoff: st
             "training": {"source": "V2 development+validation observations", "outcome_known_before": cutoff, "embargo_days": embargo_days,
                          "n_rows_by_horizon": {h: m.n_train for h, m in bundle.models.items()}},
             "management_parameters": {"f_profit": 0.5, "scratch_activation": 0.25, "adverse_move_hedge": 0.10},
+            "code_revision": revision,
             "fingerprint": fingerprint.fingerprint(cfg.root, [cfg.path("data", "processed", "priceset", "observations.parquet"),
                                                               cfg.path("data", "processed", "priceset_a2", "markets.parquet"),
                                                               cfg.path("data", "processed", "priceset_a2", "observations.parquet")],
@@ -209,7 +213,8 @@ def a2_evaluate(cfg: Config, B: int = 1000) -> dict:
     res = {"kind": "v3_independent_test_A2", "frozen_body_sha256": doc["body_sha256"], "n_observations": obs.height, "scenarios": {}}
     for name, over in {"primary": {}, **SENSITIVITY}.items():
         prm = {**PRIMARY, **over}
-        J = D.decide(obs, bundle, store, costs, prm["latency_s"], prm["k"], prm["fee_mult"], prm["spread_mult"], bands)
+        bnd = [(0.0, 1.0, over["flat_half_spread"])] if "flat_half_spread" in over else bands
+        J = D.decide(obs, bundle, store, costs, prm["latency_s"], prm["k"], prm["fee_mult"], prm["spread_mult"], bnd)
         ups = []
         by_cid = {}
         for r in obs.iter_rows(named=True):
@@ -248,7 +253,7 @@ def leads_on(J: pl.DataFrame) -> dict:
         if m.sum() < 5:
             out[name] = {"n_obs": int(m.sum()), "status": "too_few"}
             continue
-        w = 1.0 / x.filter(pl.Series(m)).join(x.group_by("event_id").len().rename({"len": "_n"}), on="event_id")["_n"].to_numpy()
+        w = (1.0 / x.select(pl.len().over("event_id").alias("n"))["n"].to_numpy())[m]
         from ..calibration.stats import event_level_binary
         r = event_level_binary(q[m], z[m], w, x.filter(pl.Series(m))["event_id"].to_numpy(), B=3000, seed=2)
         out[name] = {"n_obs": int(m.sum()), "n_events": r["n_clusters"], "diff_est": r["est"], "diff_lo": r["lo"], "diff_hi": r["hi"], "p": r["p"]}

@@ -29,8 +29,8 @@ def contract_view(df: pl.DataFrame, side: str) -> pl.DataFrame:
 def event_weights(df: pl.DataFrame) -> np.ndarray:
     """w = 1 / (number of eligible markets of the same event at the same horizon). Fixed by the sampling
     design and by t, never by later price or outcome."""
-    n = df.group_by(["horizon", "event_id"]).len().rename({"len": "_n"})
-    return (1.0 / df.join(n, on=["horizon", "event_id"], how="left")["_n"]).to_numpy()
+    # window expression: row order is preserved by construction (a join gives no ordering guarantee)
+    return df.select((1.0 / pl.len().over(["horizon", "event_id"])).alias("w"))["w"].to_numpy()
 
 
 def unit_cost(q: np.ndarray, cat: np.ndarray, fee_rates: dict, half_spread: float, fee_mult: float) -> np.ndarray:

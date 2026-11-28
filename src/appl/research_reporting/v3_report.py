@@ -97,7 +97,7 @@ def candidate_table(dev, a2, final_status) -> str:
         ["Simulated executed positions (L2: fill assumed)"] + f("filled", lambda v: "n/a" if v is None else f"{v:,}") + ["sealed"],
         ["Win rate"] + f("win", pc) + ["sealed"],
         ["Gross P&L per share (before spread and fee)"] + f("gross", c) + ["sealed"],
-        ["Total costs per share (spread + fee)"] + f("costs", c) + ["sealed"],
+        ["Total costs per share (spread + fee), subtracted"] + f("costs", lambda v: "n/a" if v is None else f"{100 * v:.1f}c") + ["sealed"],
         ["Net P&L per share"] + f("net", c) + ["sealed"],
         ["Net return per dollar staked [95% CI]"] + [ci(x.get("ret")) if x else "n/a" for x in (d_dev, d_val, d_a2)] + ["sealed"],
         ["Return on $1,000 initial capital (1% stakes)"] + [pc(p.get("return_on_initial_capital")) if p.get("executed") else "n/a" for p in ports] + ["sealed"],
@@ -315,14 +315,15 @@ def failure_attribution(R: dict, ans: dict) -> list[tuple[str, str]]:
     rej = get(a2, "scenarios", "primary", "by_split", "a2", "rejected_by_reason") or {}
     n_obs = get(a2, "scenarios", "primary", "by_split", "a2", "observed") or 0
     items = []
-    items.append(("No predictive advantage", "NO: EM1 beats the market price on Brier in A2" if brier_d.get("hi") is not None and brier_d["hi"] < 0 else
-                  f"YES or not shown: Brier difference model minus market on A2 = {brier_d.get('est')} [{brier_d.get('lo')}, {brier_d.get('hi')}] (negative means the model is better)"))
+    ok_pred = brier_d.get("hi") is not None and brier_d["hi"] < 0
+    items.append(("No predictive advantage", "NO: EM1 beats the market price on Brier in A2" if ok_pred else
+                  f"YES: no predictive advantage shown. Brier difference model minus market on A2 = {brier_d.get('est', float('nan')):+.5f} [{brier_d.get('lo', float('nan')):+.5f}, {brier_d.get('hi', float('nan')):+.5f}] (negative would mean the model is better)"))
     items.append(("Insufficient statistical power", f"power to detect a cost-sized edge with the A2 events = {pc(pw) if pw is not None else 'n/a'}" + (" (below the 80% target)" if pw is not None and pw < 0.8 else " (adequate)")))
     items.append(("Excessive acquisition price", f"{rej.get('assumed_ask_above_ceiling', 0):,} of {n_obs:,} A2 opportunities were rejected because the assumed accessible ask was above the ceiling"))
     items.append(("Excessive execution costs", f"mean spread cost {c(prim.get('mean_spread_cost'))} and fee {c(prim.get('mean_fee_cost'))} per share against mean gross {c(prim.get('mean_gross_per_share'))}"))
     items.append(("Insufficient liquidity", "NOT MEASURABLE on historical data: depth was never observed. Dataset D shows live depth only."))
     items.append(("Poor independent replication", "see the development, validation and A2 columns above"))
-    items.append(("Wallet-history limitations", f"wallet histories obtained: {get(b2, 'coverage_and_cost', 'B2_wallets_fetched')} wallets, median span {get(b2, 'coverage_and_cost', 'B2_median_span_days')} days; they do not overlap the analysis period"))
+    items.append(("Wallet-history limitations", f"wallet histories obtained: {get(b2, 'coverage_and_cost', 'B2_wallets_fetched')} wallets, median span {get(b2, 'coverage_and_cost', 'B2_median_span_days', default=0):.0f} days; they do not overlap the analysis period"))
     items.append(("Missing execution-quality data", "YES: no historical order books. This is a failure to obtain evidence, not a refutation of the hypothesis."))
     items.append(("Poor risk-adjusted performance", f"net return per dollar on A2 {ci(net)}"))
     return items
@@ -345,6 +346,10 @@ def build_markdown(cfg: Config, R: dict, ans: dict) -> str:
     fz = R.get("freeze") or {}
     L.append("## Candidate summary (one frozen candidate: EM1 limit-order entry model)\n")
     L.append(candidate_table(dev, a2, "sealed (V2 final) / none (prospective)"))
+    L.append("\nNet per share is the plain average over positions; net per dollar is event-weighted (each event counts once), which is why their signs can differ when a few events hold many positions.\n")
+    rc = jload(cfg.path("data", "derived", "v3", "a2_revision_check.json"))
+    if rc:
+        L.append(f"**Disclosure:** A2 outcomes were read {rc["accesses_in_ledger"]} times, each under a new frozen configuration hash, because three code defects were found after reading results: two in the management and portfolio layer and one weight-alignment defect (amendments V3-A3, V3-A4, V3-A5). The entry rule, model parameters and costs were never changed, and the entry economics are identical across accesses to numerical precision: {rc['entry_economics_identical_r1_r3_within_1e-9']}. Only the management and portfolio sections changed.\n")
     L.append("\nPer-share figures are before position sizing. Return on capital comes from the portfolio simulation (1% of $1,000 per position, cash-limited, minimum order 5 shares). All fills are ASSUMED from trade-derived prices plus a measured half-spread (L2).\n")
     L.append("### Why it failed or what is missing (distinguishing failure of the hypothesis from failure to obtain evidence)\n")
     L.append(md_table(["Cause", "Finding (from result files)"], failure_attribution(R, ans)))
@@ -370,6 +375,11 @@ def build_markdown(cfg: Config, R: dict, ans: dict) -> str:
                          c(get(v, 'explanations', 'yes_no_labels_only', 'diff_est')), c(get(v, 'explanations', 'excluding_sports', 'diff_est')),
                          "n/a" if not fresh or fresh.get("diff_est") is None else f"{c(fresh['diff_est'])} (n={fresh.get('n_events')}, p={fresh['p']:.3g})"])
         L.append(md_table(["Lead", "V2 events", "Pooled gap (outcome frequency minus price)", "p", "Yes/No-labelled only (not an ordering artifact)", "Excluding sports", "Fresh A2 events"], rows))
+        fresh = [(k, get(a2, "calibration_of_market_price", k)) for k in leads["leads"]]
+        pv = [(k, f["p"], f.get("n_events")) for k, f in fresh if f and f.get("p") is not None]
+        if pv:
+            nom = [(k, p_, n_) for k, p_, n_ in pv if p_ < 0.05]
+            L.append(f"\nOn fresh A2 events {len(nom)} of {len(pv)} leads reach a nominal p below 0.05" + (f" ({', '.join(f'{k}: p={p_:.3f}, {n_} events' for k, p_, n_ in nom)}); with a Bonferroni factor of {len(pv)} the adjusted p is {min(p_ for _, p_, _ in nom) * len(pv):.3f}" if nom else "") + ". The two leads with the most events do not replicate. A calibration gap is not an edge: entering these contracts costs the spread shown below.\n")
         L.append("\nMirror cells are the same observations seen from the other side and give identical estimates with opposite signs: they count once.\n")
     # hypotheses
     L.append("## The ten hypotheses\n")
@@ -407,8 +417,8 @@ def build_markdown(cfg: Config, R: dict, ans: dict) -> str:
         rs, cv, ps, rp = b2["reconciliation_sample"], b2["coverage_and_cost"], b2["persistence_accounting_H03"], b2["replay_vs_api_positions"]
         L.append(f"- Maker and taker rows reconcile through the transaction hash: {rs['rows_all_feed']:,} rows in the all-rows feed against {rs['rows_taker_feed']:,} taker rows ({rs['all_over_taker_ratio']:.2f}x); {rs['transactions_balanced']:,} of {rs['transactions']:,} transactions balance exactly, {rs['transactions_unbalanced']} do not. Counting both sides doubles volume ({rs['naive_double_count_factor']:.2f}x); {pc(rs['share_of_wallets_missed_by_taker_only_feed'])} of wallets seen are makers only and invisible to the V2 taker-only dataset. The API has no role field, fill id, log index or block number.\n"
                  f"- Coverage: {cv['dataset_B_wallets_total']:,} wallets in dataset B, {cv['wallets_with_at_least_5_events']} with at least 5 events, {cv['wallets_with_at_least_20_events']} with at least 20. The budget bought {cv['B2_wallets_fetched']} wallet histories of the newest 3,000 rows (median span {cv['B2_median_span_days']:.0f} days, {cv['B2_wallets_with_truncated_history']} truncated), {cv['B2_decoded_mb_per_wallet']:.1f} MB decoded per wallet. A nine-month window for all {cv['wallets_with_at_least_5_events']} wallets with 5 or more events would need roughly {get(cv, 'requirement_estimate', 'gb_for_all_5plus_wallets_with_a_9_month_window')} GB against about {R['dq']['remaining_gb']:.1f} GB left.\n"
-                 f"- Persistence (accounting, not skill): Spearman rho between a wallet's earlier and later closed positions = {ps.get('spearman_rho_early_vs_late', float('nan')):.2f} (n={ps['n_wallets']} wallets, bootstrap CI {ps.get('bootstrap_ci')}). Status: {ps['status']}. {ps.get('caution', '')}\n"
-                 f"- Replay versus the API's own realized P&L: median relative difference {rp.get('median_relative_difference_replay_vs_api')}, share within 10%: {rp.get('share_within_10pct')}. No exact wallet ROI is reported anywhere: capital, transfers and starting inventory are unknown.\n")
+                 f"- Persistence (accounting, not skill): Spearman rho between a wallet's earlier and later closed positions = {ps.get('spearman_rho_early_vs_late', float('nan')):.2f} (n={ps['n_wallets']} wallets, bootstrap CI [{ps.get('bootstrap_ci', [float('nan')]*2)[0]:.2f}, {ps.get('bootstrap_ci', [float('nan')]*2)[1]:.2f}]). Status: {ps['status']}. {ps.get('caution', '')}\n"
+                 f"- Replay versus the API's own realized P&L: median relative difference {pc(rp.get('median_relative_difference_replay_vs_api'), 0)}, share within 10%: {pc(rp.get('share_within_10pct'), 0)}. No exact wallet ROI is reported anywhere: capital, transfers and starting inventory are unknown.\n")
     # H10
     if h10:
         L.append(f"## H10 mathematical consistency (theoretical, plus a live snapshot)\n\nV2 found complete-set sums below 1 in last-price data; that is a payoff identity without executable evidence. Live snapshot of {h10['events']} negative-risk events (all outcome books read within seconds): {h10['events_buy_all_below_1_after_fee']} baskets cost less than 1 after fees; median sum of best asks {h10['median_sum_best_asks']:.3f}.\n")

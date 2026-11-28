@@ -109,12 +109,16 @@ def economics(J: pl.DataFrame) -> pl.DataFrame:
                           pl.Series("cost_per_share", ask + fee), pl.Series("net_per_dollar", net / (ask + fee)))
 
 
+def _event_w(df: pl.DataFrame) -> np.ndarray:
+    """1 / (positions of the same event), aligned with the rows of df (a window expression keeps row order)."""
+    return df.select((1.0 / pl.len().over("event_id")).alias("w"))["w"].to_numpy()
+
+
 def event_summary(e: pl.DataFrame, col: str = "net_per_dollar", B: int = 2000, seed: int = 0) -> dict:
     if e.height == 0:
         return {"n_positions": 0, "n_events": 0}
     ev = e["event_id"].to_numpy()
-    n = e.group_by("event_id").len().rename({"len": "_n"})
-    w = (1.0 / e.join(n, on="event_id")["_n"]).to_numpy()
+    w = _event_w(e)
     r = ratio_summary(e[col].to_numpy(), w, ev, B, seed)
     pnl = e["net_pnl_per_share"].to_numpy()
     by_ev = e.group_by("event_id").agg(pl.col("net_pnl_per_share").sum().alias("s")).sort("s", descending=True)
@@ -123,8 +127,7 @@ def event_summary(e: pl.DataFrame, col: str = "net_per_dollar", B: int = 2000, s
     e_wo = e.filter(~pl.col("event_id").is_in(by_ev["event_id"].head(5).implode()))
     wo = None
     if e_wo.height:
-        n2 = e_wo.group_by("event_id").len().rename({"len": "_n"})
-        w2 = (1.0 / e_wo.join(n2, on="event_id")["_n"]).to_numpy()
+        w2 = _event_w(e_wo)
         rr = ratio_summary(e_wo[col].to_numpy(), w2, e_wo["event_id"].to_numpy(), B, seed)
         wo = {k: rr[k] for k in ("est", "lo", "hi")}
     return {"n_positions": e.height, "n_events": int(r["n_clusters"]), "win_rate": float((e["z"] > 0.5).mean()),
@@ -161,26 +164,25 @@ def manage(cfg, E_: pl.DataFrame, store: D.SeriesStore, costs: dict, latency_s: 
         res = PM.simulate_policies(t.astype(float), q, c0, r["z"], r["half_spread_assumed"], r["fee_rate"], r["fee_mult"], latency_s,
                                    json.loads(r["_updates_json"]), f=f, a=a, k=k)
         for m, v in res.items():
-            rows.append({"market_id": r["market_id"], "event_id": r["event_id"], "policy": m, "pnl_per_share": v["pnl"],
+            rows.append({"market_id": r["market_id"], "horizon": r["horizon"], "event_id": r["event_id"], "policy": m, "pnl_per_share": v["pnl"],
                          "cost_per_share": c0, "traded": v["traded"], "failed": v["failed"], "reason": v["reason"],
-                         "exit_t": v["exit_t"], "extra_capital": v.get("extra_capital", 0.0), "broke_even": v.get("broke_even"),
+                         "exit_t": v["exit_t"], "exit_value": v.get("exit_value"), "extra_capital": v.get("extra_capital", 0.0), "broke_even": v.get("broke_even"),
                          "gap": v.get("gap"), "split": r["split"]})
     return pl.DataFrame(rows, infer_schema_length=None)
 
 
 def management_summary(M: pl.DataFrame, B: int = 1000, seed: int = 0) -> dict:
     out = {}
-    hold = M.filter(pl.col("policy") == "M01").select("market_id", "event_id", pl.col("pnl_per_share").alias("h"), "cost_per_share")
+    hold = M.filter(pl.col("policy") == "M01").select("market_id", "horizon", "event_id", pl.col("pnl_per_share").alias("h"), "cost_per_share")
     for m in MGMT:
         if m == "M01":
             continue
-        d = M.filter(pl.col("policy") == m).join(hold, on=["market_id", "event_id"])
+        d = M.filter(pl.col("policy") == m).join(hold.drop("cost_per_share"), on=["market_id", "horizon", "event_id"], validate="1:1")
         if d.height == 0:
             continue
         diff = (d["pnl_per_share"] - d["h"]).to_numpy()
         ev = d["event_id"].to_numpy()
-        n = d.group_by("event_id").len().rename({"len": "_n"})
-        w = (1.0 / d.join(n, on="event_id")["_n"]).to_numpy()
+        w = _event_w(d)
         r = ratio_summary(diff, w, ev, B, seed)
         out[m] = {"n_positions": d.height, "traded_share": float(d["traded"].mean()), "failed_exit_share": float(d["failed"].mean()),
                   "mean_pnl_per_share": float(d["pnl_per_share"].mean()), "mean_pnl_hold": float(d["h"].mean()),

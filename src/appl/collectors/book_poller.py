@@ -107,9 +107,11 @@ def select_tokens(client: ReadOnlyClient, seed: int, days: int = 30, per_band: i
 
 
 class Collector:
-    def __init__(self, client: ReadOnlyClient, outdir: Path, interval_s: float = 30.0, max_bytes: int = 150_000_000):
+    def __init__(self, client: ReadOnlyClient, outdir: Path, interval_s: float = 30.0, max_bytes: int = 150_000_000,
+                 ledger_path: Path | None = None):
         self.client, self.out, self.interval = client, outdir, interval_s
         self.max_bytes = max_bytes
+        self.ledger_path = ledger_path or outdir.parent / "download_ledger.json"   # outdir is data/prospective
         self.stop = False
         self.last: dict[str, dict] = {}
         self.stats = {"polls": 0, "errors": 0, "no_book_404": 0, "unchanged": 0, "gaps": 0, "refused": 0}
@@ -201,6 +203,6 @@ class Collector:
             clk1 = self.clock()
             f.write(json.dumps({"kind": "run_end", "clock": clk1, "cycles": cycles, "stats": self.stats}) + "\n")
         total = self.client.bytes_downloaded - start_bytes
-        DownloadLedger(self.out.parents[1] / "download_ledger.json").add(f"D collector {label}", total,
+        DownloadLedger(self.ledger_path).add(f"D collector {label}", total,
                                                                          f"requests={self.client.requests_made}")
         return {"segment": str(seg), "cycles": cycles, "stats": self.stats, "bytes": total, "clock_start": clk0, "clock_end": clk1}

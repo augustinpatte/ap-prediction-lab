@@ -79,3 +79,13 @@ def test_refusal_stops_the_collector_and_is_never_retried(tmp_path):
     res = c.run([{"token": "t1", "condition_id": "0xm", "band": 2, "fee_type": "x", "end_date": None}], 0.05, "r", lambda *_: None)
     assert c.stats["refused"] == 1 and c.stop
     assert any(r["kind"] == "refused" for r in read(res["segment"]))
+
+
+def test_collector_records_bytes_in_the_ledger_next_to_its_data_directory_not_in_the_repo_root(tmp_path):
+    """Regression: the ledger path was built with parents[1], which for data/prospective is the repository root."""
+    c = make_collector(tmp_path, [raw_book([(0.4, 1)], [(0.5, 1)])] * 5)
+    c.out = tmp_path / "data" / "prospective"
+    c.ledger_path = c.out.parent / "download_ledger.json"
+    c.out.mkdir(parents=True, exist_ok=True)
+    res = c.run([{"token": "t1", "condition_id": "0xm", "band": 2, "fee_type": "x", "end_date": None}], 0.02, "led", lambda *_: None)
+    assert (tmp_path / "data" / "download_ledger.json").exists() and not (tmp_path / "download_ledger.json").exists()

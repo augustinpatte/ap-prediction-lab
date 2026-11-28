@@ -1,0 +1,50 @@
+{
+ "kind": "v3_infrastructure_status",
+ "channel_A_polygon": {
+  "client": "ingestion/rpc.py (read-only, 4 methods, tested refusal of all others)",
+  "endpoint_configured": false,
+  "blocked": "no working free endpoint: see docs/polygon_rpc_setup.md",
+  "verified_on_live_receipts": {
+   "recorded_from": "interactive probe output, 2026-11-27 (endpoint 1rpc.io/matic, later returned 410 Gone)",
+   "transactions_verified": 3,
+   "block_number_example": 98077458,
+   "to_address_equals_docs_ctf_exchange": true,
+   "exchange_address": "0xe111180000d2663c0091e4f400237545b87b996b",
+   "api_timestamp_equals_block_timestamp": true,
+   "api_timestamp_resolution_s": 1,
+   "event_signature_topic0_matches_live_logs": {
+    "OrderFilled_v2_10_fields": true,
+    "OrdersMatched_v2": true,
+    "FeeCharged_address_uint256": true,
+    "OrderFilled_v1_8_fields": false
+   },
+   "taker_amounts_equal_api_row_in_one_transaction": true,
+   "scale": "3 receipts only; per-transaction reconciliation at scale BLOCKED (endpoint refused)",
+   "may_2026_transaction_receipt": "not available from the free node (pruned)",
+   "historical_exchange_versions": "NOT VERIFIED"
+  }
+ },
+ "channel_B_market": {
+  "client": "collectors/book_poller.py through ingestion/http.py (REST polling, owner decision)",
+  "websocket": "not built (owner decision)",
+  "features": [
+   "heartbeats",
+   "gap detection",
+   "dedup by book hash",
+   "checkpoints",
+   "incremental gz storage",
+   "rate and byte limits",
+   "clock offset at start and end",
+   "safe shutdown",
+   "refusal stops the run"
+  ]
+ },
+ "macos_service": "template only (scripts/launchd), NOT installed",
+ "continuous_operation": "not running; a laptop that is off or asleep collects nothing; gaps are flagged",
+ "engine_independence": "the operational path (entry_models, execution_simulation, position_management, portfolio_accounting) contains no LLM call and no external AI API; it runs from frozen JSON parameters",
+ "prospective_data": {
+  "label": "Dataset D run1",
+  "collected": true,
+  "candidate_decisions_on_it": "none (no candidate was frozen before collection)"
+ }
+}

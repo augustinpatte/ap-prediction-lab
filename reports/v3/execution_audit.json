@@ -1,0 +1,142 @@
+{
+ "kind": "v3_execution_audit",
+ "evidence_levels": {
+  "L1": "predictive study",
+  "L2": "trade-price sensitivity (all historical economics in V3)",
+  "L3": "recorded order-book simulation (only dataset D, prospective, no candidate evaluated on it)",
+  "L4": "prospective paper (none)"
+ },
+ "trade_only_fill_approximation": "the V1/V2 'fill = a later same-direction trade price + slippage' is NOT execution evidence: displayed size, arrival time and queue position are unknown. Labelled L2 everywhere; V3 order-level simulator (execution_simulation/orders.py) is the only fill model with causal tests (stale book, no depth, partial fill, ceiling, timestamp order).",
+ "dataset_D_live_book_statistics": {
+  "n_snapshots": 5760,
+  "n_two_sided": 4589,
+  "tokens": 72,
+  "one_sided_share": 0.2032986111111111,
+  "crossed_share": 0.0,
+  "unchanged_share": 0.6154513888888888,
+  "gap_flags": 0,
+  "clock": {
+   "run_start": {
+    "local_send_ms": 1795821362536,
+    "local_recv_ms": 1795821362796,
+    "server_time_s": 1795821362,
+    "rtt_ms": 260,
+    "offset_ms_est": -166,
+    "resolution_ms": 1000
+   },
+   "run_end": {
+    "local_send_ms": 1795823763436,
+    "local_recv_ms": 1795823763655,
+    "server_time_s": 1795823763,
+    "rtt_ms": 219,
+    "offset_ms_est": -45,
+    "resolution_ms": 1000
+   }
+  },
+  "book_timestamp_age_ms_vs_local_receipt": {
+   "p10": 1706.0,
+   "median": 72282.0,
+   "p90": 5004132.600000002,
+   "p99": 939111831.15
+  },
+  "by_folded_price_band": {
+   "0.00-0.10": {
+    "n": 1229,
+    "tokens": 16,
+    "half_spread_median": 0.01150000000000001,
+    "half_spread_p25": 0.0020000000000000018,
+    "half_spread_p75": 0.019000000000000017,
+    "half_spread_p90": 0.022499999999999964,
+    "ask_depth_1c_median_shares": 556.92,
+    "ask_depth_5c_median_shares": 2939.99,
+    "ask_depth_1c_p10_shares": 129.386,
+    "share_depth_1c_below_100_shares": 0.0919446704637917
+   },
+   "0.10-0.25": {
+    "n": 1360,
+    "tokens": 17,
+    "half_spread_median": 0.045,
+    "half_spread_p25": 0.010000000000000009,
+    "half_spread_p75": 0.16299999999999998,
+    "half_spread_p90": 0.185,
+    "ask_depth_1c_median_shares": 111.0,
+    "ask_depth_5c_median_shares": 402.19,
+    "ask_depth_1c_p10_shares": 35.480000000000004,
+    "share_depth_1c_below_100_shares": 0.4235294117647059
+   },
+   "0.25-0.40": {
+    "n": 960,
+    "tokens": 12,
+    "half_spread_median": 0.22499999999999998,
+    "half_spread_p25": 0.03999999999999998,
+    "half_spread_p75": 0.257125,
+    "half_spread_p90": 0.2895,
+    "ask_depth_1c_median_shares": 294.38,
+    "ask_depth_5c_median_shares": 314.38,
+    "ask_depth_1c_p10_shares": 10.0,
+    "share_depth_1c_below_100_shares": 0.428125
+   },
+   "0.40-0.50": {
+    "n": 1040,
+    "tokens": 13,
+    "half_spread_median": 0.25,
+    "half_spread_p25": 0.20500000000000002,
+    "half_spread_p75": 0.46499999999999997,
+    "half_spread_p90": 0.49,
+    "ask_depth_1c_median_shares": 96.0,
+    "ask_depth_5c_median_shares": 101.0,
+    "ask_depth_1c_p10_shares": 20.0,
+    "share_depth_1c_below_100_shares": 0.5384615384615384
+   }
+  }
+ },
+ "documentation_contradiction": "bids ascending and asks descending on the live /book (docs say the opposite)",
+ "chain_reconciliation": {
+  "recorded_from": "interactive probe output, 2026-11-27 (endpoint 1rpc.io/matic, later returned 410 Gone)",
+  "transactions_verified": 3,
+  "block_number_example": 98077458,
+  "to_address_equals_docs_ctf_exchange": true,
+  "exchange_address": "0xe111180000d2663c0091e4f400237545b87b996b",
+  "api_timestamp_equals_block_timestamp": true,
+  "api_timestamp_resolution_s": 1,
+  "event_signature_topic0_matches_live_logs": {
+   "OrderFilled_v2_10_fields": true,
+   "OrdersMatched_v2": true,
+   "FeeCharged_address_uint256": true,
+   "OrderFilled_v1_8_fields": false
+  },
+  "taker_amounts_equal_api_row_in_one_transaction": true,
+  "scale": "3 receipts only; per-transaction reconciliation at scale BLOCKED (endpoint refused)",
+  "may_2026_transaction_receipt": "not available from the free node (pruned)",
+  "historical_exchange_versions": "NOT VERIFIED"
+ },
+ "b2_role_recovery": {
+  "markets": 30,
+  "rows_all_feed": 35071,
+  "rows_taker_feed": 14058,
+  "all_over_taker_ratio": 2.4947360933276426,
+  "transactions": 14058,
+  "transactions_balanced": 13722,
+  "transactions_unbalanced": 336,
+  "transactions_not_exactly_one_taker_row": 0,
+  "unmatched_taker_rows_after_role_assignment": 0,
+  "wallets_seen_as_taker": 3834,
+  "wallets_seen_in_any_role": 4772,
+  "wallets_only_ever_maker_in_sample": 938,
+  "share_of_wallets_missed_by_taker_only_feed": 0.19656328583403185,
+  "unique_execution_volume_shares": 2550766.637806,
+  "naive_both_sides_volume_shares": 5103676.990772,
+  "naive_double_count_factor": 2.000840419945998,
+  "worst_relative_error_any_transaction": 0.16724250630310958,
+  "api_exposes": {
+   "role_field": false,
+   "per_fill_id": false,
+   "log_index": false,
+   "block_number": false,
+   "transaction_hash": true,
+   "timestamp_resolution_s": 1
+  },
+  "role_recovery_method": "multiset match of the taker_only feed inside the all-rows feed (exact sub-multiset verified)"
+ },
+ "can_historical_execution_be_simulated": "NO for any period before the first collected snapshot: CLOB /book has no history endpoint and no free archive of the needed shape was found"
+}

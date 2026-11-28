@@ -1,0 +1,549 @@
+{
+ "accepted_profitable": {
+  "n_in_class": 312,
+  "examples": [
+   {
+    "id": "0079ca4ef2",
+    "model_version": "v3.em1",
+    "horizon": "1h",
+    "category": "economy",
+    "side": "B",
+    "accepted": true,
+    "reason": "ask_at_or_below_ceiling",
+    "observed_price_at_signal": 0.063,
+    "p_hat": 0.0349,
+    "se": 0.0118,
+    "ceiling_chosen_side": 0.9529,
+    "assumed_ask_at_decision": 0.9485,
+    "assumed_ask": 0.949,
+    "ev_at_assumed_ask": 0.0156,
+    "entry_delay_s": 608,
+    "evidence_level": "L2_trade_price_sensitivity",
+    "available_qty": null,
+    "y": 0.0,
+    "signal_to_exec_s": 600,
+    "management": {
+     "M01": {
+      "pnl_per_share": 0.050516010000000056,
+      "traded": false,
+      "failed": false,
+      "reason": "held_to_settlement"
+     },
+     "M02": {
+      "pnl_per_share": 0.050516010000000056,
+      "traded": false,
+      "failed": false,
+      "reason": "held_to_settlement"
+     },
+     "M04": {
+      "pnl_per_share": 0.050516010000000056,
+      "traded": false,
+      "failed": false,
+      "reason": "held_to_settlement"
+     },
+     "M05": {
+      "pnl_per_share": 0.050516010000000056,
+      "traded": false,
+      "failed": false,
+      "reason": "held_to_settlement"
+     },
+     "M08": {
+      "pnl_per_share": 0.050516010000000056,
+      "traded": false,
+      "failed": false,
+      "reason": "held_to_settlement"
+     }
+    }
+   },
+   {
+    "id": "00cab151f9",
+    "model_version": "v3.em1",
+    "horizon": "30d",
+    "category": "sports",
+    "side": "B",
+    "accepted": true,
+    "reason": "ask_at_or_below_ceiling",
+    "observed_price_at_signal": 0.0985,
+    "p_hat": 0.0402,
+    "se": 0.0127,
+    "ceiling_chosen_side": 0.9444,
+    "assumed_ask_at_decision": 0.913,
+    "assumed_ask": 0.935,
+    "ev_at_assumed_ask": 0.0217,
+    "entry_delay_s": 43206,
+    "evidence_level": "L2_trade_price_sensitivity",
+    "available_qty": null,
+    "y": 0.0,
+    "signal_to_exec_s": 600,
+    "management": {
+     "M01": {
+      "pnl_per_share": 0.06196124999999997,
+      "traded": false,
+      "failed": false,
+      "reason": "held_to_settlement"
+     },
+     "M02": {
+      "pnl_per_share": 0.06196124999999997,
+      "traded": false,
+      "failed": false,
+      "reason": "held_to_settlement"
+     },
+     "M04": {
+      "pnl_per_share": 0.06196124999999997,
+      "traded": false,
+      "failed": false,
+      "reason": "held_to_settlement"
+     },
+     "M05": {
+      "pnl_per_share": 0.06196124999999997,
+      "traded": false,
+      "failed": false,
+      "reason": "held_to_settlement"
+     },
+     "M08": {
+      "pnl_per_share": 0.06196124999999997,
+      "traded": false,
+      "failed": false,
+      "reason": "held_to_settlement"
+     }
+    }
+   }
+  ]
+ },
+ "accepted_unprofitable": {
+  "n_in_class": 19,
+  "examples": [
+   {
+    "id": "0e4bbd14c0",
+    "model_version": "v3.em1",
+    "horizon": "30d",
+    "category": "politics",
+    "side": "B",
+    "accepted": true,
+    "reason": "ask_at_or_below_ceiling",
+    "observed_price_at_signal": 0.17,
+    "p_hat": 0.0857,
+    "se": 0.0208,
+    "ceiling_chosen_side": 0.8926,
+    "assumed_ask_at_decision": 0.875,
+    "assumed_ask": 0.875,
+    "ev_at_assumed_ask": 0.0383,
+    "entry_delay_s": 86416,
+    "evidence_level": "L2_trade_price_sensitivity",
+    "available_qty": null,
+    "y": 1.0,
+    "signal_to_exec_s": 600,
+    "management": {
+     "M01": {
+      "pnl_per_share": -0.87609375,
+      "traded": false,
+      "failed": false,
+      "reason": "held_to_settlement"
+     },
+     "M02": {
+      "pnl_per_share": -0.87609375,
+      "traded": false,
+      "failed": false,
+      "reason": "held_to_settlement"
+     },
+     "M04": {
+      "pnl_per_share": -0.00687150000000003,
+      "traded": true,
+      "failed": false,
+      "reason": "scratch_trigger"
+     },
+     "M05": {
+      "pnl_per_share": -0.08243775000000009,
+      "traded": true,
+      "failed": false,
+      "reason": "entry_condition_no_longer_holds"
+     },
+     "M08": {
+      "pnl_per_share": -0.87609375,
+      "traded": false,
+      "failed": false,
+      "reason": "held_to_settlement"
+     }
+    }
+   },
+   {
+    "id": "0f88b92e7d",
+    "model_version": "v3.em1",
+    "horizon": "30d",
+    "category": "sports",
+    "side": "B",
+    "accepted": true,
+    "reason": "ask_at_or_below_ceiling",
+    "observed_price_at_signal": 0.0965,
+    "p_hat": 0.0392,
+    "se": 0.0125,
+    "ceiling_chosen_side": 0.9457,
+    "assumed_ask_at_decision": 0.915,
+    "assumed_ask": 0.915,
+    "ev_at_assumed_ask": 0.0419,
+    "entry_delay_s": 43204,
+    "evidence_level": "L2_trade_price_sensitivity",
+    "available_qty": null,
+    "y": 1.0,
+    "signal_to_exec_s": 600,
+    "management": {
+     "M01": {
+      "pnl_per_share": -0.9188887499999999,
+      "traded": false,
+      "failed": false,
+      "reason": "held_to_settlement"
+     },
+     "M02": {
+      "pnl_per_share": -0.9188887499999999,
+      "traded": false,
+      "failed": false,
+      "reason": "held_to_settlement"
+     },
+     "M04": {
+      "pnl_per_share": -0.9188887499999999,
+      "traded": false,
+      "failed": false,
+      "reason": "held_to_settlement"
+     },
+     "M05": {
+      "pnl_per_share": -0.44338873749999985,
+      "traded": true,
+      "failed": false,
+      "reason": "entry_condition_no_longer_holds"
+     },
+     "M08": {
+      "pnl_per_share": -0.9188887499999999,
+      "traded": false,
+      "failed": false,
+      "reason": "held_to_settlement"
+     }
+    }
+   }
+  ]
+ },
+ "rejected_above_ceiling": {
+  "n_in_class": 136,
+  "examples": [
+   {
+    "id": "00161d50fd",
+    "model_version": "v3.em1",
+    "horizon": "14d",
+    "category": "finance",
+    "side": null,
+    "accepted": false,
+    "reason": "assumed_ask_above_ceiling",
+    "observed_price_at_signal": 0.0525,
+    "p_hat": 0.0197,
+    "se": 0.0082,
+    "ceiling_chosen_side": 0.9707,
+    "assumed_ask_at_decision": 0.959,
+    "assumed_ask": 0.9735,
+    "ev_at_assumed_ask": 0.0055,
+    "entry_delay_s": 3609,
+    "evidence_level": "L2_trade_price_sensitivity",
+    "available_qty": null,
+    "y": 0.0,
+    "signal_to_exec_s": 600,
+    "management": {}
+   },
+   {
+    "id": "03f171e541",
+    "model_version": "v3.em1",
+    "horizon": "14d",
+    "category": "sports",
+    "side": null,
+    "accepted": false,
+    "reason": "assumed_ask_above_ceiling",
+    "observed_price_at_signal": 0.075,
+    "p_hat": 0.0375,
+    "se": 0.0107,
+    "ceiling_chosen_side": 0.9493,
+    "assumed_ask_at_decision": 0.9365,
+    "assumed_ask": 0.966,
+    "ev_at_assumed_ask": -0.0052,
+    "entry_delay_s": 3608,
+    "evidence_level": "L2_trade_price_sensitivity",
+    "available_qty": null,
+    "y": 0.0,
+    "signal_to_exec_s": 600,
+    "management": {}
+   }
+  ]
+ },
+ "rejected_no_positive_ev": {
+  "n_in_class": 7017,
+  "examples": [
+   {
+    "id": "0002910821",
+    "model_version": "v3.em1",
+    "horizon": "6h",
+    "category": "politics",
+    "side": null,
+    "accepted": false,
+    "reason": "no_positive_ev_at_decision",
+    "observed_price_at_signal": 0.525,
+    "p_hat": 0.4999,
+    "se": 0.0495,
+    "ceiling_chosen_side": 0.4481,
+    "assumed_ask_at_decision": 0.725,
+    "assumed_ask": null,
+    "ev_at_assumed_ask": null,
+    "entry_delay_s": 609,
+    "evidence_level": "L2_trade_price_sensitivity",
+    "available_qty": null,
+    "y": 1.0,
+    "signal_to_exec_s": 600,
+    "management": {}
+   },
+   {
+    "id": "000806d084",
+    "model_version": "v3.em1",
+    "horizon": "6h",
+    "category": "politics",
+    "side": null,
+    "accepted": false,
+    "reason": "no_positive_ev_at_decision",
+    "observed_price_at_signal": 0.37,
+    "p_hat": 0.3303,
+    "se": 0.0438,
+    "ceiling_chosen_side": 0.6235,
+    "assumed_ask_at_decision": 0.855,
+    "assumed_ask": null,
+    "ev_at_assumed_ask": null,
+    "entry_delay_s": 624,
+    "evidence_level": "L2_trade_price_sensitivity",
+    "available_qty": null,
+    "y": 1.0,
+    "signal_to_exec_s": 600,
+    "management": {}
+   }
+  ]
+ },
+ "failed_exit": {
+  "n_in_class": 4,
+  "examples": [
+   {
+    "id": "28f6b664b0",
+    "model_version": "v3.em1",
+    "horizon": "7d",
+    "category": "sports",
+    "side": "B",
+    "accepted": true,
+    "reason": "ask_at_or_below_ceiling",
+    "observed_price_at_signal": 0.078,
+    "p_hat": 0.0487,
+    "se": 0.01,
+    "ceiling_chosen_side": 0.9384,
+    "assumed_ask_at_decision": 0.9335,
+    "assumed_ask": 0.9335,
+    "ev_at_assumed_ask": 0.0147,
+    "entry_delay_s": 3609,
+    "evidence_level": "L2_trade_price_sensitivity",
+    "available_qty": null,
+    "y": 0.0,
+    "signal_to_exec_s": 600,
+    "management": {
+     "M01": {
+      "pnl_per_share": 0.06339611249999999,
+      "traded": false,
+      "failed": false,
+      "reason": "held_to_settlement"
+     },
+     "M02": {
+      "pnl_per_share": 0.06339611249999999,
+      "traded": false,
+      "failed": true,
+      "reason": "no_path_value_after_trigger"
+     },
+     "M04": {
+      "pnl_per_share": 0.06339611249999999,
+      "traded": false,
+      "failed": false,
+      "reason": "held_to_settlement"
+     },
+     "M05": {
+      "pnl_per_share": -0.02240183749999991,
+      "traded": true,
+      "failed": false,
+      "reason": "entry_condition_no_longer_holds"
+     },
+     "M08": {
+      "pnl_per_share": 0.06339611249999999,
+      "traded": false,
+      "failed": false,
+      "reason": "held_to_settlement"
+     }
+    }
+   },
+   {
+    "id": "b3b1e9e2cf",
+    "model_version": "v3.em1",
+    "horizon": "30d",
+    "category": "sports",
+    "side": "B",
+    "accepted": true,
+    "reason": "ask_at_or_below_ceiling",
+    "observed_price_at_signal": 0.135,
+    "p_hat": 0.0605,
+    "se": 0.0161,
+    "ceiling_chosen_side": 0.9197,
+    "assumed_ask_at_decision": 0.91,
+    "assumed_ask": 0.9045,
+    "ev_at_assumed_ask": 0.0307,
+    "entry_delay_s": 43208,
+    "evidence_level": "L2_trade_price_sensitivity",
+    "available_qty": null,
+    "y": 0.0,
+    "signal_to_exec_s": 600,
+    "management": {
+     "M01": {
+      "pnl_per_share": 0.09118101249999999,
+      "traded": false,
+      "failed": false,
+      "reason": "held_to_settlement"
+     },
+     "M02": {
+      "pnl_per_share": 0.09118101249999999,
+      "traded": false,
+      "failed": true,
+      "reason": "no_path_value_after_trigger"
+     },
+     "M04": {
+      "pnl_per_share": 0.09118101249999999,
+      "traded": false,
+      "failed": false,
+      "reason": "held_to_settlement"
+     },
+     "M05": {
+      "pnl_per_share": 0.09118101249999999,
+      "traded": false,
+      "failed": false,
+      "reason": "held_to_settlement"
+     },
+     "M08": {
+      "pnl_per_share": 0.09118101249999999,
+      "traded": false,
+      "failed": false,
+      "reason": "held_to_settlement"
+     }
+    }
+   }
+  ]
+ },
+ "scratch_outcome": {
+  "n_in_class": 67,
+  "examples": [
+   {
+    "id": "00d70e3c55",
+    "model_version": "v3.em1",
+    "horizon": "24h",
+    "category": "pop-culture",
+    "side": "B",
+    "accepted": true,
+    "reason": "ask_at_or_below_ceiling",
+    "observed_price_at_signal": 0.065,
+    "p_hat": 0.0444,
+    "se": 0.0086,
+    "ceiling_chosen_side": 0.9465,
+    "assumed_ask_at_decision": 0.9465,
+    "assumed_ask": 0.9465,
+    "ev_at_assumed_ask": 0.0086,
+    "entry_delay_s": 606,
+    "evidence_level": "L2_trade_price_sensitivity",
+    "available_qty": null,
+    "y": 0.0,
+    "signal_to_exec_s": 600,
+    "management": {
+     "M01": {
+      "pnl_per_share": 0.05299362249999995,
+      "traded": false,
+      "failed": false,
+      "reason": "held_to_settlement"
+     },
+     "M02": {
+      "pnl_per_share": 0.03290934500000009,
+      "traded": true,
+      "failed": false,
+      "reason": "profit_target"
+     },
+     "M04": {
+      "pnl_per_share": -0.010494855000000025,
+      "traded": true,
+      "failed": false,
+      "reason": "scratch_trigger"
+     },
+     "M05": {
+      "pnl_per_share": 0.05299362249999995,
+      "traded": false,
+      "failed": false,
+      "reason": "held_to_settlement"
+     },
+     "M08": {
+      "pnl_per_share": 0.05299362249999995,
+      "traded": false,
+      "failed": false,
+      "reason": "held_to_settlement"
+     }
+    }
+   },
+   {
+    "id": "024cfe68fc",
+    "model_version": "v3.em1",
+    "horizon": "7d",
+    "category": "economy",
+    "side": "B",
+    "accepted": true,
+    "reason": "ask_at_or_below_ceiling",
+    "observed_price_at_signal": 0.09,
+    "p_hat": 0.0593,
+    "se": 0.0124,
+    "ceiling_chosen_side": 0.9276,
+    "assumed_ask_at_decision": 0.9215,
+    "assumed_ask": 0.9215,
+    "ev_at_assumed_ask": 0.0185,
+    "entry_delay_s": 3611,
+    "evidence_level": "L2_trade_price_sensitivity",
+    "available_qty": null,
+    "y": 0.0,
+    "signal_to_exec_s": 600,
+    "management": {
+     "M01": {
+      "pnl_per_share": 0.07777662250000006,
+      "traded": false,
+      "failed": false,
+      "reason": "held_to_settlement"
+     },
+     "M02": {
+      "pnl_per_share": 0.03901391250000008,
+      "traded": true,
+      "failed": false,
+      "reason": "profit_target"
+     },
+     "M04": {
+      "pnl_per_share": 0.006217025000000098,
+      "traded": true,
+      "failed": false,
+      "reason": "scratch_trigger"
+     },
+     "M05": {
+      "pnl_per_share": 0.07777662250000006,
+      "traded": false,
+      "failed": false,
+      "reason": "held_to_settlement"
+     },
+     "M08": {
+      "pnl_per_share": 0.07777662250000006,
+      "traded": false,
+      "failed": false,
+      "reason": "held_to_settlement"
+     }
+    }
+   }
+  ]
+ },
+ "adverse_wallet_information": {
+  "n_in_class": 0,
+  "examples": [],
+  "note": "M06 is not simulated on historical data: wallet flow after entry exists only for dataset B markets, not for the entry-model universe"
+ }
+}

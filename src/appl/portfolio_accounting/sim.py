@@ -28,7 +28,7 @@ def simulate(E_: pl.DataFrame, M: pl.DataFrame | None, paths: dict, capital: flo
     mg = {}
     if M is not None and policy != "M01":
         for r in M.filter(pl.col("policy") == policy).iter_rows(named=True):
-            mg[(r["market_id"], r["event_id"])] = r
+            mg[(r["market_id"], r["horizon"], r["event_id"])] = r
     stake = capital * stake_frac
     pos = sorted(E_.iter_rows(named=True), key=lambda r: r["entry_grid_ts"])
     L = Ledger(capital, fee_rate=0.05)
@@ -98,7 +98,7 @@ def simulate(E_: pl.DataFrame, M: pl.DataFrame | None, paths: dict, capital: flo
         if L.open(ts, pid, r["event_id"], r["category"], shares, shares * r["assumed_ask"], fee):
             exec_ids[pid] = r
             pending.append((int(r["closed_ts"]), "settle", pid, float(r["z"])))
-            m = mg.get((r["market_id"], r["event_id"]))
+            m = mg.get((r["market_id"], r["horizon"], r["event_id"]))
             if m and m["traded"] and m["exit_t"]:
                 frac = 0.5 if policy == "M03" else 1.0
                 if policy == "M07":

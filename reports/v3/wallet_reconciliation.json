@@ -1,0 +1,83 @@
+{
+ "kind": "v3_wallet_reconciliation",
+ "reconciliation_sample": {
+  "markets": 30,
+  "rows_all_feed": 35071,
+  "rows_taker_feed": 14058,
+  "all_over_taker_ratio": 2.4947360933276426,
+  "transactions": 14058,
+  "transactions_balanced": 13722,
+  "transactions_unbalanced": 336,
+  "transactions_not_exactly_one_taker_row": 0,
+  "unmatched_taker_rows_after_role_assignment": 0,
+  "wallets_seen_as_taker": 3834,
+  "wallets_seen_in_any_role": 4772,
+  "wallets_only_ever_maker_in_sample": 938,
+  "share_of_wallets_missed_by_taker_only_feed": 0.19656328583403185,
+  "unique_execution_volume_shares": 2550766.637806,
+  "naive_both_sides_volume_shares": 5103676.990772,
+  "naive_double_count_factor": 2.000840419945998,
+  "worst_relative_error_any_transaction": 0.16724250630310958,
+  "api_exposes": {
+   "role_field": false,
+   "per_fill_id": false,
+   "log_index": false,
+   "block_number": false,
+   "transaction_hash": true,
+   "timestamp_resolution_s": 1
+  },
+  "role_recovery_method": "multiset match of the taker_only feed inside the all-rows feed (exact sub-multiset verified)"
+ },
+ "coverage_and_cost": {
+  "dataset_B_wallets_total": 49844,
+  "wallets_with_at_least_1_events": 49844,
+  "wallets_with_at_least_2_events": 3495,
+  "wallets_with_at_least_5_events": 412,
+  "wallets_with_at_least_10_events": 115,
+  "wallets_with_at_least_20_events": 53,
+  "B2_wallets_fetched": 40,
+  "B2_wallets_with_truncated_history": 39,
+  "B2_median_span_days": 36.435399305555556,
+  "B2_max_span_days": 376.96880787037037,
+  "B2_decoded_mb_per_wallet": 11.267867725,
+  "B2_total_decoded_mb": 450.714709,
+  "completeness_score_median": 0.25,
+  "share_wallets_with_split_merge_or_conversion": 0.625,
+  "share_wallets_with_maker_rows": 0.825,
+  "requirement_estimate": {
+   "basis": "decoded MB per wallet for the NEWEST 3,000 rows of each of trades (two feeds), positions and activity; wallets in this cohort trade about 1,000 markets in five weeks",
+   "wallets_with_5plus_events": 412,
+   "gb_for_all_5plus_wallets_with_a_9_month_window": 34.4,
+   "note": "linear extrapolation in time; an order-of-magnitude figure, not a quote. Compare with the 5 GB total ceiling (about 1.8 GB left)."
+  }
+ },
+ "replay_vs_api_positions": {
+  "wallets_compared": 39,
+  "median_relative_difference_replay_vs_api": 0.41753719752828933,
+  "share_within_10pct": 0.20512820512820512,
+  "interpretation": "difference comes from truncated windows, unknown starting inventory, split/merge basis and fee treatment; the API's own realized P&L convention is undocumented (ASSUMPTION)"
+ },
+ "persistence_accounting_H03": {
+  "n_wallets": 34,
+  "spearman_rho_early_vs_late": 0.8682964094728801,
+  "p": 2.8834993453387835e-11,
+  "bootstrap_ci": [
+   0.7158694924335783,
+   0.9486159772412732
+  ],
+  "min_detectable_correlation_80pct_power": 0.4643907542051954,
+  "status": "PERSISTENT_IN_SAMPLE_NOT_SKILL_SMALL_SAMPLE",
+  "caution": "stable accounting returns of heavy wallets are consistent with a fixed strategy (liquidity provision, near-certain contract harvesting, rebates) and say nothing about forecasting skill or about copyability",
+  "metric": "realized pnl / total cost of closed positions (accounting)",
+  "window_note": "wallet windows are the NEWEST 3,000 positions of each wallet (about 1 to 5 weeks): a recent-window result only"
+ },
+ "wallet_table_summary": {
+  "n": 40,
+  "observed_partial_sample_pnl_usd_quantiles": {
+   "0.1": -2.221966409291121,
+   "0.5": 1584.7501552409856,
+   "0.9": 35129.664185140835
+  }
+ },
+ "conventions": "average cost, settlement from REDEEM activity, taker fee recomputed, starting inventory unknown (flagged), no exact ROI is reported"
+}

@@ -129,8 +129,7 @@ def _ridge(X, y, w, lam, logit_col=None):
 
 
 def event_weights(df: pl.DataFrame) -> np.ndarray:
-    n = df.group_by(["horizon", "event_id"]).len().rename({"len": "_n"})
-    return (1.0 / df.join(n, on=["horizon", "event_id"], how="left")["_n"]).to_numpy()
+    return df.select((1.0 / pl.len().over(["horizon", "event_id"])).alias("w"))["w"].to_numpy()
 
 
 class Models:

@@ -78,3 +78,16 @@ def test_training_rows_must_have_known_outcomes_before_the_decision_block():
     day = 86400
     pool = pl.DataFrame({"closed_ts": [0, 1 * day, 3 * day]})
     assert W.known_before(pool, 3 * day, 2)["closed_ts"].to_list() == [0]            # embargo pushes row 1 out
+
+
+def test_event_weights_are_aligned_with_rows_whatever_the_row_order():
+    """Regression: weights built from a join carry no ordering guarantee; a window expression keeps row order."""
+    import numpy as np
+    from appl.calibration import tables as T
+    rng = np.random.default_rng(0)
+    ev = rng.integers(0, 300, 5000)
+    df = pl.DataFrame({"horizon": "24h", "event_id": [f"e{i}" for i in ev], "k": np.arange(5000)}).sample(fraction=1.0, shuffle=True, seed=3)
+    w = T.event_weights(df)
+    cnt = df.group_by("event_id").len()
+    expect = 1.0 / df.join(cnt, on="event_id", how="left", maintain_order="left")["len"].to_numpy()
+    assert np.array_equal(w, expect)

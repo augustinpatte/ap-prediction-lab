@@ -1,0 +1,57 @@
+{
+ "kind": "v3_data_quality",
+ "download_ledger_decoded_gb": 3.238699932,
+ "download_ceiling_gb": 5.0,
+ "remaining_gb": 1.7613000680000002,
+ "A2_build": {
+  "build_stats": {
+   "events": 1260,
+   "markets": 7434,
+   "no_series_file": 0,
+   "no_token": 0,
+   "series_error": 0,
+   "outcome_reasons": {
+    "ok": 7419,
+    "ambiguous_or_split": 8,
+    "not_closed": 7
+   },
+   "series_daily_rows": 150929,
+   "series_hourly_rows": 533471,
+   "series_five_rows": 1574728
+  },
+  "observations": 23761,
+  "calib_markets": 3133
+ },
+ "dataset_D": {
+  "n_snapshots": 5760,
+  "tokens": 72,
+  "one_sided_share": 0.2032986111111111,
+  "crossed_share": 0.0,
+  "unchanged_share": 0.6154513888888888,
+  "gap_flags": 0
+ },
+ "B2": {
+  "dataset_B_wallets_total": 49844,
+  "wallets_with_at_least_1_events": 49844,
+  "wallets_with_at_least_2_events": 3495,
+  "wallets_with_at_least_5_events": 412,
+  "wallets_with_at_least_10_events": 115,
+  "wallets_with_at_least_20_events": 53,
+  "B2_wallets_fetched": 40,
+  "B2_wallets_with_truncated_history": 39,
+  "B2_median_span_days": 36.435399305555556,
+  "B2_max_span_days": 376.96880787037037,
+  "B2_decoded_mb_per_wallet": 11.267867725,
+  "B2_total_decoded_mb": 450.714709,
+  "completeness_score_median": 0.25,
+  "share_wallets_with_split_merge_or_conversion": 0.625,
+  "share_wallets_with_maker_rows": 0.825,
+  "requirement_estimate": {
+   "basis": "decoded MB per wallet for the NEWEST 3,000 rows of each of trades (two feeds), positions and activity; wallets in this cohort trade about 1,000 markets in five weeks",
+   "wallets_with_5plus_events": 412,
+   "gb_for_all_5plus_wallets_with_a_9_month_window": 34.4,
+   "note": "linear extrapolation in time; an order-of-magnitude figure, not a quote. Compare with the 5 GB total ceiling (about 1.8 GB left)."
+  }
+ },
+ "note": "decoded response bytes (conservative); local storage is far smaller (gzip)"
+}

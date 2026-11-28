@@ -1,0 +1,1757 @@
+{
+ "kind": "v3_entry_price_analysis",
+ "rule": "limit order: ceiling = p_hat - k*se - fee(ceiling); accept only if the first accessible ask after latency is at or below it",
+ "measured_half_spread_bands_dataset_D": [
+  [
+   0.0,
+   0.1,
+   0.01150000000000001
+  ],
+  [
+   0.1,
+   0.25,
+   0.045
+  ],
+  [
+   0.25,
+   0.4,
+   0.22499999999999998
+  ],
+  [
+   0.4,
+   0.5,
+   0.25
+  ],
+  [
+   0.5,
+   0.6,
+   0.25
+  ],
+  [
+   0.6,
+   0.75,
+   0.22499999999999998
+  ],
+  [
+   0.75,
+   0.9,
+   0.045
+  ],
+  [
+   0.9,
+   1.0,
+   0.01150000000000001
+  ]
+ ],
+ "development_validation_scenarios": {
+  "primary": {
+   "params": {
+    "latency_s": 600.0,
+    "k": 1.0,
+    "fee_mult": 1.0,
+    "spread_mult": 1.0
+   },
+   "economics": {
+    "development": {
+     "observed": 16780,
+     "accepted": 123,
+     "rejected_by_reason": {
+      "no_model_for_horizon": 1212,
+      "input_outside_valid_range": 6825,
+      "no_positive_ev_at_decision": 8551,
+      "assumed_ask_above_ceiling": 28,
+      "no_positive_ev_price": 25,
+      "no_price_after_latency": 16
+     },
+     "eligible": 8743,
+     "settled_accepted": 123,
+     "economics": {
+      "n_positions": 123,
+      "n_events": 80,
+      "win_rate": 0.7235772357723578,
+      "mean_gross_per_share": 0.04392276422764227,
+      "mean_spread_cost": 0.05951626016260156,
+      "mean_fee_cost": 0.004194480772357724,
+      "mean_net_per_share": -0.019787976707317054,
+      "net_per_dollar": {
+       "est": 0.05527031956056352,
+       "lo": -0.20728525307078252,
+       "hi": 0.4307927838522544,
+       "p": 0.7401929297691001
+      },
+      "top5_event_profit_share": null,
+      "net_per_dollar_without_top5_events": {
+       "est": -0.21257909155316773,
+       "lo": -0.3135367658113981,
+       "hi": -0.11565290749026814
+      },
+      "mean_entry_price": 0.7391707317073171,
+      "entry_price_quantiles": {
+       "0.1": 0.20800000000000005,
+       "0.5": 0.895,
+       "0.9": 0.97
+      },
+      "holding_days_quantiles": {
+       "0.1": 3.105439814814815,
+       "0.5": 14.326516203703703,
+       "0.9": 30.46467824074074
+      }
+     }
+    },
+    "validation": {
+     "observed": 9914,
+     "accepted": 250,
+     "rejected_by_reason": {
+      "input_outside_valid_range": 4498,
+      "no_positive_ev_at_decision": 5057,
+      "assumed_ask_above_ceiling": 85,
+      "no_model_for_horizon": 19,
+      "no_price_after_latency": 5
+     },
+     "eligible": 5397,
+     "settled_accepted": 250,
+     "economics": {
+      "n_positions": 250,
+      "n_events": 136,
+      "win_rate": 0.916,
+      "mean_gross_per_share": 0.024525999999999996,
+      "mean_spread_cost": 0.025749999999999985,
+      "mean_fee_cost": 0.0016433375200000007,
+      "mean_net_per_share": -0.0028673375199999747,
+      "net_per_dollar": {
+       "est": -0.020080616959549245,
+       "lo": -0.07133423191769662,
+       "hi": 0.02598809960404727,
+       "p": 0.43105835348282495
+      },
+      "top5_event_profit_share": null,
+      "net_per_dollar_without_top5_events": {
+       "est": -0.02683273242299397,
+       "lo": -0.08206849823761087,
+       "hi": 0.025223381156537505
+      },
+      "mean_entry_price": 0.9172239999999997,
+      "entry_price_quantiles": {
+       "0.1": 0.8395000000000001,
+       "0.5": 0.9315,
+       "0.9": 0.9665999999999999
+      },
+      "holding_days_quantiles": {
+       "0.1": 0.5786608796296296,
+       "0.5": 13.896759259259259,
+       "0.9": 30.271716435185184
+      }
+     }
+    }
+   }
+  },
+  "latency_5s": {
+   "params": {
+    "latency_s": 5.0,
+    "k": 1.0,
+    "fee_mult": 1.0,
+    "spread_mult": 1.0
+   },
+   "economics": {
+    "development": {
+     "observed": 16780,
+     "accepted": 125,
+     "rejected_by_reason": {
+      "no_model_for_horizon": 1212,
+      "input_outside_valid_range": 6825,
+      "no_positive_ev_at_decision": 8552,
+      "assumed_ask_above_ceiling": 27,
+      "no_positive_ev_price": 25,
+      "no_price_after_latency": 14
+     },
+     "eligible": 8743,
+     "settled_accepted": 125,
+     "economics": {
+      "n_positions": 125,
+      "n_events": 80,
+      "win_rate": 0.72,
+      "mean_gross_per_share": 0.021956000000000003,
+      "mean_spread_cost": 0.05369199999999994,
+      "mean_fee_cost": 0.004145111000000002,
+      "mean_net_per_share": -0.035881111,
+      "net_per_dollar": {
+       "est": 0.03370169350385338,
+       "lo": -0.22715918327225582,
+       "hi": 0.4139416440710595,
+       "p": 0.8396755162414842
+      },
+      "top5_event_profit_share": null,
+      "net_per_dollar_without_top5_events": {
+       "est": -0.23108366824459972,
+       "lo": -0.33786437079650605,
+       "hi": -0.13266392770730998
+      },
+      "mean_entry_price": 0.751736,
+      "entry_price_quantiles": {
+       "0.1": 0.22200000000000003,
+       "0.5": 0.9049999999999999,
+       "0.9": 0.9743999999999999
+      },
+      "holding_days_quantiles": {
+       "0.1": 3.1023888888888886,
+       "0.5": 14.36818287037037,
+       "0.9": 31.458104166666665
+      }
+     }
+    },
+    "validation": {
+     "observed": 9914,
+     "accepted": 257,
+     "rejected_by_reason": {
+      "no_model_for_horizon": 19,
+      "no_positive_ev_at_decision": 5061,
+      "input_outside_valid_range": 4498,
+      "assumed_ask_above_ceiling": 79
+     },
+     "eligible": 5397,
+     "settled_accepted": 257,
+     "economics": {
+      "n_positions": 257,
+      "n_events": 140,
+      "win_rate": 0.9221789883268483,
+      "mean_gross_per_share": 0.03563813229571984,
+      "mean_spread_cost": 0.030083657587548638,
+      "mean_fee_cost": 0.0016994922081712068,
+      "mean_net_per_share": 0.0038549825000000195,
+      "net_per_dollar": {
+       "est": -0.014421266907790895,
+       "lo": -0.06498097643543145,
+       "hi": 0.030309124971352203,
+       "p": 0.5703916402894015
+      },
+      "top5_event_profit_share": 2.4006560250222937,
+      "net_per_dollar_without_top5_events": {
+       "est": -0.019789641238209636,
+       "lo": -0.07223191461411768,
+       "hi": 0.02696183339224512
+      },
+      "mean_entry_price": 0.916624513618677,
+      "entry_price_quantiles": {
+       "0.1": 0.8388000000000001,
+       "0.5": 0.9315,
+       "0.9": 0.9688999999999999
+      },
+      "holding_days_quantiles": {
+       "0.1": 0.5036574074074074,
+       "0.5": 13.940300925925925,
+       "0.9": 31.120581018518518
+      }
+     }
+    }
+   }
+  },
+  "latency_60s": {
+   "params": {
+    "latency_s": 60.0,
+    "k": 1.0,
+    "fee_mult": 1.0,
+    "spread_mult": 1.0
+   },
+   "economics": {
+    "development": {
+     "observed": 16780,
+     "accepted": 123,
+     "rejected_by_reason": {
+      "no_model_for_horizon": 1212,
+      "input_outside_valid_range": 6825,
+      "no_positive_ev_at_decision": 8551,
+      "assumed_ask_above_ceiling": 28,
+      "no_positive_ev_price": 25,
+      "no_price_after_latency": 16
+     },
+     "eligible": 8743,
+     "settled_accepted": 123,
+     "economics": {
+      "n_positions": 123,
+      "n_events": 80,
+      "win_rate": 0.7235772357723578,
+      "mean_gross_per_share": 0.043678861788617886,
+      "mean_spread_cost": 0.05951626016260156,
+      "mean_fee_cost": 0.0042343323983739835,
+      "mean_net_per_share": -0.02007173077235771,
+      "net_per_dollar": {
+       "est": 0.0560493871723602,
+       "lo": -0.20579366313157574,
+       "hi": 0.4310492658352448,
+       "p": 0.7366295354180126
+      },
+      "top5_event_profit_share": null,
+      "net_per_dollar_without_top5_events": {
+       "est": -0.21174808610058457,
+       "lo": -0.31228071258136525,
+       "hi": -0.11541459124489575
+      },
+      "mean_entry_price": 0.7394146341463415,
+      "entry_price_quantiles": {
+       "0.1": 0.20800000000000005,
+       "0.5": 0.895,
+       "0.9": 0.9698
+      },
+      "holding_days_quantiles": {
+       "0.1": 3.105439814814815,
+       "0.5": 14.326516203703703,
+       "0.9": 30.46467824074074
+      }
+     }
+    },
+    "validation": {
+     "observed": 9914,
+     "accepted": 246,
+     "rejected_by_reason": {
+      "no_model_for_horizon": 19,
+      "no_positive_ev_at_decision": 5060,
+      "input_outside_valid_range": 4498,
+      "assumed_ask_above_ceiling": 90,
+      "no_price_after_latency": 1
+     },
+     "eligible": 5397,
+     "settled_accepted": 246,
+     "economics": {
+      "n_positions": 246,
+      "n_events": 133,
+      "win_rate": 0.9186991869918699,
+      "mean_gross_per_share": 0.02948170731707316,
+      "mean_spread_cost": 0.026678861788617867,
+      "mean_fee_cost": 0.0017047986077235776,
+      "mean_net_per_share": 0.0010980469207317247,
+      "net_per_dollar": {
+       "est": -0.015627336602375596,
+       "lo": -0.06760423344103544,
+       "hi": 0.03200052844595227,
+       "p": 0.5431997847891051
+      },
+      "top5_event_profit_share": 9.279428366423938,
+      "net_per_dollar_without_top5_events": {
+       "est": -0.02210294037969254,
+       "lo": -0.07568986577419856,
+       "hi": 0.026342862056065015
+      },
+      "mean_entry_price": 0.9158963414634144,
+      "entry_price_quantiles": {
+       "0.1": 0.8350000000000001,
+       "0.5": 0.931,
+       "0.9": 0.9664999999999999
+      },
+      "holding_days_quantiles": {
+       "0.1": 0.5433796296296296,
+       "0.5": 13.948790509259258,
+       "0.9": 30.429531249999997
+      }
+     }
+    }
+   }
+  },
+  "no_fees": {
+   "params": {
+    "latency_s": 600.0,
+    "k": 1.0,
+    "fee_mult": 0.0,
+    "spread_mult": 1.0
+   },
+   "economics": {
+    "development": {
+     "observed": 16780,
+     "accepted": 131,
+     "rejected_by_reason": {
+      "no_model_for_horizon": 1212,
+      "input_outside_valid_range": 6825,
+      "no_positive_ev_at_decision": 8537,
+      "assumed_ask_above_ceiling": 33,
+      "no_positive_ev_price": 26,
+      "no_price_after_latency": 16
+     },
+     "eligible": 8743,
+     "settled_accepted": 131,
+     "economics": {
+      "n_positions": 131,
+      "n_events": 86,
+      "win_rate": 0.732824427480916,
+      "mean_gross_per_share": 0.0474236641221374,
+      "mean_spread_cost": 0.05735114503816794,
+      "mean_fee_cost": 0.0,
+      "mean_net_per_share": -0.009927480916030528,
+      "net_per_dollar": {
+       "est": 0.0733129185167739,
+       "lo": -0.17847989545356185,
+       "hi": 0.42169787070203313,
+       "p": 0.6507744142644485
+      },
+      "top5_event_profit_share": null,
+      "net_per_dollar_without_top5_events": {
+       "est": -0.18615921916793898,
+       "lo": -0.28552416266196845,
+       "hi": -0.08749965134059545
+      },
+      "mean_entry_price": 0.7427519083969466,
+      "entry_price_quantiles": {
+       "0.1": 0.20500000000000002,
+       "0.5": 0.9,
+       "0.9": 0.97
+      },
+      "holding_days_quantiles": {
+       "0.1": 3.104409722222222,
+       "0.5": 14.410034722222221,
+       "0.9": 30.471261574074074
+      }
+     }
+    },
+    "validation": {
+     "observed": 9914,
+     "accepted": 311,
+     "rejected_by_reason": {
+      "no_model_for_horizon": 19,
+      "no_positive_ev_at_decision": 4976,
+      "input_outside_valid_range": 4498,
+      "assumed_ask_above_ceiling": 105,
+      "no_price_after_latency": 5
+     },
+     "eligible": 5397,
+     "settled_accepted": 311,
+     "economics": {
+      "n_positions": 311,
+      "n_events": 158,
+      "win_rate": 0.9196141479099679,
+      "mean_gross_per_share": 0.030012861736334398,
+      "mean_spread_cost": 0.028096463022508043,
+      "mean_fee_cost": 0.0,
+      "mean_net_per_share": 0.001916398713826389,
+      "net_per_dollar": {
+       "est": -0.02074211621381708,
+       "lo": -0.0685000028805307,
+       "hi": 0.02329934861591317,
+       "p": 0.3877346372618148
+      },
+      "top5_event_profit_share": 4.30453020134223,
+      "net_per_dollar_without_top5_events": {
+       "est": -0.02678147184717444,
+       "lo": -0.07717626494512676,
+       "hi": 0.020809429095068437
+      },
+      "mean_entry_price": 0.9176977491961413,
+      "entry_price_quantiles": {
+       "0.1": 0.8310000000000001,
+       "0.5": 0.9355,
+       "0.9": 0.9684999999999999
+      },
+      "holding_days_quantiles": {
+       "0.1": 0.5796990740740741,
+       "0.5": 8.72744212962963,
+       "0.9": 30.11829861111111
+      }
+     }
+    }
+   }
+  },
+  "fees_x2": {
+   "params": {
+    "latency_s": 600.0,
+    "k": 1.0,
+    "fee_mult": 2.0,
+    "spread_mult": 1.0
+   },
+   "economics": {
+    "development": {
+     "observed": 16780,
+     "accepted": 114,
+     "rejected_by_reason": {
+      "no_model_for_horizon": 1212,
+      "input_outside_valid_range": 6825,
+      "no_positive_ev_at_decision": 8567,
+      "no_positive_ev_price": 25,
+      "assumed_ask_above_ceiling": 21,
+      "no_price_after_latency": 16
+     },
+     "eligible": 8743,
+     "settled_accepted": 114,
+     "economics": {
+      "n_positions": 114,
+      "n_events": 76,
+      "win_rate": 0.7280701754385965,
+      "mean_gross_per_share": 0.0539736842105263,
+      "mean_spread_cost": 0.05974561403508766,
+      "mean_fee_cost": 0.008402302631578946,
+      "mean_net_per_share": -0.014174232456140341,
+      "net_per_dollar": {
+       "est": 0.05617713819161364,
+       "lo": -0.21371194192427564,
+       "hi": 0.4388772510146342,
+       "p": 0.7380774910112118
+      },
+      "top5_event_profit_share": null,
+      "net_per_dollar_without_top5_events": {
+       "est": -0.21347110883269835,
+       "lo": -0.32606879006381034,
+       "hi": -0.115610190201813
+      },
+      "mean_entry_price": 0.7338421052631577,
+      "entry_price_quantiles": {
+       "0.1": 0.20950000000000002,
+       "0.5": 0.8999999999999999,
+       "0.9": 0.97
+      },
+      "holding_days_quantiles": {
+       "0.1": 3.105954861111111,
+       "0.5": 14.307945601851852,
+       "0.9": 30.416983796296293
+      }
+     }
+    },
+    "validation": {
+     "observed": 9914,
+     "accepted": 222,
+     "rejected_by_reason": {
+      "no_model_for_horizon": 19,
+      "no_positive_ev_at_decision": 5092,
+      "input_outside_valid_range": 4498,
+      "assumed_ask_above_ceiling": 78,
+      "no_price_after_latency": 5
+     },
+     "eligible": 5397,
+     "settled_accepted": 222,
+     "economics": {
+      "n_positions": 222,
+      "n_events": 124,
+      "win_rate": 0.9099099099099099,
+      "mean_gross_per_share": 0.021000000000000005,
+      "mean_spread_cost": 0.02709459459459459,
+      "mean_fee_cost": 0.003156278513513515,
+      "mean_net_per_share": -0.00925087310810809,
+      "net_per_dollar": {
+       "est": -0.025832529018682795,
+       "lo": -0.08290932336105152,
+       "hi": 0.026871340095827402,
+       "p": 0.3487767367622985
+      },
+      "top5_event_profit_share": null,
+      "net_per_dollar_without_top5_events": {
+       "est": -0.03265552876140781,
+       "lo": -0.09210593475984669,
+       "hi": 0.019545876423280973
+      },
+      "mean_entry_price": 0.9160045045045044,
+      "entry_price_quantiles": {
+       "0.1": 0.8400000000000001,
+       "0.5": 0.9315,
+       "0.9": 0.9664999999999999
+      },
+      "holding_days_quantiles": {
+       "0.1": 1.0742893518518517,
+       "0.5": 14.030451388888888,
+       "0.9": 30.35884259259259
+      }
+     }
+    }
+   }
+  },
+  "no_spread": {
+   "params": {
+    "latency_s": 600.0,
+    "k": 1.0,
+    "fee_mult": 1.0,
+    "spread_mult": 0.0
+   },
+   "economics": {
+    "development": {
+     "observed": 16780,
+     "accepted": 2631,
+     "rejected_by_reason": {
+      "no_model_for_horizon": 1212,
+      "input_outside_valid_range": 6825,
+      "no_positive_ev_at_decision": 5446,
+      "assumed_ask_above_ceiling": 624,
+      "no_positive_ev_price": 26,
+      "no_price_after_latency": 16
+     },
+     "eligible": 8743,
+     "settled_accepted": 2631,
+     "economics": {
+      "n_positions": 2631,
+      "n_events": 673,
+      "win_rate": 0.6830102622576967,
+      "mean_gross_per_share": 0.0414802356518434,
+      "mean_spread_cost": 0.0,
+      "mean_fee_cost": 0.0062836296617255795,
+      "mean_net_per_share": 0.03519660599011783,
+      "net_per_dollar": {
+       "est": 0.02096668553020189,
+       "lo": -0.043102391727201796,
+       "hi": 0.09135491991262053,
+       "p": 0.5438537598880282
+      },
+      "top5_event_profit_share": 0.31888708557253126,
+      "net_per_dollar_without_top5_events": {
+       "est": 0.009567119324152365,
+       "lo": -0.053141799036594405,
+       "hi": 0.08201611475836385
+      },
+      "mean_entry_price": 0.6415300266058532,
+      "entry_price_quantiles": {
+       "0.1": 0.375,
+       "0.5": 0.64,
+       "0.9": 0.9315
+      },
+      "holding_days_quantiles": {
+       "0.1": 0.4807754629629629,
+       "0.5": 3.375972222222222,
+       "0.9": 22.5896875
+      }
+     }
+    },
+    "validation": {
+     "observed": 9914,
+     "accepted": 2827,
+     "rejected_by_reason": {
+      "no_model_for_horizon": 19,
+      "no_positive_ev_at_decision": 2025,
+      "input_outside_valid_range": 4498,
+      "assumed_ask_above_ceiling": 540,
+      "no_price_after_latency": 5
+     },
+     "eligible": 5397,
+     "settled_accepted": 2827,
+     "economics": {
+      "n_positions": 2827,
+      "n_events": 573,
+      "win_rate": 0.8348072161301733,
+      "mean_gross_per_share": 0.06457587548638133,
+      "mean_spread_cost": 0.0,
+      "mean_fee_cost": 0.0050594860355500535,
+      "mean_net_per_share": 0.05951638945083128,
+      "net_per_dollar": {
+       "est": 0.024545206849896587,
+       "lo": -0.01243327209717717,
+       "hi": 0.061209671610553025,
+       "p": 0.19882761104259572
+      },
+      "top5_event_profit_share": 0.17526352922653862,
+      "net_per_dollar_without_top5_events": {
+       "est": 0.019092023864871122,
+       "lo": -0.019165643895593696,
+       "hi": 0.05688868001189454
+      },
+      "mean_entry_price": 0.7702313406437922,
+      "entry_price_quantiles": {
+       "0.1": 0.52,
+       "0.5": 0.79,
+       "0.9": 0.967
+      },
+      "holding_days_quantiles": {
+       "0.1": 0.28944907407407405,
+       "0.5": 3.144236111111111,
+       "0.9": 22.81054861111111
+      }
+     }
+    }
+   }
+  },
+  "spread_x2": {
+   "params": {
+    "latency_s": 600.0,
+    "k": 1.0,
+    "fee_mult": 1.0,
+    "spread_mult": 2.0
+   },
+   "economics": {
+    "development": {
+     "observed": 16780,
+     "accepted": 42,
+     "rejected_by_reason": {
+      "no_model_for_horizon": 1212,
+      "input_outside_valid_range": 6825,
+      "no_positive_ev_at_decision": 8647,
+      "no_positive_ev_price": 25,
+      "assumed_ask_above_ceiling": 13,
+      "no_price_after_latency": 16
+     },
+     "eligible": 8743,
+     "settled_accepted": 42,
+     "economics": {
+      "n_positions": 42,
+      "n_events": 33,
+      "win_rate": 0.6428571428571429,
+      "mean_gross_per_share": 0.07665476190476192,
+      "mean_spread_cost": 0.09078571428571432,
+      "mean_fee_cost": 0.005022415178571428,
+      "mean_net_per_share": -0.019153367559523814,
+      "net_per_dollar": {
+       "est": 0.14724530454117435,
+       "lo": -0.36755416602122604,
+       "hi": 0.8578177225684845,
+       "p": 0.6618826030367049
+      },
+      "top5_event_profit_share": null,
+      "net_per_dollar_without_top5_events": {
+       "est": -0.359848407493261,
+       "lo": -0.552035754623782,
+       "hi": -0.17673654611381356
+      },
+      "mean_entry_price": 0.6569880952380952,
+      "entry_price_quantiles": {
+       "0.1": 0.215,
+       "0.5": 0.885,
+       "0.9": 0.97185
+      },
+      "holding_days_quantiles": {
+       "0.1": 3.0531921296296294,
+       "0.5": 9.172731481481481,
+       "0.9": 29.27612847222222
+      }
+     }
+    },
+    "validation": {
+     "observed": 9914,
+     "accepted": 35,
+     "rejected_by_reason": {
+      "no_model_for_horizon": 19,
+      "no_positive_ev_at_decision": 5332,
+      "assumed_ask_above_ceiling": 25,
+      "input_outside_valid_range": 4498,
+      "no_price_after_latency": 5
+     },
+     "eligible": 5397,
+     "settled_accepted": 35,
+     "economics": {
+      "n_positions": 35,
+      "n_events": 29,
+      "win_rate": 0.9428571428571428,
+      "mean_gross_per_share": 0.03857142857142856,
+      "mean_spread_cost": 0.044285714285714255,
+      "mean_fee_cost": 0.001414624571428571,
+      "mean_net_per_share": -0.007128910285714296,
+      "net_per_dollar": {
+       "est": -0.01666310948686558,
+       "lo": -0.1265031652250851,
+       "hi": 0.06097477974534019,
+       "p": 0.743417059418568
+      },
+      "top5_event_profit_share": null,
+      "net_per_dollar_without_top5_events": {
+       "est": -0.038877336970314334,
+       "lo": -0.16963853540890184,
+       "hi": 0.05114925878510453
+      },
+      "mean_entry_price": 0.9485714285714284,
+      "entry_price_quantiles": {
+       "0.1": 0.927,
+       "0.5": 0.9545,
+       "0.9": 0.9739
+      },
+      "holding_days_quantiles": {
+       "0.1": 9.641481481481483,
+       "0.5": 15.88875,
+       "0.9": 30.524363425925923
+      }
+     }
+    }
+   }
+  },
+  "adverse(spread_x2,fees_x2)": {
+   "params": {
+    "latency_s": 600.0,
+    "k": 1.0,
+    "fee_mult": 2.0,
+    "spread_mult": 2.0
+   },
+   "economics": {
+    "development": {
+     "observed": 16780,
+     "accepted": 40,
+     "rejected_by_reason": {
+      "no_model_for_horizon": 1212,
+      "input_outside_valid_range": 6825,
+      "no_positive_ev_at_decision": 8651,
+      "no_positive_ev_price": 25,
+      "assumed_ask_above_ceiling": 11,
+      "no_price_after_latency": 16
+     },
+     "eligible": 8743,
+     "settled_accepted": 40,
+     "economics": {
+      "n_positions": 40,
+      "n_events": 31,
+      "win_rate": 0.625,
+      "mean_gross_per_share": 0.07348750000000001,
+      "mean_spread_cost": 0.09250000000000004,
+      "mean_fee_cost": 0.010167944374999998,
+      "mean_net_per_share": -0.029180444375000024,
+      "net_per_dollar": {
+       "est": 0.12759795407514432,
+       "lo": -0.3869113303551501,
+       "hi": 0.9440271538999915,
+       "p": 0.7106806362962489
+      },
+      "top5_event_profit_share": null,
+      "net_per_dollar_without_top5_events": {
+       "est": -0.3955626207449133,
+       "lo": -0.6016472009201204,
+       "hi": -0.19798606105549701
+      },
+      "mean_entry_price": 0.6440124999999999,
+      "entry_price_quantiles": {
+       "0.1": 0.2135,
+       "0.5": 0.8625,
+       "0.9": 0.97265
+      },
+      "holding_days_quantiles": {
+       "0.1": 3.0555810185185184,
+       "0.5": 9.172731481481481,
+       "0.9": 29.47480787037037
+      }
+     }
+    },
+    "validation": {
+     "observed": 9914,
+     "accepted": 31,
+     "rejected_by_reason": {
+      "no_model_for_horizon": 19,
+      "no_positive_ev_at_decision": 5341,
+      "assumed_ask_above_ceiling": 20,
+      "input_outside_valid_range": 4498,
+      "no_price_after_latency": 5
+     },
+     "eligible": 5397,
+     "settled_accepted": 31,
+     "economics": {
+      "n_positions": 31,
+      "n_events": 25,
+      "win_rate": 0.9354838709677419,
+      "mean_gross_per_share": 0.02774193548387096,
+      "mean_spread_cost": 0.044870967741935455,
+      "mean_fee_cost": 0.0022419119354838706,
+      "mean_net_per_share": -0.019370944193548404,
+      "net_per_dollar": {
+       "est": -0.03467760992802316,
+       "lo": -0.16072937326327325,
+       "hi": 0.05201586387905372,
+       "p": 0.551627115230303
+      },
+      "top5_event_profit_share": null,
+      "net_per_dollar_without_top5_events": {
+       "est": -0.060369560156876924,
+       "lo": -0.2176853547882952,
+       "hi": 0.047056772804251065
+      },
+      "mean_entry_price": 0.9526129032258064,
+      "entry_price_quantiles": {
+       "0.1": 0.928,
+       "0.5": 0.9580000000000001,
+       "0.9": 0.9745
+      },
+      "holding_days_quantiles": {
+       "0.1": 13.898634259259259,
+       "0.5": 18.515277777777776,
+       "0.9": 30.659988425925924
+      }
+     }
+    }
+   }
+  },
+  "k=0": {
+   "params": {
+    "latency_s": 600.0,
+    "k": 0.0,
+    "fee_mult": 1.0,
+    "spread_mult": 1.0
+   },
+   "economics": {
+    "development": {
+     "observed": 16780,
+     "accepted": 1154,
+     "rejected_by_reason": {
+      "no_model_for_horizon": 1212,
+      "input_outside_valid_range": 6825,
+      "no_positive_ev_at_decision": 7266,
+      "assumed_ask_above_ceiling": 307,
+      "no_price_after_latency": 16
+     },
+     "eligible": 8743,
+     "settled_accepted": 1154,
+     "economics": {
+      "n_positions": 1154,
+      "n_events": 523,
+      "win_rate": 0.6308492201039861,
+      "mean_gross_per_share": 0.01918587521663778,
+      "mean_spread_cost": 0.030941074523396884,
+      "mean_fee_cost": 0.002538446499133449,
+      "mean_net_per_share": -0.014293645805892529,
+      "net_per_dollar": {
+       "est": -0.11881719041804456,
+       "lo": -0.22101309423143836,
+       "hi": 0.0020641472100773554,
+       "p": 0.038545431671794826
+      },
+      "top5_event_profit_share": null,
+      "net_per_dollar_without_top5_events": {
+       "est": -0.18513973013644391,
+       "lo": -0.2707967753994685,
+       "hi": -0.07998460411743016
+      },
+      "mean_entry_price": 0.6426044194107452,
+      "entry_price_quantiles": {
+       "0.1": 0.06565,
+       "0.5": 0.905,
+       "0.9": 0.9654999999999999
+      },
+      "holding_days_quantiles": {
+       "0.1": 0.46976851851851853,
+       "0.5": 3.8043055555555556,
+       "0.9": 29.244503472222224
+      }
+     }
+    },
+    "validation": {
+     "observed": 9914,
+     "accepted": 925,
+     "rejected_by_reason": {
+      "no_positive_ev_at_decision": 4226,
+      "input_outside_valid_range": 4498,
+      "assumed_ask_above_ceiling": 241,
+      "no_model_for_horizon": 19,
+      "no_price_after_latency": 5
+     },
+     "eligible": 5397,
+     "settled_accepted": 925,
+     "economics": {
+      "n_positions": 925,
+      "n_events": 341,
+      "win_rate": 0.8994594594594595,
+      "mean_gross_per_share": 0.029022702702702706,
+      "mean_spread_cost": 0.02424540540540541,
+      "mean_fee_cost": 0.0017111393918918926,
+      "mean_net_per_share": 0.003066157905405429,
+      "net_per_dollar": {
+       "est": -0.03061431184320888,
+       "lo": -0.07989969843530809,
+       "hi": 0.023050154566048836,
+       "p": 0.2503650527279595
+      },
+      "top5_event_profit_share": 1.7785434773693336,
+      "net_per_dollar_without_top5_events": {
+       "est": -0.05125994989368979,
+       "lo": -0.09726832801927685,
+       "hi": -0.0072213779627983065
+      },
+      "mean_entry_price": 0.894682162162162,
+      "entry_price_quantiles": {
+       "0.1": 0.8150000000000001,
+       "0.5": 0.9415,
+       "0.9": 0.975
+      },
+      "holding_days_quantiles": {
+       "0.1": 0.37299074074074073,
+       "0.5": 6.729085648148148,
+       "0.9": 28.984474537037038
+      }
+     }
+    }
+   }
+  },
+  "k=2": {
+   "params": {
+    "latency_s": 600.0,
+    "k": 2.0,
+    "fee_mult": 1.0,
+    "spread_mult": 1.0
+   },
+   "economics": {
+    "development": {
+     "observed": 16780,
+     "accepted": 42,
+     "rejected_by_reason": {
+      "no_model_for_horizon": 1212,
+      "input_outside_valid_range": 6825,
+      "no_positive_ev_at_decision": 8350,
+      "no_positive_ev_price": 332,
+      "assumed_ask_above_ceiling": 3,
+      "no_price_after_latency": 16
+     },
+     "eligible": 8743,
+     "settled_accepted": 42,
+     "economics": {
+      "n_positions": 42,
+      "n_events": 26,
+      "win_rate": 0.6428571428571429,
+      "mean_gross_per_share": 0.05102380952380954,
+      "mean_spread_cost": 0.10507142857142855,
+      "mean_fee_cost": 0.00659360619047619,
+      "mean_net_per_share": -0.06064122523809522,
+      "net_per_dollar": {
+       "est": -0.009028815126904644,
+       "lo": -0.36005962934407065,
+       "hi": 0.4176513903709615,
+       "p": 0.9642279716697395
+      },
+      "top5_event_profit_share": null,
+      "net_per_dollar_without_top5_events": {
+       "est": -0.33303417362932264,
+       "lo": -0.5516509783722863,
+       "hi": -0.12786983103589908
+      },
+      "mean_entry_price": 0.696904761904762,
+      "entry_price_quantiles": {
+       "0.1": 0.22600000000000003,
+       "0.5": 0.7949999999999999,
+       "0.9": 0.9663499999999999
+      },
+      "holding_days_quantiles": {
+       "0.1": 3.056313657407407,
+       "0.5": 12.878697916666667,
+       "0.9": 29.359638888888888
+      }
+     }
+    },
+    "validation": {
+     "observed": 9914,
+     "accepted": 52,
+     "rejected_by_reason": {
+      "no_model_for_horizon": 19,
+      "no_positive_ev_at_decision": 5292,
+      "assumed_ask_above_ceiling": 29,
+      "input_outside_valid_range": 4498,
+      "no_positive_ev_price": 19,
+      "no_price_after_latency": 5
+     },
+     "eligible": 5397,
+     "settled_accepted": 52,
+     "economics": {
+      "n_positions": 52,
+      "n_events": 38,
+      "win_rate": 0.9038461538461539,
+      "mean_gross_per_share": 0.036826923076923083,
+      "mean_spread_cost": 0.04015384615384616,
+      "mean_fee_cost": 0.002820703173076924,
+      "mean_net_per_share": -0.006147626249999991,
+      "net_per_dollar": {
+       "est": -0.0088439214173579,
+       "lo": -0.11513899504579117,
+       "hi": 0.08378822627107087,
+       "p": 0.8664388323007792
+      },
+      "top5_event_profit_share": null,
+      "net_per_dollar_without_top5_events": {
+       "est": -0.043123036156162566,
+       "lo": -0.16728444956296923,
+       "hi": 0.05881163561277421
+      },
+      "mean_entry_price": 0.9071730769230772,
+      "entry_price_quantiles": {
+       "0.1": 0.8200000000000001,
+       "0.5": 0.9365,
+       "0.9": 0.9682999999999999
+      },
+      "holding_days_quantiles": {
+       "0.1": 13.960056712962963,
+       "0.5": 23.31929398148148,
+       "0.9": 30.659956018518518
+      }
+     }
+    }
+   }
+  },
+  "optimistic_flat_half_spread_1c": {
+   "params": {
+    "latency_s": 600.0,
+    "k": 1.0,
+    "fee_mult": 1.0,
+    "spread_mult": 1.0,
+    "flat_half_spread": 0.01
+   },
+   "economics": {
+    "development": {
+     "observed": 16780,
+     "accepted": 1132,
+     "rejected_by_reason": {
+      "no_model_for_horizon": 1212,
+      "input_outside_valid_range": 6825,
+      "no_positive_ev_at_decision": 7294,
+      "assumed_ask_above_ceiling": 276,
+      "no_positive_ev_price": 25,
+      "no_price_after_latency": 16
+     },
+     "eligible": 8743,
+     "settled_accepted": 1132,
+     "economics": {
+      "n_positions": 1132,
+      "n_events": 419,
+      "win_rate": 0.6121908127208481,
+      "mean_gross_per_share": 0.04940503533568905,
+      "mean_spread_cost": 0.01,
+      "mean_fee_cost": 0.007433995943021202,
+      "mean_net_per_share": 0.031971039392667835,
+      "net_per_dollar": {
+       "est": 0.0371537778739049,
+       "lo": -0.05764973380859265,
+       "hi": 0.14087063166807978,
+       "p": 0.4595738366318479
+      },
+      "top5_event_profit_share": 0.5800142887252407,
+      "net_per_dollar_without_top5_events": {
+       "est": 0.026372322930952843,
+       "lo": -0.06905585591471206,
+       "hi": 0.12992302087035043
+      },
+      "mean_entry_price": 0.572785777385159,
+      "entry_price_quantiles": {
+       "0.1": 0.3255,
+       "0.5": 0.5449999999999999,
+       "0.9": 0.8300000000000001
+      },
+      "holding_days_quantiles": {
+       "0.1": 1.0790983796296296,
+       "0.5": 7.200648148148147,
+       "0.9": 29.645019675925923
+      }
+     }
+    },
+    "validation": {
+     "observed": 9914,
+     "accepted": 1409,
+     "rejected_by_reason": {
+      "no_model_for_horizon": 19,
+      "no_positive_ev_at_decision": 3654,
+      "input_outside_valid_range": 4498,
+      "assumed_ask_above_ceiling": 329,
+      "no_price_after_latency": 5
+     },
+     "eligible": 5397,
+     "settled_accepted": 1409,
+     "economics": {
+      "n_positions": 1409,
+      "n_events": 403,
+      "win_rate": 0.8062455642299503,
+      "mean_gross_per_share": 0.07263307310149042,
+      "mean_spread_cost": 0.01,
+      "mean_fee_cost": 0.005404438271823989,
+      "mean_net_per_share": 0.05722863482966642,
+      "net_per_dollar": {
+       "est": 0.037092457390366686,
+       "lo": -0.012875620223210312,
+       "hi": 0.08607281051165581,
+       "p": 0.14308507147084693
+      },
+      "top5_event_profit_share": 0.22656051927882362,
+      "net_per_dollar_without_top5_events": {
+       "est": 0.031220107189198036,
+       "lo": -0.021185913894172834,
+       "hi": 0.08089572646339918
+      },
+      "mean_entry_price": 0.74361249112846,
+      "entry_price_quantiles": {
+       "0.1": 0.525,
+       "0.5": 0.765,
+       "0.9": 0.937
+      },
+      "holding_days_quantiles": {
+       "0.1": 0.2970787037037037,
+       "0.5": 7.0866898148148145,
+       "0.9": 29.648800925925926
+      }
+     }
+    }
+   }
+  }
+ },
+ "a2_scenarios": {
+  "primary": {
+   "params": {
+    "latency_s": 600.0,
+    "k": 1.0,
+    "fee_mult": 1.0,
+    "spread_mult": 1.0
+   },
+   "economics": {
+    "a2": {
+     "observed": 12005,
+     "accepted": 331,
+     "rejected_by_reason": {
+      "no_positive_ev_at_decision": 7017,
+      "input_outside_valid_range": 4516,
+      "assumed_ask_above_ceiling": 136,
+      "no_price_after_latency": 5
+     },
+     "eligible": 7489,
+     "settled_accepted": 331,
+     "economics": {
+      "n_positions": 331,
+      "n_events": 166,
+      "win_rate": 0.9425981873111783,
+      "mean_gross_per_share": 0.03455135951661632,
+      "mean_spread_cost": 0.020265861027190333,
+      "mean_fee_cost": 0.0015254811480362545,
+      "mean_net_per_share": 0.012760017341389757,
+      "net_per_dollar": {
+       "est": 0.014867739700324333,
+       "lo": -0.02012884837963207,
+       "hi": 0.046227033434723674,
+       "p": 0.3778514088834035
+      },
+      "top5_event_profit_share": 0.5338797573682365,
+      "net_per_dollar_without_top5_events": {
+       "est": 0.011894634207787212,
+       "lo": -0.021992531395000153,
+       "hi": 0.04288165479343652
+      },
+      "mean_entry_price": 0.9283126888217523,
+      "entry_price_quantiles": {
+       "0.1": 0.8650000000000001,
+       "0.5": 0.935,
+       "0.9": 0.9724999999999999
+      },
+      "holding_days_quantiles": {
+       "0.1": 0.5871527777777777,
+       "0.5": 9.691319444444444,
+       "0.9": 30.305300925925923
+      }
+     }
+    }
+   }
+  },
+  "latency_5s": {
+   "params": {
+    "latency_s": 5.0,
+    "k": 1.0,
+    "fee_mult": 1.0,
+    "spread_mult": 1.0
+   },
+   "economics": {
+    "a2": {
+     "observed": 12005,
+     "accepted": 363,
+     "rejected_by_reason": {
+      "no_positive_ev_at_decision": 7018,
+      "input_outside_valid_range": 4516,
+      "assumed_ask_above_ceiling": 104,
+      "no_price_after_latency": 4
+     },
+     "eligible": 7489,
+     "settled_accepted": 363,
+     "economics": {
+      "n_positions": 363,
+      "n_events": 175,
+      "win_rate": 0.9421487603305785,
+      "mean_gross_per_share": 0.03417217630853994,
+      "mean_spread_cost": 0.01880165289256199,
+      "mean_fee_cost": 0.0015684376446280998,
+      "mean_net_per_share": 0.013802085771349887,
+      "net_per_dollar": {
+       "est": 0.005396609759878986,
+       "lo": -0.032469749000415646,
+       "hi": 0.038203733697355906,
+       "p": 0.7653529646029033
+      },
+      "top5_event_profit_share": 0.4942311450077889,
+      "net_per_dollar_without_top5_events": {
+       "est": 0.0022433319215779657,
+       "lo": -0.03707175901053746,
+       "hi": 0.036347464837564944
+      },
+      "mean_entry_price": 0.9267782369146006,
+      "entry_price_quantiles": {
+       "0.1": 0.86,
+       "0.5": 0.9315,
+       "0.9": 0.9729
+      },
+      "holding_days_quantiles": {
+       "0.1": 0.5984675925925926,
+       "0.5": 9.610150462962963,
+       "0.9": 31.281189814814812
+      }
+     }
+    }
+   }
+  },
+  "latency_60s": {
+   "params": {
+    "latency_s": 60.0,
+    "k": 1.0,
+    "fee_mult": 1.0,
+    "spread_mult": 1.0
+   },
+   "economics": {
+    "a2": {
+     "observed": 12005,
+     "accepted": 332,
+     "rejected_by_reason": {
+      "no_positive_ev_at_decision": 7017,
+      "input_outside_valid_range": 4516,
+      "assumed_ask_above_ceiling": 135,
+      "no_price_after_latency": 5
+     },
+     "eligible": 7489,
+     "settled_accepted": 332,
+     "economics": {
+      "n_positions": 332,
+      "n_events": 164,
+      "win_rate": 0.9427710843373494,
+      "mean_gross_per_share": 0.03432831325301204,
+      "mean_spread_cost": 0.02013855421686747,
+      "mean_fee_cost": 0.0015213612424698805,
+      "mean_net_per_share": 0.012668397793674726,
+      "net_per_dollar": {
+       "est": 0.012658327753704138,
+       "lo": -0.023288424812370416,
+       "hi": 0.04451129900234963,
+       "p": 0.4620223099237114
+      },
+      "top5_event_profit_share": 0.5361211446640819,
+      "net_per_dollar_without_top5_events": {
+       "est": 0.009578346951859048,
+       "lo": -0.027821455659454663,
+       "hi": 0.04241232619296548
+      },
+      "mean_entry_price": 0.9285813253012047,
+      "entry_price_quantiles": {
+       "0.1": 0.8655,
+       "0.5": 0.93625,
+       "0.9": 0.9724999999999999
+      },
+      "holding_days_quantiles": {
+       "0.1": 0.566394675925926,
+       "0.5": 9.997939814814814,
+       "0.9": 30.52326967592593
+      }
+     }
+    }
+   }
+  },
+  "no_fees": {
+   "params": {
+    "latency_s": 600.0,
+    "k": 1.0,
+    "fee_mult": 0.0,
+    "spread_mult": 1.0
+   },
+   "economics": {
+    "a2": {
+     "observed": 12005,
+     "accepted": 424,
+     "rejected_by_reason": {
+      "no_positive_ev_at_decision": 6901,
+      "assumed_ask_above_ceiling": 159,
+      "input_outside_valid_range": 4516,
+      "no_price_after_latency": 5
+     },
+     "eligible": 7489,
+     "settled_accepted": 424,
+     "economics": {
+      "n_positions": 424,
+      "n_events": 213,
+      "win_rate": 0.9386792452830188,
+      "mean_gross_per_share": 0.033091981132075475,
+      "mean_spread_cost": 0.02123584905660377,
+      "mean_fee_cost": 0.0,
+      "mean_net_per_share": 0.01185613207547172,
+      "net_per_dollar": {
+       "est": 0.007872903079724509,
+       "lo": -0.02611327287407076,
+       "hi": 0.038408358214602686,
+       "p": 0.627404153412464
+      },
+      "top5_event_profit_share": 0.5218818380743974,
+      "net_per_dollar_without_top5_events": {
+       "est": 0.005485145580448348,
+       "lo": -0.02851375374157561,
+       "hi": 0.036751559459391604
+      },
+      "mean_entry_price": 0.9268231132075472,
+      "entry_price_quantiles": {
+       "0.1": 0.86,
+       "0.5": 0.93425,
+       "0.9": 0.9714999999999999
+      },
+      "holding_days_quantiles": {
+       "0.1": 0.503783564814815,
+       "0.5": 7.608472222222222,
+       "0.9": 30.260568287037035
+      }
+     }
+    }
+   }
+  },
+  "fees_x2": {
+   "params": {
+    "latency_s": 600.0,
+    "k": 1.0,
+    "fee_mult": 2.0,
+    "spread_mult": 1.0
+   },
+   "economics": {
+    "a2": {
+     "observed": 12005,
+     "accepted": 282,
+     "rejected_by_reason": {
+      "no_positive_ev_at_decision": 7102,
+      "input_outside_valid_range": 4516,
+      "assumed_ask_above_ceiling": 100,
+      "no_price_after_latency": 5
+     },
+     "eligible": 7489,
+     "settled_accepted": 282,
+     "economics": {
+      "n_positions": 282,
+      "n_events": 147,
+      "win_rate": 0.950354609929078,
+      "mean_gross_per_share": 0.038863475177304964,
+      "mean_spread_cost": 0.020007092198581558,
+      "mean_fee_cost": 0.0027955330141843987,
+      "mean_net_per_share": 0.016060849964539037,
+      "net_per_dollar": {
+       "est": 0.0072396319659526,
+       "lo": -0.030157203423161468,
+       "hi": 0.041961400465486146,
+       "p": 0.7085670987757605
+      },
+      "top5_event_profit_share": 0.4836350570363741,
+      "net_per_dollar_without_top5_events": {
+       "est": 0.0026281911617175788,
+       "lo": -0.03665701654245095,
+       "hi": 0.037859153870095585
+      },
+      "mean_entry_price": 0.9314982269503547,
+      "entry_price_quantiles": {
+       "0.1": 0.8904,
+       "0.5": 0.9365,
+       "0.9": 0.9734499999999999
+      },
+      "holding_days_quantiles": {
+       "0.1": 0.7331828703703703,
+       "0.5": 12.402256944444444,
+       "0.9": 31.02292939814815
+      }
+     }
+    }
+   }
+  },
+  "no_spread": {
+   "params": {
+    "latency_s": 600.0,
+    "k": 1.0,
+    "fee_mult": 1.0,
+    "spread_mult": 0.0
+   },
+   "economics": {
+    "a2": {
+     "observed": 12005,
+     "accepted": 4465,
+     "rejected_by_reason": {
+      "assumed_ask_above_ceiling": 704,
+      "input_outside_valid_range": 4516,
+      "no_positive_ev_at_decision": 2315,
+      "no_price_after_latency": 5
+     },
+     "eligible": 7489,
+     "settled_accepted": 4454,
+     "economics": {
+      "n_positions": 4454,
+      "n_events": 881,
+      "win_rate": 0.7927705433318365,
+      "mean_gross_per_share": 0.03694622810956443,
+      "mean_spread_cost": 0.0,
+      "mean_fee_cost": 0.005546156042321508,
+      "mean_net_per_share": 0.03140007206724293,
+      "net_per_dollar": {
+       "est": 0.010790571214616459,
+       "lo": -0.023529367534216142,
+       "hi": 0.04347510483957122,
+       "p": 0.5445953330488713
+      },
+      "top5_event_profit_share": 0.23817875775153807,
+      "net_per_dollar_without_top5_events": {
+       "est": 0.006515053406345658,
+       "lo": -0.026218192265210875,
+       "hi": 0.041223180865830746
+      },
+      "mean_entry_price": 0.7558243152222722,
+      "entry_price_quantiles": {
+       "0.1": 0.505,
+       "0.5": 0.755,
+       "0.9": 0.966
+      },
+      "holding_days_quantiles": {
+       "0.1": 0.33761458333333333,
+       "0.5": 2.0674768518518514,
+       "0.9": 14.571695601851857
+      }
+     }
+    }
+   }
+  },
+  "spread_x2": {
+   "params": {
+    "latency_s": 600.0,
+    "k": 1.0,
+    "fee_mult": 1.0,
+    "spread_mult": 2.0
+   },
+   "economics": {
+    "a2": {
+     "observed": 12005,
+     "accepted": 37,
+     "rejected_by_reason": {
+      "no_positive_ev_at_decision": 7419,
+      "input_outside_valid_range": 4516,
+      "assumed_ask_above_ceiling": 28,
+      "no_price_after_latency": 5
+     },
+     "eligible": 7489,
+     "settled_accepted": 37,
+     "economics": {
+      "n_positions": 37,
+      "n_events": 28,
+      "win_rate": 0.972972972972973,
+      "mean_gross_per_share": 0.05612162162162162,
+      "mean_spread_cost": 0.02843243243243244,
+      "mean_fee_cost": 0.0013822633108108101,
+      "mean_net_per_share": 0.02630692587837835,
+      "net_per_dollar": {
+       "est": 0.01800795454265949,
+       "lo": -0.06151246099833074,
+       "hi": 0.060683273299783874,
+       "p": 0.6342377935425605
+      },
+      "top5_event_profit_share": 0.771811306714695,
+      "net_per_dollar_without_top5_events": {
+       "est": 0.007725246284538351,
+       "lo": -0.08916323458156819,
+       "hi": 0.05891901810899018
+      },
+      "mean_entry_price": 0.9452837837837837,
+      "entry_price_quantiles": {
+       "0.1": 0.928,
+       "0.5": 0.9430000000000001,
+       "0.9": 0.9688
+      },
+      "holding_days_quantiles": {
+       "0.1": 0.7339259259259259,
+       "0.5": 17.35099537037037,
+       "0.9": 30.411425925925926
+      }
+     }
+    }
+   }
+  },
+  "adverse(spread_x2,fees_x2)": {
+   "params": {
+    "latency_s": 600.0,
+    "k": 1.0,
+    "fee_mult": 2.0,
+    "spread_mult": 2.0
+   },
+   "economics": {
+    "a2": {
+     "observed": 12005,
+     "accepted": 31,
+     "rejected_by_reason": {
+      "no_positive_ev_at_decision": 7431,
+      "input_outside_valid_range": 4516,
+      "assumed_ask_above_ceiling": 22,
+      "no_price_after_latency": 5
+     },
+     "eligible": 7489,
+     "settled_accepted": 31,
+     "economics": {
+      "n_positions": 31,
+      "n_events": 26,
+      "win_rate": 0.967741935483871,
+      "mean_gross_per_share": 0.05169354838709678,
+      "mean_spread_cost": 0.029483870967741948,
+      "mean_fee_cost": 0.002566643064516128,
+      "mean_net_per_share": 0.019643034354838686,
+      "net_per_dollar": {
+       "est": 0.012435819568548816,
+       "lo": -0.0714772157265354,
+       "hi": 0.05821341532665608,
+       "p": 0.7597493373110628
+      },
+      "top5_event_profit_share": 1.004921616595715,
+      "net_per_dollar_without_top5_events": {
+       "est": -0.002425512938968253,
+       "lo": -0.10594382478325917,
+       "hi": 0.05241855752845718
+      },
+      "mean_entry_price": 0.9455322580645161,
+      "entry_price_quantiles": {
+       "0.1": 0.928,
+       "0.5": 0.9430000000000001,
+       "0.9": 0.97
+      },
+      "holding_days_quantiles": {
+       "0.1": 0.7099189814814815,
+       "0.5": 26.99028935185185,
+       "0.9": 30.271319444444444
+      }
+     }
+    }
+   }
+  },
+  "k=0": {
+   "params": {
+    "latency_s": 600.0,
+    "k": 0.0,
+    "fee_mult": 1.0,
+    "spread_mult": 1.0
+   },
+   "economics": {
+    "a2": {
+     "observed": 12005,
+     "accepted": 1238,
+     "rejected_by_reason": {
+      "no_positive_ev_at_decision": 5944,
+      "input_outside_valid_range": 4516,
+      "assumed_ask_above_ceiling": 302,
+      "no_price_after_latency": 5
+     },
+     "eligible": 7489,
+     "settled_accepted": 1238,
+     "economics": {
+      "n_positions": 1238,
+      "n_events": 510,
+      "win_rate": 0.9361873990306947,
+      "mean_gross_per_share": 0.04016841680129241,
+      "mean_spread_cost": 0.022380048465266564,
+      "mean_fee_cost": 0.0018913459531502428,
+      "mean_net_per_share": 0.015897022382875627,
+      "net_per_dollar": {
+       "est": 0.010168717006429967,
+       "lo": -0.015538427273538966,
+       "hi": 0.03765872202340309,
+       "p": 0.44703967768744524
+      },
+      "top5_event_profit_share": 0.2936428842842432,
+      "net_per_dollar_without_top5_events": {
+       "est": 0.008711949232890655,
+       "lo": -0.016662907453597497,
+       "hi": 0.03428435985139456
+      },
+      "mean_entry_price": 0.9183990306946687,
+      "entry_price_quantiles": {
+       "0.1": 0.8200000000000001,
+       "0.5": 0.9405,
+       "0.9": 0.9764999999999999
+      },
+      "holding_days_quantiles": {
+       "0.1": 0.3712141203703704,
+       "0.5": 2.1980266203703707,
+       "0.9": 28.1299548611111
+      }
+     }
+    }
+   }
+  },
+  "k=2": {
+   "params": {
+    "latency_s": 600.0,
+    "k": 2.0,
+    "fee_mult": 1.0,
+    "spread_mult": 1.0
+   },
+   "economics": {
+    "a2": {
+     "observed": 12005,
+     "accepted": 51,
+     "rejected_by_reason": {
+      "no_positive_ev_at_decision": 7378,
+      "input_outside_valid_range": 4516,
+      "assumed_ask_above_ceiling": 55,
+      "no_price_after_latency": 5
+     },
+     "eligible": 7489,
+     "settled_accepted": 51,
+     "economics": {
+      "n_positions": 51,
+      "n_events": 41,
+      "win_rate": 0.9607843137254902,
+      "mean_gross_per_share": 0.06788235294117646,
+      "mean_spread_cost": 0.024715686274509797,
+      "mean_fee_cost": 0.002157729754901961,
+      "mean_net_per_share": 0.041008936911764715,
+      "net_per_dollar": {
+       "est": 0.03644652263751965,
+       "lo": -0.046369866065426375,
+       "hi": 0.09722961234479763,
+       "p": 0.3420031690026176
+      },
+      "top5_event_profit_share": 0.6045356949830707,
+      "net_per_dollar_without_top5_events": {
+       "est": 0.016112676011827715,
+       "lo": -0.07539988167501248,
+       "hi": 0.08237606333120132
+      },
+      "mean_entry_price": 0.9176176470588236,
+      "entry_price_quantiles": {
+       "0.1": 0.825,
+       "0.5": 0.9315,
+       "0.9": 0.9664999999999999
+      },
+      "holding_days_quantiles": {
+       "0.1": 1.2426157407407408,
+       "0.5": 27.15435185185185,
+       "0.9": 32.23160879629629
+      }
+     }
+    }
+   }
+  },
+  "optimistic_flat_half_spread_1c": {
+   "params": {
+    "latency_s": 600.0,
+    "k": 1.0,
+    "fee_mult": 1.0,
+    "spread_mult": 1.0,
+    "flat_half_spread": 0.01
+   },
+   "economics": {
+    "a2": {
+     "observed": 12005,
+     "accepted": 2524,
+     "rejected_by_reason": {
+      "assumed_ask_above_ceiling": 468,
+      "no_positive_ev_at_decision": 4492,
+      "input_outside_valid_range": 4516,
+      "no_price_after_latency": 5
+     },
+     "eligible": 7489,
+     "settled_accepted": 2517,
+     "economics": {
+      "n_positions": 2517,
+      "n_events": 599,
+      "win_rate": 0.7743345252284466,
+      "mean_gross_per_share": 0.05043186332936035,
+      "mean_spread_cost": 0.01,
+      "mean_fee_cost": 0.006484578589590784,
+      "mean_net_per_share": 0.03394728473976956,
+      "net_per_dollar": {
+       "est": 0.0442926315216163,
+       "lo": 0.003352594191648738,
+       "hi": 0.08476167452287882,
+       "p": 0.03337483851646148
+      },
+      "top5_event_profit_share": 0.3080025339888825,
+      "net_per_dollar_without_top5_events": {
+       "est": 0.03879794406973811,
+       "lo": -0.00142743107292188,
+       "hi": 0.08172436570408158
+      },
+      "mean_entry_price": 0.7339026618990862,
+      "entry_price_quantiles": {
+       "0.1": 0.52,
+       "0.5": 0.745,
+       "0.9": 0.925
+      },
+      "holding_days_quantiles": {
+       "0.1": 0.2674675925925926,
+       "0.5": 2.374525462962963,
+       "0.9": 23.40320601851855
+      }
+     }
+    }
+   }
+  }
+ },
+ "interpretation": "every ask here is ASSUMED (trade-derived price plus measured half-spread); available quantity was never observed in these periods"
+}
