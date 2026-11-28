@@ -174,6 +174,7 @@ def discover_keyset(client, engine, now, max_pages=4, page_size=50):
     db = engine.db
     db.execute('CREATE TABLE IF NOT EXISTS discovery_cursor (name TEXT PRIMARY KEY, cursor TEXT, cycle INTEGER NOT NULL)')
     db.execute('CREATE TABLE IF NOT EXISTS discovery_cursors_seen (cycle INTEGER NOT NULL, cursor TEXT NOT NULL, PRIMARY KEY(cycle,cursor))')
+    db.execute('CREATE TABLE IF NOT EXISTS discovery_event_cache (id TEXT PRIMARY KEY, observed REAL NOT NULL, payload TEXT NOT NULL)')
     db.execute("INSERT OR IGNORE INTO discovery_cursor VALUES ('markets',NULL,0)")
     db.commit()
     state = db.execute("SELECT cursor,cycle FROM discovery_cursor WHERE name='markets'").fetchone()
@@ -182,6 +183,7 @@ def discover_keyset(client, engine, now, max_pages=4, page_size=50):
     seen_conditions, seen_tokens, seen_events = set(), set(), set()
     admitted = []
     progression = []
+    event_fetches = 0
     categories = [('sports','sports'), ('crypto','crypto'), ('weather','weather'),
                   ('politics','politics'), ('elections','politics'), ('geopolitics','geopolitics'),
                   ('economy','economy'), ('finance','finance'), ('tech','tech'),
@@ -215,7 +217,29 @@ def discover_keyset(client, engine, now, max_pages=4, page_size=50):
                 counts['ambiguous_event'] += 1
                 continue
             event = events[0]
-            seen_events.add(str(event.get('id')))
+            event_id = str(event.get('id') or '')
+            seen_events.add(event_id)
+            # Retrieve authoritative event details only for potentially admissible
+            # market records; a missing flag is never converted into false.
+            if raw.get('restricted') is False and event_id.isdecimal() and (event.get('restricted') is None or not event.get('tags')):
+                cached = db.execute('SELECT observed,payload FROM discovery_event_cache WHERE id=?', (event_id,)).fetchone()
+                if cached and 0 <= now-cached['observed'] <= 300:
+                    event = json.loads(cached['payload'])
+                elif event_fetches < 10:
+                    detail = client.get_json('https://gamma-api.polymarket.com/events/'+event_id)
+                    counts['requests'] += 1
+                    event_fetches += 1
+                    if isinstance(detail, dict) and str(detail.get('id')) == event_id:
+                        event = {k:detail.get(k) for k in ('id', 'restricted', 'tags', 'seriesSlug')}
+                        if not event.get('tags'):
+                            tags_response = client.get_json('https://gamma-api.polymarket.com/events/'+event_id+'/tags')
+                            counts['requests'] += 1
+                            if isinstance(tags_response, list):
+                                event['tags'] = tags_response
+                        with db:
+                            db.execute('INSERT OR REPLACE INTO discovery_event_cache VALUES (?,?,?)', (event_id, now, json.dumps(event, sort_keys=True)))
+                    else:
+                        counts['event_detail_identity_error'] += 1
             tags = event.get('tags')
             if not isinstance(tags, list) or not tags:
                 counts['missing_event_tags'] += 1

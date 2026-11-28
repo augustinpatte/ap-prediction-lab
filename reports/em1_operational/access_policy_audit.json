@@ -1,17 +1,19 @@
 {
-  "status": "PUBLIC_RESEARCH_ACCESS_UNVERIFIED",
+  "status": "PUBLIC_RESEARCH_GUIDANCE_FOUND_SCOPE_AND_TERMS_REQUIRE_REVIEW",
   "checked_on": "2026-11-28",
   "sources": [
     "https://polymarket.com/tos",
     "https://docs.polymarket.com/api-reference/geoblock",
-    "https://docs.polymarket.com/api-reference/markets/list-markets"
+    "https://docs.polymarket.com/api-reference/markets/list-markets",
+    "https://institute.polymarket.com/data"
   ],
   "findings": [
     "Terms distinguish informational Content Features and Technology Features; a restricted jurisdiction may use only Content Features.",
     "The geoblock endpoint describes order eligibility, not a blanket research-use authorization.",
     "Terms restrict access to data by specified professional capital-market clients and distributors without written agreement. Applicability to this specific project is not established.",
     "A market or event restricted flag is not a documented grant of public research rights. Missing and null fields remain unknown.",
-    "No authorization to trade, submit orders or access restricted features is inferred."
+    "No authorization to trade, submit orders or access restricted features is inferred.",
+    "Polymarket Institute explicitly describes Gamma and CLOB data for students and researchers, including spread and depth, and gives a restricted=true market as an example. This is evidence for informational research access, but does not waive terms, capital-market client restrictions, trading restrictions, or establish the semantics of each restriction flag."
   ],
   "admission_rule": "Existing explicit false market and event flags remain required; this is a conservative metadata filter, not proof of research permission.",
   "remaining": "Determine applicable provider permissions, endpoint classification and jurisdiction before relying on live data. No geographic circumvention."

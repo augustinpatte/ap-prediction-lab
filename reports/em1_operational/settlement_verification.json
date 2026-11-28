@@ -1,0 +1,147 @@
+{
+  "accounting_eligible": false,
+  "additional_candidate_bytes": 82,
+  "additional_candidates": [],
+  "attempts": [
+    {
+      "classification": "RuntimeError",
+      "message": "RPC HTTP 400 from https://polygon-mainnet.g.alchemy.com/<redacted>: Under the Free tier plan, you can make eth_getLogs requests with up to a 10 block range. Based on your parameters, this block range should work: [0x5d94fae, 0x5d94fb7]. Upgrade to PAYG for expanded block range.",
+      "range_blocks": 1000,
+      "result": "error"
+    },
+    {
+      "logs": 3,
+      "range_blocks": 10,
+      "result": "ok"
+    }
+  ],
+  "bytes_downloaded": 3232,
+  "controlled_application_bytes": 38827,
+  "controlled_position_application": {
+    "applied": true,
+    "cash_after": 1008.0,
+    "duplicate_applied": false,
+    "expected_cash": 1008,
+    "live_evidence_used": true,
+    "shares": 20,
+    "synthetic_cost": 12,
+    "synthetic_position": true,
+    "verified": true
+  },
+  "example": {
+    "accounting_eligible": false,
+    "block_number": 98128789,
+    "confirmations": 129,
+    "contract": "0x4d97dcd97ec945f40cf65f87097ace5ea0476045",
+    "denominator": 1,
+    "numerators": [
+      1,
+      0
+    ],
+    "payout_fractions": [
+      1.0,
+      0.0
+    ],
+    "token_mapping_verified": false
+  },
+  "gamma_bytes": 8742,
+  "gamma_crosscheck": {
+    "closed": true,
+    "condition_mapping": "outcome token order remains unverified on chain",
+    "condition_matches": 1,
+    "market_restricted": true,
+    "neg_risk": true,
+    "outcome_count": 2,
+    "question_id_matches": true,
+    "rows": 1,
+    "token_count": 2,
+    "uma_status": "resolved"
+  },
+  "latest_block": 98128917,
+  "live_ordinary_verification": {
+    "accounting_eligible": false,
+    "condition_match": true,
+    "confirmations": 876,
+    "contract": "0x4d97dcd97ec945f40cf65f87097ace5ea0476045",
+    "limitation": "diagnostic only; transport provenance and automatic accounting integration not implemented",
+    "log_receipt_match": true,
+    "negative_risk": false,
+    "payout_fractions": [
+      0.0,
+      1.0
+    ],
+    "question_match": true,
+    "settlement_source": "finalized ConditionResolution event and matching successful transaction receipt",
+    "token_mapping_verified": true
+  },
+  "live_verification_bytes": 38827,
+  "operation": "recent finalized CTF ConditionResolution logs",
+  "ordinary_binary_candidate": {
+    "accounting_eligible": false,
+    "block_number": 98128155,
+    "confirmations": 806,
+    "contract": "0x4d97dcd97ec945f40cf65f87097ace5ea0476045",
+    "denominator": 1,
+    "derived_token_mapping": {
+      "forward_matches": {
+        "USDC.e": true,
+        "pUSD": false
+      },
+      "note": "derivation compares Gamma token IDs with CTF shallow positions; collateral convention and availability require independent confirmation",
+      "reverse_matches": {
+        "USDC.e": false,
+        "pUSD": false
+      }
+    },
+    "metadata_flags": {
+      "closed": true,
+      "neg_risk": false,
+      "question_matches": true,
+      "restricted": true
+    },
+    "numerators": [
+      0,
+      1
+    ],
+    "payout_fractions": [
+      0.0,
+      1.0
+    ],
+    "token_mapping_verified": false
+  },
+  "original_range_bytes": 28790,
+  "original_range_candidates": [
+    {
+      "closed": true,
+      "matches": 1,
+      "neg_risk": true,
+      "question_matches": true,
+      "restricted": true
+    },
+    {
+      "closed": true,
+      "matches": 1,
+      "neg_risk": true,
+      "question_matches": true,
+      "restricted": true
+    },
+    {
+      "closed": true,
+      "matches": 1,
+      "neg_risk": true,
+      "question_matches": true,
+      "restricted": true
+    }
+  ],
+  "requests": 3,
+  "sampled_candidate_flags": [
+    {
+      "closed": true,
+      "neg_risk": false,
+      "question_matches": true,
+      "restricted": true
+    }
+  ],
+  "sampled_range_bytes": 20208,
+  "sampled_ranges": 4
+}

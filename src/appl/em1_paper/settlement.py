@@ -1,0 +1,171 @@
+"""Read-only decoding of finalized CTF ConditionResolution logs.
+
+A decoded log alone does not prove a particular token's index set or collateral.
+No on-chain calls or transactions are made by this module.
+"""
+from __future__ import annotations
+
+from appl.ingestion.rpc import topic0
+
+CTF = '0x4d97dcd97ec945f40cf65f87097ace5ea0476045'
+SIGNATURE = 'ConditionResolution(bytes32,address,bytes32,uint256,uint256[])'
+TOPIC = topic0(SIGNATURE)
+
+
+def decode_resolution(log, latest_block, confirmations=128):
+    """Validate binary payout vector and conservative block depth.
+
+    Final payout numerators are recorded, not assigned to tokens. The caller must
+    separately prove token index-set, collateral, non-negative-risk and contract
+    structure before using the result for accounting.
+    """
+    if confirmations < 1:
+        raise ValueError('invalid confirmations')
+    topics = log.get('topics') or []
+    if str(log.get('address', '')).lower() != CTF or len(topics) != 4 or str(topics[0]).lower() != TOPIC.lower():
+        raise ValueError('wrong contract or event')
+    if log.get('removed') is not False:
+        raise ValueError('removed or unverified log')
+    if any(not isinstance(t, str) or len(t) != 66 or not t.startswith('0x') for t in topics):
+        raise ValueError('invalid topics')
+    try:
+        block = int(log['blockNumber'], 16)
+        raw = bytes.fromhex(log['data'][2:])
+        words = [int.from_bytes(raw[i:i+32], 'big') for i in range(0, len(raw), 32)]
+    except (KeyError, TypeError, ValueError):
+        raise ValueError('invalid log encoding') from None
+    if len(raw) != 160 or len(words) != 5 or words[:3] != [2, 64, 2]:
+        raise ValueError('unsupported payout layout')
+    numerators = words[3:]
+    denominator = sum(numerators)
+    if denominator <= 0:
+        raise ValueError('zero payout denominator')
+    if block > latest_block or latest_block-block+1 < confirmations:
+        raise ValueError('insufficient confirmations')
+    return {'condition_id':topics[1].lower(), 'question_id':topics[3].lower(),
+            'contract':CTF, 'block_number':block, 'transaction_hash':log.get('transactionHash'),
+            'log_index':log.get('logIndex'), 'numerators':numerators, 'denominator':denominator,
+            'payout_fractions':[n/denominator for n in numerators],
+            'confirmations':latest_block-block+1, 'token_mapping_verified':False,
+            'accounting_eligible':False}
+
+
+def binary_position_id(condition_id, index_set, collateral):
+    """Derive a shallow CTF position ID from the published CTHelpers algorithm.
+
+    This handles only parent collection zero and singleton binary index sets.
+    The collateral address must be independently established by the caller.
+    """
+    from appl.ingestion.rpc import keccak256
+    if index_set not in (1, 2):
+        raise ValueError('unsupported index set')
+    try:
+        condition = bytes.fromhex(condition_id.removeprefix('0x'))
+        collateral_bytes = bytes.fromhex(collateral.removeprefix('0x'))
+    except (TypeError, ValueError):
+        raise ValueError('invalid identifier') from None
+    if len(condition) != 32 or len(collateral_bytes) != 20:
+        raise ValueError('invalid identifier')
+    prime = 21888242871839275222246405745257275088696311157297823662689037894645226208583
+    x = int.from_bytes(keccak256(condition + index_set.to_bytes(32, 'big')), 'big')
+    odd = x >> 255 != 0
+    while True:
+        x = (x + 1) % prime
+        yy = (pow(x, 3, prime) + 3) % prime
+        y = pow(yy, (prime + 1) // 4, prime)
+        if y*y % prime == yy:
+            break
+    if (y % 2 == 1) != odd:
+        y = prime-y
+    if y % 2:
+        x ^= 1 << 254
+    return str(int.from_bytes(keccak256(collateral_bytes + x.to_bytes(32, 'big')), 'big'))
+
+
+USDC_E = '0x2791bca1f2de4661ed88a30c99a7a9449aa84174'
+
+
+def verify_binary_evidence(log, latest_block, market, received_at, confirmations=128):
+    """Validate public CTF payout and Gamma metadata for a shallow binary position.
+
+    Input must come from the caller's persisted read-only observations. This pure
+    verifier does not authenticate the transport and must not be used to promote
+    unrecorded or synthetic data to live evidence.
+    """
+    import json
+    import math
+    result = decode_resolution(log, latest_block, confirmations)
+    if not isinstance(received_at, (int,float)) or not math.isfinite(received_at) or received_at <= 0:
+        raise ValueError('invalid evidence receipt time')
+    if str(market.get('conditionId', '')).lower() != result['condition_id']:
+        raise ValueError('condition mismatch')
+    if str(market.get('questionID', '')).lower() != result['question_id']:
+        raise ValueError('question mismatch')
+    if market.get('negRisk') is not False or market.get('closed') is not True or market.get('umaResolutionStatus') != 'resolved':
+        raise ValueError('unsupported or unresolved market')
+    tokens = market.get('clobTokenIds')
+    try:
+        tokens = json.loads(tokens) if isinstance(tokens, str) else tokens
+    except ValueError:
+        raise ValueError('invalid token identifiers') from None
+    if not isinstance(tokens, list) or len(tokens) != 2 or len(set(map(str,tokens))) != 2:
+        raise ValueError('invalid token identifiers')
+    expected = [binary_position_id(result['condition_id'], i, USDC_E) for i in (1,2)]
+    if list(map(str,tokens)) != expected:
+        raise ValueError('token mapping mismatch')
+    prices = market.get('outcomePrices')
+    if prices is not None:
+        try:
+            prices = json.loads(prices) if isinstance(prices, str) else prices
+            if not isinstance(prices, list) or len(prices) != 2 or any(abs(float(p)-v)>1e-9 for p,v in zip(prices,result['payout_fractions'])):
+                raise ValueError('conflicting API payout')
+        except (TypeError, ValueError):
+            raise ValueError('conflicting API payout') from None
+    return {**result, 'token_payouts':dict(zip(expected, result['payout_fractions'])),
+            'collateral':USDC_E, 'received_at':float(received_at),
+            'token_mapping_verified':True, 'accounting_eligible':False,
+            'limitation':'transport provenance and accounting integration must be independently verified'}
+
+
+def observe_ctf_window(engine, rpc, client, condition_id, first_block, last_block, received_at):
+    """Inspect one bounded finalized block window and journal usable proof.
+
+    The caller owns the cumulative resource ledger and persistent scanning cursor.
+    A missing or inconclusive event keeps positions pending. No transactions are sent.
+    """
+    if first_block < 0 or last_block < first_block or last_block-first_block >= 10:
+        raise ValueError('CTF window must contain at most 10 blocks')
+    latest = int(rpc.call('eth_blockNumber'),16)
+    if last_block > latest-127:
+        raise ValueError('CTF window not sufficiently finalized')
+    logs = rpc.call('eth_getLogs',[{'address':CTF,'fromBlock':hex(first_block),
+                                    'toBlock':hex(last_block),'topics':[TOPIC,condition_id]}])
+    if not logs:
+        return {'status':'pending', 'reason':'no_resolution_in_window'}
+    if len(logs) != 1:
+        return {'status':'pending', 'reason':'conflicting_resolution_logs'}
+    log = logs[0]
+    receipt = rpc.call('eth_getTransactionReceipt',[log['transactionHash']])
+    receipt_logs = [x for x in receipt.get('logs',[]) if x.get('logIndex') == log.get('logIndex') and str(x.get('address','')).lower() == CTF]
+    if receipt.get('status') != '0x1' or len(receipt_logs) != 1 or any(receipt_logs[0].get(k) != log.get(k) for k in ('data','topics','transactionHash','blockNumber')):
+        return {'status':'pending', 'reason':'receipt_mismatch'}
+    response = client.get_json('https://gamma-api.polymarket.com/markets/keyset',
+                               {'condition_ids':condition_id,'closed':'any','limit':2})
+    markets = [m for m in response.get('markets',[]) if str(m.get('conditionId','')).lower()==condition_id.lower()]
+    if len(markets) != 1:
+        return {'status':'pending', 'reason':'market_identity_unavailable'}
+    proof = {'log':log, 'receipt':receipt, 'latest_block':latest,
+             'market':markets[0], 'received_at':received_at}
+    try:
+        verified = verify_binary_evidence(log,latest,markets[0],received_at)
+    except ValueError as exc:
+        return {'status':'pending', 'reason':str(exc)}
+    # The verifier checks metadata and vector; the engine additionally checks
+    # the matching receipt, recorded provenance, exact acquired token, and idempotence.
+    import json
+    with engine.db:
+        engine.db.execute('INSERT INTO resolution_checks VALUES (?,?,?,?)',
+            (condition_id,received_at,received_at,json.dumps({'ctf_proof':proof},sort_keys=True)))
+    positions = engine.db.execute('SELECT id FROM positions WHERE market=? AND settled=0',(condition_id,)).fetchall()
+    applied = sum(bool(engine.settle_ctf(row['id'],proof)) for row in positions)
+    return {'status':'verified', 'positions_settled':applied, 'confirmations':verified['confirmations']}

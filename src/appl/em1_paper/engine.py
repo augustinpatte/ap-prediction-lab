@@ -200,6 +200,45 @@ class Engine:
             self.db.execute('UPDATE cash SET amount=amount+? WHERE arm=?',(payout,row['arm']))
         return True
 
+    def settle_ctf(self, position_id, proof):
+        """Settle a controlled CTF position after complete recorded proof validation.
+
+        In strict mode proof must be present in resolution_checks, written by the
+        observation service. Confirmation is not inferred from Gamma alone.
+        """
+        import hashlib
+        from appl.em1_paper.settlement import verify_binary_evidence, CTF
+        row = self.db.execute('SELECT * FROM positions WHERE id=?', (position_id,)).fetchone()
+        if not row:
+            raise KeyError(position_id)
+        if row['settled']:
+            return False
+        log, receipt = proof.get('log', {}), proof.get('receipt', {})
+        matches = [x for x in receipt.get('logs', []) if x.get('logIndex') == log.get('logIndex') and str(x.get('address','')).lower() == CTF]
+        if receipt.get('status') != '0x1' or len(matches) != 1 or any(matches[0].get(k) != log.get(k) for k in ('data','topics','transactionHash','blockNumber')):
+            return False
+        if self.strict_observations:
+            checks = self.db.execute('SELECT payload FROM resolution_checks WHERE market=?', (row['market'],)).fetchall()
+            if not any(json.loads(x[0]).get('ctf_proof') == proof for x in checks):
+                return False
+        try:
+            verified = verify_binary_evidence(log, proof['latest_block'], proof['market'], proof['received_at'])
+        except (KeyError, TypeError, ValueError):
+            return False
+        p = json.loads(row['payload'])
+        if verified['condition_id'] != row['market'].lower() or p.get('token_id') not in verified['token_payouts'] or verified['received_at'] < p['opened_at']:
+            return False
+        payout = p['shares'] * verified['token_payouts'][p['token_id']]
+        settlement = {'source':'ctf_finalized_log', 'received_at':verified['received_at'],
+                      'proof_sha256':hashlib.sha256(dumps(proof).encode()).hexdigest(),
+                      'payout':payout, 'payout_fraction':verified['token_payouts'][p['token_id']],
+                      'realized_pnl':payout-p['total_acquisition_cost']}
+        with self.db:
+            self.db.execute('INSERT INTO settlements VALUES (?,?)', (position_id,dumps(settlement)))
+            self.db.execute('UPDATE positions SET settled=1 WHERE id=? AND settled=0', (position_id,))
+            self.db.execute('UPDATE cash SET amount=amount+? WHERE arm=?', (payout,row['arm']))
+        return True
+
     def report(self, arm, now):
         cash = self.db.execute('SELECT amount FROM cash WHERE arm=?', (arm,)).fetchone()[0]
         position_rows = self.db.execute('SELECT id,payload,settled FROM positions WHERE arm=?', (arm,)).fetchall()

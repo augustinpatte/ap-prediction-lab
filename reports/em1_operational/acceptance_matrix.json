@@ -5,11 +5,11 @@
   },
   "AC02": {
     "status": "FAIL",
-    "evidence": "Rolling refresh and new-market admission synthetically tested; listing remains narrow and cursors are not resumable"
+    "evidence": "Checkpointed keyset listing is in foreground loop; full metadata, categories and live cursor behavior need verification."
   },
   "AC03": {
     "status": "PARTIAL",
-    "evidence": "Metadata classifications separated; applicable research permission unresolved"
+    "evidence": "Research guidance explicitly documents API use including a restricted=true example; terms still apply and admission remains conservative."
   },
   "AC04": {
     "status": "PARTIAL",
@@ -64,16 +64,16 @@
     "evidence": "SQLite identifiers prevent repeated inserts; crash matrix incomplete"
   },
   "AC17": {
-    "status": "FAIL",
-    "evidence": "Public payout evidence adapter not implemented"
+    "status": "PARTIAL",
+    "evidence": "A live finalized ordinary binary CTF payout and matching receipt verified; bounded service exists but foreground scanner not integrated."
   },
   "AC18": {
     "status": "PARTIAL",
-    "evidence": "Synthetic binary mapping only"
+    "evidence": "A live ordinary binary token mapping matched derived USDC.e CTF positions; negative-risk and other structures unsupported."
   },
   "AC19": {
     "status": "PARTIAL",
-    "evidence": "Synthetic duplicate settlement test passes"
+    "evidence": "Live evidence applied to an in-memory synthetic position exactly once; crash and concurrent settlement matrix incomplete."
   },
   "AC20": {
     "status": "PARTIAL",

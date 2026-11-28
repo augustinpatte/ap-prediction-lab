@@ -121,7 +121,19 @@ class RpcClient:
         if r.status_code in (401, 403, 410, 429, 451):
             raise RpcRefused(f"HTTP {r.status_code} from {self.label}. Not retried, not bypassed.")
         if r.is_error or r.is_redirect:
-            raise RuntimeError(f"RPC HTTP {r.status_code} from {self.label}")
+            try:
+                detail = r.json().get('error', {})
+                message = str(detail.get('message', '')) if isinstance(detail, dict) else ''
+            except (ValueError, AttributeError):
+                message = ''
+            message = message.replace(self._url, self.label)
+            # Providers may echo path or query credentials without the full URL.
+            endpoint = urlsplit(self._url)
+            for secret in [*endpoint.path.split('/'), *endpoint.query.replace('=', '&').split('&')]:
+                if len(secret) >= 8:
+                    message = message.replace(secret, '<redacted>')
+            message = message[:300]
+            raise RuntimeError(f"RPC HTTP {r.status_code} from {self.label}: {message}")
         try:
             doc = r.json()
         except ValueError:

@@ -174,3 +174,28 @@ def test_keyset_discovery_resumes_and_rejects_repeated_cursor(tmp_path):
     with pytest.raises(ValueError, match='cursor repeated'):
         discover_keyset(Loop(), engine, 1002, max_pages=2)
     engine.close()
+
+
+def test_keyset_fetches_missing_event_metadata_without_assuming_flags(tmp_path):
+    from appl.em1_paper.public import discover_keyset
+    from appl.em1_paper.engine import Engine
+    from appl.entry_models.em1 import Bundle
+    manifest = json.loads(Path('experiments/manifests/frozen_v3_candidates.json').read_text())
+    engine = Engine(tmp_path/'details.db', Bundle.from_state(manifest['body']['entry_model']))
+    raw = {'restricted':False, 'active':True, 'closed':False, 'acceptingOrders':True,
+           'enableOrderBook':True, 'clobTokenIds':'["1","2"]', 'outcomes':'["A","B"]',
+           'conditionId':'c', 'endDate':'2030-01-01T00:00:00Z', 'events':[{'id':'42'}]}
+    class Client:
+        def __init__(self): self.paths=[]
+        def get_json(self, url, params=None):
+            self.paths.append(url)
+            if url.endswith('/markets/keyset'): return {'markets':[raw]}
+            if url.endswith('/events/42'): return {'id':'42', 'restricted':False}
+            if url.endswith('/events/42/tags'): return [{'slug':'sports'}]
+            raise AssertionError(url)
+    client=Client()
+    admitted, _ = discover_keyset(client, engine, 1000, max_pages=1)
+    assert admitted[0]['category'] == 'sports' and len(client.paths) == 3
+    discover_keyset(client, engine, 1001, max_pages=1)
+    assert len(client.paths) == 4
+    engine.close()
