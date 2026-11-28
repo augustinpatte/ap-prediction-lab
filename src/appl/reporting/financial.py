@@ -24,13 +24,7 @@ def summarize(points, executions, events, rejected=0):
     seconds = times[-1] - times[0]
     capital_days = sum(float(p['deployed_capital']) * (b-a) / 86400 for p, a, b in zip(ordered, times, times[1:]))
     utilization = sum(float(p['deployed_capital']) / e * (b-a) for p, e, a, b in zip(ordered, equity, times, times[1:])) / seconds
-    groups = {'weekly': defaultdict(list), 'monthly': defaultdict(list)}
-    for t, e in zip(times, equity):
-        dt = datetime.fromtimestamp(t, timezone.utc)
-        iso = dt.isocalendar()
-        groups['weekly'][f'{iso.year}-W{iso.week:02}'].append(e)
-        groups['monthly'][dt.strftime('%Y-%m')].append(e)
-    returns = {kind: {k: (v[-1] / v[0] - 1 if len(v) > 1 else None) for k, v in cells.items()} for kind, cells in groups.items()}
+    returns, periods = calendar_returns(times, equity)
     peak = equity[0]
     drawdown = 0.0
     for value in equity:
@@ -45,11 +39,54 @@ def summarize(points, executions, events, rejected=0):
             'total_net_return': equity[-1] / equity[0] - 1, 'capital_weighted_return': equity[-1] / equity[0] - 1,
             'capital_weighted_denominator': 'initial equity; no external cash flows', 'event_weighted_return': event_return,
             'event_weighted_denominator': weight, 'daily_marked_equity': [{'timestamp': t, 'equity': e} for t, e in zip(times, equity)],
-            'weekly_returns': returns['weekly'], 'monthly_returns': returns['monthly'],
-            'period_return_convention': 'first to last available mark within each calendar period; partial periods are not extrapolated',
+            'daily_returns': returns['daily'], 'weekly_returns': returns['weekly'], 'monthly_returns': returns['monthly'],
+            'calendar_periods': periods,
+            'period_return_convention': 'UTC calendar periods, previous closing mark carried forward; first and last periods may be partial',
             'capital_utilization_time_weighted': utilization, 'capital_days_deployed': capital_days,
             'cash_availability': [float(p['cash']) for p in ordered], 'holding_seconds_sorted': holdings,
             'turnover_notional_over_initial_equity': sum(abs(float(x['notional'])) for x in executions) / equity[0],
             'realized_pnl': float(ordered[-1]['realized_pnl']), 'unrealized_pnl': float(ordered[-1]['unrealized_pnl']),
             'max_drawdown_marked': drawdown, 'costs': sum(float(x['costs']) for x in executions),
             'rejected_opportunities': int(rejected), 'valuation_basis': 'provided marks; not executable liquidation'}
+
+
+def calendar_returns(times, equity):
+    """Allocate each observed equity change to its UTC calendar period.
+
+    Marks between observations carry forward. A change recorded exactly at midnight
+    belongs to the period starting at that midnight. Partial periods are flagged.
+    """
+    from datetime import timedelta
+    kinds = ('daily', 'weekly', 'monthly')
+    def boundary(dt, kind):
+        day = dt.replace(hour=0, minute=0, second=0, microsecond=0)
+        if kind == 'daily':
+            return day
+        if kind == 'weekly':
+            return day - timedelta(days=day.weekday())
+        return day.replace(day=1)
+    def next_boundary(dt, kind):
+        if kind == 'daily':
+            return dt + timedelta(days=1)
+        if kind == 'weekly':
+            return dt + timedelta(days=7)
+        return dt.replace(year=dt.year + (dt.month == 12), month=1 if dt.month == 12 else dt.month + 1)
+    result, detail = {}, {}
+    for kind in kinds:
+        start = datetime.fromtimestamp(times[0], timezone.utc)
+        end = datetime.fromtimestamp(times[-1], timezone.utc)
+        b = boundary(start, kind)
+        prev = equity[0]
+        i = 1
+        result[kind], detail[kind] = {}, {}
+        while b <= end:
+            nxt = next_boundary(b, kind)
+            opening = prev
+            while i < len(times) and times[i] < nxt.timestamp():
+                prev = equity[i]
+                i += 1
+            key = b.strftime('%Y-%m-%d') if kind == 'daily' else (f'{b.isocalendar().year}-W{b.isocalendar().week:02}' if kind == 'weekly' else b.strftime('%Y-%m'))
+            result[kind][key] = prev / opening - 1
+            detail[kind][key] = {'opening_equity': opening, 'closing_equity': prev, 'net_pnl': prev - opening, 'partial': start > b or end < nxt}
+            b = nxt
+    return result, detail

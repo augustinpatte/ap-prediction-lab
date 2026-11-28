@@ -15,3 +15,17 @@ def test_manual_portfolio_fixture():
     assert result['max_drawdown_marked'] == pytest.approx(2 / 105)
     assert result['costs'] == 2 and result['rejected_opportunities'] == 2
     assert result['turnover_notional_over_initial_equity'] == pytest.approx(1.04)
+
+
+def test_calendar_periods_include_boundary_change_and_partial_flags():
+    from datetime import datetime, timezone
+    def ts(s):
+        return datetime.fromisoformat(s).replace(tzinfo=timezone.utc).timestamp()
+    def mark(s, value):
+        return dict(timestamp=ts(s), cash=value, marked_value=0, deployed_capital=0, realized_pnl=value-100, unrealized_pnl=0)
+    points = [mark('2026-01-31T12:00:00', 100), mark('2026-02-01T00:00:00', 110), mark('2026-02-02T12:00:00', 121)]
+    report = summarize(points, [], [])
+    assert report['monthly_returns']['2026-02'] == pytest.approx(.21)
+    assert report['monthly_returns']['2026-01'] == 0
+    assert report['calendar_periods']['monthly']['2026-01']['partial']
+    assert report['calendar_periods']['monthly']['2026-02']['partial']

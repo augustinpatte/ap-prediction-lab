@@ -34,7 +34,7 @@ def process_frame(processor, raw, wall_ms, mono_ns):
     for msg in value if isinstance(value, list) else [value]:
         if not isinstance(msg, dict):
             raise ValueError('unexpected public market payload')
-        records.append({'raw': msg, **processor.feed(msg, wall_ms, mono_ns)})
+        records.append({'raw': msg, **processor.feed(msg, wall_ms, mono_ns), 'normalization_wall_ms': time.time_ns() // 1_000_000})
     return records
 
 
@@ -44,8 +44,8 @@ async def collect(cfg, assets, minutes, max_bytes=10_000_000, connect=None, resu
     Requires the optional websockets package. No transport URL or arbitrary outbound message is accepted.
     """
     sub = subscription(assets)
-    if not 0 < minutes <= 10 or not 0 < max_bytes <= 40_000_000:
-        raise ValueError('bounded run requires 0 < minutes <= 10 and 0 < bytes <= 40 MB')
+    if not 0 < minutes <= 1440 or not 0 < max_bytes <= 40_000_000:
+        raise ValueError('bounded run requires 0 < minutes <= 1440 and 0 < bytes <= 40 MB')
     if connect is None:
         try:
             import certifi
@@ -143,7 +143,9 @@ async def collect(cfg, assets, minutes, max_bytes=10_000_000, connect=None, resu
                             if time.monotonic() >= reconcile_at:
                                 for asset in assets:
                                     rest.max_download_bytes = max(0, allowance - downloaded)
+                                    request_wall_ms = time.time_ns() // 1_000_000
                                     book = rest.get_json('https://clob.polymarket.com/book', params={'token_id': asset})
+                                    receipt_wall_ms = time.time_ns() // 1_000_000
                                     bids = [(float(x['price']), float(x['size'])) for x in book.get('bids', [])]
                                     asks = [(float(x['price']), float(x['size'])) for x in book.get('asks', [])]
                                     result = processor.reconcile(asset, bids, asks)
@@ -154,7 +156,7 @@ async def collect(cfg, assets, minutes, max_bytes=10_000_000, connect=None, resu
                                     result['state_verified'] = False
                                     stats['rest_comparisons'] += 1
                                     stats['rest_disagreements'] += not result['agrees']
-                                    persist(sink, {'rest_reconciliation': result, 'recv_wall_ms': time.time_ns() // 1_000_000, 'recv_mono_ns': time.monotonic_ns(), 'non_atomic': True})
+                                    persist(sink, {'rest_reconciliation': result, 'rest_book': book, 'request_wall_ms': request_wall_ms, 'recv_wall_ms': receipt_wall_ms, 'normalization_wall_ms': time.time_ns() // 1_000_000, 'recv_mono_ns': time.monotonic_ns(), 'non_atomic': True})
                                     sink.flush()
                                 reconcile_at = time.monotonic() + 60
                 except AccessRefused:

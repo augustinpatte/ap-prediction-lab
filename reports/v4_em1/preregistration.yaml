@@ -1,5 +1,5 @@
 version: v4-em1-1
-frozen_before_new_evaluation_outcomes_utc: '2026-11-28T16:31:00Z'
+frozen_before_new_evaluation_outcomes_utc: '2026-11-28T16:29:01Z'
 candidate: exact V3 EM1 frozen manifest, including covariance and seven horizons
 training_cutoff: '2026-10-01T00:00:00Z'
 primary_test: event-cluster weighted net profit divided by deployed acquisition capital, after recorded-depth execution costs, on chronologically valid independent events
