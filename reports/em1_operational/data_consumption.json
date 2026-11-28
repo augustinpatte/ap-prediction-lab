@@ -1,0 +1,11 @@
+{
+  "cumulative_ledgered_response_bytes": 3424268448,
+  "data_directory_logical_bytes": 274065901,
+  "diagnostic_probe_response_bytes": 210689,
+  "download_ceiling_bytes": 5000000000,
+  "measurement_limits": "HTTP response body bytes; previous ledger entries include estimates and wire overhead is not fully counted",
+  "per_market_decision_event": "not measured; no live decisions",
+  "remaining_bytes": 1575731552,
+  "spend_usd": 0,
+  "storage_ceiling_bytes": 5000000000
+}

@@ -1,0 +1,1 @@
+No operational foreground command is available. Do not run the synthetic core against live data or use it for confirmatory observations. The existing `market-ws` and `scripts/v4_em1_live_pilot.py` commands are recorders, not the requested engine. Run the synthetic checks with `.venv/bin/python -m pytest tests/test_em1_paper_engine.py -q`.

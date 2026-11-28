@@ -1,0 +1,5 @@
+{
+  "interruption": "a real process kill during an active live session was not tested",
+  "live": "not demonstrated",
+  "synthetic": "passed: close and reopen SQLite after execution; position and cash persisted and settlement applied once"
+}

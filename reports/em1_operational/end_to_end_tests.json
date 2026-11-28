@@ -1,0 +1,28 @@
+{
+  "covered": [
+    "missing reference",
+    "no eligible side",
+    "invalid book",
+    "insufficient depth",
+    "cash shortage",
+    "event cap",
+    "duplicate decision and execution and settlement",
+    "schedule change",
+    "unresolved position",
+    "single open market"
+  ],
+  "full_suite": {
+    "command": ".venv/bin/python -m pytest -q",
+    "passed": 358,
+    "skipped": 5
+  },
+  "lifecycle": "synthetic discovery metadata, schedule, reference and books, frozen model, execution, cash, restart, synthetic settlement, reporting",
+  "not_demonstrated": [
+    "duplicate observation ingestion",
+    "actual process interruption",
+    "live data provenance and execution",
+    "public resolution verification"
+  ],
+  "status": "synthetic lifecycle exercised; incomplete mandatory coverage",
+  "test_file": "tests/test_em1_paper_engine.py"
+}

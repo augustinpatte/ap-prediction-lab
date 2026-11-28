@@ -1,0 +1,22 @@
+status: DRAFT - NOT FROZEN; no confirmatory observations authorized by this draft
+candidate: exact frozen V3 EM1-R0
+model_parameter_sha256: 026af9814b9793f945f480476587aa9ba4e8abb9a78494144426848896502b1d
+proposed_future_period_utc: [2026-12-01T00:00:00Z, 2027-12-01T00:00:00Z]
+period_condition: must be revised to a future start if readiness and registration are not complete before it
+primary_arm: P0-T600 with original reference-price convention
+secondary_arms: [P0-T300, P1-T300, P1-T600, P2-T300, P2-T600]
+initial_capital_usd: 1000
+allocation: 1 percent initial capital per decision, cash limited
+P1: one open position per market
+P2: maximum 50 USD open acquisition cost per event
+horizons: [30d, 14d, 7d, 72h, 24h, 6h, 1h]
+end_change: pending horizons rescheduled from the newly observed end; past horizons marked missed; completed decisions never repeated
+reference: finest original price-history grid covering decision time; last grid value at or before decision with original age limits; must be received by decision time. Live equivalence remains unverified.
+execution: first valid observed book after latency within 60 seconds, depth and cash limited; no real orders
+fees: frozen category-specific hypothetical V3 schedule, not asserted to be actual live exchange fees
+sampling: DRAFT deterministic event-hash ordering, one market per related event group; complete outcome-blind overlap manifest and identity policy required before freeze
+resolution: final public resolution and settlement availability with verified token mapping; source verification still required
+primary_metric: event-weighted net return per acquisition dollar on settled independent events
+secondary_metrics: [portfolio return, exposure, fees, utilization, holding period, drawdown where valid liquidation marks exist]
+stopping: fixed evaluation window, no significance-based stopping; resource or safety stops only
+budgets: {cumulative_download_bytes: 5000000000, storage_bytes: 5000000000, expenditure_usd: 0}

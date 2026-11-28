@@ -1,0 +1,30 @@
+{
+  "A_eligibility": null,
+  "B_eligibility": null,
+  "decisions_evaluated": 0,
+  "decisions_scheduled": 0,
+  "discovery_probe_markets_returned": 10,
+  "examined_examples": "restricted related crypto series; not admitted",
+  "execution_attempts": 0,
+  "horizon_search_returned": {
+    "14d": 0,
+    "1h": 8,
+    "24h": 5,
+    "30d": 0,
+    "6h": 8,
+    "72h": 0,
+    "7d": 0
+  },
+  "live_checkpoint_restart": "not attempted",
+  "model_invocations": 0,
+  "pending_positions": 0,
+  "rejection_reasons": [
+    "independence, reference provenance and access eligibility not established"
+  ],
+  "scope": "public outcome-blind discovery probes only, not end-to-end engine",
+  "simulated_entries": 0,
+  "status": "attempted_incomplete",
+  "stream_disagreements": null,
+  "stream_disagreements_reason": "no stream run in this diagnostic",
+  "warning": "Discovery alone is not a live integration test."
+}

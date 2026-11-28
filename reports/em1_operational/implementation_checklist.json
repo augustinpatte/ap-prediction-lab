@@ -1,0 +1,27 @@
+{
+  "implemented_building_blocks": [
+    "SQLite persistence",
+    "future horizon scheduling and schedule changes",
+    "frozen-model invocation with caller-supplied reference",
+    "record both side calculations",
+    "six separate cash ledgers",
+    "depth simulation using existing primitive",
+    "P1 and P2 checks",
+    "synthetic idempotent settlement",
+    "cost-basis financial summary"
+  ],
+  "missing": [
+    "operational CLI and live orchestrator",
+    "outcome-blind independence verification and rolling admission",
+    "live reference provenance",
+    "websocket and REST verification integration",
+    "live execution scheduling",
+    "tick and fee validation",
+    "verified public settlement adapter",
+    "state-driven dashboard",
+    "live end-to-end and restart tests",
+    "complete resource attribution",
+    "frozen prospective preregistration"
+  ],
+  "operational": false
+}
