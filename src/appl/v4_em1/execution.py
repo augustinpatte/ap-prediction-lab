@@ -43,7 +43,7 @@ def decide(model, p, category, horizon, decision_ts, books, rate, k=1.0, latency
     return {**row,'accepted':True,'reason':'awaiting_post_latency_book','earliest_exec_ts':decision_ts+latency_s,'latency_s':latency_s}
 
 
-def execute(decision, book, observed_ts, accepting_orders, budget, min_shares=5):
+def execute(decision, book, observed_ts, accepting_orders, budget, min_shares=5, notional_target=None):
     row={**decision,'executed':False,'execution_observed_ts':observed_ts}
     if not decision['accepted']: return {**row,'reason':'decision_rejected'}
     if not accepting_orders: return {**row,'reason':'market_not_accepting_orders'}
@@ -55,6 +55,8 @@ def execute(decision, book, observed_ts, accepting_orders, budget, min_shares=5)
     for price,quantity in asks:
         if price>decision['ceiling']+1e-12: break
         unit=price+fee(price,decision['rate']); q=min(quantity,remaining/unit)
+        if notional_target is not None:
+            q=min(q,max(0.,notional_target-cost)/price)
         if q<=0: break
         shares+=q; cost+=q*price; fees+=q*fee(price,decision['rate']); remaining-=q*unit;filled.append([price,q])
     if shares<min_shares: return {**row,'reason':'insufficient_depth_or_budget','available_shares_under_ceiling':shares}

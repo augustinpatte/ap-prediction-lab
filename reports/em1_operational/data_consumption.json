@@ -1,11 +1,17 @@
 {
-  "cumulative_ledgered_response_bytes": 3424268448,
-  "data_directory_logical_bytes": 274065901,
-  "diagnostic_probe_response_bytes": 210689,
-  "download_ceiling_bytes": 5000000000,
-  "measurement_limits": "HTTP response body bytes; previous ledger entries include estimates and wire overhead is not fully counted",
-  "per_market_decision_event": "not measured; no live decisions",
-  "remaining_bytes": 1575731552,
-  "spend_usd": 0,
-  "storage_ceiling_bytes": 5000000000
+  "cumulative_download_bytes": 3431869652,
+  "download_limit_bytes": 5000000000,
+  "expenditure_usd": 0,
+  "last_completed_run": {
+    "by_host": {
+      "gamma-api.polymarket.com": 20
+    },
+    "bytes_downloaded": 395618,
+    "requests": 20,
+    "retries": 0
+  },
+  "limit_caveat": "Client counts whole response after receipt; one response can exceed the run cap. The failed discovery probe received 5,327,068 bytes against its 5,000,000-byte cap.",
+  "local_data_bytes": 274161023,
+  "measurement": "decoded successful response bodies; excludes transport overhead",
+  "remaining_bytes": 1568130348
 }

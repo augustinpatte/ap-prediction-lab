@@ -1,0 +1,140 @@
+"""Bounded, outcome-blind Gamma discovery and validated CLOB REST snapshots.
+
+The public endpoints do not establish that trading is legally available. Records
+marked restricted, or lacking explicit restriction status, are never admitted.
+"""
+from __future__ import annotations
+
+from collections import Counter
+from datetime import datetime, timezone
+import hashlib
+import json
+import math
+import time
+
+from appl.em1_paper.engine import HORIZONS, RATES
+
+TAGS = {'sports': 'sports', 'politics': 'politics', 'economy': 'economics',
+        'finance': 'finance', 'tech': 'technology', 'pop-culture': 'culture', 'other': 'world'}
+
+
+def _array(value):
+    try:
+        return json.loads(value) if isinstance(value, str) else value
+    except (ValueError, TypeError):
+        return None
+
+
+def normalize_market(raw, event, category):
+    if raw.get('restricted') is not False or event.get('restricted') is not False:
+        return None, 'restricted_or_unknown'
+    if not (raw.get('active') is True and raw.get('closed') is False and
+            raw.get('acceptingOrders') is True and raw.get('enableOrderBook') is True):
+        return None, 'not_accepting'
+    tokens, outcomes = _array(raw.get('clobTokenIds')), _array(raw.get('outcomes'))
+    if not isinstance(tokens, list) or len(tokens) != 2 or not all(str(x).isdecimal() for x in tokens) or len(set(tokens)) != 2:
+        return None, 'invalid_tokens'
+    if not isinstance(outcomes, list) or len(outcomes) != 2 or not all(isinstance(x, str) and x for x in outcomes):
+        return None, 'invalid_outcomes'
+    condition, event_id = raw.get('conditionId'), event.get('id')
+    try:
+        end = datetime.fromisoformat(raw['endDate'].replace('Z', '+00:00')).timestamp()
+    except (KeyError, TypeError, ValueError):
+        return None, 'invalid_end'
+    if not condition or not event_id or category not in RATES:
+        return None, 'invalid_identity_or_category'
+    return {'id': condition, 'event_id': str(event_id), 'related_event': event.get('seriesSlug'),
+            'tokens': list(map(str, tokens)), 'outcomes': outcomes, 'end': end,
+            'category': category, 'accepting': True}, None
+
+
+def discover(client, now, max_markets, duration):
+    coverage = {'pages_requested': 0, 'markets_returned': 0, 'unique_events': 0,
+                'category_distribution': {}, 'rejections': {}, 'upcoming_decisions': {h: 0 for h in HORIZONS}}
+    rejected, categories, events, seen, admitted = Counter(), Counter(), set(), set(), []
+    for category, tag in TAGS.items():
+        for offset in (0, 1):
+            response = client.get_json('https://gamma-api.polymarket.com/events',
+                {'active': 'true', 'closed': 'false', 'tag_slug': tag, 'limit': 1, 'offset': offset})
+            coverage['pages_requested'] += 1
+            for event in response:
+                events.add(str(event.get('id')))
+                for raw in event.get('markets', []):
+                    coverage['markets_returned'] += 1
+                    categories[category] += 1
+                    market, reason = normalize_market(raw, event, category)
+                    if reason:
+                        rejected[reason] += 1
+                        continue
+                    if market['id'] in seen:
+                        rejected['duplicate'] += 1
+                        continue
+                    seen.add(market['id'])
+                    for h, seconds in HORIZONS.items():
+                        if now < market['end'] - seconds <= now + duration:
+                            coverage['upcoming_decisions'][h] += 1
+                    admitted.append(market)
+            if len(response) < 1:
+                break
+    # Also search each future horizon window, rather than relying on the first
+    # events in a category. Category is admitted only when the source supplies it.
+    for horizon, seconds in HORIZONS.items():
+        lower = datetime.fromtimestamp(now + seconds, timezone.utc).isoformat()
+        upper = datetime.fromtimestamp(now + seconds + duration, timezone.utc).isoformat()
+        response = client.get_json('https://gamma-api.polymarket.com/markets',
+            {'active':'true', 'closed':'false', 'end_date_min':lower, 'end_date_max':upper, 'limit':10})
+        coverage['pages_requested'] += 1
+        for raw in response:
+            coverage['markets_returned'] += 1
+            category = raw.get('category')
+            categories[str(category or 'unknown')] += 1
+            for event in raw.get('events') or []:
+                events.add(str(event.get('id')))
+                market, reason = normalize_market(raw, event, category)
+                if reason:
+                    rejected[reason] += 1
+                    continue
+                if market['id'] in seen:
+                    rejected['duplicate'] += 1
+                    continue
+                seen.add(market['id'])
+                for h, offset in HORIZONS.items():
+                    if now < market['end'] - offset <= now + duration:
+                        coverage['upcoming_decisions'][h] += 1
+                admitted.append(market)
+    admitted.sort(key=lambda m: (min((m['end'] - s for s in HORIZONS.values() if m['end'] - s > now), default=float('inf')), m['id']))
+    coverage.update(unique_events=len(events), category_distribution=dict(categories), rejections=dict(rejected), admitted=len(admitted))
+    return admitted[:max_markets], coverage
+
+
+def validate_book(raw, token, condition, start, receipt):
+    """Validate identity, depth, tick, minimum size, and request timing."""
+    try:
+        if raw['asset_id'] != token or raw['market'] != condition:
+            raise ValueError('identity_mismatch')
+        tick, minimum = float(raw['tick_size']), float(raw['min_order_size'])
+        if not 0 < tick < 1 or not math.isfinite(minimum) or minimum <= 0:
+            raise ValueError('invalid_parameters')
+        if receipt < start or receipt - start > 10:
+            raise ValueError('request_stale')
+        exchange_ts = float(raw['timestamp']) / 1000
+        if not math.isfinite(exchange_ts) or exchange_ts < start - 60 or exchange_ts > receipt + 2:
+            raise ValueError('exchange_timestamp_stale_or_future')
+        levels = {}
+        for side in ('bids', 'asks'):
+            levels[side] = []
+            for item in raw[side]:
+                price, size = float(item['price']), float(item['size'])
+                if not (math.isfinite(price) and math.isfinite(size) and 0 < price < 1 and size > 0 and abs(price / tick - round(price / tick)) < 1e-7):
+                    raise ValueError('invalid_level')
+                levels[side].append([price, size])
+        if not levels['bids'] or not levels['asks'] or max(p for p, _ in levels['bids']) >= min(p for p, _ in levels['asks']):
+            raise ValueError('empty_or_crossed')
+        payload = {'source': 'https://clob.polymarket.com/book', 'token_id': token,
+                   'condition_id': condition, 'request_started_at': start, 'received_at': receipt,
+                   'exchange_timestamp': raw.get('timestamp'), 'exchange_hash': raw.get('hash'),
+                   'tick_size': tick, 'min_order_size': minimum, **levels, 'verified': True}
+        payload['book_id'] = hashlib.sha256(json.dumps([token, raw.get('hash'), levels], sort_keys=True).encode()).hexdigest()
+        return payload, None
+    except (ValueError, KeyError, TypeError, OverflowError) as exc:
+        return None, str(exc)

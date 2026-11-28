@@ -495,7 +495,11 @@ def cmd_v31_report(cfg, args) -> int:
 
 def cmd_em1_paper(cfg, args) -> int:
     from .em1_paper.orchestrator import run
-    return run(cfg, args)
+    try:
+        return run(cfg, args)
+    except KeyboardInterrupt:
+        say('EM1 diagnostic interrupted; state and downloaded-byte ledger were saved.')
+        return 130
 
 
 def main(argv=None) -> int:
@@ -517,6 +521,7 @@ def main(argv=None) -> int:
     p.add_argument("--resume", action="store_true")
     p.add_argument("--max-markets", type=int, default=10)
     p.add_argument("--max-mb", type=float, default=5)
+    p.add_argument("--immediate-diagnostic", action="store_true", help="evaluate one current market using the 1h model; not a scheduled research decision")
     add("audit-sources", cmd_audit_sources)
     p = add("ingest", cmd_ingest)
     p.add_argument("--profile", choices=["smoke", "research"], required=True)

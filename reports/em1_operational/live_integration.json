@@ -1,30 +1,43 @@
 {
-  "A_eligibility": null,
-  "B_eligibility": null,
-  "decisions_evaluated": 0,
-  "decisions_scheduled": 0,
-  "discovery_probe_markets_returned": 10,
-  "examined_examples": "restricted related crypto series; not admitted",
-  "execution_attempts": 0,
-  "horizon_search_returned": {
-    "14d": 0,
-    "1h": 8,
-    "24h": 5,
-    "30d": 0,
-    "6h": 8,
-    "72h": 0,
-    "7d": 0
+  "alternatives": "Category event listings, smaller paginated events, and seven separate end-date windows; restricted markets were excluded.",
+  "both_side_eligibility": [],
+  "coverage": {
+    "admitted": 0,
+    "category_distribution": {
+      "economy": 4,
+      "finance": 11,
+      "other": 8,
+      "politics": 8,
+      "sports": 29,
+      "tech": 9,
+      "unknown": 21
+    },
+    "markets_returned": 90,
+    "pages_requested": 20,
+    "rejections": {
+      "restricted_or_unknown": 90
+    },
+    "unique_events": 31,
+    "upcoming_decisions": {
+      "14d": 0,
+      "1h": 0,
+      "24h": 0,
+      "30d": 0,
+      "6h": 0,
+      "72h": 0,
+      "7d": 0
+    }
   },
-  "live_checkpoint_restart": "not attempted",
+  "diagnostic_only_invocations": 0,
+  "execution_attempts": 0,
+  "genuine_scheduled_decisions": 0,
+  "interruption_restart": "CLI interrupted during discovery and resumed against same database; no live position existed.",
+  "markets_admitted": 0,
   "model_invocations": 0,
-  "pending_positions": 0,
-  "rejection_reasons": [
-    "independence, reference provenance and access eligibility not established"
-  ],
-  "scope": "public outcome-blind discovery probes only, not end-to-end engine",
+  "public_requests": 20,
+  "reason": "All 90 returned market rows were restricted or restriction status was unknown; no permitted candidate was observed. Horizon searches returned 21 of those rows. This bounded search does not prove no permitted market exists.",
+  "response_bytes": 395618,
+  "scope": "public read-only diagnostic, not confirmation",
   "simulated_entries": 0,
-  "status": "attempted_incomplete",
-  "stream_disagreements": null,
-  "stream_disagreements_reason": "no stream run in this diagnostic",
-  "warning": "Discovery alone is not a live integration test."
+  "status": "incomplete"
 }

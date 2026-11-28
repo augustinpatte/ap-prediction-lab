@@ -1,1 +1,22 @@
-No operational foreground command is available. Do not run the synthetic core against live data or use it for confirmatory observations. The existing `market-ws` and `scripts/v4_em1_live_pilot.py` commands are recorders, not the requested engine. Run the synthetic checks with `.venv/bin/python -m pytest tests/test_em1_paper_engine.py -q`.
+# EM1 diagnostic command
+
+Status: experimental and incomplete. Confirmatory mode is disabled. The public resolution adapter records evidence but does not prove redeemability or apply a live payout. The original live reference convention is unverified. Do not treat this command as a completed prospective research engine.
+
+Commands actually run from the repository root:
+
+```sh
+.venv/bin/python -m appl em1-paper --help
+.venv/bin/python -m appl em1-paper --mode diagnostic --minutes 0.2 --state data/em1_paper/diagnostic.db --max-markets 3 --max-mb 2 --immediate-diagnostic
+```
+
+The second command was interrupted with Ctrl-C during discovery. It was then restarted with:
+
+```sh
+.venv/bin/python -m appl em1-paper --mode diagnostic --minutes 0.2 --state data/em1_paper/diagnostic.db --max-markets 3 --max-mb 2 --immediate-diagnostic --resume
+```
+
+The immediate option evaluates the existing 1h model only if a permitted market is discovered; it is an engineering invocation, not a genuine scheduled EM1 decision. The measured run found none. Use a new state path for a new run. The same mode, sampling configuration, model and immediate setting are required when resuming. The scheduler allows up to 10 seconds of invocation delay but requires all inputs by the scheduled cutoff. The maximum A/B receipt skew is 2 seconds. Post-latency execution uses validated REST books, not a claim about the first exchange-wide quote change. The fee schedule is assumed historical cost, not verified live fees; cash- or depth-constrained partial fills differ from the original allocation. Public redemption is not applied.
+
+The response byte cap is checked after receiving each response and can therefore be exceeded by one response. Cumulative usage is recorded in the project's ledger. Inspect the implementation checklist before relying on the program.
+
+Public endpoint references: [Gamma market listing](https://docs.polymarket.com/api-reference/markets/list-markets), [CLOB order book](https://docs.polymarket.com/api-reference/market-data/get-order-book), and [resolution state](https://docs.polymarket.com/api-reference/markets/get-resolution-state). The documented resolution fields do not by themselves demonstrate redeemability.

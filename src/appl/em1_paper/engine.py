@@ -28,10 +28,11 @@ def dumps(x):
 
 
 class Engine:
-    def __init__(self, path, bundle):
+    def __init__(self, path, bundle, *, strict_observations=False):
         self.db = sqlite3.connect(str(path))
         self.db.row_factory = sqlite3.Row
         self.bundle = bundle
+        self.strict_observations = strict_observations
         self.db.executescript('''
         PRAGMA foreign_keys=ON;
         CREATE TABLE IF NOT EXISTS markets (id TEXT PRIMARY KEY, event_id TEXT NOT NULL, metadata TEXT NOT NULL, observed REAL NOT NULL);
@@ -50,6 +51,15 @@ class Engine:
     def close(self):
         self.db.close()
 
+    def _recorded_book(self, market, side, token, book):
+        if not self.strict_observations:
+            return True
+        if not book or book.get('condition_id') != market or book.get('token_id') != token:
+            return False
+        rows = self.db.execute('SELECT payload FROM observations WHERE market=? AND side=? AND received=?',
+                               (market,side,book.get('received_at'))).fetchall()
+        return any(json.loads(r[0]).get('book') == book and not json.loads(r[0]).get('error') for r in rows)
+
     def admit(self, market, observed):
         """Schedule only future horizons. A changed end cancels old pending schedules;
         new future horizons are scheduled only if no decision already exists for it.
@@ -67,11 +77,11 @@ class Engine:
                 status = 'pending' if due > observed else 'missed'
                 self.db.execute('INSERT INTO schedules VALUES (?,?,?,?,?,?) ON CONFLICT(market,horizon) DO UPDATE SET due=excluded.due,end=excluded.end,observed=excluded.observed,status=excluded.status', (market['id'], h, due, market['end'], observed, status))
 
-    def evaluate(self, market_id, horizon, now, reference, books, accepting):
+    def evaluate(self, market_id, horizon, now, reference, books, accepting, *, diagnostic=False):
         """Evaluate at due time using a reference received by then; missed decisions are rejected.
 
-        Reference must explicitly say convention=original and carry source/receipt timestamps.
-        A midpoint cannot enter this path. Decisions are immutable and idempotent.
+        The original arm requires the original convention. The separately labelled
+        diagnostic arm accepts midpoint inputs. Decisions are immutable and idempotent.
         """
         s = self.db.execute('SELECT * FROM schedules WHERE market=? AND horizon=?', (market_id, horizon)).fetchone()
         if not s or s['status'] != 'pending':
@@ -81,13 +91,17 @@ class Engine:
         if now < due:
             return []
         reason = None
-        if now > due + 1: reason = 'missed_decision'
+        if now > due + (10 if diagnostic else 1): reason = 'missed_decision'
         elif not accepting: reason = 'market_not_accepting_orders'
-        elif not reference or reference.get('convention') != 'original' or not reference.get('source') or reference.get('timestamp', now+1) > due or reference.get('received_at', now+1) > due:
-            reason = 'missing_valid_original_reference'
+        elif not reference or reference.get('convention') != ('midpoint_diagnostic' if diagnostic else 'original') or not reference.get('source') or reference.get('timestamp', now+1) > due or reference.get('received_at', now+1) > due:
+            reason = 'missing_valid_midpoint_reference' if diagnostic else 'missing_valid_original_reference'
         elif not all(_book(books.get(side), due, 60) for side in ('A', 'B')):
             reason = 'missing_or_invalid_decision_book'
-        base = {'decision_ts': due, 'scheduled_end': s['end'], 'end_observed_at': s['observed'], 'reference': reference, 'accepted': False, 'reason': reason}
+        elif not all(self._recorded_book(market_id, side, market['tokens'][i], books.get(side)) for i, side in enumerate(('A','B'))):
+            reason = 'unsupported_book_provenance'
+        elif self.strict_observations and abs(books['A']['received_at'] - books['B']['received_at']) > 2:
+            reason = 'decision_book_skew'
+        base = {'decision_ts': due, 'invoked_at': now, 'configuration': 'EM1-MIDPOINT-DIAGNOSTIC' if diagnostic else 'EM1-R0', 'scheduled_end': s['end'], 'end_observed_at': s['observed'], 'reference': reference, 'accepted': False, 'reason': reason}
         if reason is None:
             model = self.bundle.models.get(horizon)
             d = pl.DataFrame({'p': [reference['value']], 'category': [market['category']]})
@@ -103,7 +117,7 @@ class Engine:
                     eligible = ceiling is not None and ask <= ceiling + 1e-12 and (ask-bid)/2 <= .010000000001
                     candidates.append({'side': side, 'probability': probability, 'ceiling': ceiling, 'bid': bid, 'ask': ask, 'eligible': eligible, 'ev': ev_at(probability, ask, RATES[market['category']])})
                 best = max(candidates, key=lambda x: (x['eligible'], x['ev']))
-                base.update(p_hat=ph, se=se, candidates=candidates, side=best['side'], ceiling=best['ceiling'], rate=RATES[market['category']], accepted=best['eligible'], reason='awaiting_post_latency_book' if best['eligible'] else 'no_eligible_side')
+                base.update(p_hat=ph, se=se, candidates=candidates, side=best['side'], token_id=market['tokens'][0 if best['side']=='A' else 1], ceiling=best['ceiling'], rate=RATES[market['category']], fee_basis='assumed historical schedule', accepted=best['eligible'], reason='awaiting_post_latency_book' if best['eligible'] else 'no_eligible_side')
         rows = []
         with self.db:
             for arm in ARMS:
@@ -123,6 +137,7 @@ class Engine:
         if observed < d['earliest_exec_ts']: return None
         # Invalid states are ignored within the window, allowing the first valid state.
         if observed <= d['earliest_exec_ts']+60 and not _book(book, observed, 60): return None
+        if observed <= d['earliest_exec_ts']+60 and (not self._recorded_book(d['market'],d['side'],d.get('token_id'),book) or (self.strict_observations and book_id != book.get('book_id'))): return None
         cash = self.db.execute('SELECT amount FROM cash WHERE arm=?', (arm,)).fetchone()[0]
         open_positions = [json.loads(r[0]) for r in self.db.execute('SELECT payload FROM positions WHERE arm=? AND settled=0', (arm,))]
         event_used = sum(p['total_acquisition_cost'] for p in open_positions if p['event_id']==d['event_id'])
@@ -135,16 +150,17 @@ class Engine:
         if reason:
             result = {'executed':False,'reason':reason}
         else:
-            budget = min(10., cash, max(0., 50-event_used) if arm.startswith('P2') else 10.)
+            budget = min(cash, max(0., 50-event_used) if arm.startswith('P2') else cash)
             available = dict(book)
             used = {r['price']:r['qty'] for r in self.db.execute('SELECT price,qty FROM liquidity WHERE arm=? AND book_id=?', (arm,book_id))}
             available['asks'] = [[p, max(0., q-used.get(float(p),0.))] for p,q in book['asks']]
-            result = execute(d, available, observed, accepting, budget, min_shares)
+            result = execute(d, available, observed, accepting, budget, min_shares, notional_target=10.)
+            result['allocation_basis'] = 'up to $10 pre-fee notional; partial if depth or cash constrained'
             if not result['executed'] and cash < 10 and result['reason']=='insufficient_depth_or_budget': result['reason']='cash_shortage_or_insufficient_depth'
         with self.db:
             self.db.execute('INSERT INTO executions VALUES (?,?)', (decision_id,dumps(result)))
             if result['executed']:
-                position = dict(result, market=d['market'], event_id=d['event_id'], arm=arm, opened_at=observed)
+                position = dict(result, market=d['market'], event_id=d['event_id'], arm=arm, token_id=d.get('token_id'), opened_at=observed)
                 self.db.execute('INSERT INTO positions VALUES (?,?,?,?,?,0)', (decision_id,arm,d['market'],d['event_id'],dumps(position)))
                 self.db.execute('UPDATE cash SET amount=amount-? WHERE arm=?', (result['total_acquisition_cost'],arm))
                 for p,q in result['levels']:
@@ -152,14 +168,14 @@ class Engine:
         return result
 
     def settle(self, position_id, evidence):
-        """Require explicit final, available resolution and exact token/outcome mapping."""
+        """Apply synthetic test settlement only. Live redemption evidence is not yet implemented."""
         row = self.db.execute('SELECT * FROM positions WHERE id=?', (position_id,)).fetchone()
         if not row: raise KeyError(position_id)
         if row['settled']: return False
         market = json.loads(self.db.execute('SELECT metadata FROM markets WHERE id=?',(row['market'],)).fetchone()[0])
-        if not (evidence.get('final') is True and evidence.get('settlement_available') is True and evidence.get('source') and evidence.get('received_at') and evidence.get('winning_token') in market['tokens']):
+        if not (evidence.get('source') == 'synthetic' and evidence.get('final') is True and evidence.get('settlement_available') is True and evidence.get('received_at') and evidence.get('winning_token') in market['tokens']):
             return False
-        p = json.loads(row['payload']); token = market['tokens'][0 if p['side']=='A' else 1]
+        p = json.loads(row['payload']); token = p.get('token_id') or market['tokens'][0 if p['side']=='A' else 1]
         payout = p['shares'] if token == evidence['winning_token'] else 0.
         settlement = dict(evidence, payout=payout, realized_pnl=payout-p['total_acquisition_cost'])
         with self.db:
@@ -172,6 +188,8 @@ class Engine:
         cash = self.db.execute('SELECT amount FROM cash WHERE arm=?',(arm,)).fetchone()[0]
         positions = [json.loads(r[0]) for r in self.db.execute('SELECT payload FROM positions WHERE arm=? AND settled=0',(arm,))]
         settled = [json.loads(r[0]) for r in self.db.execute('SELECT s.payload FROM settlements s JOIN positions p ON p.id=s.id WHERE p.arm=?',(arm,))]
+        executions = [json.loads(r[0]) for r in self.db.execute('SELECT e.payload FROM executions e JOIN decisions d ON d.id=e.id WHERE d.arm=?',(arm,))]
+        fills = [x for x in executions if x.get('executed')]
         committed=sum(p['total_acquisition_cost'] for p in positions)
         realized=sum(x['realized_pnl'] for x in settled)
         with self.db:
@@ -180,7 +198,8 @@ class Engine:
         financial = None
         if len(marks)>=2:
             points=[{'timestamp':r['ts'],'cash':r['cash'],'marked_value':r['committed'],'deployed_capital':r['committed'],'realized_pnl':r['realized'],'unrealized_pnl':0} for r in marks]
-            financial=summarize(points, [], [])
+            transactions = [{'notional':x['acquisition_notional'], 'costs':x['fees']} for x in fills]
+            financial=summarize(points, transactions, [], rejected=sum(not x.get('executed') for x in executions))
             financial['max_drawdown_marked']=None
             financial['valuation_basis']='cost basis; market-risk drawdown unavailable'
-        return {'arm':arm,'initial_equity':1000.,'cost_basis_equity':cash+committed,'cash':cash,'committed':committed,'pending_positions':len(positions),'settled_positions':len(settled),'realized_pnl':realized,'market_risk_drawdown':None,'financial':financial}
+        return {'arm':arm,'initial_equity':1000.,'cost_basis_equity':cash+committed,'cash':cash,'committed':committed,'pending_positions':len(positions),'settled_positions':len(settled),'realized_pnl':realized,'fees_assumed':sum(x['fees'] for x in fills),'current_capital_utilization':committed/1000.,'market_risk_drawdown':None,'financial':financial}
