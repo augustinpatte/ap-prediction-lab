@@ -36,6 +36,7 @@ class Engine:
         self.db.executescript('''
         PRAGMA foreign_keys=ON;
         CREATE TABLE IF NOT EXISTS markets (id TEXT PRIMARY KEY, event_id TEXT NOT NULL, metadata TEXT NOT NULL, observed REAL NOT NULL);
+        CREATE TABLE IF NOT EXISTS identity_history (market TEXT NOT NULL, observed REAL NOT NULL, metadata TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS schedules (market TEXT NOT NULL, horizon TEXT NOT NULL, due REAL NOT NULL, end REAL NOT NULL, observed REAL NOT NULL, status TEXT NOT NULL, PRIMARY KEY(market,horizon));
         CREATE TABLE IF NOT EXISTS decisions (id TEXT PRIMARY KEY, market TEXT NOT NULL, horizon TEXT NOT NULL, arm TEXT NOT NULL, payload TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS executions (id TEXT PRIMARY KEY, payload TEXT NOT NULL);
@@ -67,7 +68,20 @@ class Engine:
         required = ('id', 'event_id', 'end', 'category', 'tokens', 'outcomes')
         if any(k not in market for k in required) or len(market['tokens']) != 2 or len(market['outcomes']) != 2 or len(set(market['tokens'])) != 2:
             raise ValueError('incomplete binary market metadata')
+        # A condition and its economic token mapping are immutable. End-date and
+        # acceptance changes are retained as versions rather than silently lost.
+        old = self.db.execute('SELECT metadata FROM markets WHERE id=?', (market['id'],)).fetchone()
+        if old:
+            previous = json.loads(old['metadata'])
+            if any(previous.get(k) != market.get(k) for k in ('event_id', 'tokens', 'outcomes', 'category')):
+                raise ValueError('conflicting market identity')
+        for row in self.db.execute('SELECT id,metadata FROM markets WHERE id<>?', (market['id'],)):
+            other = json.loads(row['metadata'])
+            if set(map(str, other['tokens'])) & set(map(str, market['tokens'])):
+                raise ValueError('token already belongs to another condition')
         with self.db:
+            if not old or json.loads(old['metadata']) != market:
+                self.db.execute('INSERT INTO identity_history VALUES (?,?,?)', (market['id'], observed, dumps(market)))
             self.db.execute('INSERT INTO markets VALUES (?,?,?,?) ON CONFLICT(id) DO UPDATE SET event_id=excluded.event_id,metadata=excluded.metadata,observed=excluded.observed', (market['id'], market['event_id'], dumps(market), observed))
             for h, seconds in HORIZONS.items():
                 existing = self.db.execute('SELECT status FROM schedules WHERE market=? AND horizon=?', (market['id'], h)).fetchone()
@@ -187,21 +201,43 @@ class Engine:
         return True
 
     def report(self, arm, now):
-        cash = self.db.execute('SELECT amount FROM cash WHERE arm=?',(arm,)).fetchone()[0]
-        positions = [json.loads(r[0]) for r in self.db.execute('SELECT payload FROM positions WHERE arm=? AND settled=0',(arm,))]
-        settled = [json.loads(r[0]) for r in self.db.execute('SELECT s.payload FROM settlements s JOIN positions p ON p.id=s.id WHERE p.arm=?',(arm,))]
-        executions = [json.loads(r[0]) for r in self.db.execute('SELECT e.payload FROM executions e JOIN decisions d ON d.id=e.id WHERE d.arm=?',(arm,))]
+        cash = self.db.execute('SELECT amount FROM cash WHERE arm=?', (arm,)).fetchone()[0]
+        position_rows = self.db.execute('SELECT id,payload,settled FROM positions WHERE arm=?', (arm,)).fetchall()
+        all_positions = [(r['id'], json.loads(r['payload']), bool(r['settled'])) for r in position_rows]
+        positions = [p for _, p, done in all_positions if not done]
+        settled = [(json.loads(r['payload']), json.loads(r['position'])) for r in self.db.execute(
+            'SELECT s.payload, p.payload AS position FROM settlements s JOIN positions p ON p.id=s.id WHERE p.arm=?', (arm,))]
+        executions = [json.loads(r[0]) for r in self.db.execute(
+            'SELECT e.payload FROM executions e JOIN decisions d ON d.id=e.id WHERE d.arm=?', (arm,))]
         fills = [x for x in executions if x.get('executed')]
-        committed=sum(p['total_acquisition_cost'] for p in positions)
-        realized=sum(x['realized_pnl'] for x in settled)
+        committed = sum(p['total_acquisition_cost'] for p in positions)
+        realized = sum(s['realized_pnl'] for s, _ in settled)
+        proceeds = sum(s['payout'] for s, _ in settled)
         with self.db:
-            self.db.execute('INSERT OR REPLACE INTO marks VALUES (?,?,?,?,?)',(arm,now,cash,committed,realized))
-        marks = self.db.execute('SELECT * FROM marks WHERE arm=? ORDER BY ts',(arm,)).fetchall()
+            self.db.execute('INSERT OR REPLACE INTO marks VALUES (?,?,?,?,?)', (arm, now, cash, committed, realized))
+        marks = self.db.execute('SELECT * FROM marks WHERE arm=? ORDER BY ts', (arm,)).fetchall()
         financial = None
-        if len(marks)>=2:
-            points=[{'timestamp':r['ts'],'cash':r['cash'],'marked_value':r['committed'],'deployed_capital':r['committed'],'realized_pnl':r['realized'],'unrealized_pnl':0} for r in marks]
+        holdings = [s['received_at'] - p['opened_at'] for s, p in settled
+                    if s.get('received_at') is not None and p.get('opened_at') is not None and s['received_at'] >= p['opened_at']]
+        # The event-weighting rule must be fixed before signals and persisted with
+        # them. Do not reconstruct weights from later outcomes or settlement order.
+        if len(marks) >= 2:
+            points = [{'timestamp':r['ts'], 'cash':r['cash'], 'marked_value':r['committed'],
+                       'deployed_capital':r['committed'], 'realized_pnl':r['realized'], 'unrealized_pnl':0} for r in marks]
             transactions = [{'notional':x['acquisition_notional'], 'costs':x['fees']} for x in fills]
-            financial=summarize(points, transactions, [], rejected=sum(not x.get('executed') for x in executions))
-            financial['max_drawdown_marked']=None
-            financial['valuation_basis']='cost basis; market-risk drawdown unavailable'
-        return {'arm':arm,'initial_equity':1000.,'cost_basis_equity':cash+committed,'cash':cash,'committed':committed,'pending_positions':len(positions),'settled_positions':len(settled),'realized_pnl':realized,'fees_assumed':sum(x['fees'] for x in fills),'current_capital_utilization':committed/1000.,'market_risk_drawdown':None,'financial':financial}
+            financial = summarize(points, transactions, [], rejected=sum(not x.get('executed') for x in executions))
+            financial['max_drawdown_marked'] = None
+            financial['valuation_basis'] = 'cost basis; market-risk drawdown unavailable'
+            financial['event_weighted_return_unavailable_reason'] = 'prospective decision weights were not persisted'
+        from statistics import mean, median
+        return {'arm':arm, 'initial_equity':1000., 'cost_basis_equity':cash+committed,
+                'cash':cash, 'committed':committed, 'pending_positions':len(positions),
+                'settled_positions':len(settled), 'realized_pnl':realized, 'settled_proceeds':proceeds,
+                'acquisition_notional':sum(x['acquisition_notional'] for x in fills),
+                'acquisition_cost':sum(x['total_acquisition_cost'] for x in fills),
+                'fees_assumed':sum(x['fees'] for x in fills),
+                'average_holding_seconds':mean(holdings) if holdings else None,
+                'median_holding_seconds':median(holdings) if holdings else None,
+                'current_capital_utilization':committed/1000., 'market_risk_drawdown':None,
+                'liquidation_value':None, 'liquidation_valuation_coverage':0 if positions else None,
+                'financial':financial}

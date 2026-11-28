@@ -113,3 +113,35 @@ def test_side_selection_matches_reference_before_spread_filter(tmp_path):
     assert actual['accepted'] == expected['accepted'] is False
     assert actual['reason'] == expected['reason'] == 'half_spread_exceeds_one_cent'
     e.close()
+
+
+def test_report_uses_persisted_settlement_and_holding_period(tmp_path, bundle):
+    e = Engine(tmp_path/'report.db', bundle)
+    e.admit(market(), 0)
+    evaluate(e)
+    ident = 'P0-T300:m:1h'
+    fill = e.attempt(ident, 'book', book(6700), 6700, True)
+    e.report('P0-T300', 6700)
+    assert e.settle(ident, {'final':True, 'settlement_available':True, 'source':'synthetic',
+                            'received_at':10000, 'winning_token':fill['token_id']})
+    report = e.report('P0-T300', 10000)
+    assert report['settled_proceeds'] == pytest.approx(fill['shares'])
+    assert report['realized_pnl'] == pytest.approx(fill['shares'] - fill['total_acquisition_cost'])
+    assert report['average_holding_seconds'] == report['median_holding_seconds'] == 3300
+    assert report['financial']['event_weighted_return'] is None
+    e.close()
+
+
+def test_market_registry_rejects_token_reassignment_and_records_end_changes(tmp_path, bundle):
+    e = Engine(tmp_path/'identity.db', bundle)
+    e.admit(market(), 0)
+    e.admit(market(end=11000), 100)
+    assert e.db.execute('SELECT count(*) FROM identity_history').fetchone()[0] == 2
+    changed = market()
+    changed['tokens'] = ['222', '111']
+    with pytest.raises(ValueError, match='conflicting market identity'):
+        e.admit(changed, 200)
+    with pytest.raises(ValueError, match='token already belongs'):
+        e.admit(market(id='other'), 200)
+    assert e.db.execute('SELECT count(*) FROM markets').fetchone()[0] == 1
+    e.close()

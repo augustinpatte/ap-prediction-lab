@@ -97,3 +97,46 @@ def test_duplicate_book_levels_are_rejected():
            'asks': [{'price': '.5', 'size': '1'}]}
     book, reason = validate_book(raw, '1', 'c', 100, 100)
     assert book is None and reason == 'duplicate_price_level'
+
+
+def test_dashboard_escapes_untrusted_content_and_shows_empty_state():
+    p = {'arm':'<script>', 'initial_equity':1000, 'cash':1000, 'committed':0,
+         'pending_positions':0, 'settled_positions':0, 'realized_pnl':0,
+         'cost_basis_equity':1000, 'fees_assumed':0, 'current_capital_utilization':0}
+    result = {'portfolios':[p], 'mode':'diagnostic', 'model_invocations':0,
+              'execution_attempts':0, 'upcoming_decisions':0, 'coverage':{}, 'decision_reasons':{}}
+    page = orchestrator.render_dashboard(result)
+    assert '&lt;script&gt;' in page and '<script>' not in page
+    assert 'No decisions recorded.' in page and '$1,000.00' in page
+    assert 'liquidation value' in page
+
+
+def test_rolling_discovery_admits_new_market(tmp_path, monkeypatch):
+    import sqlite3
+    root = Path.cwd()
+    class Config:
+        budgets = SimpleNamespace(max_download_gb=5, max_storage_gb=5)
+        def path(self, *parts):
+            return root.joinpath(*parts) if parts[0] == 'experiments' else tmp_path.joinpath(*parts)
+    class Client:
+        bytes_downloaded = 0
+        def __init__(self, *a, **kw): pass
+        def stats(self): return {'requests':0, 'bytes_downloaded':0}
+        def close(self): pass
+    clock = Clock()
+    market = {'id':'new', 'event_id':'e', 'tokens':['11','22'], 'outcomes':['A','B'],
+              'end':200000., 'category':'tech', 'accepting':True}
+    calls = []
+    def discover(client, now, max_markets, duration):
+        calls.append(now)
+        return ([] if len(calls) == 1 else [market]), {'admitted':int(len(calls)>1)}
+    monkeypatch.setattr(orchestrator, 'time', clock)
+    monkeypatch.setattr(orchestrator, 'ReadOnlyClient', Client)
+    monkeypatch.setattr(orchestrator, 'discover', discover)
+    args = SimpleNamespace(state=str(tmp_path/'rolling.db'), resume=False, mode='diagnostic',
+                           minutes=5.1, max_markets=1, max_mb=1, immediate_diagnostic=False)
+    assert orchestrator.run(Config(), args) == 0
+    db = sqlite3.connect(args.state)
+    assert db.execute('SELECT id FROM markets').fetchall() == [('new',)]
+    assert db.execute('SELECT count(*) FROM discovery_runs').fetchone()[0] == 2
+    db.close()

@@ -88,8 +88,41 @@ def _report(engine, coverage, stats, path):
         reason = d.get('reason'); result['decision_reasons'][reason] = result['decision_reasons'].get(reason, 0)+1
     path.mkdir(parents=True, exist_ok=True)
     write_json_atomic(path/'portfolio_status.json', result)
-    (path/'dashboard.html').write_text('<!doctype html><meta charset="utf-8"><title>EM1 diagnostic</title><h1>EM1 midpoint diagnostic</h1><p>Not confirmatory. Market-risk drawdown unavailable without executable marks.</p><pre>'+html.escape(json.dumps(result, indent=2))+'</pre>')
+    (path/'dashboard.html').write_text(render_dashboard(result))
     return result
+
+
+def render_dashboard(result):
+    """Standalone, escaped view of persisted state; never fill absent marks."""
+    def esc(value):
+        return html.escape(str(value))
+    def money(value):
+        return 'Unavailable' if value is None else f'${value:,.2f}'
+    rows = []
+    for p in result['portfolios']:
+        rows.append('<tr>' + ''.join(f'<td>{esc(v)}</td>' for v in (
+            p['arm'], money(p['initial_equity']), money(p['cash']), money(p['committed']),
+            p['pending_positions'], p['settled_positions'], money(p['realized_pnl']),
+            money(p['cost_basis_equity']), money(p['fees_assumed']),
+            f"{100*p['current_capital_utilization']:.1f}%")) + '</tr>')
+    coverage = result.get('coverage', {})
+    reasons = result.get('decision_reasons', {})
+    reason_rows = ''.join(f'<li>{esc(k)}: {esc(v)}</li>' for k, v in sorted(reasons.items())) or '<li>No decisions recorded.</li>'
+    headings = ('Portfolio', 'Initial', 'Cash', 'Committed', 'Open', 'Settled', 'Realized P&L', 'Cost-basis equity', 'Assumed fees', 'Utilization')
+    return ('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+        '<title>EM1 research dashboard</title><style>body{font:16px system-ui;margin:2rem auto;max-width:1200px;padding:0 1rem;color:#18212b}'
+        'table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{padding:.6rem;border-bottom:1px solid #ddd;text-align:right}'
+        'th:first-child,td:first-child{text-align:left}.notice{padding:1rem;background:#fff3cf}.scroll{overflow-x:auto}h2{margin-top:2rem}</style>'
+        '<h1>EM1 research dashboard</h1><p class="notice">Diagnostic only. Assumed fees. Cost-basis equity is not market value; liquidation value and market-risk drawdown are unavailable.</p>'
+        f"<p>Mode: {esc(result['mode'])} · Model invocations: {esc(result['model_invocations'])} · "
+        f"Execution attempts: {esc(result['execution_attempts'])} · Pending horizons: {esc(result['upcoming_decisions'])}</p>"
+        '<h2>Portfolio comparison</h2><div class="scroll"><table><thead><tr>' + ''.join(f'<th>{esc(x)}</th>' for x in headings) +
+        '</tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div>'
+        f"<h2>Data quality</h2><p>Pages requested: {esc(coverage.get('pages_requested', 'Unavailable'))} · "
+        f"Market rows returned: {esc(coverage.get('markets_returned', 'Unavailable'))} · "
+        f"Admitted markets: {esc(coverage.get('admitted', 'Unavailable'))}</p>"
+        '<h2>Decision reasons</h2><ul>' + reason_rows + '</ul>'
+        '<h2>Evidence gaps</h2><p>Independent sampling, original reference equivalence, current fees, public settlement and executable liquidation marks remain unverified. No graph is shown when the necessary observations are absent.</p></html>')
 
 
 def run(cfg, args):
@@ -146,6 +179,7 @@ def run(cfg, args):
             engine.admit(market, time.time())
         _check_settlements(engine, client, time.time())
         next_resolution_check = time.time() + 60
+        next_discovery = time.monotonic() + 300
         # An immediate invocation is explicitly engineering-only, never a genuine scheduled horizon.
         if args.immediate_diagnostic and markets:
             market = _refresh(client, markets[0])
@@ -158,9 +192,21 @@ def run(cfg, args):
                     a = books['A']; midpoint=(max(p for p,_ in a['bids'])+min(p for p,_ in a['asks']))/2
                     reference={'value':midpoint,'source':'REST side A midpoint','convention':'midpoint_diagnostic','timestamp':a['received_at'],'received_at':a['received_at']}
                     engine.evaluate(market['id'],'diagnostic:1h',due,reference,books,True,diagnostic=True)
-        # No admitted markets and no existing work: finish the bounded run immediately.
         while time.monotonic() < deadline:
             now=time.time()
+            if time.monotonic() >= next_discovery:
+                fresh_markets, coverage = discover(client, now, args.max_markets, max(0, deadline-time.monotonic()))
+                with engine.db:
+                    engine.db.execute('INSERT INTO discovery_runs VALUES (?)', (dumps(coverage),))
+                known = {m['id'] for m in markets}
+                for candidate in fresh_markets:
+                    prior = engine.db.execute('SELECT metadata FROM markets WHERE id=?', (candidate['id'],)).fetchone()
+                    if not prior or json.loads(prior['metadata']) != candidate:
+                        engine.admit(candidate, time.time())
+                    if candidate['id'] not in known:
+                        markets.append(candidate)
+                        known.add(candidate['id'])
+                next_discovery = time.monotonic() + 300
             if now >= next_resolution_check:
                 _check_settlements(engine, client, now)
                 next_resolution_check = time.time() + 60
@@ -209,7 +255,6 @@ def run(cfg, args):
                         result = engine.attempt(row['id'], b['book_id'], b, b['received_at'], True, min_shares=b['min_order_size'])
                         if result is not None:
                             engine.report(d['arm'], b['received_at'])
-            if not markets and not pending and not rows: break
             time.sleep(min(1,max(0,deadline-time.monotonic())))
         result=_report(engine, coverage, client.stats(), cfg.path('reports','em1_operational'))
         print(json.dumps(result,sort_keys=True),flush=True)

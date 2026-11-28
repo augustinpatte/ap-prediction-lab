@@ -5,7 +5,7 @@
   },
   "AC02": {
     "status": "FAIL",
-    "evidence": "Discovery is not keyset-resumable or rolling"
+    "evidence": "Rolling refresh and new-market admission synthetically tested; listing remains narrow and cursors are not resumable"
   },
   "AC03": {
     "status": "PARTIAL",
@@ -13,7 +13,7 @@
   },
   "AC04": {
     "status": "PARTIAL",
-    "evidence": "Binary tokens and labels validated locally; cross-source identity registry incomplete"
+    "evidence": "Metadata version history and conflicting or duplicate tokens tested; cross-source identity verification incomplete"
   },
   "AC05": {
     "status": "FAIL",
@@ -77,7 +77,7 @@
   },
   "AC20": {
     "status": "PARTIAL",
-    "evidence": "Financial report lacks complete event integration"
+    "evidence": "Settlement proceeds and holding durations integrated; event weights and full calendar accounting remain incomplete"
   },
   "AC21": {
     "status": "PARTIAL",
@@ -85,7 +85,7 @@
   },
   "AC22": {
     "status": "PARTIAL",
-    "evidence": "State-based raw JSON dashboard only"
+    "evidence": "State-driven portfolio table and evidence gaps replace raw JSON; required charts and freshness indicators remain incomplete"
   },
   "AC23": {
     "status": "PARTIAL",
@@ -117,6 +117,6 @@
   },
   "AC30": {
     "status": "PARTIAL",
-    "evidence": "Publication pending"
+    "evidence": "Prior safe commit was pushed; current changes pending publication"
   }
 }

@@ -1,0 +1,13 @@
+{
+  "status": "PARTIAL",
+  "source": "https://docs.polymarket.com/trading/fees",
+  "documentation_checked": "2026-11-28",
+  "documented_taker_formula": "shares * feeRate * price * (1 - price)",
+  "precision": "Fees rounded to five decimal places; amounts below rounding threshold may round to zero.",
+  "known_differences": [
+    "Current published politics election rate 0.05 differs from the existing assumed historical politics rate 0.01.",
+    "Current crypto rate depends on the specific market; category alone is insufficient."
+  ],
+  "market_specific_parameters": "Not verified for any live admitted market.",
+  "economic_evidence": "Historical assumed fees are not verified net costs; no changes to frozen historical model."
+}
