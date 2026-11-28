@@ -19,14 +19,35 @@ def test_locked_without_a_frozen_manifest(tmp_cfg):
         G.read_outcomes(tmp_cfg)
 
 
-def test_opens_once_for_a_frozen_manifest_then_refuses_the_same_configuration(tmp_cfg):
+def test_opens_once_then_refuses_the_same_configuration(tmp_cfg):
     setup(tmp_cfg)
     G.freeze(tmp_cfg, {"k": 1.0, "model": [1, 2, 3]})
     assert G.read_outcomes(tmp_cfg).height == 1
-    with pytest.raises(G.A2Locked, match="already evaluated"):
+    with pytest.raises(G.A2Locked, match="consumed"):
         G.read_outcomes(tmp_cfg)
-    G.freeze(tmp_cfg, {"k": 1.0, "model": [1, 2, 4]})              # a new freeze is a new configuration
-    assert G.read_outcomes(tmp_cfg).height == 1
+
+
+def test_a_new_freeze_does_not_reopen_a_consumed_dataset(tmp_cfg):
+    """V3 allowed one access per configuration hash and A2 was opened four times. Statistical independence cannot be restored by
+    changing a hash (audit finding 11), so access is per dataset."""
+    setup(tmp_cfg)
+    G.freeze(tmp_cfg, {"k": 1.0, "model": [1, 2, 3]})
+    G.read_outcomes(tmp_cfg)
+    G.freeze(tmp_cfg, {"k": 1.0, "model": [1, 2, 4]})
+    with pytest.raises(G.A2Consumed):
+        G.read_outcomes(tmp_cfg)
+
+
+def test_a_ledger_without_a_consumed_marker_still_locks_the_dataset(tmp_cfg):
+    setup(tmp_cfg)
+    led = G.ledger_path(tmp_cfg)
+    led.parent.mkdir(parents=True, exist_ok=True)
+    led.write_text(json.dumps({"utc": "x", "body_sha256": "old", "frozen_utc": "y"}) + "\n")
+    G.freeze(tmp_cfg, {"k": 2.0})
+    with pytest.raises(G.A2Consumed, match="already accessed 1"):
+        G.read_outcomes(tmp_cfg)
+    assert G.consumed_path(tmp_cfg).exists()                                   # the refusal itself records the consequence
+    assert led.read_text().count("\n") == 1                                    # the ledger is never rewritten
 
 
 def test_modified_manifest_is_rejected(tmp_cfg):

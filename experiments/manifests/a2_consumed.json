@@ -1,0 +1,9 @@
+{
+ "consumed_utc": "2026-11-28T03:07:52.589665+00:00",
+ "dataset": "priceset_a2",
+ "distinct_configuration_hashes": 4,
+ "ledger_sha256": "b8712ddc3e5e4816b2853daac304691f25d3fdd152da6a56a14d58364816f277",
+ "n_ledgered_accesses": 4,
+ "reason": "audit V3.1: ledger already holds 4 accesses under 4 configuration hashes (e43dc84)",
+ "rule": "one evaluation per DATASET; a new configuration hash does not make seen outcomes independent again"
+}

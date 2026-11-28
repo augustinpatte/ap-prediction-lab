@@ -20,8 +20,14 @@ ALLOWED: dict[str, tuple[str, ...]] = {
     "gamma-api.polymarket.com": (r"/markets", r"/markets/keyset", r"/events", r"/events/keyset"),
     # V3 additions (read-only GET endpoints documented at docs.polymarket.com, read 2026-11-27):
     # /v2/activity (wallet activity incl. split, merge, redeem, rewards), /v2/positions, /v2/status (data freshness)
-    "data-api.polymarket.com": (r"/v2/trades", r"/v2/activity", r"/v2/positions", r"/v2/status"),
-    "clob.polymarket.com": (r"/prices-history", r"/book", r"/time"),
+    # V3.1: /v2/resolutions (resolution lifecycle: proposed, disputed, resolved_at), GET, used to measure how long after the market
+    # close time a final outcome is actually known (chronological-integrity check).
+    "data-api.polymarket.com": (r"/v2/trades", r"/v2/activity", r"/v2/positions", r"/v2/status", r"/v2/resolutions"),
+    # V3.1 additions (GET quote endpoints documented at docs.polymarket.com/api-reference/market-data, read 2026-11-27),
+    # used only to cross-check recorded books against other public quote sources: /midpoint, /spread, /price, /last-trade-price,
+    # /tick-size. The POST batch variants (/books, /midpoints, ...) stay forbidden (GET only).
+    "clob.polymarket.com": (r"/prices-history", r"/book", r"/time", r"/midpoint", r"/spread", r"/price", r"/last-trade-price",
+                            r"/tick-size"),
 }
 
 

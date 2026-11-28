@@ -28,6 +28,21 @@ SENSITIVITY = {"latency_5s": {"latency_s": 5.0}, "latency_60s": {"latency_s": 60
 DERIVED = "data/derived/v3"
 
 
+class ConfigDrift(RuntimeError):
+    pass
+
+
+def frozen_params(body: dict) -> dict:
+    """The primary parameters AS FROZEN. V3 froze k, latency, fee and spread multipliers in the manifest but the evaluator read the
+    module constants PRIMARY (audit finding 14: duplicated mutable configuration). The evaluator now takes the manifest values and
+    refuses to run if the module constants have drifted away from them."""
+    got = {k: body[k] for k in ("latency_s", "k", "fee_mult", "spread_mult")}
+    drift = {k: (got[k], PRIMARY[k]) for k in got if abs(float(got[k]) - float(PRIMARY[k])) > 1e-12}
+    if drift:
+        raise ConfigDrift(f"module constants differ from the frozen manifest: {drift}")
+    return got
+
+
 def derived(cfg: Config) -> Path:
     p = cfg.path(*DERIVED.split("/"))
     p.mkdir(parents=True, exist_ok=True)
@@ -176,6 +191,16 @@ def write_journal(cfg: Config, J: pl.DataFrame, M: pl.DataFrame | None, label: s
 
 
 # ---- step 3: freeze --------------------------------------------------------------------------------------------
+def _power_inputs(cfg: Config) -> dict:
+    """Training-based event SD of net P&L per dollar, from the development run (never from A2)."""
+    f = derived(cfg) / "dev.json"
+    if not f.exists():
+        return {}
+    d = json.loads(f.read_text())
+    sd = (d.get("power") or {}).get("event_sd_net_per_dollar")
+    return {"training_event_sd_net_per_dollar": sd, "source": "data/derived/v3/dev.json (development and validation splits only)"} if sd else {}
+
+
 def freeze_candidate(cfg: Config, bands: list, embargo_days: int = 2, cutoff: str = "2026-10-01", revision: str = "r1") -> dict:
     import calendar
     import datetime as dt
@@ -188,6 +213,7 @@ def freeze_candidate(cfg: Config, bands: list, embargo_days: int = 2, cutoff: st
             "training": {"source": "V2 development+validation observations", "outcome_known_before": cutoff, "embargo_days": embargo_days,
                          "n_rows_by_horizon": {h: m.n_train for h, m in bundle.models.items()}},
             "management_parameters": {"f_profit": 0.5, "scratch_activation": 0.25, "adverse_move_hedge": 0.10},
+            "power_inputs": _power_inputs(cfg),
             "code_revision": revision,
             "fingerprint": fingerprint.fingerprint(cfg.root, [cfg.path("data", "processed", "priceset", "observations.parquet"),
                                                               cfg.path("data", "processed", "priceset_a2", "markets.parquet"),
@@ -201,8 +227,9 @@ def freeze_candidate(cfg: Config, bands: list, embargo_days: int = 2, cutoff: st
 def a2_evaluate(cfg: Config, B: int = 1000) -> dict:
     doc = json.loads(cfg.path("experiments", "manifests", "frozen_v3_candidates.json").read_text())
     body = doc["body"]
-    outcomes = a2_gate.read_outcomes(cfg)                       # ledgered, one access per frozen configuration
+    frozen = frozen_params(body)                                # refuses on drift BEFORE any outcome is opened
     bundle = Bundle.from_state(body["entry_model"])
+    outcomes = a2_gate.read_outcomes(cfg, model_states=bundle.state())   # ledgered, one access per DATASET, fingerprints verified
     bands = [tuple(b) for b in body["half_spread_bands"]]
     costs = cfg.prereg_v2["costs_for_sensitivity"]
     from ..priceset.build import processed_dir
@@ -212,7 +239,7 @@ def a2_evaluate(cfg: Config, B: int = 1000) -> dict:
     o = outcomes.select(pl.col("cid").alias("market_id"), "y_first", "status")
     res = {"kind": "v3_independent_test_A2", "frozen_body_sha256": doc["body_sha256"], "n_observations": obs.height, "scenarios": {}}
     for name, over in {"primary": {}, **SENSITIVITY}.items():
-        prm = {**PRIMARY, **over}
+        prm = {**frozen, **over}
         bnd = [(0.0, 1.0, over["flat_half_spread"])] if "flat_half_spread" in over else bands
         J = D.decide(obs, bundle, store, costs, prm["latency_s"], prm["k"], prm["fee_mult"], prm["spread_mult"], bnd)
         ups = []
@@ -228,13 +255,18 @@ def a2_evaluate(cfg: Config, B: int = 1000) -> dict:
                                   "predictive": predictive(J) if name == "primary" else None}
         if name == "primary":
             res["regions"] = region_split(E_)
-            M = P.manage(cfg, E_, store, costs, prm["latency_s"])
+            mp = body["management_parameters"]
+            M = P.manage(cfg, E_, store, costs, prm["latency_s"], f=mp["f_profit"], a=mp["scratch_activation"])
             res["management"] = P.management_summary(M)
             paths = PS.build_paths(E_, store)
             res["portfolio"] = {str(cap): {pol: PS.simulate(E_, M, paths, cap, pol) for pol in ("M01", "M02", "M04")} for cap in (100, 500, 1000, 5000)}
             sd = power.event_sd(E_["net_per_dollar"].to_numpy(), E_["event_id"].to_numpy()) if E_.height else float("nan")
-            res["power"] = {"event_sd_net_per_dollar": sd, "events_available": int(E_["event_id"].n_unique()) if E_.height else 0,
-                            **(power.plan(sd, float(E_["event_id"].n_unique())) if E_.height else {})}
+            n_ev = float(E_["event_id"].n_unique()) if E_.height else 0.0
+            tr = (body.get("power_inputs") or {}).get("training_event_sd_net_per_dollar")
+            # V3.1: the preregistered power figure uses the TRAINING variance frozen in the manifest; the test variance is reported
+            # separately and labelled retrospective (audit finding 10).
+            res["power"] = power.training_based_plan(tr, n_ev) if tr else {"basis": "UNAVAILABLE_no_training_sd_in_manifest", "events_available": n_ev}
+            res["power_retrospective"] = power.retrospective_plan(sd, n_ev) if E_.height else {}
             res["journal_path"] = str(write_journal(cfg, J.with_columns(pl.lit("a2").alias("split")), M, "a2"))
             res["calibration_of_market_price"] = leads_on(J)
     return res

@@ -35,8 +35,13 @@ class SeriesStore:
         return out
 
 
-def first_price_at_or_after(series: dict, t_exec: float, E: float):
-    """(price, grid_ts, kind) of the first grid value at or after t_exec from the finest series covering t_exec."""
+def first_price_at_or_after(series: dict, t_exec: float, E: float, max_wait_s: float | None = None):
+    """(price, grid_ts, kind) of the first grid value at or after t_exec from the finest series covering t_exec.
+
+    V3 had NO maximum waiting time: an hourly or daily grid value up to a day after t_exec was accepted as "the first
+    accessible price" (audit finding 3, confirmed in reports/v3_1_quality/execution_integrity.json). `max_wait_s=None` keeps that
+    legacy behaviour (needed to reproduce frozen V3 results); a number makes a value later than t_exec + max_wait_s count as NO price,
+    and the search then falls through to coarser grids only if they are also inside the limit (they never are, by construction)."""
     for kind in ("m", "h", "d"):
         s = series.get(kind)
         if s is None or s.t.size == 0:
@@ -45,6 +50,8 @@ def first_price_at_or_after(series: dict, t_exec: float, E: float):
             continue
         i = int(np.searchsorted(s.t, t_exec, side="left"))
         if i < s.t.size:
+            if max_wait_s is not None and s.t[i] - t_exec > max_wait_s:
+                continue
             return float(s.p[i]), int(s.t[i]), kind
     return None
 
@@ -78,8 +85,15 @@ def half_spread_at(price: float, bands: list) -> float:
 
 
 def decide(obs: pl.DataFrame, bundle, store: SeriesStore, costs: dict, latency_s: float, k: float = 1.0,
-           fee_mult: float = 1.0, spread_mult: float = 1.0, bands: list | None = None) -> pl.DataFrame:
-    """One journal row per observation. `obs` must carry the V2 observation columns and NO outcome."""
+           fee_mult: float = 1.0, spread_mult: float = 1.0, bands: list | None = None, exec_rules=None,
+           closed_ts: dict | None = None) -> pl.DataFrame:
+    """One journal row per observation. `obs` must carry the V2 observation columns and NO outcome.
+
+    exec_rules (v31.execution_checks.ExecRules or None): None reproduces the V3 behaviour exactly (no maximum wait, no
+    market-close check) and journals `exec_verification="not_checked"`. With rules, a fill later than decision + latency + max_wait
+    or at/after the market close time is rejected as `fill_contradicted:<reason>`, and a fill that passes is journaled as
+    `unverified_but_consistent` (an L2 grid price is never an executable quote). closed_ts: {condition_id: unix seconds}."""
+    from ..v31 import execution_checks as XC
     bands = bands or [(0.0, 1.0, costs["base_half_spread"])]
     rows = []
     in_range = {h: m.in_range(obs.filter(pl.col("horizon") == h)) for h, m in bundle.models.items()}
@@ -115,6 +129,14 @@ def decide(obs: pl.DataFrame, bundle, store: SeriesStore, costs: dict, latency_s
         q, gts, kind = got
         rate = costs["fee_rate_by_category"].get(r["category"], costs["fee_rate_by_category"]["other"])
         base.update(entry_grid_ts=gts, entry_delay_s=gts - r["t"], entry_series=kind, entry_price_A=q)
+        if exec_rules is None:
+            base["exec_verification"] = "not_checked"
+        else:
+            vstat, why = XC.check_fill_timing(r["t"], latency_s, gts, (closed_ts or {}).get(r["cid"]), exec_rules)
+            base["exec_verification"] = vstat
+            if vstat == XC.CONTRADICTED:
+                rows.append({**base, "accepted": False, "side": None, "reason": "fill_contradicted:" + "|".join(why)})
+                continue
         # 1) DECISION at t, from the price at t (the information we actually had): choose the side and fix its ceiling.
         #    The order is a LIMIT order: side and ceiling never change after this point.
         best = None
@@ -138,7 +160,8 @@ def decide(obs: pl.DataFrame, bundle, store: SeriesStore, costs: dict, latency_s
             continue
         # 2) EXECUTION at the first accessible price after latency: fill only if it is still at or below the ceiling
         ev_x = pricing.ev_at(best["p_side"], best["ask_exec"], rate, fee_mult)
-        base.update(assumed_ask=best["ask_exec"], half_spread_assumed=best["hs_x"], ev_at_assumed_ask=ev_x)
+        base.update(assumed_ask=best["ask_exec"], half_spread_assumed=best["hs_x"], ev_at_assumed_ask=ev_x,
+                    entry_reference_price=best["price_x"], spread_paid=best["ask_exec"] - best["price_x"])
         if best["ask_exec"] <= best["ceiling"] + 1e-12:
             rows.append({**base, "accepted": True, "side": best["side"], "reason": "ask_at_or_below_ceiling"})
         else:

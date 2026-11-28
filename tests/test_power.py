@@ -18,3 +18,13 @@ def test_event_sd_uses_event_means_not_trades():
     ev = ["a", "a", "a", "a", "b", "b"]            # one heavy event must not look like four independent trades
     assert W.event_sd(vals, ev) == pytest.approx(np.std([1.0, 0.0], ddof=1))
     assert W.effective_events([1, 1, 1, 1, 1, 1], ev) == pytest.approx(36 / (16 + 4))
+
+
+def test_training_and_retrospective_plans_are_labelled_and_can_disagree():
+    """Audit finding 10: V3 certified power with the test sample's own (4 times smaller) SD."""
+    from appl.v3 import power
+    tr = power.training_based_plan(0.935, 216)
+    re_ = power.retrospective_plan(0.217, 166)
+    assert tr["basis"].startswith("training") and re_["basis"].startswith("test_sample") and "descriptive_only" in re_["basis"]
+    assert tr["edge_0.03"]["events_needed_80pct_power"] > 15 * re_["edge_0.03"]["events_needed_80pct_power"]     # about 7,600 versus 411
+    assert power.requirement_met(0.217, 166, 0.05) and not power.requirement_met(0.935, 166, 0.05)              # the verdict flips

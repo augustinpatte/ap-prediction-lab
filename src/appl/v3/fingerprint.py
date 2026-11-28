@@ -81,3 +81,38 @@ def compare(a: dict, b: dict) -> list[str]:
     if a.get("git", {}).get("commit") != b.get("git", {}).get("commit"):
         diff.append("git:commit")
     return diff
+
+
+class FingerprintMismatch(RuntimeError):
+    pass
+
+
+def recompute_like(root: Path, stored: dict, model_states: dict | None = None, sampling_rules: dict | None = None) -> dict:
+    """Recompute a fingerprint over EXACTLY the files the stored one names (datasets, configs), so the two are comparable."""
+    return fingerprint(root, [root / k for k in stored.get("datasets", {})], [root / k for k in stored.get("configs", {})],
+                       model_states, sampling_rules)
+
+
+def verify(root: Path, stored: dict, model_states: dict | None = None, sampling_rules: dict | None = None,
+           ignore_git: bool = True) -> list[str]:
+    """Recompute and COMPARE (V3 only stored fingerprints and never checked them: audit finding 14). Returns the components that
+    differ; an empty list means every material input is byte-identical to what was frozen. A file named in the stored fingerprint
+    that no longer exists counts as a difference (it is not skipped)."""
+    now = recompute_like(root, stored, model_states, sampling_rules)
+    diff = compare(stored, now)
+    for k in ("datasets", "configs"):
+        for name in stored.get(k, {}):
+            if not (root / name).exists() and f"{k}:{name}" not in diff:
+                diff.append(f"{k}:{name}:missing")
+    skip = {"git:commit"} if ignore_git else set()
+    if model_states is None:
+        skip.add("model_parameters_sha256")
+    if sampling_rules is None:
+        skip.add("sampling_rules_sha256")
+    return [d for d in diff if d not in skip]
+
+
+def require_verified(root: Path, stored: dict, model_states: dict | None = None, sampling_rules: dict | None = None) -> None:
+    diff = verify(root, stored, model_states, sampling_rules)
+    if diff:
+        raise FingerprintMismatch("frozen inputs changed since freezing: " + ", ".join(diff[:12]))

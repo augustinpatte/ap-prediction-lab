@@ -102,7 +102,12 @@ def economics(J: pl.DataFrame) -> pl.DataFrame:
     ask = a["assumed_ask"].to_numpy()
     hs = a["half_spread_assumed"].to_numpy()
     fee = a["fee_rate"].to_numpy() * a["fee_mult"].to_numpy() * ask * (1 - ask)
-    gross = z - (ask - hs)                     # payoff minus the price before the assumed spread
+    if "entry_reference_price" in a.columns:   # V3.1: spread actually paid after clipping to valid prices
+        ref = a["entry_reference_price"].to_numpy()
+        gross = z - ref
+        hs = ask - ref                          # spread_cost is what was paid, not the nominal half-spread
+    else:                                       # journals written before V3.1 (kept for reproduction of V3 results)
+        gross = z - (ask - hs)                  # payoff minus the price before the assumed spread (wrong if the ask was clipped)
     net = z - ask - fee
     return a.with_columns(pl.Series("z", z), pl.Series("gross_pnl_per_share", gross), pl.Series("spread_cost", hs),
                           pl.Series("fee_cost", fee), pl.Series("net_pnl_per_share", net),

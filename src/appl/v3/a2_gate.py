@@ -26,6 +26,11 @@ class A2Locked(PermissionError):
     pass
 
 
+class A2Consumed(A2Locked):
+    """The dataset itself (not a configuration) has been evaluated. Statistical independence cannot be restored by changing
+    a configuration hash, so no further access is ever granted (audit finding 11: A2 was opened four times under four hashes)."""
+
+
 def manifest_hash(body: dict) -> str:
     return hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest()
 
@@ -43,8 +48,32 @@ def ledger_path(cfg: Config) -> Path:
     return cfg.path("experiments", "manifests", "a2_access_ledger.jsonl")
 
 
-def read_outcomes(cfg: Config, manifest: Path | None = None, outcomes_dir: Path | None = None) -> pl.DataFrame:
+def consumed_path(cfg: Config) -> Path:
+    return cfg.path("experiments", "manifests", "a2_consumed.json")
+
+
+def mark_consumed(cfg: Config, reason: str) -> dict:
+    """Record (once) that the dataset has been used. The ledger is never rewritten; this file only states the consequence."""
+    led = ledger_path(cfg)
+    prior = [json.loads(x) for x in led.read_text().splitlines() if x.strip()] if led.exists() else []
+    doc = {"dataset": NAME, "consumed_utc": datetime.now(timezone.utc).isoformat(), "reason": reason, "n_ledgered_accesses": len(prior),
+           "distinct_configuration_hashes": len({p["body_sha256"] for p in prior}), "ledger_sha256": hashlib.sha256(led.read_bytes()).hexdigest() if led.exists() else None,
+           "rule": "one evaluation per DATASET; a new configuration hash does not make seen outcomes independent again"}
+    path = consumed_path(cfg)
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(doc, indent=1, sort_keys=True))
+    return json.loads(path.read_text())
+
+
+def read_outcomes(cfg: Config, manifest: Path | None = None, outcomes_dir: Path | None = None, verify_inputs: bool = True,
+                  model_states: dict | None = None, sampling_rules: dict | None = None) -> pl.DataFrame:
+    """Open the outcomes of the independent test set ONCE PER DATASET. Refuses when: no frozen manifest, the manifest was edited,
+    the dataset is already consumed (any earlier ledgered access, whatever its configuration hash), or any frozen input
+    (datasets, configs, code groups, library versions, model parameters) no longer matches the fingerprint stored at freezing."""
     manifest = manifest or cfg.path("experiments", "manifests", "frozen_v3_candidates.json")
+    if consumed_path(cfg).exists():
+        raise A2Consumed("dataset A2 is consumed: its outcomes have been evaluated and cannot serve as an independent test again")
     if not manifest.exists():
         raise A2Locked("no frozen candidate manifest: A2 outcomes stay locked")
     doc = json.loads(manifest.read_text())
@@ -52,8 +81,16 @@ def read_outcomes(cfg: Config, manifest: Path | None = None, outcomes_dir: Path 
         raise A2Locked("frozen manifest is empty or was modified after freezing")
     led = ledger_path(cfg)
     prior = [json.loads(x) for x in led.read_text().splitlines() if x.strip()] if led.exists() else []
-    if any(p["body_sha256"] == doc["body_sha256"] for p in prior):
-        raise A2Locked("A2 was already evaluated for this frozen configuration. A change needs a new freeze and an amendment.")
+    if prior:
+        mark_consumed(cfg, "ledger already contains an access")
+        raise A2Consumed(f"dataset A2 was already accessed {len(prior)} time(s) (configuration hashes: {len({p['body_sha256'] for p in prior})}); "
+                         "a new freeze does not restore independence")
+    if verify_inputs and doc["body"].get("fingerprint"):
+        from . import fingerprint as FP
+        try:
+            FP.require_verified(cfg.root, doc["body"]["fingerprint"], model_states, sampling_rules)   # None: that component is not checked
+        except FP.FingerprintMismatch as e:
+            raise A2Locked(str(e)) from e
     f = (outcomes_dir or processed_dir(cfg, NAME)) / OUTCOME_FILE
     if not f.exists():
         raise FileNotFoundError(f)
@@ -61,4 +98,5 @@ def read_outcomes(cfg: Config, manifest: Path | None = None, outcomes_dir: Path 
     with led.open("a") as fh:
         fh.write(json.dumps({"utc": datetime.now(timezone.utc).isoformat(), "body_sha256": doc["body_sha256"],
                              "frozen_utc": doc["frozen_utc"]}) + "\n")
+    mark_consumed(cfg, "outcomes opened")
     return pl.read_parquet(f, columns=["cid", "y_first", "status"])

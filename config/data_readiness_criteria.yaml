@@ -1,0 +1,139 @@
+# V3.1 data-readiness acceptance criteria.
+# Written on 2026-11-27 BEFORE any V3.1 measurement was computed or read (the V3 results existed; no V3.1 number did).
+# Rule of this file: a criterion is a statement that can be checked from a result file. Where no numerical threshold can be
+# justified, the entry says so and the best reachable status is capped (never invented to make a dataset pass).
+# Statuses: PASS (required semantics and integrity verified), PARTIAL (usable only with documented limits),
+#           FAIL (unsuitable for the intended purpose), BLOCKED (required information or infrastructure unavailable).
+# A source can pass for DESCRIPTIVE research and still fail for EXECUTION research: both scopes are graded where they differ.
+# Any change to this file after the first V3.1 measurement is an appended, dated amendment at the bottom.
+
+general:
+  tolerance_basis: >
+    Tolerances are conventions (rounding of published decimals, one-second timestamp resolution), not statistically derived
+    optima. They are stated so that a reader can disagree with them in writing; they are not tuned to the data.
+  sample_size_basis: >
+    Minimum counts below are the smallest sample for which a 1 percent discrepancy rate would be visible (about 300
+    independent checks give a 95 percent upper bound near 1 percent when zero discrepancies are found: rule of three, 3/300).
+
+components:
+
+  token_identity:
+    pass_when: >
+      At least 1,000 trade rows over at least 30 markets were checked, the token_id of every row belongs to the clobTokenIds
+      of its own market, outcome_index agrees with the token position, and the discrepancy rate is at most 0.1 percent with
+      every discrepancy listed (sentinel outcome_index 999 counted separately).
+    partial_when: "checked but fewer rows or markets than above, or discrepancies unexplained"
+    fail_when: "more than 1 percent of rows map to a token outside their market"
+
+  transaction_uniqueness:
+    pass_when: >
+      At least 300 transactions reconciled against on-chain logs (receipt status, fill count per transaction), from at least
+      3 calendar months, with at most 1 percent unexplained differences.
+    partial_when: "API-internal checks only (no duplicates, role multiset consistent) or fewer than 300 chain-checked transactions"
+    blocked_when: "no Polygon endpoint configured and API-internal checks are the only evidence available"
+    cap_without_chain: PARTIAL
+
+  participant_attribution_maker_taker:
+    pass_when: >
+      At least 300 transactions on chain: the taker of the OrdersMatched event equals the API taker row wallet in at least
+      99 percent of comparable transactions, and maker counts agree in at least 99 percent.
+    cap_without_chain: PARTIAL
+    note: "The API has no role field and no fill id. Roles are inferred by multiset matching; this must be stated wherever used."
+
+  wallet_history_completeness:
+    pass_when: >
+      Every wallet used in an accounting study has its cursor exhausted from the earliest observable event to now (no page cap
+      reached), with first and last event times recorded.
+    partial_when: "complete and incomplete histories are separated and only complete ones are used for accounting claims"
+    fail_when: "incomplete histories are used for accounting claims or described as complete"
+
+  wallet_accounting_reconciliation:
+    pass_when: >
+      On COMPLETE histories (at least 20 wallets), the median absolute relative error of replayed realized P&L versus the
+      API's own realized P&L is at most 1 percent and at least 90 percent of wallets are within max(1 percent, 1 USD).
+      Wallets with near-zero reference P&L (absolute value below 10 USD) are reported separately, not in the relative metric.
+    partial_when: "reconcilable wallets exist but fewer than 20, or the pass thresholds are missed with explained causes"
+    fail_when: "median absolute relative error above 10 percent on complete histories with unexplained causes"
+    note: "The API convention is documented only as weighted-average cost, fee-exclusive entry basis. Disagreement is therefore not automatically our error."
+
+  price_history_semantics:
+    pass_when: >
+      A live probe on at least 30 markets establishes what the /prices-history value is (book midpoint, last trade, or the
+      documented displayed price rule: midpoint unless the spread exceeds 0.10, then last trade), with at least 95 percent of
+      probe points consistent with one stated rule.
+    partial_when: "documented but not confirmed by a probe, or confirmed on fewer than 30 markets"
+    note: "Historical (closed-market) series semantics cannot be probed against a book that no longer exists: capped at PARTIAL for historical use."
+    cap_historical_use: PARTIAL
+
+  quote_freshness:
+    descriptive_pass_when: >
+      For recorded books, the 99th percentile of (local receipt time minus exchange book timestamp) is below the polling
+      interval and the server timestamp is present on at least 99 percent of non-empty books.
+    execution_pass_when: "a recorded book exists within the preregistered maximum quote age of the simulated decision (L3 only)"
+    note: "Historical L2 simulations have no quote at all: execution scope FAIL by construction."
+
+  bid_ask_correctness:
+    pass_when: >
+      On at least 100 markets with both outcome tokens fetched, zero books with unsorted-after-normalization levels, duplicate
+      price levels, off-tick prices, non-positive sizes or prices outside (0,1); crossed and locked books are counted and
+      excluded from spread statistics; complement consistency (best ask of one token versus 1 minus best bid of the other) is
+      within one tick for at least 95 percent of two-sided pairs, and every disagreement is preserved.
+    partial_when: "checks done on fewer markets or consistency below 95 percent with documented cause"
+
+  depth_accuracy:
+    pass_when: "depth is observed (recorded ladder) and the complement-ladder reconstruction error is measured on at least 100 markets"
+    note: "Depth reconstructed from the complementary token is an assumption. It is graded PARTIAL at best unless measured."
+    cap_unmeasured: FAIL
+
+  timestamp_precision:
+    pass_when: >
+      Resolution and uncertainty of every timestamp used (trade API, block time, book exchange time, local receipt) are measured
+      or documented, the local clock offset against the exchange is measured with its uncertainty, and no decision uses a
+      timestamp that was not available at decision time.
+    partial_when: "some links of the chain (block time versus API time versus receipt) are measured, others documented only"
+    blocked_when: "block timestamps unavailable (no endpoint)"
+
+  information_availability:
+    pass_when: >
+      The delay between the event time and the time our collector could have seen it is measured for each source used, with
+      at least 100 observations per source.
+    partial_when: "measured for some sources only"
+    note: "Historical datasets (A, A2, B, B2) carry no receipt time: information availability is unverifiable for them (L1/L2 only)."
+
+  historical_execution_verification:
+    pass_when: "recorded-book evidence (L3) within the maximum quote age and market-open verification for every simulated fill"
+    note: "Historical trade prices are not executable quotes. Without recorded books the status is FAIL for execution research."
+
+  portfolio_accounting:
+    pass_when: >
+      Synthetic hand-calculated scenarios (purchase, partial and full liquidation, settlement, complementary positions, fees,
+      cash constraint) reproduce expected cash, realized and unrealized P&L to 1e-9, and quantity and cash flows reconcile
+      exactly; per-position and aggregate P&L agree.
+    partial_when: "arithmetic verified but depth is assumed unlimited or marks are sparse (these are labelled, not hidden)"
+
+  chronological_integrity:
+    pass_when: >
+      A chronological evaluation enforces that every training outcome was known (final outcome availability, not market
+      closure) strictly before the evaluated decision, with boundary tests.
+    note: "A2 is a retrospective disjoint-period test (trained on later data than it evaluated). It never counts as chronological evidence."
+
+  holdout_protection:
+    pass_when: >
+      One access per dataset (not per configuration hash), every frozen input verified by content hash before opening, a
+      consumed dataset can never be reopened, and tests prove refusal on reuse and on any modified input.
+
+  reproducibility:
+    pass_when: >
+      Fingerprints of code, config, datasets and model parameters are VERIFIED (recomputed and compared) before cached results
+      or protected datasets are used; a material change produces a refusal; the test suite passes in a clean environment.
+
+  collector_reliability:
+    descriptive_pass_when: >
+      Restart, interrupted write, duplicate, gap and missing-hash behaviour are covered by tests, and the measured sampling
+      interval and miss risk are reported.
+    continuous_event_coverage: >
+      REST polling every N seconds is NOT continuous event-level coverage. The component can be at most PARTIAL for
+      event-level questions, whatever the tests show.
+    cap_rest_polling: PARTIAL
+
+amendments: []
