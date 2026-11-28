@@ -1,18 +1,10 @@
 {
-  "env_file_exists": true,
-  "process_variable_present": true,
-  "file_variable_present": true,
-  "https_url_valid": true,
-  "tls_default_ca_file_present": false,
-  "dns": "failed: gaierror",
-  "dns_error": "socket.gaierror errno 8",
-  "tls": "not reached",
-  "http": "not reached",
-  "authentication": "not tested",
-  "polygon_chain": "not verified; eth_chainId is not on the RPC allowlist",
-  "archive_coverage": "not tested",
-  "cli_env_loading": "previously did not load .env; read-only fallback added",
-  "network_permission": "managed environment; no approval mechanism available in this session",
-  "process_variable_https_valid": true,
-  "process_endpoint_dns": "failed: gaierror errno 8"
+  "sandbox_dns": "Resolution failed inside the sandbox; approved execution outside it succeeded.",
+  "tls_and_http": "Live authenticated read-only receipt and block requests succeeded without printing credentials.",
+  "chain_identity": "eth_chainId is not on the RPC allowlist; chain identity not separately established.",
+  "archive_coverage": "300 of 300 sampled receipts returned across 30-90d, 90-180d, and >180d age buckets; not proof of complete archive coverage.",
+  "calls": 593,
+  "response_bytes": 9230675,
+  "pilot_report": "chain_pilot.json",
+  "campaign_report": "chain_campaign.json"
 }

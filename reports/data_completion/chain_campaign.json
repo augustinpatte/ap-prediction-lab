@@ -52,5 +52,13 @@
     "AMBIGUOUS_DUPLICATES": 2
   },
   "full_participant_verified": 0,
-  "scope": "Taker classification only; maker and fee accounting are separate and not fully verified"
+  "scope": "Taker classification only; maker and fee accounting are separate and not fully verified",
+  "unexplained_diagnostic": {
+    "transactions": 9,
+    "wallet_mismatches": 0,
+    "token_mismatches": 0,
+    "side_mismatches": 0,
+    "relative_share_error_over_0_0001": 9,
+    "price_error_over_0_0001": 0
+  }
 }

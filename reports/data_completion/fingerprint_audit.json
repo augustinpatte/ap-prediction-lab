@@ -1,9 +1,6 @@
 {
-  "status": "IN PROGRESS",
-  "existing": "V3.1 recomputes named inputs, but a complete inventory and enforcement on all future evaluation paths remain unverified",
-  "new_synthetic_checks": [
-    "fingerprint creation refuses a missing explicitly listed file",
-    "all Python runtime modules contribute to the fingerprint"
-  ],
-  "remaining": "Complete inventories, model state, sampling rules and every evaluator are not yet enforced."
+  "status": "STRICT PATHS IMPLEMENTED; LEGACY RETAINED",
+  "coverage": "Strict portfolio walk-forward freezes research observations, markets, outcomes, price series, availability sidecar if applicable, configuration, runtime code and evaluation rules. Strict calibration walk-forward has its own input set. The strict protected-outcome gate requires the full declared material inventory, model state and sampling rules.",
+  "validation": "Synthetic end-to-end strict pipeline and mutation tests; protected real outcomes not opened.",
+  "remaining": "Other historical research entry points require explicit review before being called strict."
 }

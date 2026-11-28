@@ -40,6 +40,8 @@ def acquire(cfg, client, max_requests=20, max_bytes=1_000_000, *, retry_unavaila
     ids = sorted(set(obs.filter(pl.col('calib') & pl.col('split').is_in(['development', 'validation']))['cid'].to_list()) - done)
     ledger = DownloadLedger(cfg.path('data', 'download_ledger.json'))
     allowance = min(max_bytes, ledger.remaining(cfg.budgets.max_download_gb))
+    if allowance <= 0:
+        raise RuntimeError('project download budget exhausted')
     check_budget(cfg.path('data'), cfg.budgets.max_storage_gb, extra_bytes=allowance)
     client.max_download_bytes = min(client.max_download_bytes, client.bytes_downloaded + allowance)
     start = client.bytes_downloaded
@@ -64,5 +66,6 @@ def acquire(cfg, client, max_requests=20, max_bytes=1_000_000, *, retry_unavaila
             tmp.replace(dest)
     finally:
         ledger.add('research outcome availability metadata', client.bytes_downloaded - start, f'requests={n}')
-    return {'requested': n, 'valid': sum(r['outcome_known_ts'] is not None for r in prior), 'stored': len(prior), 'invalid_reasons_this_run': reasons,
-            'remaining': max(0, len(ids)-n), 'bytes': client.bytes_downloaded - start}
+    return {'requested': n, 'valid': sum(r['outcome_known_ts'] is not None for r in prior), 'stored': len(prior),
+            'unavailable': sum(r['outcome_known_ts'] is None for r in prior), 'invalid_reasons_this_run': reasons,
+            'remaining_unrequested': max(0, len(ids)-n), 'bytes': client.bytes_downloaded - start}

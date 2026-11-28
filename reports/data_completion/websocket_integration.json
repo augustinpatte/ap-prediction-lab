@@ -1,11 +1,37 @@
 {
-  "status": "IN PROGRESS",
-  "synthetic_test": "fake transport and processor tests only",
-  "live_verified": false,
-  "live_messages": null,
-  "reconnects": null,
-  "rest_accuracy": null,
-  "gaps": null,
-  "live_bytes": 0,
-  "probe": "CLI stopped before connect because websockets package unavailable; offline installation unavailable and DNS resolution failed for WebSocket host and PyPI. Ten-minute test not run."
+  "capture": "data/market_ws/market_1795881794937076000.jsonl",
+  "depth_discrepancies": {
+    "comparison_is_atomic": false,
+    "comparisons": 20,
+    "differing_ask_levels": 1,
+    "differing_bid_levels": 2,
+    "disagreements": 3
+  },
+  "event_types": {
+    "book": 2,
+    "price_change": 63
+  },
+  "events": 65,
+  "frames": 122,
+  "gap_limitation": "No documented sequence numbers; only indirect anomalies and reconnections are observable.",
+  "live_verified": true,
+  "processor_counters": {
+    "reconcile_disagreement": 3
+  },
+  "reconnects": 0,
+  "rest_bytes": 108288,
+  "rest_comparison_atomic": false,
+  "rest_comparisons": 20,
+  "rest_disagreements": 3,
+  "resumed": false,
+  "stopped": "deadline",
+  "timestamp_delay_ms": {
+    "max": 7264,
+    "median": 94,
+    "min": 64,
+    "n": 65,
+    "p95": 194
+  },
+  "websocket_bytes": 49970,
+  "status": "LIVE TESTED; complete gap detection impossible without sequence numbers"
 }

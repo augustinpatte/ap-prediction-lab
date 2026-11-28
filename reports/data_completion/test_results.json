@@ -1,22 +1,12 @@
 {
   "full_suite": {
-    "command": ".venv/bin/python -m pytest -q",
-    "passed": 335,
+    "command": ".venv/bin/pytest -q -rs",
+    "passed": 345,
     "skipped": 5,
     "failed": 0,
-    "note": "Final documented-address correction also verified by targeted chain and RPC tests."
-  },
-  "targeted_websocket_and_processor": {
-    "passed": 17,
-    "failed": 0
-  },
-  "targeted_fingerprint": {
-    "passed": 13,
-    "failed": 0
+    "seconds": 72.97,
+    "skip_reason": "real data not ingested (tests/test_real_data.py)"
   },
   "protected_real_outcomes_opened": false,
-  "targeted_chain_and_rpc": {
-    "passed": 26,
-    "failed": 0
-  }
+  "note": "Synthetic end-to-end chronology, fingerprint, participant and resume tests included; live results reported separately."
 }

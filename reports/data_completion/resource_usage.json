@@ -1,10 +1,10 @@
 {
-  "download_bytes_ledgered": 3312660044,
+  "download_bytes_ledgered": 3409168924,
   "download_ceiling_bytes": 5000000000,
-  "remaining_bytes": 1687339956,
+  "remaining_bytes": 1590831076,
   "additional_spend_usd": 0,
-  "live_probe_response_bytes": 0,
   "storage_ceiling_bytes": 5000000000,
-  "data_directory_bytes": 250373610,
-  "storage_remaining_bytes": 4749626390
+  "data_directory_logical_bytes": 259303611,
+  "workspace_du_kib": 965752,
+  "measurement_note": "Ledger counts decoded response payloads, not full wire overhead; dependency wheel charged a conservative 200000 bytes. Restored overlapping-run entries are documented in executive report."
 }

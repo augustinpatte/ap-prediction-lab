@@ -104,6 +104,20 @@ def test_individual_multiple_fills_and_missing_fee_evidence():
     assert not r['individual_orders']['fees_complete']
 
 
+def test_taker_fee_is_compared_only_when_matching_order_fill_exists():
+    taker_fill = filled(TAKER, 0, TOKEN, 40_000_000, 100_000_000, idx=4)
+    taker_fill['topics'][1] = '0x' + 'aa' * 32
+    taker_fill['data'] = W(0, TOKEN, 40_000_000, 100_000_000, 50, 0, 0)
+    rows = api_rows()
+    rows[0]['fee_native_units'] = 50
+    rows[1]['fee_native_units'] = 0
+    result = C.classify_tx(rows, receipt(GOOD['logs'] + [taker_fill]), 1000)['individual_orders']
+    assert result['matched_unique'] == 2 and result['fees_compared'] == 2 and result['fees_complete']
+    rows[0]['fee_native_units'] = 49
+    result = C.classify_tx(rows, receipt(GOOD['logs'] + [taker_fill]), 1000)['individual_orders']
+    assert result['fee_mismatches'] == 1 and not result['fees_complete']
+
+
 def test_api_timestamp_one_second_off_is_recorded_not_hidden():
     r = C.classify_tx(api_rows(ts=1001), GOOD, 1000)
     assert r["timestamp_equal"] is False and r["timestamp_diff_s"] == 1
@@ -124,6 +138,9 @@ def test_v1_layout_decoders_map_buy_and_sell_like_v2():
     sell = dict(bl, data=W(TOKEN, 0, 100_000_000, 40_000_000))
     assert rpc.decode_orders_matched_v1(sell)["side"] == 1
     assert rpc.EXCHANGES["0x4bfb41d5b3570defd03c39a9a4d8de6bd8b8982e"]["status"] == "documented"
+    complementary = rpc.decode_orders_matched_v1(dict(bl, data=W(TOKEN, TOKEN + 1, 40_000_000, 100_000_000)))
+    assert complementary['side'] is None and complementary['token_id'] is None
+    assert complementary['maker_asset_id'] == TOKEN and complementary['taker_asset_id'] == TOKEN + 1
 
 
 def test_campaign_stops_at_the_first_refusal_and_keeps_what_it_has(tmp_cfg):

@@ -21,17 +21,20 @@ try:
         if (dest / (wallet + '.json.gz')).exists():
             continue
         doc = {'wallet': wallet, 'truncated': {}}
+        endpoint_stats = {}
         specs = [('trades_all', '/v2/trades', {'user': wallet, 'start': 1, 'taker_only': 'false'}, B.TRADE_KEEP), ('trades_taker', '/v2/trades', {'user': wallet, 'start': 1, 'taker_only': 'true'}, B.TRADE_KEEP), ('positions_closed', '/v2/positions', {'user': wallet, 'status': 'CLOSED', 'sort_by': 'TIMESTAMP'}, B.POS_KEEP), ('activity', '/v2/activity', {'user': wallet, 'type': B.NON_TRADE, 'start': 1}, B.ACT_KEEP)]
         for name, path, params, keep in specs:
             rows, truncated = B.paged(client, path, params, 5, keep)
             doc[name] = rows
             doc['truncated']['positions' if name == 'positions_closed' else name] = truncated
-            stat = out['endpoints'].setdefault(name, {'rows': 0, 'incomplete': 0})
-            stat['rows'] += len(rows)
-            stat['incomplete'] += int(truncated)
+            endpoint_stats[name] = {'rows': len(rows), 'incomplete': int(truncated)}
         dest.mkdir(parents=True, exist_ok=True)
         with gzip.open(dest / (wallet + '.json.gz'), 'wt') as f:
             json.dump(doc, f)
+        for name, counts in endpoint_stats.items():
+            stat = out['endpoints'].setdefault(name, {'rows': 0, 'incomplete': 0})
+            stat['rows'] += counts['rows']
+            stat['incomplete'] += counts['incomplete']
         out['wallets_completed'] += 1
         out['complete_histories'] += int(M.history_coverage(doc, None)['history_complete'])
 except Exception as exc:

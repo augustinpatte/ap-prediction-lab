@@ -1,16 +1,18 @@
 {
-  "status": "IN PROGRESS",
-  "new_measurement": null,
-  "synthetic": "direct maker collateral/token multiset checks only",
-  "limits": [
-    "complementary-token and complete fee reconciliation not implemented",
-    "historical coverage not tested",
-    "individual API rows have no log index; duplicates cannot be uniquely mapped",
-    "do not run 300 transaction campaign until repaired and pilot verified"
-  ],
-  "documentation": [
-    "https://github.com/Polymarket/ctf-exchange/blob/main/README.md",
-    "https://github.com/Polymarket/ctf-exchange/blob/main/src/exchange/interfaces/ITrading.sol",
-    "https://github.com/Polymarket/ctf-exchange-v2/blob/main/src/exchange/interfaces/ITrading.sol"
+  "status": "PARTIAL",
+  "pilot": "chain_pilot.json",
+  "campaign": "chain_campaign.json",
+  "taker_sample_size": 300,
+  "exact": 290,
+  "within_precision": 1,
+  "unexplained": 9,
+  "maker_multiset_matches": 300,
+  "maker_duplicate_mappings": 2,
+  "full_participant_verified": 0,
+  "remaining": [
+    "Complementary token transfer flows",
+    "Fee attribution and comparisons absent in public rows",
+    "Multiple fills and historical layouts need additional live verification",
+    "Investigate nine taker size discrepancies"
   ]
 }

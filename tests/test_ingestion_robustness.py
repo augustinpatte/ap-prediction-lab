@@ -263,3 +263,13 @@ def test_download_ledger_accumulates_across_runs_and_blocks_when_used_up(tmp_cfg
     DownloadLedger(path).add("another", int(1e9))
     with pytest.raises(BudgetExceeded, match="used up"):
         api.ingest(tmp_cfg, "research", client=mk_client(FakeServer(n_markets=5)), progress=quiet)
+
+
+def test_download_ledger_keeps_entries_from_overlapping_instances(tmp_cfg):
+    from appl.ingestion.storage import DownloadLedger
+    path = tmp_cfg.path('data', 'download_ledger.json')
+    first, second = DownloadLedger(path), DownloadLedger(path)
+    first.add('one', 4)
+    second.add('two', 7)
+    assert DownloadLedger(path).total() == 11
+    assert first.remaining(1) == 1_000_000_000 - 11

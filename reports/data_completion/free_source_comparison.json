@@ -31,7 +31,13 @@
     "bytes": "individual examples 22.9 to 484 MB, range projection unmeasured",
     "blocker_addressed": "potential historical books, execution quality unverified",
     "schema_metadata": "Hourly ZSTD Parquet; sorted by market, asset_id, timestamp_received; book, price_change, last_trade_price, tick_size_change; documented ~100\u2013400 MB per hour.",
-    "measured_quality": "No independent historical reconstruction or range-read byte measurement; metadata search returned documentation but direct page fetch timed out."
+    "measured_quality": "No independent historical reconstruction or range-read byte measurement; metadata search returned documentation but direct page fetch timed out.",
+    "bounded_header_probe": {
+      "object": "polymarket_orderbook_2026-04-17T12.parquet",
+      "http_status": null,
+      "result": "TLS handshake failed with system curl (protocol version alert) and verified httpx (WRONG_VERSION_NUMBER); no HTTP response or size measurement.",
+      "body_bytes": 0
+    }
   },
   "huggingface": {
     "documentation": "https://huggingface.co/datasets/Joseph3222/polymarket-orderbook",

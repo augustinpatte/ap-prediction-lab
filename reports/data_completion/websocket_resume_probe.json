@@ -1,0 +1,1 @@
+{"events": 2, "frames": 2, "output_bytes_written": 11233, "processor_counters": {"reconnect": 21}, "reconnects": 0, "rest_bytes": 0, "rest_comparison_atomic": false, "rest_comparisons": 0, "rest_disagreements": 0, "resumed": true, "stopped": "deadline", "timestamp_delay_ms": {"max": 11161, "median": 11161, "min": 11161, "n": 2, "p95": 11161}, "websocket_bytes": 10848}

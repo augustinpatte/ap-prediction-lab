@@ -39,6 +39,12 @@ def load(cfg, *, legacy_v3: bool = False) -> pl.DataFrame:
     obs = pl.read_parquet(processed_dir(cfg) / "observations.parquet")
     obs, _ = join_outcomes(cfg, obs.filter(pl.col("calib")))
     mk = pl.read_parquet(processed_dir(cfg) / "markets.parquet")
+    if not legacy_v3 and 'outcome_known_ts' in mk.columns:
+        if 'outcome_known_source' not in mk.columns:
+            raise ValueError('outcome_known_source is required for embedded outcome timestamps')
+        mk = mk.with_columns(pl.when(pl.col('outcome_known_source').is_not_null() &
+                                     (pl.col('outcome_known_source').str.strip_chars() != ''))
+                             .then(pl.col('outcome_known_ts')).otherwise(None).alias('outcome_known_ts'))
     availability = processed_dir(cfg) / "outcome_availability.parquet"
     if "outcome_known_ts" not in mk.columns and availability.exists():
         times = pl.read_parquet(availability)
@@ -55,7 +61,7 @@ def load(cfg, *, legacy_v3: bool = False) -> pl.DataFrame:
     if "outcome_known_ts" in mk.columns:
         mk = mk.with_columns(pl.col("outcome_known_ts").cast(pl.Float64, strict=False))
         mk = mk.with_columns(pl.when(pl.col("outcome_known_ts").is_finite() &
-                                      (pl.col("outcome_known_ts") > 0) &
+                                      (pl.col("outcome_known_ts") > 0) & (pl.col("outcome_known_ts") < 10_000_000_000) &
                                       (pl.col("closed_ts").is_null() | (pl.col("outcome_known_ts") >= pl.col("closed_ts"))))
                              .then(pl.col("outcome_known_ts")).otherwise(None).alias("outcome_known_ts"))
     obs = obs.join(mk, on="cid", how="left")
@@ -139,6 +145,8 @@ def evaluate(cfg, embargo_days: int, B: int = 2000, models=("logistic", "isotoni
             for m in models:
                 preds[m][blk] = _fit_predict(m, train, test)
         keep = used
+        if not keep.any():
+            continue
         v = val.filter(pl.Series(keep))
         wv, yv = T.event_weights(v), v["y"].to_numpy()
         base = M.Identity().predict(v)
