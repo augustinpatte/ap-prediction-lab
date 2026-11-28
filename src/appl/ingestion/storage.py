@@ -62,6 +62,9 @@ class DownloadLedger:
 
     def add(self, label: str, nbytes: int, note: str = "") -> None:
         import time
+        # Long-running collectors can overlap; refresh rather than overwrite entries appended since construction.
+        if self.path.exists():
+            self.entries = json.loads(self.path.read_text())["entries"]
         self.entries.append({"unix": int(time.time()), "label": label, "bytes": int(nbytes), "note": note})
         write_json_atomic(self.path, {"entries": self.entries})
 

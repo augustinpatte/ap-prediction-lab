@@ -259,7 +259,8 @@ def decode_orders_matched_v1(log: dict) -> dict:
     if len(t) != 3 or len(w) != 4:
         raise ValueError("unexpected OrdersMatched v1 layout")
     maker_asset, taker_asset = w[0], w[1]
-    side = 0 if maker_asset == 0 else 1            # the taker pays collateral (asset 0) -> BUY of taker_asset
-    token = taker_asset if side == 0 else maker_asset
+    side = None if (maker_asset == 0) == (taker_asset == 0) else (0 if maker_asset == 0 else 1)
+    token = None if side is None else (taker_asset if side == 0 else maker_asset)
     return {"taker_order_hash": t[1], "taker": topic_address(t[2]), "side": side, "token_id": token, "maker_amount": w[2], "taker_amount": w[3],
+            "maker_asset_id": maker_asset, "taker_asset_id": taker_asset,
             "log_index": hex_to_int(log["logIndex"]), "tx_hash": log["transactionHash"]}

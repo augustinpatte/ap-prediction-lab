@@ -130,6 +130,9 @@ def decide(obs: pl.DataFrame, bundle, store: SeriesStore, costs: dict, latency_s
             rows.append({**base, "accepted": False, "reason": "no_price_after_latency"})
             continue
         q, gts, kind = got
+        if not legacy_v3 and (not XC.in_contract_bounds(q) or not XC.in_contract_bounds(r["p"])):
+            rows.append({**base, "accepted": False, "reason": "price_out_of_contract_bounds"})
+            continue
         rate = costs["fee_rate_by_category"].get(r["category"], costs["fee_rate_by_category"]["other"])
         base.update(entry_grid_ts=gts, entry_delay_s=gts - r["t"], entry_series=kind, entry_price_A=q)
         if exec_rules is None:

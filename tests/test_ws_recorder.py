@@ -45,3 +45,24 @@ def test_bounded_fake_transport_persists_and_accounts(tmp_cfg):
     assert '"raw"' in open(result['output_file']).read()
     checkpoint = json.load(open(result['checkpoint_file']))
     assert checkpoint['frames'] == 1 and checkpoint['offset'] > 0
+
+
+def test_restart_replays_prior_frames_and_flags_gap(tmp_cfg):
+    class Socket:
+        def __init__(self): self.once = False
+        async def __aenter__(self): return self
+        async def __aexit__(self, *args): pass
+        async def send(self, value): pass
+        async def recv(self):
+            if not self.once:
+                self.once = True
+                return json.dumps({'event_type': 'book', 'asset_id': '123', 'timestamp': '1', 'hash': 'same', 'bids': [], 'asks': []})
+            await asyncio.sleep(1)
+    def connect(*args, **kwargs): return Socket()
+    first = asyncio.run(ws.collect(tmp_cfg, ['123'], .002, 100000, connect=connect))
+    second = asyncio.run(ws.collect(tmp_cfg, ['123'], .002, 100000, connect=connect, resume=first['output_file']))
+    assert second['resumed'] and second['output_file'] == first['output_file']
+    assert second['processor_counters']['reconnect'] >= 1
+    assert second['processor_counters']['duplicate'] == 1
+    with pytest.raises(ValueError, match='subscription'):
+        asyncio.run(ws.collect(tmp_cfg, ['456'], .002, 100000, connect=connect, resume=first['output_file']))

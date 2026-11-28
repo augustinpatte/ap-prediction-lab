@@ -1,0 +1,43 @@
+{
+  "endpoint": "https://polygon-mainnet.g.alchemy.com/<redacted>",
+  "sample_size_planned": 20,
+  "transactions_tested": 20,
+  "calls": 40,
+  "bytes": 590354,
+  "stopped_by": null,
+  "class_counts": {
+    "EXACT": 20
+  },
+  "class_shares": {
+    "EXACT": 1.0
+  },
+  "discrepancy_rate_unexplained_or_missing_in_api": 0.0,
+  "not_comparable_rate": 0.0,
+  "archive_coverage_by_age": {
+    "180d+": {
+      "tested": 11,
+      "receipt_available": 11
+    },
+    "30-90d": {
+      "tested": 1,
+      "receipt_available": 1
+    },
+    "90-180d": {
+      "tested": 8,
+      "receipt_available": 8
+    }
+  },
+  "timestamp_equal_share": 1.0,
+  "timestamp_diff_s_max": 0,
+  "layouts_seen": {
+    "v1": 8,
+    "v2": 12
+  },
+  "exchange_addresses_seen": {
+    "0xc5d563a36ae78145c45a50134d48a1215220f80a": 20,
+    "0x4bfb41d5b3570defd03c39a9a4d8de6bd8b8982e": 7,
+    "0xe2222d279d744050d28e00520010520000310f59": 46,
+    "0xe111180000d2663c0091e4f400237545b87b996b": 8
+  },
+  "unknown_layout_logs_from_known_exchanges": 2
+}

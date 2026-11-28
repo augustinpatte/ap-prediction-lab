@@ -37,7 +37,7 @@ def process_frame(processor, raw, wall_ms, mono_ns):
     return records
 
 
-async def collect(cfg, assets, minutes, max_bytes=10_000_000, connect=None):
+async def collect(cfg, assets, minutes, max_bytes=10_000_000, connect=None, resume=None):
     """Record frames and REST comparisons, with a hard elapsed time and cumulative budget.
 
     Requires the optional websockets package. No transport URL or arbitrary outbound message is accepted.
@@ -57,12 +57,31 @@ async def collect(cfg, assets, minutes, max_bytes=10_000_000, connect=None):
     check_budget(cfg.path('data'), cfg.budgets.max_storage_gb, extra_bytes=allowance)
     outdir = cfg.path('data', 'market_ws')
     outdir.mkdir(parents=True, exist_ok=True)
-    output = outdir / ('market_' + str(time.time_ns()) + '.jsonl')
+    output = outdir / ('market_' + str(time.time_ns()) + '.jsonl') if resume is None else Path(resume).resolve()
+    if output.parent != outdir.resolve() or output.suffix != '.jsonl':
+        raise ValueError('resume file must be a recorder JSONL in data/market_ws')
     checkpoint = output.with_suffix('.checkpoint.json')
     processor = StreamProcessor()
+    if resume is not None:
+        saved = json.loads(checkpoint.read_text())
+        if saved.get('assets') != assets or saved.get('output') != output.name:
+            raise ValueError('resume checkpoint does not match subscription')
+        with output.open('rb') as previous:
+            for line in previous:
+                if not line.endswith(b'\n'):
+                    raise ValueError('resume file has an incomplete final record; preserve and repair it first')
+                record = json.loads(line)
+                raw = record.get('raw')
+                if isinstance(raw, dict):
+                    processor.feed(raw, record['recv_wall_ms'], record['recv_mono_ns'])
+                elif 'rest_reconciliation' in record:
+                    # The persisted comparison lacks full REST depth; start the new session unverified.
+                    processor.on_reconnect()
+        processor.on_reconnect()
     rest = ReadOnlyClient(max_retries=0, max_download_bytes=allowance)
     downloaded = 0
-    stats = {'frames': 0, 'events': 0, 'reconnects': 0, 'rest_comparisons': 0, 'rest_disagreements': 0, 'stopped': 'deadline', 'rest_comparison_atomic': False}
+    stats = {'frames': 0, 'events': 0, 'reconnects': 0, 'rest_comparisons': 0, 'rest_disagreements': 0, 'stopped': 'deadline', 'rest_comparison_atomic': False, 'resumed': resume is not None}
+    delays = []
     deadline = time.monotonic() + minutes * 60
     try:
         with output.open('a', encoding='utf-8') as sink:
@@ -91,6 +110,8 @@ async def collect(cfg, assets, minutes, max_bytes=10_000_000, connect=None):
                                     stats['stopped'] = 'download budget'
                                     return stats
                                 for record in process_frame(processor, raw, wall, mono):
+                                    if record.get('exchange_ts_ms') is not None:
+                                        delays.append(wall - record['exchange_ts_ms'])
                                     sink.write(json.dumps(record, separators=(',', ':')) + '\n')
                                     stats['events'] += record['classification'] != 'pong'
                                 sink.flush()
@@ -137,6 +158,11 @@ async def collect(cfg, assets, minutes, max_bytes=10_000_000, connect=None):
         stats['websocket_bytes'] = downloaded
         stats['rest_bytes'] = rest.bytes_downloaded
         stats['processor_counters'] = dict(processor.counters)
+        if delays:
+            ordered = sorted(delays)
+            stats['timestamp_delay_ms'] = {'n': len(delays), 'min': ordered[0], 'median': ordered[len(ordered)//2], 'p95': ordered[int((len(ordered)-1)*0.95)], 'max': ordered[-1]}
+        else:
+            stats['timestamp_delay_ms'] = None
         stats['output_file'] = str(output)
         stats['checkpoint_file'] = str(checkpoint)
         ledger.add('public websocket market observation', downloaded + rest.bytes_downloaded, 'decoded payload bytes')

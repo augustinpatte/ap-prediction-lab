@@ -36,6 +36,51 @@ CLASSES = ("EXACT", "WITHIN_PRECISION", "AMBIGUOUS", "MISSING_ON_CHAIN", "MISSIN
            "RPC_ERROR", "UNSUPPORTED_LAYOUT", "NO_EXCHANGE_LOG", "RECEIPT_MISMATCH")
 
 
+def reconcile_participants(api_rows: list[dict], decoded: dict) -> dict:
+    """Match each observed order to an API row, preserving ambiguity and missing fee evidence.
+
+    Amount comparisons use integer chain units before conversion. API rows do not normally
+    identify log indices or fees, so successful multiset matching is not complete accounting.
+    """
+    matched = decoded['matched']
+    taker_hashes = {x['taker_order_hash'].lower() for x in matched}
+    fills = [x for x in decoded['filled'] if x['order_hash'].lower() not in taker_hashes]
+    remaining = list(api_rows)
+    unique, duplicates, unmatched, unsupported, fee_checked, fee_mismatch = 0, 0, 0, 0, 0, 0
+    for item, role in [(x, 'taker') for x in matched] + [(x, 'maker') for x in fills]:
+        if item['layout'] == 'v1' and role == 'maker':
+            ma, ta = item['maker_asset_id'], item['taker_asset_id']
+            side = None if (ma == 0) == (ta == 0) else (0 if ma == 0 else 1)
+            token = (ta if side == 0 else ma) if side is not None else None
+        else:
+            side, token = item.get('side'), item.get('token_id')
+        if side not in (0, 1) or token is None:
+            unsupported += 1
+            continue
+        shares = (item['taker_amount'] if side == 0 else item['maker_amount']) / 1_000_000
+        collateral = (item['maker_amount'] if side == 0 else item['taker_amount']) / 1_000_000
+        wallet = item['taker' if role == 'taker' else 'maker'].lower()
+        hits = [r for r in remaining if r.get('role') == role and r.get('proxy_wallet', '').lower() == wallet
+                and str(r.get('token_id')) == str(token) and r.get('side') == ('BUY' if side == 0 else 'SELL')
+                and abs(float(r['size']) - shares) <= max(1e-6, shares * 1e-4)
+                and abs(float(r['size']) * float(r['price']) - collateral) <= max(1e-6, collateral * 1e-4)]
+        if not hits:
+            unmatched += 1
+            continue
+        duplicates += len(hits) > 1
+        unique += len(hits) == 1
+        row = hits[0]
+        remaining.remove(row)
+        if role == 'maker' and row.get('fee_native_units') is not None:
+            fee_checked += 1
+            fee_mismatch += int(int(row['fee_native_units']) != item['fee'])
+    return {'matched_unique': unique, 'matched_ambiguous': duplicates, 'unmatched_chain_orders': unmatched,
+            'unmatched_api_rows': len(remaining), 'unsupported_orders': unsupported,
+            'fees_compared': fee_checked, 'fee_mismatches': fee_mismatch,
+            'fees_complete': bool(fills) and fee_checked == len(fills) and fee_mismatch == 0,
+            'status': 'UNVERIFIED' if unsupported or unmatched or remaining or duplicates else 'ORDERS_MATCHED_FEES_UNVERIFIED'}
+
+
 def reconcile_makers(api_rows: list[dict], fills: list[dict], tx: str) -> dict:
     """Compare direct collateral/token maker fills as a multiset, without inventing row-to-log IDs.
 
@@ -133,11 +178,14 @@ def classify_tx(api_rows: list[dict], receipt: dict | None, block_ts: int | None
                 "why": "no_decodable_exchange_log"}
     if not api_rows:
         return {**base, "class": "MISSING_IN_API", "why": "chain_has_fills_api_has_no_rows"}
+    base['individual_orders'] = reconcile_participants(api_rows, d)
     takers = [r for r in api_rows if r.get("role") == "taker"]
     if len(d["matched"]) != 1 or len(takers) != 1:
         return {**base, "class": "AMBIGUOUS", "why": f"orders_matched={len(d['matched'])} api_taker_rows={len(takers)}",
                 "maker_logs": len(d["filled"]), "api_maker_rows": len(api_rows) - len(takers)}
     m, a = d["matched"][0], takers[0]
+    if m["side"] not in (0, 1):
+        return {**base, "class": "UNSUPPORTED_LAYOUT", "why": "non_collateral_order_requires_complementary_token_mapping"}
     shares = (m["taker_amount"] if m["side"] == 0 else m["maker_amount"]) / 1e6
     usd = (m["maker_amount"] if m["side"] == 0 else m["taker_amount"]) / 1e6
     price = usd / shares if shares else float("nan")
@@ -156,6 +204,8 @@ def classify_tx(api_rows: list[dict], receipt: dict | None, block_ts: int | None
     participant = reconcile_makers(api_rows, mk_chain, base["tx"])
     return {**base, "class": cls, "taker_class": cls, "participant_reconciliation": "NOT_VERIFIED",
             **participant, "fees_class": "NOT_VERIFIED", "transaction_accounting": "NOT_VERIFIED",
+            "fill_fee_native_units": sum(x["fee"] for x in d["filled"]),
+            "fee_note": "Fill fees are chain values; API trade rows have no comparable fee field and units can depend on side and layout.",
             **cmp_, "maker_logs": len(mk_chain), "api_maker_rows": len(api_rows) - 1}
 
 

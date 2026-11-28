@@ -22,17 +22,28 @@ WEEK = 7 * 86400
 MGMT = ("M01", "M02", "M03", "M04", "M05", "M07", "M08")
 
 
-def load_pool(cfg) -> pl.DataFrame:
+def evaluation_fingerprint(cfg, rules: dict) -> dict:
+    """Freeze every file read by the strict walk-forward path and its runtime parameters."""
+    from . import fingerprint as FP
+    d = processed_dir(cfg)
+    names = ["observations.parquet", "markets.parquet", "outcomes_research.parquet",
+             "series_daily.parquet", "series_hourly.parquet", "series_five.parquet"]
+    if "outcome_known_ts" not in pl.read_parquet_schema(d / "markets.parquet"):
+        names.append("outcome_availability.parquet")
+    configs = [cfg.path("config", n) for n in ("research.yaml", "execution.yaml", "preregistration_v2.yaml", "preregistration_v3.yaml")]
+    return FP.fingerprint(cfg.root, [d / n for n in names], configs, {}, rules)
+
+
+def load_pool(cfg, *, legacy_v3: bool = False) -> pl.DataFrame:
     """V2 observations (calibration subset) with outcomes and market close time. Training use only."""
-    obs = pl.read_parquet(processed_dir(cfg) / "observations.parquet").filter(pl.col("calib"))
-    obs, _ = join_outcomes(cfg, obs)
-    mk = pl.read_parquet(processed_dir(cfg) / "markets.parquet").select("cid", "closed_ts")
-    return obs.join(mk, on="cid", how="left")
+    from .walkforward import load
+    return load(cfg, legacy_v3=legacy_v3)
 
 
-def train_bundle(pool: pl.DataFrame, cutoff_ts: int, embargo_days: int, regime: bool = False) -> Bundle:
-    known = pool.filter((pl.col("closed_ts") + embargo_days * 86400) < cutoff_ts)
-    return Bundle(regime).fit(known, T.event_weights)
+def train_bundle(pool: pl.DataFrame, cutoff_ts: int, embargo_days: int, regime: bool = False, *, legacy_v3: bool = False, min_train: int = 60) -> Bundle:
+    from .walkforward import known_before
+    known = known_before(pool, cutoff_ts, embargo_days, legacy_v3=legacy_v3)
+    return Bundle(regime).fit(known, T.event_weights, min_rows=min_train)
 
 
 def updates_for(row: dict, bundle: Bundle, obs_by_cid: dict) -> list[dict]:
@@ -52,12 +63,25 @@ def updates_for(row: dict, bundle: Bundle, obs_by_cid: dict) -> list[dict]:
 
 def walk_forward(cfg, costs: dict, bands: list, latency_s: float, k: float = 1.0, fee_mult: float = 1.0,
                  spread_mult: float = 1.0, embargo_days: int = 2, regime: bool = False, min_train: int = 150,
-                 progress=None) -> pl.DataFrame:
+                 progress=None, *, legacy_v3: bool = False, frozen_fingerprint: dict | None = None) -> pl.DataFrame:
     """Decisions for every V2 development and validation observation, each made with a model trained only on rows
     whose outcome was known before the decision block began (weekly blocks, expanding window)."""
-    pool = load_pool(cfg)
+    if not legacy_v3:
+        from . import fingerprint as FP
+        rules = {"costs": costs, "bands": bands, "latency_s": latency_s, "k": k, "fee_mult": fee_mult,
+                 "spread_mult": spread_mult, "embargo_days": embargo_days, "regime": regime, "min_train": min_train,
+                 "max_wait_s": cfg.execution.base.max_wait_seconds}
+        if not frozen_fingerprint:
+            raise FP.FingerprintMismatch("strict evaluation requires a frozen material-input fingerprint")
+        expected = evaluation_fingerprint(cfg, rules)
+        differences = FP.compare(frozen_fingerprint, expected)
+        differences = [x for x in differences if x != "git:commit"]
+        if differences:
+            raise FP.FingerprintMismatch("frozen inputs changed since freezing: " + ", ".join(differences))
+    pool = load_pool(cfg, legacy_v3=legacy_v3)
     store = D.SeriesStore(cfg)
-    obs_cols = [c for c in pool.columns if c not in ("y", "y_first", "status", "closed_ts")]
+    obs_cols = [c for c in pool.columns if c not in ("y", "y_first", "status", "closed_ts", "outcome_known_ts")]
+    close_times = dict(zip(pool["cid"].to_list(), pool["closed_ts"].to_list()))
     obs_by_cid: dict = {}
     for r in pool.select(obs_cols).iter_rows(named=True):
         obs_by_cid.setdefault(r["cid"], []).append(r)
@@ -69,11 +93,14 @@ def walk_forward(cfg, costs: dict, bands: list, latency_s: float, k: float = 1.0
         blk = pool.filter((pl.col("t") >= a) & (pl.col("t") < b))
         if blk.height == 0:
             continue
-        bundle = train_bundle(pool, int(a), embargo_days, regime)
+        bundle = train_bundle(pool, int(a), embargo_days, regime, legacy_v3=legacy_v3, min_train=60 if legacy_v3 else min_train)
         # rows have market_id in the journal; updates need market_id naming
         bundle_obs = blk.select(obs_cols)
         # only horizons with a fitted model get decisions; the rest are journaled as rejected (no model)
-        J = D.decide(bundle_obs, bundle, store, costs, latency_s, k, fee_mult, spread_mult, bands, legacy_v3=True)
+        from ..v31.execution_checks import ExecRules
+        J = D.decide(bundle_obs, bundle, store, costs, latency_s, k, fee_mult, spread_mult, bands,
+                     exec_rules=None if legacy_v3 else ExecRules(max_wait_s=cfg.execution.base.max_wait_seconds),
+                     closed_ts=close_times, legacy_v3=legacy_v3)
         if J.height:
             ups = []
             for r in J.iter_rows(named=True):

@@ -135,7 +135,7 @@ def run_scenario(cfg: Config, costs: dict, bands: list, name: str, over: dict, r
     if "flat_half_spread" in over:
         bands = [(0.0, 1.0, over["flat_half_spread"])]
     J = P.walk_forward(cfg, costs, bands, latency_s=prm["latency_s"], k=prm["k"], fee_mult=prm["fee_mult"], spread_mult=prm["spread_mult"],
-                       regime=regime)
+                       regime=regime, legacy_v3=True)
     J = P.attach_outcomes(cfg, J)
     return J, P.economics(J)
 
@@ -205,8 +205,8 @@ def freeze_candidate(cfg: Config, bands: list, embargo_days: int = 2, cutoff: st
     import calendar
     import datetime as dt
     cut = int(dt.datetime.fromisoformat(cutoff).replace(tzinfo=dt.timezone.utc).timestamp())
-    pool = P.load_pool(cfg)
-    bundle = P.train_bundle(pool, cut, embargo_days)
+    pool = P.load_pool(cfg, legacy_v3=True)
+    bundle = P.train_bundle(pool, cut, embargo_days, legacy_v3=True)
     body = {"candidate": "V3-EM1-primary", "entry_model": bundle.state(), "k": PRIMARY["k"], "latency_s": PRIMARY["latency_s"],
             "fee_mult": PRIMARY["fee_mult"], "spread_mult": PRIMARY["spread_mult"], "half_spread_bands": bands,
             "decision_rule": "limit order: side chosen at t by EV at the decision ask, ceiling p_hat - k*se - fee; fill only if first accessible ask after latency <= ceiling",

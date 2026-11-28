@@ -93,6 +93,17 @@ def test_two_orders_matched_in_one_transaction_is_ambiguous_not_guessed():
     assert r["class"] == "AMBIGUOUS" and "orders_matched=2" in r["why"]
 
 
+def test_individual_multiple_fills_and_missing_fee_evidence():
+    first = matched(0, TOKEN, 40_000_000, 100_000_000, idx=1)
+    second = matched(0, TOKEN, 10_000_000, 25_000_000, idx=3)
+    second['topics'][1] = '0x' + 'cc' * 32
+    rows = api_rows() + [dict(api_rows()[0], size=25.0)]
+    r = C.classify_tx(rows, receipt([first, second, filled(MAKER, 1, TOKEN, 100_000_000, 40_000_000)]), 1000)
+    assert r['individual_orders']['matched_unique'] == 3
+    assert r['individual_orders']['fees_compared'] == 0
+    assert not r['individual_orders']['fees_complete']
+
+
 def test_api_timestamp_one_second_off_is_recorded_not_hidden():
     r = C.classify_tx(api_rows(ts=1001), GOOD, 1000)
     assert r["timestamp_equal"] is False and r["timestamp_diff_s"] == 1

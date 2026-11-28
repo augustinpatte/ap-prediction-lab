@@ -480,7 +480,7 @@ def cmd_v31_chain(cfg, args) -> int:
 def cmd_market_ws(cfg, args) -> int:
     import asyncio
     from .ingestion.ws import collect
-    result = asyncio.run(collect(cfg, args.tokens, args.minutes, int(args.max_mb * 1e6)))
+    result = asyncio.run(collect(cfg, args.tokens, args.minutes, int(args.max_mb * 1e6), resume=args.resume))
     print(json.dumps(result, indent=2))
     return 0
 
@@ -541,6 +541,7 @@ def main(argv=None) -> int:
     p.add_argument("--tokens", nargs="+", required=True)
     p.add_argument("--minutes", type=float, default=10)
     p.add_argument("--max-mb", type=float, default=10)
+    p.add_argument("--resume", help="resume an existing market_ws JSONL and its checkpoint")
     add("v31-report", cmd_v31_report)
     add("validate-data", cmd_validate_data, True)
     add("build-features", cmd_build_features, True)

@@ -35,10 +35,29 @@ WEEK = 7 * 86400
 EMBARGO_DAYS = (0, 2, 7)
 
 
-def load(cfg) -> pl.DataFrame:
+def load(cfg, *, legacy_v3: bool = False) -> pl.DataFrame:
     obs = pl.read_parquet(processed_dir(cfg) / "observations.parquet")
     obs, _ = join_outcomes(cfg, obs.filter(pl.col("calib")))
-    mk = pl.read_parquet(processed_dir(cfg) / "markets.parquet").select("cid", "closed_ts")
+    mk = pl.read_parquet(processed_dir(cfg) / "markets.parquet")
+    availability = processed_dir(cfg) / "outcome_availability.parquet"
+    if "outcome_known_ts" not in mk.columns and availability.exists():
+        times = pl.read_parquet(availability)
+        if not {"cid", "outcome_known_ts", "source"} <= set(times.columns):
+            raise ValueError("outcome availability requires cid, outcome_known_ts and source")
+        if times.select(pl.col("cid").is_duplicated().any()).item():
+            raise ValueError("ambiguous outcome availability: duplicate market IDs")
+        times = times.with_columns(pl.when(pl.col("source").is_not_null() & (pl.col("source").str.strip_chars() != ""))
+                                   .then(pl.col("outcome_known_ts")).otherwise(None).alias("outcome_known_ts"))
+        mk = mk.join(times.select("cid", "outcome_known_ts"), on="cid", how="left")
+    if not legacy_v3 and "outcome_known_ts" not in mk.columns:
+        raise ValueError("outcome_known_ts is required in markets.parquet; market closure does not establish outcome availability")
+    mk = mk.select([c for c in ("cid", "closed_ts", "outcome_known_ts") if c in mk.columns])
+    if "outcome_known_ts" in mk.columns:
+        mk = mk.with_columns(pl.col("outcome_known_ts").cast(pl.Float64, strict=False))
+        mk = mk.with_columns(pl.when(pl.col("outcome_known_ts").is_finite() &
+                                      (pl.col("outcome_known_ts") > 0) &
+                                      (pl.col("closed_ts").is_null() | (pl.col("outcome_known_ts") >= pl.col("closed_ts"))))
+                             .then(pl.col("outcome_known_ts")).otherwise(None).alias("outcome_known_ts"))
     obs = obs.join(mk, on="cid", how="left")
     assert set(obs["split"].unique().to_list()) <= {"development", "validation"}, "final-period rows reached research"
     return obs
@@ -77,7 +96,7 @@ def _fit_predict(name: str, train: pl.DataFrame, test: pl.DataFrame) -> np.ndarr
 
 def evaluate(cfg, embargo_days: int, B: int = 2000, models=("logistic", "isotonic", "hierarchical", "regime"),
              min_train: int = 50, *, legacy_v3: bool = False) -> dict:
-    obs = load(cfg)
+    obs = load(cfg, legacy_v3=legacy_v3)
     res = {}
     for h in HORIZONS:
         d = obs.filter(pl.col("horizon") == h).sort("t")
@@ -117,7 +136,7 @@ def evaluate(cfg, embargo_days: int, B: int = 2000, models=("logistic", "isotoni
 
 def run(cfg, B: int = 2000) -> dict:
     t0 = time.time()
-    obs = load(cfg)
+    obs = load(cfg, legacy_v3=True)
     out = {"kind": "v3_purged_walk_forward", "created": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
            "is_independent_validation": False,
            "note": ("Same V2 validation outcomes, now with outcome-availability-aware training. Validation was seen in V2, "

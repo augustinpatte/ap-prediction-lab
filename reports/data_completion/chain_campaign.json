@@ -1,0 +1,56 @@
+{
+  "endpoint": "https://polygon-mainnet.g.alchemy.com/<redacted>",
+  "sample_size_planned": 300,
+  "transactions_tested": 300,
+  "calls": 593,
+  "bytes": 9230675,
+  "stopped_by": null,
+  "class_counts": {
+    "EXACT": 290,
+    "UNEXPLAINED": 9,
+    "WITHIN_PRECISION": 1
+  },
+  "class_shares": {
+    "EXACT": 0.9666666666666667,
+    "UNEXPLAINED": 0.03,
+    "WITHIN_PRECISION": 0.0033333333333333335
+  },
+  "discrepancy_rate_unexplained_or_missing_in_api": 0.03,
+  "not_comparable_rate": 0.0,
+  "archive_coverage_by_age": {
+    "180d+": {
+      "tested": 209,
+      "receipt_available": 209
+    },
+    "30-90d": {
+      "tested": 15,
+      "receipt_available": 15
+    },
+    "90-180d": {
+      "tested": 76,
+      "receipt_available": 76
+    }
+  },
+  "timestamp_equal_share": 1.0,
+  "timestamp_diff_s_max": 0,
+  "layouts_seen": {
+    "v1": 163,
+    "v2": 137
+  },
+  "exchange_addresses_seen": {
+    "0xc5d563a36ae78145c45a50134d48a1215220f80a": 475,
+    "0x4bfb41d5b3570defd03c39a9a4d8de6bd8b8982e": 133,
+    "0xe2222d279d744050d28e00520010520000310f59": 405,
+    "0xe111180000d2663c0091e4f400237545b87b996b": 262
+  },
+  "unknown_layout_logs_from_known_exchanges": 27,
+  "maker_class_counts": {
+    "MATCHED_MULTISET": 300
+  },
+  "maker_mapping_counts": {
+    "MATCHED": 298,
+    "AMBIGUOUS_DUPLICATES": 2
+  },
+  "full_participant_verified": 0,
+  "scope": "Taker classification only; maker and fee accounting are separate and not fully verified"
+}
