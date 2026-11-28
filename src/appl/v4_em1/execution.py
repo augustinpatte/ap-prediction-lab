@@ -23,7 +23,9 @@ def _book(book, timestamp, max_age):
     return bids,asks
 
 
-def decide(model, p, category, horizon, decision_ts, books, rate, k=1.0):
+def decide(model, p, category, horizon, decision_ts, books, rate, k=1.0, latency_s=600):
+    if latency_s not in (300, 600):
+        raise ValueError('latency must be a preregistered 300 or 600 seconds')
     row={'horizon':horizon,'decision_ts':decision_ts,'reference_probability':p,'category':category,'accepted':False}
     d=pl.DataFrame({'p':[p],'category':[category]})
     if not model.in_range(d)[0]: return {**row,'reason':'input_outside_valid_range'}
@@ -38,7 +40,7 @@ def decide(model, p, category, horizon, decision_ts, books, rate, k=1.0):
     row.update(p_hat=ph,se=se,side=side,p_side=prob,ceiling=ceiling,decision_bid=bid,decision_ask=ask,decision_half_spread=hs,decision_ev=ev,rate=rate)
     if not eligible: return {**row,'reason':'no_positive_ev_at_decision'}
     if hs>0.010000000001: return {**row,'reason':'half_spread_exceeds_one_cent'}
-    return {**row,'accepted':True,'reason':'awaiting_post_latency_book','earliest_exec_ts':decision_ts+600}
+    return {**row,'accepted':True,'reason':'awaiting_post_latency_book','earliest_exec_ts':decision_ts+latency_s,'latency_s':latency_s}
 
 
 def execute(decision, book, observed_ts, accepting_orders, budget, min_shares=5):
