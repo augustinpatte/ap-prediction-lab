@@ -1,0 +1,15 @@
+{
+  "ready": false,
+  "status": "confirmatory mode unavailable",
+  "blockers": [
+    "Research data-use policy not verified",
+    "Independence screening incomplete",
+    "Original reference convention not shown equivalent",
+    "Current fees unverified",
+    "Public settlement evidence absent",
+    "Observation, accounting and crash-recovery verification incomplete",
+    "Preregistration is draft",
+    "No complete machine-enforced readiness gate"
+  ],
+  "not_a_gate": "This report does not implement the requested machine-enforced gate."
+}

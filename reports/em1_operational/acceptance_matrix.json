@@ -1,0 +1,122 @@
+{
+  "AC01": {
+    "status": "PASS",
+    "evidence": "CLI help works"
+  },
+  "AC02": {
+    "status": "FAIL",
+    "evidence": "Discovery is not keyset-resumable or rolling"
+  },
+  "AC03": {
+    "status": "PARTIAL",
+    "evidence": "Metadata classifications separated; applicable research permission unresolved"
+  },
+  "AC04": {
+    "status": "PARTIAL",
+    "evidence": "Binary tokens and labels validated locally; cross-source identity registry incomplete"
+  },
+  "AC05": {
+    "status": "FAIL",
+    "evidence": "Independence screening incomplete"
+  },
+  "AC06": {
+    "status": "PASS",
+    "evidence": "Original grid traced; live price equivalence explicitly unavailable"
+  },
+  "AC07": {
+    "status": "FAIL",
+    "evidence": "Previous live diagnostic did not reach model"
+  },
+  "AC08": {
+    "status": "PARTIAL",
+    "evidence": "Separate REST path exists; integrated WebSocket not verified"
+  },
+  "AC09": {
+    "status": "PARTIAL",
+    "evidence": "Book freshness and skew checks exist; clock synchronization absent"
+  },
+  "AC10": {
+    "status": "PARTIAL",
+    "evidence": "Both arms work in synthetic tests; live timing not verified"
+  },
+  "AC11": {
+    "status": "PARTIAL",
+    "evidence": "Execution snapshots shared for matching groups; decision scheduling and full pairing not comprehensively tested"
+  },
+  "AC12": {
+    "status": "FAIL",
+    "evidence": "Applicable current fee not verified"
+  },
+  "AC13": {
+    "status": "PARTIAL",
+    "evidence": "Simulated depth execution exists; live data not verified"
+  },
+  "AC14": {
+    "status": "PARTIAL",
+    "evidence": "Cash and event controls tested in limited synthetic cases; concurrency and invariants incomplete"
+  },
+  "AC15": {
+    "status": "PARTIAL",
+    "evidence": "Synthetic positions survive reopen; live positions unavailable"
+  },
+  "AC16": {
+    "status": "PARTIAL",
+    "evidence": "SQLite identifiers prevent repeated inserts; crash matrix incomplete"
+  },
+  "AC17": {
+    "status": "FAIL",
+    "evidence": "Public payout evidence adapter not implemented"
+  },
+  "AC18": {
+    "status": "PARTIAL",
+    "evidence": "Synthetic binary mapping only"
+  },
+  "AC19": {
+    "status": "PARTIAL",
+    "evidence": "Synthetic duplicate settlement test passes"
+  },
+  "AC20": {
+    "status": "PARTIAL",
+    "evidence": "Financial report lacks complete event integration"
+  },
+  "AC21": {
+    "status": "PARTIAL",
+    "evidence": "Market risk explicitly unavailable; no measured valuation coverage"
+  },
+  "AC22": {
+    "status": "PARTIAL",
+    "evidence": "State-based raw JSON dashboard only"
+  },
+  "AC23": {
+    "status": "PARTIAL",
+    "evidence": "Streamed body cap and error-body counting tested; interruptions, concurrent processes and wire overhead remain"
+  },
+  "AC24": {
+    "status": "PARTIAL",
+    "evidence": "Basic reopen tested; crash matrix incomplete"
+  },
+  "AC25": {
+    "status": "FAIL",
+    "evidence": "Requested comprehensive orchestrator matrix not complete"
+  },
+  "AC26": {
+    "status": "FAIL",
+    "evidence": "Prior diagnostic too short and no new measured live run"
+  },
+  "AC27": {
+    "status": "FAIL",
+    "evidence": "Draft registration not frozen"
+  },
+  "AC28": {
+    "status": "PARTIAL",
+    "evidence": "Confirmatory CLI mode disabled; full readiness gate absent"
+  },
+  "AC29": {
+    "status": "PARTIAL",
+    "evidence": "CLI help verified; launch and resume flows not reverified after changes"
+  },
+  "AC30": {
+    "status": "PARTIAL",
+    "evidence": "Publication pending"
+  }
+}

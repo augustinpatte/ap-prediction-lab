@@ -1,0 +1,161 @@
+{
+  "baseline": "747ac65",
+  "milestones": {
+    "M1": {
+      "name": "Runnable CLI and orchestrator",
+      "status": "in_progress",
+      "files_implemented": [
+        "src/appl/__main__.py",
+        "src/appl/em1_paper/orchestrator.py"
+      ],
+      "tests_executed": [
+        "CLI help; bounded start, interrupt, restart and exit"
+      ],
+      "actual_failures": [],
+      "alternatives_investigated": [
+        "REST foreground loop"
+      ],
+      "remaining_work": [
+        "Harden scheduler and complete live settlement integration."
+      ]
+    },
+    "M2": {
+      "name": "Robust market discovery",
+      "status": "in_progress",
+      "files_implemented": [
+        "src/appl/em1_paper/public.py"
+      ],
+      "tests_executed": [
+        "13 category pages and 7 horizon queries"
+      ],
+      "actual_failures": [
+        "90 returned market rows restricted or restriction unknown; no permitted market found"
+      ],
+      "alternatives_investigated": [
+        "Event categories, small pages, seven end-date windows"
+      ],
+      "remaining_work": [
+        "Expand bounded outcome-blind search and verify event/category mapping; current samples are not exhaustive."
+      ]
+    },
+    "M3": {
+      "name": "Point-in-time market observations",
+      "status": "in_progress",
+      "files_implemented": [
+        "src/appl/em1_paper/public.py",
+        "src/appl/em1_paper/orchestrator.py"
+      ],
+      "tests_executed": [
+        "Synthetic book validation, identity and invalid quantity"
+      ],
+      "actual_failures": [
+        "No permitted live market reached book endpoint"
+      ],
+      "alternatives_investigated": [
+        "REST snapshots instead of WebSocket reconstruction"
+      ],
+      "remaining_work": [
+        "Validate endpoint behavior on a permitted market; exercise all invalid/freshness cases and persist polling schedule."
+      ]
+    },
+    "M4": {
+      "name": "Actual model and execution integration",
+      "status": "in_progress",
+      "files_implemented": [
+        "src/appl/em1_paper/engine.py",
+        "src/appl/v4_em1/execution.py",
+        "src/appl/em1_paper/orchestrator.py"
+      ],
+      "tests_executed": [
+        "Synthetic midpoint model evaluation and T300/T600 execution"
+      ],
+      "actual_failures": [
+        "No live model invocation"
+      ],
+      "alternatives_investigated": [
+        "Clearly labelled midpoint diagnostic"
+      ],
+      "remaining_work": [
+        "Verify first-observation semantics, offline recovery and schedule changes comprehensively; original price convention remains unverified."
+      ]
+    },
+    "M5": {
+      "name": "Persistent portfolio and settlement adapter",
+      "status": "in_progress",
+      "files_implemented": [
+        "src/appl/em1_paper/engine.py",
+        "src/appl/em1_paper/orchestrator.py"
+      ],
+      "tests_executed": [
+        "Synthetic six-ledger acquisitions, restart and synthetic settlement; lock and fingerprint checks"
+      ],
+      "actual_failures": [
+        "Public redemption proof not implemented"
+      ],
+      "alternatives_investigated": [
+        "Persist public resolution responses and keep cash pending"
+      ],
+      "remaining_work": [
+        "Implement evidence-validated redeemability and payout mapping; prove transactional crash recovery."
+      ]
+    },
+    "M6": {
+      "name": "State-driven financial reporting",
+      "status": "in_progress",
+      "files_implemented": [
+        "src/appl/em1_paper/engine.py",
+        "src/appl/em1_paper/orchestrator.py",
+        "reports/em1_operational/dashboard.html"
+      ],
+      "tests_executed": [
+        "Empty-state live dashboard; synthetic positions and cash"
+      ],
+      "actual_failures": [],
+      "alternatives_investigated": [
+        "Cost-basis accounting with missing market-risk drawdown"
+      ],
+      "remaining_work": [
+        "Add complete state-driven execution rejection, fee and accounting period reporting with event timing and comprehensive tests."
+      ]
+    },
+    "M7": {
+      "name": "Complete end-to-end and restart tests",
+      "status": "in_progress",
+      "files_implemented": [
+        "tests/test_em1_orchestrator.py",
+        "tests/test_em1_paper_engine.py"
+      ],
+      "tests_executed": [
+        "10 focused tests",
+        "full suite: 360 passed, 5 skipped"
+      ],
+      "actual_failures": [],
+      "alternatives_investigated": [
+        "Controlled clock and injectable synthetic adapters"
+      ],
+      "remaining_work": [
+        "Cover all requested adverse cases through orchestrator and public evidence settlement."
+      ]
+    },
+    "M8": {
+      "name": "Measured live diagnostic and publication",
+      "status": "in_progress",
+      "files_implemented": [
+        "reports/em1_operational/live_integration.json",
+        "reports/em1_operational/restart_verification.json"
+      ],
+      "tests_executed": [
+        "Measured actual CLI, interruption and restart"
+      ],
+      "actual_failures": [
+        "Zero eligible markets; no live model invocation"
+      ],
+      "alternatives_investigated": [
+        "Category event pages and horizon windows; synthetic lifecycle"
+      ],
+      "remaining_work": [
+        "Run on a genuinely permitted market; exercise live observations, model and execution; verify settlement evidence."
+      ]
+    }
+  }
+}

@@ -93,3 +93,23 @@ def test_no_eligible_side(tmp_path,bundle):
     assert rows[0]['reason']=='no_eligible_side'
     assert not any(c['eligible'] for c in rows[0]['candidates'])
     e.close()
+
+
+def test_side_selection_matches_reference_before_spread_filter(tmp_path):
+    from appl.v4_em1.execution import decide
+    class Model:
+        def in_range(self, frame): return [True]
+        def predict(self, frame): return [0.5], [0.0]
+    class BundleStub:
+        models = {'1h': Model()}
+    e = Engine(tmp_path/'parity.db', BundleStub())
+    e.admit(market(), 0)
+    books = {'A': {'verified': True, 'received_at': 6400, 'bids': [[.16, 100]], 'asks': [[.20, 100]]},
+             'B': {'verified': True, 'received_at': 6400, 'bids': [[.29, 100]], 'asks': [[.30, 100]]}}
+    ref = {'value': .5, 'source': 'synthetic', 'convention': 'original', 'timestamp': 6400, 'received_at': 6400}
+    actual = e.evaluate('m', '1h', 6400, ref, books, True)[0]
+    expected = decide(Model(), .5, 'politics', '1h', 6400, books, .01, latency_s=300)
+    assert actual['side'] == expected['side'] == 'A'
+    assert actual['accepted'] == expected['accepted'] is False
+    assert actual['reason'] == expected['reason'] == 'half_spread_exceeds_one_cent'
+    e.close()

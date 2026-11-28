@@ -8,7 +8,7 @@ import json
 import time
 from pathlib import Path
 
-from appl.em1_paper.engine import ARMS, Engine, dumps
+from appl.em1_paper.engine import ARMS, HORIZONS, RATES, Engine, dumps
 from appl.em1_paper.public import discover, normalize_market, validate_book
 from appl.entry_models.em1 import Bundle
 from appl.ingestion.http import ReadOnlyClient
@@ -109,8 +109,18 @@ def run(cfg, args):
         raise RuntimeError('another engine instance holds this state') from None
     manifest = json.loads(cfg.path('experiments', 'manifests', 'frozen_v3_candidates.json').read_text())
     state = manifest['body']['entry_model']
-    fingerprint = hashlib.sha256(dumps({'model':state, 'mode':args.mode, 'protocol':'rest-midpoint-v1',
-        'immediate':args.immediate_diagnostic, 'max_markets':args.max_markets}).encode()).hexdigest()
+    # Bind persisted state to behavior, including uncommitted edits. Existing
+    # databases made with the older, narrower fingerprint must not resume silently.
+    source_root = Path(__file__).resolve().parents[1]
+    code_paths = ('em1_paper/engine.py', 'em1_paper/orchestrator.py', 'em1_paper/public.py',
+                  'v4_em1/execution.py', 'entry_models/em1.py', 'entry_models/pricing.py',
+                  'ingestion/http.py', 'reporting/financial.py')
+    code_hashes = {name: hashlib.sha256((source_root/name).read_bytes()).hexdigest() for name in code_paths}
+    fingerprint = hashlib.sha256(dumps({'version': 2, 'model':state, 'mode':args.mode,
+        'protocol':'rest-midpoint-v1', 'immediate':args.immediate_diagnostic,
+        'max_markets':args.max_markets, 'horizons':HORIZONS, 'rates':RATES,
+        'arms':ARMS, 'allocation':'10 pre-fee; cash and recorded depth limited',
+        'event_cap':50, 'execution_wait_seconds':60, 'code_sha256':code_hashes}).encode()).hexdigest()
     engine = Engine(path, Bundle.from_state(state), strict_observations=True)
     ledger = DownloadLedger(cfg.path('data','download_ledger.json'))
     client = None
@@ -144,10 +154,10 @@ def run(cfg, args):
                 if books:
                     due = time.time()
                     with engine.db:
-                        engine.db.execute("INSERT OR REPLACE INTO schedules VALUES (?,?,?,?,?,'pending')", (market['id'], '1h', due, market['end'], due))
+                        engine.db.execute("INSERT OR IGNORE INTO schedules VALUES (?,?,?,?,?,'pending')", (market['id'], 'diagnostic:1h', due, market['end'], due))
                     a = books['A']; midpoint=(max(p for p,_ in a['bids'])+min(p for p,_ in a['asks']))/2
                     reference={'value':midpoint,'source':'REST side A midpoint','convention':'midpoint_diagnostic','timestamp':a['received_at'],'received_at':a['received_at']}
-                    engine.evaluate(market['id'],'1h',due,reference,books,True,diagnostic=True)
+                    engine.evaluate(market['id'],'diagnostic:1h',due,reference,books,True,diagnostic=True)
         # No admitted markets and no existing work: finish the bounded run immediately.
         while time.monotonic() < deadline:
             now=time.time()
@@ -171,27 +181,34 @@ def run(cfg, args):
                         if delay>0: time.sleep(delay)
                         engine.evaluate(s['market'],s['horizon'],time.time(),{'value':mid,'source':'REST side A midpoint','convention':'midpoint_diagnostic','timestamp':a['received_at'],'received_at':a['received_at']},books,True,diagnostic=True)
             rows=engine.db.execute('SELECT id,payload FROM decisions WHERE id NOT IN (SELECT id FROM executions)').fetchall()
+            # A single observation is shared among the counterfactual portfolios
+            # in the same market, side and latency window. Liquidity remains per arm.
+            groups = {}
             for row in rows:
-                d=json.loads(row['payload'])
-                if not d['accepted']: continue
-                now=time.time()
-                if now < d['earliest_exec_ts']: continue
-                if now > d['earliest_exec_ts']+60:
-                    engine.attempt(row['id'],'expired',None,now,False)
-                    engine.report(d['arm'],now)
+                d = json.loads(row['payload'])
+                if d['accepted'] and time.time() >= d['earliest_exec_ts']:
+                    groups.setdefault((d['market'], d['side'], d['earliest_exec_ts']), []).append((row, d))
+            for (market_id, side, earliest), group in groups.items():
+                now = time.time()
+                if now > earliest + 60:
+                    for row, d in group:
+                        engine.attempt(row['id'], 'expired', None, now, False)
+                        engine.report(d['arm'], now)
                     continue
-                market=json.loads(engine.db.execute('SELECT metadata FROM markets WHERE id=?',(d['market'],)).fetchone()[0])
-                fresh=_refresh(client,market)
+                market = json.loads(engine.db.execute('SELECT metadata FROM markets WHERE id=?', (market_id,)).fetchone()[0])
+                fresh = _refresh(client, market)
                 if not fresh or fresh['end'] != market['end']:
-                    engine.attempt(row['id'],'metadata-invalid',None,d['earliest_exec_ts']+61,False)
-                    engine.report(d['arm'],now)
+                    for row, d in group:
+                        engine.attempt(row['id'], 'metadata-invalid', None, earliest + 61, False)
+                        engine.report(d['arm'], now)
                     continue
-                books=_snapshot(engine,client,fresh,require_both=False)
-                if d['side'] in books:
-                    b=books[d['side']]
-                    result=engine.attempt(row['id'],b['book_id'],b,b['received_at'],True,min_shares=b['min_order_size'])
-                    if result is not None:
-                        engine.report(d['arm'],b['received_at'])
+                books = _snapshot(engine, client, fresh, require_both=False)
+                if side in books:
+                    b = books[side]
+                    for row, d in group:
+                        result = engine.attempt(row['id'], b['book_id'], b, b['received_at'], True, min_shares=b['min_order_size'])
+                        if result is not None:
+                            engine.report(d['arm'], b['received_at'])
             if not markets and not pending and not rows: break
             time.sleep(min(1,max(0,deadline-time.monotonic())))
         result=_report(engine, coverage, client.stats(), cfg.path('reports','em1_operational'))

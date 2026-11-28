@@ -78,3 +78,22 @@ def test_actual_orchestrator_midpoint_execution_and_restart(tmp_path, monkeypatc
         fcntl.flock(lock,fcntl.LOCK_EX | fcntl.LOCK_NB)
         with pytest.raises(RuntimeError, match='another engine'):
             orchestrator.run(Config(), args)
+
+
+def test_restriction_classifications_do_not_conflate_unknown_and_conflicts():
+    from appl.em1_paper.public import restriction_classifications
+    assert 'EXPLICITLY_UNRESTRICTED' in restriction_classifications({'restricted': False}, {'restricted': False})
+    assert 'EVENT_RESTRICTION_UNKNOWN' in restriction_classifications({'restricted': False}, {})
+    assert 'MARKET_RESTRICTION_UNKNOWN' in restriction_classifications({'restricted': None}, {'restricted': False})
+    flags = restriction_classifications({'restricted': True}, {'restricted': False})
+    assert 'EXPLICITLY_RESTRICTED' in flags and 'CONFLICTING_RESTRICTION_METADATA' in flags
+    assert 'PUBLIC_RESEARCH_ACCESS_UNVERIFIED' in flags
+
+
+def test_duplicate_book_levels_are_rejected():
+    from appl.em1_paper.public import validate_book
+    raw = {'asset_id': '1', 'market': 'c', 'tick_size': '0.01', 'min_order_size': '1',
+           'timestamp': '100000', 'bids': [{'price': '.4', 'size': '1'}, {'price': '.4', 'size': '2'}],
+           'asks': [{'price': '.5', 'size': '1'}]}
+    book, reason = validate_book(raw, '1', 'c', 100, 100)
+    assert book is None and reason == 'duplicate_price_level'

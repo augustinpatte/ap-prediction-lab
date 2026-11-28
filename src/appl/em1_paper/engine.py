@@ -103,7 +103,7 @@ class Engine:
             reason = 'decision_book_skew'
         base = {'decision_ts': due, 'invoked_at': now, 'configuration': 'EM1-MIDPOINT-DIAGNOSTIC' if diagnostic else 'EM1-R0', 'scheduled_end': s['end'], 'end_observed_at': s['observed'], 'reference': reference, 'accepted': False, 'reason': reason}
         if reason is None:
-            model = self.bundle.models.get(horizon)
+            model = self.bundle.models.get('1h' if horizon == 'diagnostic:1h' and diagnostic else horizon)
             d = pl.DataFrame({'p': [reference['value']], 'category': [market['category']]})
             if model is None or not model.in_range(d)[0]:
                 base['reason'] = 'no_model_or_input_outside_valid_range'
@@ -114,10 +114,12 @@ class Engine:
                     bids, asks = _book(books[side], due, 60)
                     bid, ask = bids[0][0], asks[0][0]
                     ceiling = price_ceiling(probability, se, 1., RATES[market['category']])
-                    eligible = ceiling is not None and ask <= ceiling + 1e-12 and (ask-bid)/2 <= .010000000001
-                    candidates.append({'side': side, 'probability': probability, 'ceiling': ceiling, 'bid': bid, 'ask': ask, 'eligible': eligible, 'ev': ev_at(probability, ask, RATES[market['category']])})
+                    eligible = ceiling is not None and ask <= ceiling + 1e-12
+                    candidates.append({'side': side, 'probability': probability, 'ceiling': ceiling, 'bid': bid, 'ask': ask, 'eligible': eligible, 'spread_eligible': (ask-bid)/2 <= .010000000001, 'ev': ev_at(probability, ask, RATES[market['category']])})
                 best = max(candidates, key=lambda x: (x['eligible'], x['ev']))
-                base.update(p_hat=ph, se=se, candidates=candidates, side=best['side'], token_id=market['tokens'][0 if best['side']=='A' else 1], ceiling=best['ceiling'], rate=RATES[market['category']], fee_basis='assumed historical schedule', accepted=best['eligible'], reason='awaiting_post_latency_book' if best['eligible'] else 'no_eligible_side')
+                accepted = best['eligible'] and best['spread_eligible']
+                reason = 'awaiting_post_latency_book' if accepted else ('half_spread_exceeds_one_cent' if best['eligible'] else 'no_eligible_side')
+                base.update(p_hat=ph, se=se, candidates=candidates, side=best['side'], token_id=market['tokens'][0 if best['side']=='A' else 1], ceiling=best['ceiling'], rate=RATES[market['category']], fee_basis='assumed historical schedule', accepted=accepted, reason=reason)
         rows = []
         with self.db:
             for arm in ARMS:

@@ -1,0 +1,26 @@
+{
+  "status": "equivalence unavailable",
+  "history_token": "first listed outcome; not necessarily Yes",
+  "endpoint": "GET /prices-history",
+  "selection": "finest covering grid with last observation at or before cutoff",
+  "grid_and_max_age_seconds": {
+    "five_minute": [
+      300,
+      900
+    ],
+    "hourly": [
+      3600,
+      7200
+    ],
+    "daily": [
+      86400,
+      129600
+    ]
+  },
+  "provider_price_convention": "unknown; historical source explicitly labels trade-derived as an assumption",
+  "sources": [
+    "src/appl/ingestion/priceset.py",
+    "src/appl/calibration/observations.py"
+  ],
+  "live_midpoint": "EM1-MIDPOINT-DIAGNOSTIC only; not established equivalent"
+}

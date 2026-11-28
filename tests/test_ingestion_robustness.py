@@ -273,3 +273,31 @@ def test_download_ledger_keeps_entries_from_overlapping_instances(tmp_cfg):
     second.add('two', 7)
     assert DownloadLedger(path).total() == 11
     assert first.remaining(1) == 1_000_000_000 - 11
+
+
+def test_streamed_oversize_and_error_bodies_count_against_budget():
+    c = ReadOnlyClient(100000, transport=httpx.MockTransport(
+        lambda request: httpx.Response(200, content=b'x' * 40000)),
+        max_retries=0, max_download_bytes=20000)
+    with pytest.raises(RuntimeError, match='download budget exceeded'):
+        c.get_json('https://clob.polymarket.com/time')
+    assert 20000 < c.bytes_downloaded <= 20000 + 16384
+    c.close()
+    c = ReadOnlyClient(100000, transport=httpx.MockTransport(
+        lambda request: httpx.Response(403, content=b'denied')),
+        max_retries=0, max_download_bytes=100)
+    from appl.ingestion.http import AccessRefused
+    with pytest.raises(AccessRefused):
+        c.get_json('https://clob.polymarket.com/time')
+    assert c.bytes_downloaded == len(b'denied')
+    c.close()
+
+
+def test_response_body_limit_is_independent_of_run_budget():
+    c = ReadOnlyClient(100000, transport=httpx.MockTransport(
+        lambda request: httpx.Response(200, content=b'x' * 50000)),
+        max_retries=0, max_download_bytes=1000000, max_response_bytes=20000)
+    with pytest.raises(RuntimeError, match='response body limit exceeded'):
+        c.get_json('https://clob.polymarket.com/time')
+    assert c.bytes_downloaded == 32768
+    c.close()

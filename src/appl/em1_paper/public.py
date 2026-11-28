@@ -25,6 +25,24 @@ def _array(value):
         return None
 
 
+def restriction_classifications(raw, event):
+    """Preserve separate metadata states; these flags do not establish data-use permission."""
+    market, event_flag = raw.get('restricted'), event.get('restricted')
+    result = []
+    if market is None or not isinstance(market, bool):
+        result.append('MARKET_RESTRICTION_UNKNOWN')
+    if event_flag is None or not isinstance(event_flag, bool):
+        result.append('EVENT_RESTRICTION_UNKNOWN')
+    if market is True or event_flag is True:
+        result.append('EXPLICITLY_RESTRICTED')
+    if market is False and event_flag is False:
+        result.append('EXPLICITLY_UNRESTRICTED')
+    if isinstance(market, bool) and isinstance(event_flag, bool) and market != event_flag:
+        result.append('CONFLICTING_RESTRICTION_METADATA')
+    result.append('PUBLIC_RESEARCH_ACCESS_UNVERIFIED')
+    return result
+
+
 def normalize_market(raw, event, category):
     if raw.get('restricted') is not False or event.get('restricted') is not False:
         return None, 'restricted_or_unknown'
@@ -51,7 +69,7 @@ def normalize_market(raw, event, category):
 def discover(client, now, max_markets, duration):
     coverage = {'pages_requested': 0, 'markets_returned': 0, 'unique_events': 0,
                 'category_distribution': {}, 'rejections': {}, 'upcoming_decisions': {h: 0 for h in HORIZONS}}
-    rejected, categories, events, seen, admitted = Counter(), Counter(), set(), set(), []
+    rejected, categories, restrictions, events, seen, admitted = Counter(), Counter(), Counter(), set(), set(), []
     for category, tag in TAGS.items():
         for offset in (0, 1):
             response = client.get_json('https://gamma-api.polymarket.com/events',
@@ -62,6 +80,7 @@ def discover(client, now, max_markets, duration):
                 for raw in event.get('markets', []):
                     coverage['markets_returned'] += 1
                     categories[category] += 1
+                    restrictions.update(restriction_classifications(raw, event))
                     market, reason = normalize_market(raw, event, category)
                     if reason:
                         rejected[reason] += 1
@@ -90,6 +109,7 @@ def discover(client, now, max_markets, duration):
             categories[str(category or 'unknown')] += 1
             for event in raw.get('events') or []:
                 events.add(str(event.get('id')))
+                restrictions.update(restriction_classifications(raw, event))
                 market, reason = normalize_market(raw, event, category)
                 if reason:
                     rejected[reason] += 1
@@ -103,7 +123,7 @@ def discover(client, now, max_markets, duration):
                         coverage['upcoming_decisions'][h] += 1
                 admitted.append(market)
     admitted.sort(key=lambda m: (min((m['end'] - s for s in HORIZONS.values() if m['end'] - s > now), default=float('inf')), m['id']))
-    coverage.update(unique_events=len(events), category_distribution=dict(categories), rejections=dict(rejected), admitted=len(admitted))
+    coverage.update(unique_events=len(events), category_distribution=dict(categories), restriction_classifications=dict(restrictions), rejections=dict(rejected), admitted=len(admitted))
     return admitted[:max_markets], coverage
 
 
@@ -128,6 +148,8 @@ def validate_book(raw, token, condition, start, receipt):
                 if not (math.isfinite(price) and math.isfinite(size) and 0 < price < 1 and size > 0 and abs(price / tick - round(price / tick)) < 1e-7):
                     raise ValueError('invalid_level')
                 levels[side].append([price, size])
+        if any(len({p for p, _ in levels[side]}) != len(levels[side]) for side in ('bids', 'asks')):
+            raise ValueError('duplicate_price_level')
         if not levels['bids'] or not levels['asks'] or max(p for p, _ in levels['bids']) >= min(p for p, _ in levels['asks']):
             raise ValueError('empty_or_crossed')
         payload = {'source': 'https://clob.polymarket.com/book', 'token_id': token,
