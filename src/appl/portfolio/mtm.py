@@ -80,9 +80,14 @@ class Ledger:
         self.turnover = 0.0
         self.curve: list[dict] = []
         self.refused_no_cash = 0
+        self.refused_duplicate_id = 0
+        self.closed_pnl: list[dict] = []          # per-position realized P&L (partial closes and settlements), for reconciliation
 
     # -- events ---------------------------------------------------------------------------------------
     def open(self, ts, pid, event, category, shares, notional, fee) -> bool:
+        if pid in self.pos:                   # V3.1: an identifier collision used to overwrite the open position silently
+            self.refused_duplicate_id += 1
+            return False
         cost = notional + fee
         if cost > self.cash + 1e-9:
             self.refused_no_cash += 1
@@ -104,6 +109,7 @@ class Ledger:
         self.realized += pnl
         self.fees_paid += fee
         self.turnover += proceeds_net
+        self.closed_pnl.append({"pid": pid, "kind": "close", "shares": shares, "pnl": pnl})
         p.shares -= shares
         p.cost_basis -= basis
         if p.shares <= 1e-9:
@@ -116,8 +122,19 @@ class Ledger:
         pnl = payout - p.cost_basis
         self.cash += payout
         self.realized += pnl
+        self.closed_pnl.append({"pid": pid, "kind": "settle", "shares": p.shares, "pnl": pnl})
         del self.pos[pid]
         return pnl
+
+    def invariants(self) -> dict:
+        """Exact accounting identities, checked not assumed:
+          cash + cost basis of open positions == initial capital + realized P&L          (cash and quantity flows reconcile)
+          sum of per-position realized P&L      == aggregate realized P&L                  (no position is lost or counted twice)
+        Errors are absolute dollars; both must be below 1e-9 in any consistent run."""
+        open_basis = sum(p.cost_basis for p in self.pos.values())
+        return {"cash_identity_error": abs(self.cash + open_basis - (self.capital0 + self.realized)),
+                "per_position_vs_aggregate_error": abs(sum(x["pnl"] for x in self.closed_pnl) - self.realized),
+                "n_closed_events": len(self.closed_pnl), "n_open": len(self.pos)}
 
     # -- valuation ------------------------------------------------------------------------------------
     def mark(self, ts, quote_fn) -> dict:
@@ -148,7 +165,13 @@ class Ledger:
     def summary(self) -> dict:
         c = self.curve
         out = {"capital0": self.capital0, "realized_pnl": self.realized, "fees_paid": self.fees_paid,
-               "turnover": self.turnover, "refused_no_cash": self.refused_no_cash, "n_marks": len(c)}
+               "turnover": self.turnover, "refused_no_cash": self.refused_no_cash, "refused_duplicate_id": self.refused_duplicate_id,
+               "n_marks": len(c), "invariants": self.invariants(),
+               # V3.1 labels. The quote function decides what 'executable' means: with the L2 simulator (portfolio_accounting/sim.py)
+               # it is an ASSUMED bid of unlimited size, and equity is sampled on a coarse time grid, so drawdowns below are
+               # grid-sampled LOWER BOUNDS on the true intra-grid maximum, not continuously observed maxima.
+               "fees_paid_scope": "entry fees recorded here; exit fees are inside the net exit proceeds passed to close()",
+               "drawdown_basis": "grid_sampled_marks_lower_bound"}
         if not c:
             return out
         for key in ("executable_equity", "theoretical_equity", "settled_equity"):

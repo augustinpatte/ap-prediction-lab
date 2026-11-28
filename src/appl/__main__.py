@@ -436,6 +436,55 @@ def cmd_chain_check(cfg, args) -> int:
     return 0
 
 
+def cmd_v31_probes(cfg, args) -> int:
+    """V3.1 bounded live probes (GET only, about 11 MB). Writes data/derived/v31/probes.json."""
+    from .v31 import probes
+    out = probes.run_probes(cfg)
+    print(f"{len(out['probes'])} probes, {out['bytes'] / 1e6:.1f} MB, {out['requests']} requests")
+    return 0
+
+
+def cmd_v31_orderbook(cfg, args) -> int:
+    """V3.1 descriptive order-book quality sample (stratified, both outcome tokens). A fresh pool costs about 55 MB; --reuse re-reads the same
+    markets at another time of day for about 3 MB."""
+    from .v31 import orderbook
+    if args.reuse:
+        an = orderbook.rerun_saved(cfg, args.reuse, args.label)
+    else:
+        an = orderbook.run_sample(cfg, args.label, max_mb=args.max_mb)
+    print(json.dumps({k: an[k] for k in ("label", "n_markets_sampled", "bytes", "requests")}))
+    return 0
+
+
+def cmd_v31_chain(cfg, args) -> int:
+    """V3.1 bounded on-chain reconciliation. Needs POLYGON_RPC_URL (see docs/polygon_rpc_setup.md). Stops at the first refusal."""
+    import os as _os
+    from .ingestion import rpc
+    from .ingestion.storage import DownloadLedger
+    from .v31 import chain_campaign as C
+    try:
+        client = rpc.RpcClient(requests_per_second=args.rps, max_download_bytes=int(args.max_mb * 1e6))
+    except rpc.RpcNotConfigured as e:
+        print(str(e), "See docs/polygon_rpc_setup.md")
+        return 1
+    sample = C.build_sample(cfg, n_target=args.n)
+    out = C.run_campaign(cfg, client, sample, max_calls=args.max_calls)
+    DownloadLedger(cfg.path("data", "download_ledger.json")).add("V3.1 chain campaign", client.bytes_downloaded, f"rpc calls={client.requests_made}; endpoint={client.label}")
+    d = cfg.path("data", "derived", "v31")
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "chain_reconciliation.json").write_text(json.dumps(out))
+    print(json.dumps({k: v for k, v in out.items() if k != "all_results"}, indent=1))
+    return 0
+
+
+def cmd_v31_report(cfg, args) -> int:
+    """Rebuild reports/v3_1_quality/ from stored results (offline)."""
+    from .v31 import reports
+    reports.build(cfg)
+    print("reports/v3_1_quality written")
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="appl", description="AP Prediction Lab (research and simulation only)")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -470,6 +519,17 @@ def main(argv=None) -> int:
     p.add_argument("--max-mb", type=float, default=100)
     p.add_argument("--label", default=None)
     add("chain-check", cmd_chain_check)
+    add("v31-probes", cmd_v31_probes)
+    p = add("v31-orderbook", cmd_v31_orderbook)
+    p.add_argument("--label", default="s3")
+    p.add_argument("--reuse", default=None, help="label of an earlier sample whose markets are re-read (cheap)")
+    p.add_argument("--max-mb", type=float, default=70)
+    p = add("v31-chain", cmd_v31_chain)
+    p.add_argument("--n", type=int, default=300)
+    p.add_argument("--max-calls", type=int, default=900)
+    p.add_argument("--max-mb", type=float, default=40)
+    p.add_argument("--rps", type=float, default=3)
+    add("v31-report", cmd_v31_report)
     add("validate-data", cmd_validate_data, True)
     add("build-features", cmd_build_features, True)
     p = add("run-experiments", cmd_run_experiments, True)

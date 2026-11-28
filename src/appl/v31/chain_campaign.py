@@ -1,0 +1,225 @@
+"""Bounded blockchain reconciliation campaign (V3.1): Data API rows versus Polygon receipts, read-only (ingestion/rpc.py only).
+
+WHAT IT DOES
+  1. sample   a deterministic stratified sample of transactions that exist in the stored B2 reconciliation markets (API rows with
+              inferred roles): strata = calendar month x category x taker-size tercile, chosen by sha256(seed:tx) rank, then
+              interleaved across months so that archive coverage is measured early;
+  2. fetch    eth_getTransactionReceipt and eth_getBlockByNumber (two calls per transaction, blocks cached) with a hard cap on calls
+              and bytes; the first refusal (403, 410, 429) ends the run, it is never worked around;
+  3. classify every transaction into exactly one outcome, never discarding a failure:
+        EXACT                 taker wallet, token, side equal; shares and price equal to 1e-6 absolute
+        WITHIN_PRECISION      same but differences within the API's decimal precision (relative 1e-4)
+        AMBIGUOUS             more than one OrdersMatched log, or not exactly one API taker row, or no unique taker to compare
+        MISSING_ON_CHAIN      no receipt (pruned or unknown to the endpoint) or no log of a known exchange
+        MISSING_IN_API        exchange logs exist but no API rows
+        RECEIPT_FAILED        receipt status is not 1
+        UNEXPLAINED           a comparable transaction whose fields differ beyond precision
+  4. report   coverage by age bucket (archive depth of the endpoint), calls and bytes used, per-class counts, discrepancy rate.
+
+HONESTY RULES: a mocked endpoint proves the logic only. The numbers in the report come from live receipts or are absent. Layouts for
+the earlier exchange versions are RECALLED (see ingestion/rpc.py EXCHANGES) and are marked as such in every result that depends on them."""
+from __future__ import annotations
+
+import gzip
+import hashlib
+import json
+from collections import Counter, defaultdict
+from datetime import datetime, timezone
+
+import numpy as np
+
+from ..config import Config
+from ..ingestion import rpc
+from ..wallet_accounting import ledger as L
+
+CLASSES = ("EXACT", "WITHIN_PRECISION", "AMBIGUOUS", "MISSING_ON_CHAIN", "MISSING_IN_API", "RECEIPT_FAILED", "UNEXPLAINED")
+
+
+def _topic0s() -> dict:
+    return {rpc.topic0(rpc.ORDERS_MATCHED_V2_SIG): ("matched", "v2"), rpc.topic0(rpc.ORDER_FILLED_V2_SIG): ("filled", "v2"),
+            rpc.topic0(rpc.ORDER_FILLED_V1_SIG): ("filled", "v1"), rpc.topic0(rpc.ORDERS_MATCHED_V1_SIG): ("matched", "v1"),
+            rpc.topic0(rpc.FEE_CHARGED_SIG): ("fee", "v2")}
+
+
+def decode_logs(receipt: dict) -> dict:
+    """Known-exchange logs of a receipt, decoded by topic0 (never by address alone). Unknown layouts are COUNTED, not skipped silently."""
+    T = _topic0s()
+    out = {"matched": [], "filled": [], "fee": [], "unknown_layout_from_known_exchange": 0, "other_contract_logs": 0, "addresses": Counter()}
+    for lg in receipt.get("logs", []):
+        addr = lg["address"].lower()
+        if addr not in rpc.EXCHANGES:
+            out["other_contract_logs"] += 1
+            continue
+        out["addresses"][addr] += 1
+        kind = T.get(lg["topics"][0]) if lg.get("topics") else None
+        if kind is None:
+            out["unknown_layout_from_known_exchange"] += 1
+            continue
+        what, ver = kind
+        try:
+            if what == "matched":
+                d = rpc.decode_orders_matched(lg) if ver == "v2" else rpc.decode_orders_matched_v1(lg)
+            elif what == "filled":
+                d = rpc.decode_order_filled(lg) if ver == "v2" else rpc.decode_order_filled_v1(lg)
+            else:
+                d = {"log_index": rpc.hex_to_int(lg["logIndex"]), "address": lg["address"].lower()}
+        except ValueError:
+            out["unknown_layout_from_known_exchange"] += 1
+            continue
+        d["layout"] = ver
+        out[what].append(d)
+    out["addresses"] = dict(out["addresses"])
+    return out
+
+
+def classify_tx(api_rows: list[dict], receipt: dict | None, block_ts: int | None) -> dict:
+    """One transaction -> one class, plus the comparisons that led to it. Pure function."""
+    base = {"tx": api_rows[0]["transaction_hash"] if api_rows else None, "n_api_rows": len(api_rows)}
+    if receipt is None:
+        return {**base, "class": "MISSING_ON_CHAIN", "why": "no_receipt_returned"}
+    if receipt.get("status") != "0x1":
+        return {**base, "class": "RECEIPT_FAILED", "why": f"status={receipt.get('status')}"}
+    d = decode_logs(receipt)
+    base.update(n_matched=len(d["matched"]), n_filled=len(d["filled"]), n_fee_logs=len(d["fee"]), exchange_addresses=d["addresses"],
+                layouts=sorted({x["layout"] for x in d["matched"] + d["filled"]}), unknown_layout_logs=d["unknown_layout_from_known_exchange"],
+                timestamp_equal=(block_ts is not None and all(int(r["timestamp"]) == block_ts for r in api_rows)) if api_rows else None,
+                timestamp_diff_s=None if block_ts is None or not api_rows else int(max(abs(int(r["timestamp"]) - block_ts) for r in api_rows)))
+    if not d["matched"] and not d["filled"]:
+        return {**base, "class": "MISSING_ON_CHAIN", "why": "no_decodable_exchange_log"}
+    if not api_rows:
+        return {**base, "class": "MISSING_IN_API", "why": "chain_has_fills_api_has_no_rows"}
+    takers = [r for r in api_rows if r.get("role") == "taker"]
+    if len(d["matched"]) != 1 or len(takers) != 1:
+        return {**base, "class": "AMBIGUOUS", "why": f"orders_matched={len(d['matched'])} api_taker_rows={len(takers)}",
+                "maker_logs": len(d["filled"]), "api_maker_rows": len(api_rows) - len(takers)}
+    m, a = d["matched"][0], takers[0]
+    shares = (m["taker_amount"] if m["side"] == 0 else m["maker_amount"]) / 1e6
+    usd = (m["maker_amount"] if m["side"] == 0 else m["taker_amount"]) / 1e6
+    price = usd / shares if shares else float("nan")
+    cmp_ = {"taker_wallet_equal": m["taker"].lower() == a["proxy_wallet"].lower(), "token_equal": str(m["token_id"]) == str(a["token_id"]),
+            "side_equal": (m["side"] == 0) == (a["side"] == "BUY"), "shares_abs_err": abs(shares - float(a["size"])),
+            "shares_rel_err": abs(shares - float(a["size"])) / max(float(a["size"]), 1e-9), "price_abs_err": abs(price - float(a["price"]))}
+    mk_chain = [x for x in d["filled"] if x["maker"].lower() != m["taker"].lower()]
+    cmp_["maker_logs_equal_api_maker_rows"] = len(mk_chain) == len(api_rows) - 1
+    ident = cmp_["taker_wallet_equal"] and cmp_["token_equal"] and cmp_["side_equal"]
+    if ident and cmp_["shares_abs_err"] < 1e-6 and cmp_["price_abs_err"] < 1e-6:
+        cls = "EXACT"
+    elif ident and cmp_["shares_rel_err"] <= 1e-4 and cmp_["price_abs_err"] <= 1e-4:
+        cls = "WITHIN_PRECISION"
+    else:
+        cls = "UNEXPLAINED"
+    return {**base, "class": cls, **cmp_, "maker_logs": len(mk_chain), "api_maker_rows": len(api_rows) - 1}
+
+
+# ---- sample ------------------------------------------------------------------------------------------------------------
+
+def _rank(seed, key):
+    return hashlib.sha256(f"{seed}:chain:{key}".encode()).hexdigest()
+
+
+def build_sample(cfg: Config, n_target: int = 400) -> list[dict]:
+    """Deterministic stratified sample of transactions with their API rows (roles inferred). Strata: month x category x size tercile."""
+    import polars as pl
+    d = cfg.path("data", "raw", "walletset_b2", "recon")
+    mk = pl.read_parquet(cfg.path("data", "processed", "walletset", "markets.parquet"))
+    cat = {}
+    if "condition_id" in mk.columns and "category" in mk.columns:
+        cat = dict(zip(mk["condition_id"].to_list(), mk["category"].to_list()))
+    txs = []
+    for f in sorted(d.glob("*.all.jsonl.gz")):
+        cid = f.name.split(".")[0]
+        rd = lambda p: [json.loads(x) for x in gzip.open(p, "rt").read().splitlines() if x.strip()]
+        lab = L.assign_roles(rd(f), rd(d / f"{cid}.taker.jsonl.gz"))
+        by = defaultdict(list)
+        for r in lab:
+            by[r["transaction_hash"]].append(r)
+        for tx, rows in by.items():
+            tk = [r for r in rows if r["role"] == "taker"]
+            txs.append({"tx": tx, "rows": rows, "ts": int(rows[0]["timestamp"]), "category": cat.get(cid, "unknown"), "size": float(tk[0]["size"]) if tk else 0.0, "condition_id": cid})
+    if not txs:
+        return []
+    cuts = np.quantile([t["size"] for t in txs], [1 / 3, 2 / 3])
+    for t in txs:
+        t["month"] = datetime.fromtimestamp(t["ts"], timezone.utc).strftime("%Y-%m")
+        t["size_bin"] = int(np.searchsorted(cuts, t["size"]))
+        t["stratum"] = f"{t['month']}|{t['category']}|size{t['size_bin']}"
+    strata = defaultdict(list)
+    for t in txs:
+        strata[t["stratum"]].append(t)
+    for v in strata.values():
+        v.sort(key=lambda t: _rank(cfg.seed, t["tx"]))
+    out, i = [], 0
+    keys = sorted(strata, key=lambda k: _rank(cfg.seed, k))
+    while len(out) < n_target and any(len(v) > i for v in strata.values()):        # round robin over strata: every cell gets drawn early
+        for k in keys:
+            if len(strata[k]) > i and len(out) < n_target:
+                out.append(strata[k][i])
+        i += 1
+    # interleave by month so archive coverage by age is learned from the first calls
+    by_month = defaultdict(list)
+    for t in out:
+        by_month[t["month"]].append(t)
+    order, j = [], 0
+    while any(len(v) > j for v in by_month.values()):
+        for m in sorted(by_month):
+            if len(by_month[m]) > j:
+                order.append(by_month[m][j])
+        j += 1
+    return order
+
+
+# ---- runner ------------------------------------------------------------------------------------------------------------
+
+def run_campaign(cfg: Config, client, sample: list[dict], max_calls: int = 900, progress=print) -> dict:
+    """client: ingestion.rpc.RpcClient (or a test double with .call, .requests_made, .bytes_downloaded, .label)."""
+    results, blocks, stopped = [], {}, None
+    t_start = client.requests_made
+    now = datetime.now(timezone.utc).timestamp()
+    for i, t in enumerate(sample):
+        if client.requests_made - t_start >= max_calls:
+            stopped = "call cap reached"
+            break
+        age_days = (now - t["ts"]) / 86400
+        try:
+            rc = client.call("eth_getTransactionReceipt", [t["tx"]])
+            bts = None
+            if rc is not None:
+                bn = rc["blockNumber"]
+                if bn not in blocks:
+                    blk = client.call("eth_getBlockByNumber", [bn, False])
+                    blocks[bn] = int(blk["timestamp"], 16) if blk else None
+                bts = blocks[bn]
+        except rpc.RpcRefused as e:
+            stopped = f"refused: {str(e)[:80]}"
+            break
+        except Exception as e:                                                  # noqa: BLE001 - a failed call is a result, not a skip
+            results.append({"tx": t["tx"], "class": "MISSING_ON_CHAIN", "why": f"call_error:{str(e)[:60]}", "age_days": age_days, "month": t["month"], "category": t["category"], "size_bin": t["size_bin"]})
+            continue
+        r = classify_tx(t["rows"], rc, bts)
+        r.update(age_days=age_days, month=t["month"], category=t["category"], size_bin=t["size_bin"])
+        results.append(r)
+        if (i + 1) % 25 == 0:
+            progress(f"chain {i + 1}/{len(sample)} calls={client.requests_made - t_start} MB={client.bytes_downloaded / 1e6:.2f}")
+    return summarize(results, client, t_start, stopped, len(sample))
+
+
+def summarize(results: list[dict], client, t_start: int, stopped: str | None, n_sample: int) -> dict:
+    cls = Counter(r["class"] for r in results)
+    n = len(results)
+    bad = sum(v for k, v in cls.items() if k in ("UNEXPLAINED", "MISSING_IN_API", "RECEIPT_FAILED", "AMBIGUOUS"))
+    by_age = defaultdict(lambda: Counter())
+    for r in results:
+        b = "0-7d" if r["age_days"] < 7 else "7-30d" if r["age_days"] < 30 else "30-90d" if r["age_days"] < 90 else "90-180d" if r["age_days"] < 180 else "180d+"
+        by_age[b]["tested"] += 1
+        by_age[b]["have_receipt"] += r["class"] != "MISSING_ON_CHAIN"
+    return {"endpoint": client.label, "sample_size_planned": n_sample, "transactions_tested": n, "calls": client.requests_made - t_start, "bytes": client.bytes_downloaded,
+            "stopped_by": stopped, "class_counts": dict(cls), "class_shares": {k: v / n for k, v in cls.items()} if n else {},
+            "discrepancy_rate_unexplained_or_missing_in_api": (cls["UNEXPLAINED"] + cls["MISSING_IN_API"]) / n if n else None,
+            "not_comparable_rate": (cls["AMBIGUOUS"] + cls["MISSING_ON_CHAIN"] + cls["RECEIPT_FAILED"]) / n if n else None,
+            "archive_coverage_by_age": {k: {"tested": v["tested"], "receipt_available": v["have_receipt"]} for k, v in sorted(by_age.items())},
+            "timestamp_equal_share": float(np.mean([r["timestamp_equal"] for r in results if r.get("timestamp_equal") is not None])) if any(r.get("timestamp_equal") is not None for r in results) else None,
+            "timestamp_diff_s_max": max((r["timestamp_diff_s"] for r in results if r.get("timestamp_diff_s") is not None), default=None),
+            "layouts_seen": dict(Counter(l for r in results for l in r.get("layouts", []))),
+            "exchange_addresses_seen": dict(sum((Counter(r.get("exchange_addresses", {})) for r in results), Counter())),
+            "unknown_layout_logs_from_known_exchanges": sum(r.get("unknown_layout_logs", 0) for r in results),
+            "all_results": results}

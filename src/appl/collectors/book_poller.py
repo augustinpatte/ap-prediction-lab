@@ -25,6 +25,7 @@ import gzip
 import hashlib
 import json
 import signal
+import threading
 import time
 from pathlib import Path
 
@@ -36,6 +37,51 @@ GAMMA = "https://gamma-api.polymarket.com"
 BANDS = [(0.0, 0.15), (0.15, 0.35), (0.35, 0.55), (0.55, 0.75), (0.75, 0.90), (0.90, 0.985)]
 PER_BAND = 12
 LEVELS_KEPT = 10
+KEYFRAME_EVERY = 20            # V3.1: a full book row at least every 20 polls of a token, so "unchanged" rows never chain indefinitely
+CLOCK_EVERY_CYCLES = 20        # V3.1: clock offset measured during the run, not only at its two ends
+
+
+def content_hash(bids, asks) -> str:
+    """Our own hash of the normalized top levels. The exchange `hash` field alone is never trusted to prove 'unchanged': it may be
+    absent (None == None would then suppress every later row), its algorithm is undocumented, and it may not cover the levels we
+    store."""
+    return hashlib.sha256(json.dumps([bids, asks]).encode()).hexdigest()[:20]
+
+
+def read_segment(path: Path) -> tuple[list[dict], dict]:
+    """Read a gzip jsonl segment (possibly several appended gzip members), tolerating an interrupted write: a killed process leaves
+    a member without its trailer, and a last line without its newline. Everything decodable is kept. Returns (records, report);
+    the report says that the tail was lost. Never raises on truncation."""
+    import zlib
+    rows, rep = [], {"truncated_tail": False, "bad_lines": 0}
+    try:
+        data = Path(path).read_bytes()
+    except FileNotFoundError:
+        return rows, rep
+    text = b""
+    while data:
+        d = zlib.decompressobj(16 + zlib.MAX_WBITS)
+        try:
+            text += d.decompress(data)
+        except zlib.error:
+            rep["truncated_tail"] = True
+            break
+        if not d.eof:                                  # the member ended without its trailer: interrupted write
+            rep["truncated_tail"] = True
+            break
+        data = d.unused_data                           # next appended member
+    lines = text.decode("utf-8", errors="replace").split("\n")
+    if lines and lines[-1] != "":
+        rep["truncated_tail"] = True                   # partial last line: dropped and counted
+        lines = lines[:-1]
+    for ln in lines:
+        if not ln.strip():
+            continue
+        try:
+            rows.append(json.loads(ln))
+        except ValueError:
+            rep["bad_lines"] += 1
+    return rows, rep
 
 
 def rank(seed: int, key: str) -> str:
@@ -114,10 +160,28 @@ class Collector:
         self.ledger_path = ledger_path or outdir.parent / "download_ledger.json"   # outdir is data/prospective
         self.stop = False
         self.last: dict[str, dict] = {}
-        self.stats = {"polls": 0, "errors": 0, "no_book_404": 0, "unchanged": 0, "gaps": 0, "refused": 0}
+        self.stats = {"polls": 0, "errors": 0, "no_book_404": 0, "unchanged": 0, "gaps": 0, "refused": 0, "keyframes": 0,
+                      "srv_ts_regressions": 0, "missing_exchange_hash": 0, "resumed_tokens": 0, "clock_checks": 0}
+        self.seq = 0
         outdir.mkdir(parents=True, exist_ok=True)
-        signal.signal(signal.SIGINT, self._sig)
-        signal.signal(signal.SIGTERM, self._sig)
+        if threading.current_thread() is threading.main_thread():     # signal handlers can only be set from the main thread
+            signal.signal(signal.SIGINT, self._sig)
+            signal.signal(signal.SIGTERM, self._sig)
+
+    def resume_from(self, seg: Path) -> dict:
+        """Restore per-token state (last hash, last server timestamp, poll count) and the sequence counter from an existing segment,
+        so a restart neither re-emits 'unchanged' rows against an unknown previous state nor loses the sequence. A token's first poll
+        after the restart is always a full row and carries after_restart=True."""
+        rows, rep = read_segment(seg)
+        last = {}
+        for r in rows:
+            self.seq = max(self.seq, r.get("seq", 0))
+            if r.get("kind") == "book":
+                last[r["token"]] = r
+        for tok, r in last.items():
+            self.last[tok] = {"t": r["local_recv_ms"], "hash": None, "chash": None, "srv": r.get("srv_book_ts_ms"), "n": 0, "restored": True}
+        self.stats["resumed_tokens"] = len(last)
+        return {"records_read": len(rows), "tokens_restored": len(last), **rep}
 
     def _sig(self, *_):
         self.stop = True        # safe shutdown: finish the current request, flush, write the summary
@@ -130,33 +194,54 @@ class Collector:
         return {"local_send_ms": t0, "local_recv_ms": t1, "server_time_s": srv_ms // 1000, "rtt_ms": t1 - t0,
                 "offset_ms_est": srv_ms + 500 - (t0 + t1) // 2, "resolution_ms": 1000}
 
-    def record(self, tok: dict, raw: dict, t_send: int, t_recv: int) -> dict:
+    def record(self, tok: dict, raw: dict, t_send: int, t_recv: int, m_send_ns: int | None = None, m_recv_ns: int | None = None) -> dict:
         b = parse_book(raw)
+        ch = content_hash(b["bids"], b["asks"])
         prev = self.last.get(tok["token"])
         gap = None if prev is None else (t_recv - prev["t"]) / 1000.0
-        rec = {"kind": "book", "token": tok["token"], "market": tok["condition_id"], "band": tok["band"],
+        self.seq += 1
+        rec = {"kind": "book", "seq": self.seq, "token": tok["token"], "market": tok["condition_id"], "band": tok["band"],
                "fee_type": tok["fee_type"], "end_date": tok["end_date"], "local_send_ms": t_send, "local_recv_ms": t_recv,
-               "srv_book_ts_ms": b["srv_book_ts_ms"], "book_hash": b["book_hash"], "gap_s": gap,
+               "local_send_mono_ns": m_send_ns, "local_recv_mono_ns": m_recv_ns,
+               "srv_book_ts_ms": b["srv_book_ts_ms"], "book_hash": b["book_hash"], "content_hash": ch, "gap_s": gap,
                "gap_flag": bool(gap is not None and gap > 3 * self.interval)}
         if gap and rec["gap_flag"]:
             self.stats["gaps"] += 1
-        if prev is not None and prev["hash"] == b["book_hash"]:
+        if b["book_hash"] is None:
+            self.stats["missing_exchange_hash"] += 1
+        n = 0 if prev is None else prev["n"] + 1
+        if prev is not None and prev.get("restored"):
+            rec["after_restart"] = True
+        if prev is not None and prev.get("srv") and b["srv_book_ts_ms"] and b["srv_book_ts_ms"] < prev["srv"]:
+            rec["srv_ts_regressed"] = True            # an older exchange timestamp after a newer one: out-of-order or cached response
+            self.stats["srv_ts_regressions"] += 1
+        # UNCHANGED requires ALL of: a previous state in THIS run (not restored), our own content hash equal, the exchange hash equal AND
+        # present, and a keyframe not due. Anything else stores the full book (a missing or equal-by-accident hash can never hide a change).
+        same = (prev is not None and not prev.get("restored") and prev.get("chash") == ch and b["book_hash"] is not None
+                and prev.get("hash") == b["book_hash"])
+        keyframe_due = n % KEYFRAME_EVERY == 0
+        if same and not keyframe_due:
             rec["unchanged"] = True
             self.stats["unchanged"] += 1
         else:
+            if same and keyframe_due:
+                self.stats["keyframes"] += 1
+                rec["keyframe"] = True
             rec.update({k: v for k, v in b.items() if k not in ("srv_book_ts_ms", "book_hash")})
-        self.last[tok["token"]] = {"t": t_recv, "hash": b["book_hash"]}
+        self.last[tok["token"]] = {"t": t_recv, "hash": b["book_hash"], "chash": ch, "srv": b["srv_book_ts_ms"] or (prev or {}).get("srv"), "n": n}
         return rec
 
     def run(self, tokens: list[dict], minutes: float, label: str, progress=print) -> dict:
         t_end = time.monotonic() + minutes * 60
         seg = self.out / f"books_{label}.jsonl.gz"
         start_bytes = self.client.bytes_downloaded
+        resumed = self.resume_from(seg) if seg.exists() else None
         clk0 = self.clock()
         cycles, consecutive = 0, 0
         with gzip.open(seg, "at") as f:
-            f.write(json.dumps({"kind": "run_start", "label": label, "clock": clk0, "n_tokens": len(tokens),
-                                "interval_s": self.interval, "bands": BANDS}) + "\n")
+            f.write(json.dumps({"kind": "run_start", "label": label, "clock": clk0, "n_tokens": len(tokens), "resumed": resumed,
+                                "interval_s": self.interval, "bands": BANDS, "seq": self.seq + 1}) + "\n")
+            self.seq += 1
             while not self.stop and time.monotonic() < t_end:
                 c0 = time.monotonic()
                 for tok in tokens:
@@ -167,6 +252,7 @@ class Collector:
                         progress("byte budget reached: stopping")
                         break
                     ts = time.time_ns() // 1_000_000
+                    ms = time.monotonic_ns()
                     try:
                         raw = self.client.get_json(f"{CLOB}/book", {"token_id": tok["token"]})
                     except AccessRefused as e:
@@ -186,9 +272,16 @@ class Collector:
                         continue
                     consecutive = 0
                     tr = time.time_ns() // 1_000_000
-                    f.write(json.dumps(self.record(tok, raw, ts, tr)) + "\n")
+                    mr = time.monotonic_ns()
+                    f.write(json.dumps(self.record(tok, raw, ts, tr, ms, mr)) + "\n")
                     self.stats["polls"] += 1
                 cycles += 1
+                if cycles % CLOCK_EVERY_CYCLES == 0 and not self.stop:
+                    try:
+                        f.write(json.dumps({"kind": "clock", "cycle": cycles, "clock": self.clock()}) + "\n")
+                        self.stats["clock_checks"] += 1
+                    except Exception:                                  # noqa: BLE001 - a failed clock check never stops collection
+                        pass
                 f.write(json.dumps({"kind": "heartbeat", "ts": time.time_ns() // 1_000_000, "cycle": cycles,
                                     "stats": dict(self.stats), "bytes": self.client.bytes_downloaded - start_bytes}) + "\n")
                 f.flush()

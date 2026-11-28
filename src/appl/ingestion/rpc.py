@@ -189,3 +189,43 @@ def topic0(signature: str) -> str:
     return "0x" + keccak256(signature.encode()).hex()
 
 
+
+
+# ---- V3.1: exchange registry and V1 layout decoders (pure functions; no network) ----------------------------------------------
+# DOCUMENTED (docs.polymarket.com/resources/contracts, read 2026-11-27): CTF Exchange 0xE111180000d2663C0091e4f400237545B87B996B,
+# Neg Risk CTF Exchange 0xe2222d279d744050d28e00520010520000310F59, "ExchangeV3 Poly v2" 0xe3333700cA9d93003F00f0F71f8515005F6c00Aa
+# (the exchange of the second position system, PositionManager). The docs list CURRENT addresses only.
+# RECALLED, NOT VERIFIED (written from memory of the public repositories, to be checked on a block explorer before any claim):
+# the earlier CTF Exchange 0x4bFb41d5B3570DeFd03C39a9A4D8dE6Bd8B8982E and Neg Risk CTF Exchange 0xC5d563A36AE78145C45a50134d48A1215220f80a,
+# whose events use the 8-field layout below. Deployment and retirement dates are UNKNOWN to this project: an archive-capable endpoint
+# and the contract creation transactions are needed to establish them (BLOCKED without such an endpoint).
+EXCHANGES = {
+    "0xe111180000d2663c0091e4f400237545b87b996b": {"name": "CTF Exchange (current)", "status": "documented", "layout": "v2"},
+    "0xe2222d279d744050d28e00520010520000310f59": {"name": "Neg Risk CTF Exchange (current)", "status": "documented", "layout": "v2_assumed"},
+    "0xe3333700ca9d93003f00f0f71f8515005f6c00aa": {"name": "ExchangeV3 Poly v2 (PositionManager system)", "status": "documented", "layout": "unknown"},
+    "0x4bfb41d5b3570defd03c39a9a4d8de6bd8b8982e": {"name": "CTF Exchange (earlier)", "status": "recalled_not_verified", "layout": "v1"},
+    "0xc5d563a36ae78145c45a50134d48a1215220f80a": {"name": "Neg Risk CTF Exchange (earlier)", "status": "recalled_not_verified", "layout": "v1"},
+}
+ORDERS_MATCHED_V1_SIG = "OrdersMatched(bytes32,address,uint256,uint256,uint256,uint256)"   # RECALLED layout, verified only if a live log matches
+
+
+def decode_order_filled_v1(log: dict) -> dict:
+    """event OrderFilled(bytes32 indexed orderHash, address indexed maker, address indexed taker, uint256 makerAssetId,
+    uint256 takerAssetId, uint256 makerAmountFilled, uint256 takerAmountFilled, uint256 fee). Asset id 0 is the collateral."""
+    t, w = log["topics"], _words(log["data"])
+    if len(t) != 4 or len(w) != 5:
+        raise ValueError("unexpected OrderFilled v1 layout")
+    return {"order_hash": t[1], "maker": topic_address(t[2]), "taker": topic_address(t[3]), "maker_asset_id": w[0], "taker_asset_id": w[1],
+            "maker_amount": w[2], "taker_amount": w[3], "fee": w[4], "block_number": hex_to_int(log["blockNumber"]),
+            "log_index": hex_to_int(log["logIndex"]), "tx_hash": log["transactionHash"], "address": log["address"].lower()}
+
+
+def decode_orders_matched_v1(log: dict) -> dict:
+    t, w = log["topics"], _words(log["data"])
+    if len(t) != 3 or len(w) != 4:
+        raise ValueError("unexpected OrdersMatched v1 layout")
+    maker_asset, taker_asset = w[0], w[1]
+    side = 0 if maker_asset == 0 else 1            # the taker pays collateral (asset 0) -> BUY of taker_asset
+    token = taker_asset if side == 0 else maker_asset
+    return {"taker_order_hash": t[1], "taker": topic_address(t[2]), "side": side, "token_id": token, "maker_amount": w[2], "taker_amount": w[3],
+            "log_index": hex_to_int(log["logIndex"]), "tx_hash": log["transactionHash"]}

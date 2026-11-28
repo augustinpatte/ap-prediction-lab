@@ -109,6 +109,9 @@ def simulate(E_: pl.DataFrame, M: pl.DataFrame | None, paths: dict, capital: flo
     advance_marks(t_end)
     drain(t_end)
     s = L.summary()
+    s.update({"depth_basis": "ASSUMED_UNLIMITED (recorded depth does not exist at evidence level L2; quote size is 1e9)",
+              "valuation_basis": "assumed_bid = path price - assumed half-spread; not an observed executable quote",
+              "mark_grid_seconds": GRID_S, "mark_grid_note": "equity is marked every 6 hours: the reported maximum drawdown is a sampled lower bound, never a continuously observed maximum"})
     s.update({"executed": len(exec_ids), "refused": refused, "policy": policy, "capital0": capital,
               "return_on_initial_capital": s["realized_pnl"] / capital,
               "return_on_deployed_capital": s["realized_pnl"] / max(sum(r["assumed_ask"] * (stake / r["assumed_ask"]) for r in exec_ids.values()), 1e-9)})

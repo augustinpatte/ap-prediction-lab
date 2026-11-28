@@ -36,14 +36,19 @@ def assign_roles(all_rows: list[dict], taker_rows: list[dict]) -> list[dict]:
     counted, never merged. Rows that cannot be matched stay `maker`; `unmatched_taker_rows` reports the failures."""
     key = lambda r: (r["transaction_hash"], r["proxy_wallet"], r["side"], r["token_id"], r["size"], r["price"], r["timestamp"])
     pending = Counter(key(r) for r in taker_rows)
+    total = Counter(key(r) for r in all_rows)
+    taker_n = Counter(key(r) for r in taker_rows)
     out = []
     for r in all_rows:
         k = key(r)
+        # `role_source` states that the role is INFERRED, never observed (the API has no role field). `role_ambiguous` marks rows
+        # whose identical twins exist in both roles: which twin is the taker cannot be known, only how many there are.
+        amb = bool(taker_n.get(k, 0) > 0 and total[k] > taker_n[k])
         if pending.get(k, 0) > 0:
             pending[k] -= 1
-            out.append({**r, "role": TAKER})
+            out.append({**r, "role": TAKER, "role_source": "inferred_taker_only_feed_multiset", "role_ambiguous": amb})
         else:
-            out.append({**r, "role": MAKER})
+            out.append({**r, "role": MAKER, "role_source": "inferred_not_in_taker_only_feed", "role_ambiguous": amb})
     leftover = sum(v for v in pending.values() if v > 0)
     if out:
         out[0]["_unmatched_taker_rows"] = leftover
@@ -108,14 +113,38 @@ class TokenPosition:
     events: list = field(default_factory=list)
 
 
+def _order_key(tie_order: str):
+    """Fills carry a one-second timestamp: several fills of one token can share it and the true order is unknowable. `tx` (V3
+    behaviour) orders ties by transaction hash, which is arbitrary. `buys_first` and `sells_first` are the two extreme readings;
+    replay_bounds() runs both so that an order-dependent result is reported as an interval, not as a number."""
+    side_rank = {"buys_first": {"BUY": 0, "SELL": 1}, "sells_first": {"SELL": 0, "BUY": 1}}.get(tie_order)
+    if side_rank is None:
+        return lambda r: (r["ts"], r.get("tx", ""))
+    return lambda r: (r["ts"], side_rank.get(r["side"], 2), r.get("tx", ""))
+
+
+def replay_bounds(fills: list[dict], **kw) -> dict:
+    """Realized P&L under the two extreme tie orders. `width` > 0 means the result depends on an order the source cannot establish."""
+    a = replay(fills, tie_order="buys_first", **kw)
+    b = replay(fills, tie_order="sells_first", **kw)
+    groups = Counter((f["token_id"], f["ts"]) for f in fills)
+    sides = defaultdict(set)
+    for f in fills:
+        sides[(f["token_id"], f["ts"])].add(f["side"])
+    amb = sum(1 for g, n in groups.items() if n > 1 and len(sides[g]) > 1)
+    lo, hi = sorted((a["realized_pnl_observed"], b["realized_pnl_observed"]))
+    return {"realized_low": lo, "realized_high": hi, "width": hi - lo, "ambiguous_token_second_groups": amb,
+            "short_beyond_observed_buys_first": a["short_beyond_observed_shares"], "short_beyond_observed_sells_first": b["short_beyond_observed_shares"]}
+
+
 def replay(fills: list[dict], settlements: dict[str, float] | None = None, fee_rate: float = 0.05,
-           until_ts: int | None = None, resolved_ts: dict[str, int] | None = None) -> dict:
+           until_ts: int | None = None, resolved_ts: dict[str, int] | None = None, tie_order: str = "tx") -> dict:
     """Replay ONE wallet's fills in time order. `fills` need token_id, side, size, price, ts, role, condition_id.
     settlements: token_id -> payout (1.0 or 0.0). Only settlements with resolved_ts < until_ts are applied when
     until_ts is given (point-in-time). Fills at or after until_ts are ignored. Returns per-token positions and totals."""
     pos: dict[str, TokenPosition] = defaultdict(TokenPosition)
     fees = 0.0
-    for f in sorted(fills, key=lambda r: (r["ts"], r.get("tx", ""))):
+    for f in sorted(fills, key=_order_key(tie_order)):
         if until_ts is not None and f["ts"] >= until_ts:
             continue
         p = pos[f["token_id"]]
