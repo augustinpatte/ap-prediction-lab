@@ -1,0 +1,37 @@
+{
+ "available": true,
+ "total": 322,
+ "passed": 317,
+ "failed": 0,
+ "errors": 0,
+ "skipped": 5,
+ "failed_tests": [],
+ "skipped_tests": [
+  {
+   "test": "tests.test_real_data::test_sampled_raw_files_match_processed_totals",
+   "reason": "real data not ingested"
+  },
+  {
+   "test": "tests.test_real_data::test_bitcoin_outcomes_roughly_agree_with_an_external_price_tape",
+   "reason": "real data not ingested"
+  },
+  {
+   "test": "tests.test_real_data::test_files_match_publisher_manifest",
+   "reason": "real data not ingested"
+  },
+  {
+   "test": "tests.test_real_data::test_no_final_outcome_in_research_tables",
+   "reason": "real data not ingested"
+  },
+  {
+   "test": "tests.test_real_data::test_holdout_was_never_released",
+   "reason": "real data not ingested"
+  }
+ ],
+ "synthetic_vs_live": {
+  "live_data_tests_declared": [
+   "test_real_data.py"
+  ],
+  "note": "tests whose names or docstrings say LIVE-DATA read stored real data files and skip when they are absent; every other test uses synthetic inputs and proves logic only"
+ }
+}

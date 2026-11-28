@@ -1,0 +1,1839 @@
+{
+ "summary": {
+  "wallets": 40,
+  "complete": 1,
+  "overlap_with_analysis_period": {
+   "dataset_B_trade_window_unix": [
+    1746138040,
+    1791549676
+   ],
+   "dataset_B_window_days": 525.5976388888889,
+   "wallets": 40,
+   "wallets_with_any_overlap": 25,
+   "median_share_of_B_window_covered": 0.048336752280847134,
+   "max_share_of_B_window_covered": 0.7172193708238126,
+   "wallet_window_days_median": 36.435399305555556
+  }
+ },
+ "wallets": [
+  {
+   "wallet": "w1964c666",
+   "observed_window": {
+    "first_fill_ts": 1792726692,
+    "last_fill_ts": 1795820347,
+    "days": 35.80619212962963
+   },
+   "n_fills": 3000,
+   "n_taker_rows": 3000,
+   "n_maker_rows_inferred": 0,
+   "distinct_markets": 1913,
+   "distinct_events": 1913,
+   "maker_taker_coverage": {
+    "both_feeds_fetched": true,
+    "maker_share_of_rows": 0.0,
+    "role_source": "inferred_by_multiset_match (no role field in the API)"
+   },
+   "truncated": {
+    "trades_all": true,
+    "trades_taker": true,
+    "positions": true,
+    "activity": true
+   },
+   "history_complete": false,
+   "starting_inventory_status": "UNKNOWN_history_truncated",
+   "transfer_coverage": "not_observable_via_data_api (no transfer activity type)",
+   "settlement_coverage": {
+    "redeem_rows": 1926,
+    "closed_position_rows": 3000,
+    "activity_types_requested_in_B2": "SPLIT,MERGE,REDEEM,REWARD,CONVERSION,MAKER_REBATE,TAKER_REBATE,YIELD,MIGRATION"
+   },
+   "split_merge_conversion_present": false,
+   "rewards_or_rebates_present": true,
+   "fee_coverage": "taker fee recomputed with an assumed rate; maker rebates present as activity rows only if requested",
+   "reconciliation": {
+    "positions_in_window": 1021,
+    "wallet_api_realized_usd": 30273.067,
+    "wallet_replay_realized_usd": 58360.79672964902,
+    "tie_order_interval_width_usd": 0.0,
+    "short_beyond_observed_shares": 11875.91692
+   }
+  },
+  {
+   "wallet": "wa96bbb21",
+   "observed_window": {
+    "first_fill_ts": 1779805754,
+    "last_fill_ts": 1783008136,
+    "days": 37.06460648148148
+   },
+   "n_fills": 3000,
+   "n_taker_rows": 3000,
+   "n_maker_rows_inferred": 0,
+   "distinct_markets": 2882,
+   "distinct_events": 2881,
+   "maker_taker_coverage": {
+    "both_feeds_fetched": true,
+    "maker_share_of_rows": 0.0,
+    "role_source": "inferred_by_multiset_match (no role field in the API)"
+   },
+   "truncated": {
+    "trades_all": true,
+    "trades_taker": true,
+    "positions": true,
+    "activity": true
+   },
+   "history_complete": false,
+   "starting_inventory_status": "UNKNOWN_history_truncated",
+   "transfer_coverage": "not_observable_via_data_api (no transfer activity type)",
+   "settlement_coverage": {
+    "redeem_rows": 2000,
+    "closed_position_rows": 3000,
+    "activity_types_requested_in_B2": "SPLIT,MERGE,REDEEM,REWARD,CONVERSION,MAKER_REBATE,TAKER_REBATE,YIELD,MIGRATION"
+   },
+   "split_merge_conversion_present": false,
+   "rewards_or_rebates_present": false,
+   "fee_coverage": "taker fee recomputed with an assumed rate; maker rebates present as activity rows only if requested",
+   "reconciliation": {
+    "positions_in_window": 2915,
+    "wallet_api_realized_usd": -12.710799999999999,
+    "wallet_replay_realized_usd": -25.80885923645551,
+    "tie_order_interval_width_usd": 0.0,
+    "short_beyond_observed_shares": 0.0
+   }
+  },
+  {
+   "wallet": "we2b126ef",
+   "observed_window": {
+    "first_fill_ts": 1785781494,
+    "last_fill_ts": 1795814101,
+    "days": 116.11813657407407
+   },
+   "n_fills": 3000,
+   "n_taker_rows": 3000,
+   "n_maker_rows_inferred": 0,
+   "distinct_markets": 2152,
+   "distinct_events": 2152,
+   "maker_taker_coverage": {
+    "both_feeds_fetched": true,
+    "maker_share_of_rows": 0.0,
+    "role_source": "inferred_by_multiset_match (no role field in the API)"
+   },
+   "truncated": {
+    "trades_all": true,
+    "trades_taker": true,
+    "positions": true,
+    "activity": true
+   },
+   "history_complete": false,
+   "starting_inventory_status": "UNKNOWN_history_truncated",
+   "transfer_coverage": "not_observable_via_data_api (no transfer activity type)",
+   "settlement_coverage": {
+    "redeem_rows": 1838,
+    "closed_position_rows": 3000,
+    "activity_types_requested_in_B2": "SPLIT,MERGE,REDEEM,REWARD,CONVERSION,MAKER_REBATE,TAKER_REBATE,YIELD,MIGRATION"
+   },
+   "split_merge_conversion_present": false,
+   "rewards_or_rebates_present": true,
+   "fee_coverage": "taker fee recomputed with an assumed rate; maker rebates present as activity rows only if requested",
+   "reconciliation": {
+    "positions_in_window": 2011,
+    "wallet_api_realized_usd": 836.3662,
+    "wallet_replay_realized_usd": 851.6756054295308,
+    "tie_order_interval_width_usd": 0.0,
+    "short_beyond_observed_shares": 143.94
+   }
+  },
+  {
+   "wallet": "w67a6f6eb",
+   "observed_window": {
+    "first_fill_ts": 1793555206,
+    "last_fill_ts": 1795800685,
+    "days": 25.989340277777778
+   },
+   "n_fills": 3000,
+   "n_taker_rows": 3000,
+   "n_maker_rows_inferred": 0,
+   "distinct_markets": 271,
+   "distinct_events": 271,
+   "maker_taker_coverage": {
+    "both_feeds_fetched": true,
+    "maker_share_of_rows": 0.0,
+    "role_source": "inferred_by_multiset_match (no role field in the API)"
+   },
+   "truncated": {
+    "trades_all": true,
+    "trades_taker": true,
+    "positions": true,
+    "activity": false
+   },
+   "history_complete": false,
+   "starting_inventory_status": "UNKNOWN_history_truncated",
+   "transfer_coverage": "not_observable_via_data_api (no transfer activity type)",
+   "settlement_coverage": {
+    "redeem_rows": 1564,
+    "closed_position_rows": 3000,
+    "activity_types_requested_in_B2": "SPLIT,MERGE,REDEEM,REWARD,CONVERSION,MAKER_REBATE,TAKER_REBATE,YIELD,MIGRATION"
+   },
+   "split_merge_conversion_present": true,
+   "rewards_or_rebates_present": true,
+   "fee_coverage": "taker fee recomputed with an assumed rate; maker rebates present as activity rows only if requested",
+   "reconciliation": {
+    "positions_in_window": 134,
+    "wallet_api_realized_usd": 94.8733,
+    "wallet_replay_realized_usd": 40972.409936004,
+    "tie_order_interval_width_usd": 0.0,
+    "short_beyond_observed_shares": 105490.577
+   }
+  },
+  {
+   "wallet": "wde52988a",
+   "observed_window": {
+    "first_fill_ts": 1793780542,
+    "last_fill_ts": 1795819093,
+    "days": 23.59434027777778
+   },
+   "n_fills": 3000,
+   "n_taker_rows": 3000,
+   "n_maker_rows_inferred": 0,
+   "distinct_markets": 328,
+   "distinct_events": 328,
+   "maker_taker_coverage": {
+    "both_feeds_fetched": true,
+    "maker_share_of_rows": 0.0,
+    "role_source": "inferred_by_multiset_match (no role field in the API)"
+   },
+   "truncated": {
+    "trades_all": true,
+    "trades_taker": true,
+    "positions": true,
+    "activity": true
+   },
+   "history_complete": false,
+   "starting_inventory_status": "UNKNOWN_history_truncated",
+   "transfer_coverage": "not_observable_via_data_api (no transfer activity type)",
+   "settlement_coverage": {
+    "redeem_rows": 1371,
+    "closed_position_rows": 3000,
+    "activity_types_requested_in_B2": "SPLIT,MERGE,REDEEM,REWARD,CONVERSION,MAKER_REBATE,TAKER_REBATE,YIELD,MIGRATION"
+   },
+   "split_merge_conversion_present": true,
+   "rewards_or_rebates_present": true,
+   "fee_coverage": "taker fee recomputed with an assumed rate; maker rebates present as activity rows only if requested",
+   "reconciliation": {
+    "positions_in_window": 195,
+    "wallet_api_realized_usd": 25950.8478,
+    "wallet_replay_realized_usd": 21884.020838942055,
+    "tie_order_interval_width_usd": 0.0,
+    "short_beyond_observed_shares": 614733.144287
+   }
+  },
+  {
+   "wallet": "w94d30561",
+   "observed_window": {
+    "first_fill_ts": 1780522147,
+    "last_fill_ts": 1793911512,
+    "days": 154.9695023148148
+   },
+   "n_fills": 3000,
+   "n_taker_rows": 3000,
+   "n_maker_rows_inferred": 0,
+   "distinct_markets": 1147,
+   "distinct_events": 1147,
+   "maker_taker_coverage": {
+    "both_feeds_fetched": true,
+    "maker_share_of_rows": 0.0,
+    "role_source": "inferred_by_multiset_match (no role field in the API)"
+   },
+   "truncated": {
+    "trades_all": true,
+    "trades_taker": true,
+    "positions": true,
+    "activity": true
+   },
+   "history_complete": false,
+   "starting_inventory_status": "UNKNOWN_history_truncated",
+   "transfer_coverage": "not_observable_via_data_api (no transfer activity type)",
+   "settlement_coverage": {
+    "redeem_rows": 1906,
+    "closed_position_rows": 3000,
+    "activity_types_requested_in_B2": "SPLIT,MERGE,REDEEM,REWARD,CONVERSION,MAKER_REBATE,TAKER_REBATE,YIELD,MIGRATION"
+   },
+   "split_merge_conversion_present": true,
+   "rewards_or_rebates_present": true,
+   "fee_coverage": "taker fee recomputed with an assumed rate; maker rebates present as activity rows only if requested",
+   "reconciliation": {
+    "positions_in_window": 847,
+    "wallet_api_realized_usd": 622.4136,
+    "wallet_replay_realized_usd": 722.4364496812511,
+    "tie_order_interval_width_usd": 0.0,
+    "short_beyond_observed_shares": 2982.0315140000002
+   }
+  },
+  {
+   "wallet": "w3f63f290",
+   "observed_window": {
+    "first_fill_ts": 1781539293,
+    "last_fill_ts": 1786057226,
+    "days": 52.2908912037037
+   },
+   "n_fills": 3000,
+   "n_taker_rows": 3000,
+   "n_maker_rows_inferred": 0,
+   "distinct_markets": 2999,
+   "distinct_events": 2999,
+   "maker_taker_coverage": {
+    "both_feeds_fetched": true,
+    "maker_share_of_rows": 0.0,
+    "role_source": "inferred_by_multiset_match (no role field in the API)"
+   },
+   "truncated": {
+    "trades_all": true,
+    "trades_taker": true,
+    "positions": true,
+    "activity": true
+   },
+   "history_complete": false,
+   "starting_inventory_status": "UNKNOWN_history_truncated",
+   "transfer_coverage": "not_observable_via_data_api (no transfer activity type)",
+   "settlement_coverage": {
+    "redeem_rows": 2000,
+    "closed_position_rows": 3000,
+    "activity_types_requested_in_B2": "SPLIT,MERGE,REDEEM,REWARD,CONVERSION,MAKER_REBATE,TAKER_REBATE,YIELD,MIGRATION"
+   },
+   "split_merge_conversion_present": false,
+   "rewards_or_rebates_present": false,
+   "fee_coverage": "taker fee recomputed with an assumed rate; maker rebates present as activity rows only if requested",
+   "reconciliation": {
+    "positions_in_window": 2999,
+    "wallet_api_realized_usd": 306.3827,
+    "wallet_replay_realized_usd": 248.400351992745,
+    "tie_order_interval_width_usd": 0.0,
+    "short_beyond_observed_shares": 0.0
+   }
+  },
+  {
+   "wallet": "w5606e529",
+   "observed_window": {
+    "first_fill_ts": 1795741245,
+    "last_fill_ts": 1795821413,
+    "days": 0.9278703703703703
+   },
+   "n_fills": 3000,
+   "n_taker_rows": 3000,
+   "n_maker_rows_inferred": 0,
+   "distinct_markets": 339,
+   "distinct_events": 339,
+   "maker_taker_coverage": {
+    "both_feeds_fetched": true,
+    "maker_share_of_rows": 0.0,
+    "role_source": "inferred_by_multiset_match (no role field in the API)"
+   },
+   "truncated": {
+    "trades_all": true,
+    "trades_taker": true,
+    "positions": true,
+    "activity": true
+   },
+   "history_complete": false,
+   "starting_inventory_status": "UNKNOWN_history_truncated",
+   "transfer_coverage": "not_observable_via_data_api (no transfer activity type)",
+   "settlement_coverage": {
+    "redeem_rows": 1878,
+    "closed_position_rows": 3000,
+    "activity_types_requested_in_B2": "SPLIT,MERGE,REDEEM,REWARD,CONVERSION,MAKER_REBATE,TAKER_REBATE,YIELD,MIGRATION"
+   },
+   "split_merge_conversion_present": true,
+   "rewards_or_rebates_present": true,
+   "fee_coverage": "taker fee recomputed with an assumed rate; maker rebates present as activity rows only if requested",
+   "reconciliation": {
+    "positions_in_window": 120,
+    "wallet_api_realized_usd": -25.9878,
+    "wallet_replay_realized_usd": 41.75838493090104,
+    "tie_order_interval_width_usd": 0.40867407390896915,
+    "short_beyond_observed_shares": 25645.56
+   }
+  },
+  {
+   "wallet": "w376a7736",
+   "observed_window": {
+    "first_fill_ts": 1770931351,
+    "last_fill_ts": 1795619923,
+    "days": 285.7473611111111
+   },
+   "n_fills": 3000,
+   "n_taker_rows": 3000,
+   "n_maker_rows_inferred": 0,
+   "distinct_markets": 912,
+   "distinct_events": 912,
+   "maker_taker_coverage": {
+    "both_feeds_fetched": true,
+    "maker_share_of_rows": 0.0,
+    "role_source": "inferred_by_multiset_match (no role field in the API)"
+   },
+   "truncated": {
+    "trades_all": true,
+    "trades_taker": true,
+    "positions": true,
+    "activity": true
+   },
+   "history_complete": false,
+   "starting_inventory_status": "UNKNOWN_history_truncated",
+   "transfer_coverage": "not_observable_via_data_api (no transfer activity type)",
+   "settlement_coverage": {
+    "redeem_rows": 488,
+    "closed_position_rows": 3000,
+    "activity_types_requested_in_B2": "SPLIT,MERGE,REDEEM,REWARD,CONVERSION,MAKER_REBATE,TAKER_REBATE,YIELD,MIGRATION"
+   },
+   "split_merge_conversion_present": true,
+   "rewards_or_rebates_present": true,
+   "fee_coverage": "taker fee recomputed with an assumed rate; maker rebates present as activity rows only if requested",
+   "reconciliation": {
+    "positions_in_window": 518,
+    "wallet_api_realized_usd": 2742.9873000000002,
+    "wallet_replay_realized_usd": 4491.648801379078,
+    "tie_order_interval_width_usd": 0.0,
+    "short_beyond_observed_shares": 713030.466254
+   }
+  },
+  {
+   "wallet": "wec44b1ef",
+   "observed_window": {
+    "first_fill_ts": 1788613332,
+    "last_fill_ts": 1795800469,
+    "days": 83.18445601851852
+   },
+   "n_fills": 3000,
+   "n_taker_rows": 1583,
+   "n_maker_rows_inferred": 1417,
+   "distinct_markets": 193,
+   "distinct_events": 193,
+   "maker_taker_coverage": {
+    "both_feeds_fetched": true,
+    "maker_share_of_rows": 0.4723333333333333,
+    "role_source": "inferred_by_multiset_match (no role field in the API)"
+   },
+   "truncated": {
+    "trades_all": true,
+    "trades_taker": false,
+    "positions": false,
+    "activity": false
+   },
+   "history_complete": false,
+   "starting_inventory_status": "UNKNOWN_history_truncated",
+   "transfer_coverage": "not_observable_via_data_api (no transfer activity type)",
+   "settlement_coverage": {
+    "redeem_rows": 319,
+    "closed_position_rows": 620,
+    "activity_types_requested_in_B2": "SPLIT,MERGE,REDEEM,REWARD,CONVERSION,MAKER_REBATE,TAKER_REBATE,YIELD,MIGRATION"
+   },
+   "split_merge_conversion_present": true,
+   "rewards_or_rebates_present": true,
+   "fee_coverage": "taker fee recomputed with an assumed rate; maker rebates present as activity rows only if requested",
+   "reconciliation": {
+    "positions_in_window": 64,
+    "wallet_api_realized_usd": 9868.1069,
+    "wallet_replay_realized_usd": 10009.914292522284,
+    "tie_order_interval_width_usd": 0.030654874328320147,
+    "short_beyond_observed_shares": 47198.596768
+   }
+  },
+  {
+   "wallet": "w486cc709",
+   "observed_window": {
+    "first_fill_ts": 1795804414,
+    "last_fill_ts": 1795821659,
+    "days": 0.1995949074074074
+   },
+   "n_fills": 3000,
+   "n_taker_rows": 3000,
+   "n_maker_rows_inferred": 0,
+   "distinct_markets": 514,
+   "distinct_events": 514,
+   "maker_taker_coverage": {
+    "both_feeds_fetched": true,
+    "maker_share_of_rows": 0.0,
+    "role_source": "inferred_by_multiset_match (no role field in the API)"
+   },
+   "truncated": {
+    "trades_all": true,
+    "trades_taker": true,
+    "positions": true,
+    "activity": true
+   },
+   "history_complete": false,
+   "starting_inventory_status": "UNKNOWN_history_truncated",
+   "transfer_coverage": "not_observable_via_data_api (no transfer activity type)",
+   "settlement_coverage": {
+    "redeem_rows": 1995,
+    "closed_position_rows": 3000,
+    "activity_types_requested_in_B2": "SPLIT,MERGE,REDEEM,REWARD,CONVERSION,MAKER_REBATE,TAKER_REBATE,YIELD,MIGRATION"
+   },
+   "split_merge_conversion_present": false,
+   "rewards_or_rebates_present": true,
+   "fee_coverage": "taker fee recomputed with an assumed rate; maker rebates present as activity rows only if requested",
+   "reconciliation": {
+    "positions_in_window": 302,
+    "wallet_api_realized_usd": 13983.6364,
+    "wallet_replay_realized_usd": 367447.536745311,
+    "tie_order_interval_width_usd": 0.0,
+    "short_beyond_observed_shares": 0.0
+   }
+  },
+  {
+   "wallet": "wdabf000c",
+   "observed_window": {
+    "first_fill_ts": 1795776049,
+    "last_fill_ts": 1795821487,
+    "days": 0.5259027777777778
+   },
+   "n_fills": 3000,
+   "n_taker_rows": 3000,
+   "n_maker_rows_inferred": 0,
+   "distinct_markets": 934,
+   "distinct_events": 934,
+   "maker_taker_coverage": {
+    "both_feeds_fetched": true,
+    "maker_share_of_rows": 0.0,
+    "role_source": "inferred_by_multiset_match (no role field in the API)"
+   },
+   "truncated": {
+    "trades_all": true,
+    "trades_taker": true,
+    "positions": true,
+    "activity": true
+   },
+   "history_complete": false,
+   "starting_inventory_status": "UNKNOWN_history_truncated",
+   "transfer_coverage": "not_observable_via_data_api (no transfer activity type)",
+   "settlement_coverage": {
+    "redeem_rows": 1011,
+    "closed_position_rows": 3000,
+    "activity_types_requested_in_B2": "SPLIT,MERGE,REDEEM,REWARD,CONVERSION,MAKER_REBATE,TAKER_REBATE,YIELD,MIGRATION"
+   },
+   "split_merge_conversion_present": true,
+   "rewards_or_rebates_present": true,
+   "fee_coverage": "taker fee recomputed with an assumed rate; maker rebates present as activity rows only if requested",
+   "reconciliation": {
+    "positions_in_window": 25,
+    "wallet_api_realized_usd": -195.2455,
+    "wallet_replay_realized_usd": 26.598528696882603,
+    "tie_order_interval_width_usd": 0.0,
+    "short_beyond_observed_shares": 87010.810546
+   }
+  },
+  {
+   "wallet": "w97849527",
+   "observed_window": {
+    "first_fill_ts": 1782704666,
+    "last_fill_ts": 1783785239,
+    "days": 12.506631944444445
+   },
+   "n_fills": 3000,
+   "n_taker_rows": 3000,
+   "n_maker_rows_inferred": 0,
+   "distinct_markets": 1190,
+   "distinct_events": 1190,
+   "maker_taker_coverage": {
+    "both_feeds_fetched": true,
+    "maker_share_of_rows": 0.0,
+    "role_source": "inferred_by_multiset_match (no role field in the API)"
+   },
+   "truncated": {
+    "trades_all": true,
+    "trades_taker": true,
+    "positions": true,
+    "activity": true
+   },
+   "history_complete": false,
+   "starting_inventory_status": "UNKNOWN_history_truncated",
+   "transfer_coverage": "not_observable_via_data_api (no transfer activity type)",
+   "settlement_coverage": {
+    "redeem_rows": 589,
+    "closed_position_rows": 3000,
+    "activity_types_requested_in_B2": "SPLIT,MERGE,REDEEM,REWARD,CONVERSION,MAKER_REBATE,TAKER_REBATE,YIELD,MIGRATION"
+   },
+   "split_merge_conversion_present": true,
+   "rewards_or_rebates_present": true,
+   "fee_coverage": "taker fee recomputed with an assumed rate; maker rebates present as activity rows only if requested",
+   "reconciliation": {
+    "positions_in_window": 679,
+    "wallet_api_realized_usd": -7615.4959,
+    "wallet_replay_realized_usd": 2123.3741580006804,
+    "tie_order_interval_width_usd": 0.0,
+    "short_beyond_observed_shares": 0.0
+   }
+  },
+  {
+   "wallet": "w1bec6c7e",
+   "observed_window": {
+    "first_fill_ts": 1784929980,
+    "last_fill_ts": 1795798442,
+    "days": 125.79238425925926
+   },
+   "n_fills": 3000,
+   "n_taker_rows": 3000,
+   "n_maker_rows_inferred": 0,
+   "distinct_markets": 1582,
+   "distinct_events": 1582,
+   "maker_taker_coverage": {
+    "both_feeds_fetched": true,
+    "maker_share_of_rows": 0.0,
+    "role_source": "inferred_by_multiset_match (no role field in the API)"
+   },
+   "truncated": {
+    "trades_all": true,
+    "trades_taker": true,
+    "positions": true,
+    "activity": true
+   },
+   "history_complete": false,
+   "starting_inventory_status": "UNKNOWN_history_truncated",
+   "transfer_coverage": "not_observable_via_data_api (no transfer activity type)",
+   "settlement_coverage": {
+    "redeem_rows": 1988,
+    "closed_position_rows": 3000,
+    "activity_types_requested_in_B2": "SPLIT,MERGE,REDEEM,REWARD,CONVERSION,MAKER_REBATE,TAKER_REBATE,YIELD,MIGRATION"
+   },
+   "split_merge_conversion_present": false,
+   "rewards_or_rebates_present": true,
+   "fee_coverage": "taker fee recomputed with an assumed rate; maker rebates present as activity rows only if requested",
+   "reconciliation": {
+    "positions_in_window": 1521,
+    "wallet_api_realized_usd": 3266.0822,
+    "wallet_replay_realized_usd": 6417.853771045539,
+    "tie_order_interval_width_usd": 0.0,
+    "short_beyond_observed_shares": 0.0
+   }
+  },
+  {
+   "wallet": "w9e89814f",
+   "observed_window": {
+    "first_fill_ts": 1774795110,
+    "last_fill_ts": 1792969781,
+    "days": 210.35498842592594
+   },
+   "n_fills": 3000,
+   "n_taker_rows": 3000,
+   "n_maker_rows_inferred": 0,
+   "distinct_markets": 2057,
+   "distinct_events": 2057,
+   "maker_taker_coverage": {
+    "both_feeds_fetched": true,
+    "maker_share_of_rows": 0.0,
+    "role_source": "inferred_by_multiset_match (no role field in the API)"
+   },
+   "truncated": {
+    "trades_all": true,
+    "trades_taker": true,
+    "positions": true,
+    "activity": true
+   },
+   "history_complete": false,
+   "starting_inventory_status": "UNKNOWN_history_truncated",
+   "transfer_coverage": "not_observable_via_data_api (no transfer activity type)",
+   "settlement_coverage": {
+    "redeem_rows": 1937,
+    "closed_position_rows": 3000,
+    "activity_types_requested_in_B2": "SPLIT,MERGE,REDEEM,REWARD,CONVERSION,MAKER_REBATE,TAKER_REBATE,YIELD,MIGRATION"
+   },
+   "split_merge_conversion_present": false,
+   "rewards_or_rebates_present": true,
+   "fee_coverage": "taker fee recomputed with an assumed rate; maker rebates present as activity rows only if requested",
+   "reconciliation": {
+    "positions_in_window": 2056,
+    "wallet_api_realized_usd": -474.6261,
+    "wallet_replay_realized_usd": 342.71294283119835,
+    "tie_order_interval_width_usd": 0.0,
+    "short_beyond_observed_shares": 0.0
+   }
+  },
+  {
+   "wallet": "w9eba60aa",
+   "observed_window": {
+    "first_fill_ts": 1794778141,
+    "last_fill_ts": 1795821112,
+    "days": 12.071423611111111
+   },
+   "n_fills": 3000,
+   "n_taker_rows": 3000,
+   "n_maker_rows_inferred": 0,
+   "distinct_markets": 1159,
+   "distinct_events": 1159,
+   "maker_taker_coverage": {
+    "both_feeds_fetched": true,
+    "maker_share_of_rows": 0.0,
+    "role_source": "inferred_by_multiset_match (no role field in the API)"
+   },
+   "truncated": {
+    "trades_all": true,
+    "trades_taker": true,
+    "positions": true,
+    "activity": true
+   },
+   "history_complete": false,
+   "starting_inventory_status": "UNKNOWN_history_truncated",
+   "transfer_coverage": "not_observable_via_data_api (no transfer activity type)",
+   "settlement_coverage": {
+    "redeem_rows": 1011,
+    "closed_position_rows": 3000,
+    "activity_types_requested_in_B2": "SPLIT,MERGE,REDEEM,REWARD,CONVERSION,MAKER_REBATE,TAKER_REBATE,YIELD,MIGRATION"
+   },
+   "split_merge_conversion_present": true,
+   "rewards_or_rebates_present": true,
+   "fee_coverage": "taker fee recomputed with an assumed rate; maker rebates present as activity rows only if requested",
+   "reconciliation": {
+    "positions_in_window": 922,
+    "wallet_api_realized_usd": 14687.1745,
+    "wallet_replay_realized_usd": 33949.085160165916,
+    "tie_order_interval_width_usd": 0.0,
+    "short_beyond_observed_shares": 119.0
+   }
+  },
+  {
+   "wallet": "waecc24b7",
+   "observed_window": {
+    "first_fill_ts": 1795510852,
+    "last_fill_ts": 1795820984,
+    "days": 3.589490740740741
+   },
+   "n_fills": 3000,
+   "n_taker_rows": 3000,
+   "n_maker_rows_inferred": 0,
+   "distinct_markets": 483,
+   "distinct_events": 483,
+   "maker_taker_coverage": {
+    "both_feeds_fetched": true,
+    "maker_share_of_rows": 0.0,
+    "role_source": "inferred_by_multiset_match (no role field in the API)"
+   },
+   "truncated": {
+    "trades_all": true,
+    "trades_taker": true,
+    "positions": true,
+    "activity": true
+   },
+   "history_complete": false,
+   "starting_inventory_status": "UNKNOWN_history_truncated",
+   "transfer_coverage": "not_observable_via_data_api (no transfer activity type)",
+   "settlement_coverage": {
+    "redeem_rows": 563,
+    "closed_position_rows": 3000,
+    "activity_types_requested_in_B2": "SPLIT,MERGE,REDEEM,REWARD,CONVERSION,MAKER_REBATE,TAKER_REBATE,YIELD,MIGRATION"
+   },
+   "split_merge_conversion_present": true,
+   "rewards_or_rebates_present": true,
+   "fee_coverage": "taker fee recomputed with an assumed rate; maker rebates present as activity rows only if requested",
+   "reconciliation": {
+    "positions_in_window": 220,
+    "wallet_api_realized_usd": 7520.3701,
+    "wallet_replay_realized_usd": 0.0,
+    "tie_order_interval_width_usd": 0.0,
+    "short_beyond_observed_shares": 460639.221223
+   }
+  },
+  {
+   "wallet": "w749302b3",
+   "observed_window": {
+    "first_fill_ts": 1780760920,
+    "last_fill_ts": 1789559415,
+    "days": 101.83443287037036
+   },
+   "n_fills": 3000,
+   "n_taker_rows": 3000,
+   "n_maker_rows_inferred": 0,
+   "distinct_markets": 1335,
+   "distinct_events": 1335,
+   "maker_taker_coverage": {
+    "both_feeds_fetched": true,
+    "maker_share_of_rows": 0.0,
+    "role_source": "inferred_by_multiset_match (no role field in the API)"
+   },
+   "truncated": {
+    "trades_all": true,
+    "trades_taker": true,
+    "positions": true,
+    "activity": true
+   },
+   "history_complete": false,
+   "starting_inventory_status": "UNKNOWN_history_truncated",
+   "transfer_coverage": "not_observable_via_data_api (no transfer activity type)",
+   "settlement_coverage": {
+    "redeem_rows": 1993,
+    "closed_position_rows": 3000,
+    "activity_types_requested_in_B2": "SPLIT,MERGE,REDEEM,REWARD,CONVERSION,MAKER_REBATE,TAKER_REBATE,YIELD,MIGRATION"
+   },
+   "split_merge_conversion_present": false,
+   "rewards_or_rebates_present": true,
+   "fee_coverage": "taker fee recomputed with an assumed rate; maker rebates present as activity rows only if requested",
+   "reconciliation": {
+    "positions_in_window": 1301,
+    "wallet_api_realized_usd": -2371.9139999999998,
+    "wallet_replay_realized_usd": 6183.850792615638,
+    "tie_order_interval_width_usd": 0.0007086525165505009,
+    "short_beyond_observed_shares": 197.6
+   }
+  },
+  {
+   "wallet": "w99d292b3",
+   "observed_window": {
+    "first_fill_ts": 1785307922,
+    "last_fill_ts": 1792172795,
+    "days": 79.45454861111111
+   },
+   "n_fills": 3000,
+   "n_taker_rows": 3000,
+   "n_maker_rows_inferred": 0,
+   "distinct_markets": 1642,
+   "distinct_events": 1642,
+   "maker_taker_coverage": {
+    "both_feeds_fetched": true,
+    "maker_share_of_rows": 0.0,
+    "role_source": "inferred_by_multiset_match (no role field in the API)"
+   },
+   "truncated": {
+    "trades_all": true,
+    "trades_taker": true,
+    "positions": true,
+    "activity": true
+   },
+   "history_complete": false,
+   "starting_inventory_status": "UNKNOWN_history_truncated",
+   "transfer_coverage": "not_observable_via_data_api (no transfer activity type)",
+   "settlement_coverage": {
+    "redeem_rows": 1562,
+    "closed_position_rows": 3000,
+    "activity_types_requested_in_B2": "SPLIT,MERGE,REDEEM,REWARD,CONVERSION,MAKER_REBATE,TAKER_REBATE,YIELD,MIGRATION"
+   },
+   "split_merge_conversion_present": true,
+   "rewards_or_rebates_present": true,
+   "fee_coverage": "taker fee recomputed with an assumed rate; maker rebates present as activity rows only if requested",
+   "reconciliation": {
+    "positions_in_window": 951,
+    "wallet_api_realized_usd": -5205.8297999999995,
+    "wallet_replay_realized_usd": 5669.939262966372,
+    "tie_order_interval_width_usd": 0.0,
+    "short_beyond_observed_shares": 1251.089782
+   }
+  },
+  {
+   "wallet": "w9fbbbe35",
+   "observed_window": {
+    "first_fill_ts": 1775901629,
+    "last_fill_ts": 1786778404,
+    "days": 125.88859953703704
+   },
+   "n_fills": 3000,
+   "n_taker_rows": 3000,
+   "n_maker_rows_inferred": 0,
+   "distinct_markets": 767,
+   "distinct_events": 767,
+   "maker_taker_coverage": {
+    "both_feeds_fetched": true,
+    "maker_share_of_rows": 0.0,
+    "role_source": "inferred_by_multiset_match (no role field in the API)"
+   },
+   "truncated": {
+    "trades_all": true,
+    "trades_taker": true,
+    "positions": true,
+    "activity": true
+   },
+   "history_complete": false,
+   "starting_inventory_status": "UNKNOWN_history_truncated",
+   "transfer_coverage": "not_observable_via_data_api (no transfer activity type)",
+   "settlement_coverage": {
+    "redeem_rows": 1847,
+    "closed_position_rows": 3000,
+    "activity_types_requested_in_B2": "SPLIT,MERGE,REDEEM,REWARD,CONVERSION,MAKER_REBATE,TAKER_REBATE,YIELD,MIGRATION"
+   },
+   "split_merge_conversion_present": true,
+   "rewards_or_rebates_present": true,
+   "fee_coverage": "taker fee recomputed with an assumed rate; maker rebates present as activity rows only if requested",
+   "reconciliation": {
+    "positions_in_window": 242,
+    "wallet_api_realized_usd": 26.2469,
+    "wallet_replay_realized_usd": 17.44391514924571,
+    "tie_order_interval_width_usd": 0.0,
+    "short_beyond_observed_shares": 2734.21812
+   }
+  },
+  {
+   "wallet": "w667e6e82",
+   "observed_window": {
+    "first_fill_ts": 1747285688,
+    "last_fill_ts": 1779855793,
+    "days": 376.96880787037037
+   },
+   "n_fills": 279,
+   "n_taker_rows": 225,
+   "n_maker_rows_inferred": 54,
+   "distinct_markets": 236,
+   "distinct_events": 236,
+   "maker_taker_coverage": {
+    "both_feeds_fetched": true,
+    "maker_share_of_rows": 0.1935483870967742,
+    "role_source": "inferred_by_multiset_match (no role field in the API)"
+   },
+   "truncated": {
+    "trades_all": false,
+    "trades_taker": false,
+    "positions": false,
+    "activity": false
+   },
+   "history_complete": true,
+   "starting_inventory_status": "known_zero_only_if_history_complete_from_first_event",
+   "transfer_coverage": "not_observable_via_data_api (no transfer activity type)",
+   "settlement_coverage": {
+    "redeem_rows": 232,
+    "closed_position_rows": 236,
+    "activity_types_requested_in_B2": "SPLIT,MERGE,REDEEM,REWARD,CONVERSION,MAKER_REBATE,TAKER_REBATE,YIELD,MIGRATION"
+   },
+   "split_merge_conversion_present": false,
+   "rewards_or_rebates_present": false,
+   "fee_coverage": "taker fee recomputed with an assumed rate; maker rebates present as activity rows only if requested",
+   "reconciliation": {
+    "positions_in_window": 236,
+    "wallet_api_realized_usd": -132.2103,
+    "wallet_replay_realized_usd": 25320.65337744881,
+    "tie_order_interval_width_usd": 0.0,
+    "short_beyond_observed_shares": 2.6502790000000047
+   }
+  },
+  {
+   "wallet": "wc2377616",
+   "observed_window": {
+    "first_fill_ts": 1772832369,
+    "last_fill_ts": 1793047512,
+    "days": 233.9715625
+   },
+   "n_fills": 3000,
+   "n_taker_rows": 3000,
+   "n_maker_rows_inferred": 0,
+   "distinct_markets": 810,
+   "distinct_events": 810,
+   "maker_taker_coverage": {
+    "both_feeds_fetched": true,
+    "maker_share_of_rows": 0.0,
+    "role_source": "inferred_by_multiset_match (no role field in the API)"
+   },
+   "truncated": {
+    "trades_all": true,
+    "trades_taker": true,
+    "positions": true,
+    "activity": true
+   },
+   "history_complete": false,
+   "starting_inventory_status": "UNKNOWN_history_truncated",
+   "transfer_coverage": "not_observable_via_data_api (no transfer activity type)",
+   "settlement_coverage": {
+    "redeem_rows": 1139,
+    "closed_position_rows": 3000,
+    "activity_types_requested_in_B2": "SPLIT,MERGE,REDEEM,REWARD,CONVERSION,MAKER_REBATE,TAKER_REBATE,YIELD,MIGRATION"
+   },
+   "split_merge_conversion_present": true,
+   "rewards_or_rebates_present": true,
+   "fee_coverage": "taker fee recomputed with an assumed rate; maker rebates present as activity rows only if requested",
+   "reconciliation": {
+    "positions_in_window": 468,
+    "wallet_api_realized_usd": 1493.2752,
+    "wallet_replay_realized_usd": 3095.489817250375,
+    "tie_order_interval_width_usd": 0.0,
+    "short_beyond_observed_shares": 1630.606753
+   }
+  },
+  {
+   "wallet": "w0c0954c7",
+   "observed_window": {
+    "first_fill_ts": 1787086605,
+    "last_fill_ts": 1788934908,
+    "days": 21.39239583333333
+   },
+   "n_fills": 3000,
+   "n_taker_rows": 3000,
+   "n_maker_rows_inferred": 0,
+   "distinct_markets": 985,
+   "distinct_events": 985,
+   "maker_taker_coverage": {
+    "both_feeds_fetched": true,
+    "maker_share_of_rows": 0.0,
+    "role_source": "inferred_by_multiset_match (no role field in the API)"
+   },
+   "truncated": {
+    "trades_all": true,
+    "trades_taker": true,
+    "positions": true,
+    "activity": true
+   },
+   "history_complete": false,
+   "starting_inventory_status": "UNKNOWN_history_truncated",
+   "transfer_coverage": "not_observable_via_data_api (no transfer activity type)",
+   "settlement_coverage": {
+    "redeem_rows": 629,
+    "closed_position_rows": 3000,
+    "activity_types_requested_in_B2": "SPLIT,MERGE,REDEEM,REWARD,CONVERSION,MAKER_REBATE,TAKER_REBATE,YIELD,MIGRATION"
+   },
+   "split_merge_conversion_present": true,
+   "rewards_or_rebates_present": true,
+   "fee_coverage": "taker fee recomputed with an assumed rate; maker rebates present as activity rows only if requested",
+   "reconciliation": {
+    "positions_in_window": 762,
+    "wallet_api_realized_usd": 2471.0389999999998,
+    "wallet_replay_realized_usd": 289.54015400091106,
+    "tie_order_interval_width_usd": 0.0,
+    "short_beyond_observed_shares": 44496.852795
+   }
+  },
+  {
+   "wallet": "w70a93314",
+   "observed_window": {
+    "first_fill_ts": 1795212899,
+    "last_fill_ts": 1795818193,
+    "days": 7.0057175925925925
+   },
+   "n_fills": 3000,
+   "n_taker_rows": 3000,
+   "n_maker_rows_inferred": 0,
+   "distinct_markets": 553,
+   "distinct_events": 553,
+   "maker_taker_coverage": {
+    "both_feeds_fetched": true,
+    "maker_share_of_rows": 0.0,
+    "role_source": "inferred_by_multiset_match (no role field in the API)"
+   },
+   "truncated": {
+    "trades_all": true,
+    "trades_taker": true,
+    "positions": true,
+    "activity": true
+   },
+   "history_complete": false,
+   "starting_inventory_status": "UNKNOWN_history_truncated",
+   "transfer_coverage": "not_observable_via_data_api (no transfer activity type)",
+   "settlement_coverage": {
+    "redeem_rows": 1048,
+    "closed_position_rows": 3000,
+    "activity_types_requested_in_B2": "SPLIT,MERGE,REDEEM,REWARD,CONVERSION,MAKER_REBATE,TAKER_REBATE,YIELD,MIGRATION"
+   },
+   "split_merge_conversion_present": true,
+   "rewards_or_rebates_present": true,
+   "fee_coverage": "taker fee recomputed with an assumed rate; maker rebates present as activity rows only if requested",
+   "reconciliation": {
+    "positions_in_window": 405,
+    "wallet_api_realized_usd": 5122.3538,
+    "wallet_replay_realized_usd": 14244.250215920809,
+    "tie_order_interval_width_usd": 0.9936625398913748,
+    "short_beyond_observed_shares": 0.0
+   }
+  },
+  {
+   "wallet": "w84984791",
+   "observed_window": {
+    "first_fill_ts": 1785334781,
+    "last_fill_ts": 1795794608,
+    "days": 121.0628125
+   },
+   "n_fills": 3000,
+   "n_taker_rows": 3000,
+   "n_maker_rows_inferred": 0,
+   "distinct_markets": 557,
+   "distinct_events": 557,
+   "maker_taker_coverage": {
+    "both_feeds_fetched": true,
+    "maker_share_of_rows": 0.0,
+    "role_source": "inferred_by_multiset_match (no role field in the API)"
+   },
+   "truncated": {
+    "trades_all": true,
+    "trades_taker": true,
+    "positions": true,
+    "activity": false
+   },
+   "history_complete": false,
+   "starting_inventory_status": "UNKNOWN_history_truncated",
+   "transfer_coverage": "not_observable_via_data_api (no transfer activity type)",
+   "settlement_coverage": {
+    "redeem_rows": 1347,
+    "closed_position_rows": 3000,
+    "activity_types_requested_in_B2": "SPLIT,MERGE,REDEEM,REWARD,CONVERSION,MAKER_REBATE,TAKER_REBATE,YIELD,MIGRATION"
+   },
+   "split_merge_conversion_present": true,
+   "rewards_or_rebates_present": true,
+   "fee_coverage": "taker fee recomputed with an assumed rate; maker rebates present as activity rows only if requested",
+   "reconciliation": {
+    "positions_in_window": 184,
+    "wallet_api_realized_usd": 1242.7591,
+    "wallet_replay_realized_usd": 1231.2137517124122,
+    "tie_order_interval_width_usd": 0.0,
+    "short_beyond_observed_shares": 41049.236488
+   }
+  },
+  {
+   "wallet": "wc4c862cd",
+   "observed_window": {
+    "first_fill_ts": 1794840761,
+    "last_fill_ts": 1795810384,
+    "days": 11.222488425925926
+   },
+   "n_fills": 3000,
+   "n_taker_rows": 3000,
+   "n_maker_rows_inferred": 0,
+   "distinct_markets": 1341,
+   "distinct_events": 1341,
+   "maker_taker_coverage": {
+    "both_feeds_fetched": true,
+    "maker_share_of_rows": 0.0,
+    "role_source": "inferred_by_multiset_match (no role field in the API)"
+   },
+   "truncated": {
+    "trades_all": true,
+    "trades_taker": true,
+    "positions": true,
+    "activity": true
+   },
+   "history_complete": false,
+   "starting_inventory_status": "UNKNOWN_history_truncated",
+   "transfer_coverage": "not_observable_via_data_api (no transfer activity type)",
+   "settlement_coverage": {
+    "redeem_rows": 1769,
+    "closed_position_rows": 3000,
+    "activity_types_requested_in_B2": "SPLIT,MERGE,REDEEM,REWARD,CONVERSION,MAKER_REBATE,TAKER_REBATE,YIELD,MIGRATION"
+   },
+   "split_merge_conversion_present": true,
+   "rewards_or_rebates_present": true,
+   "fee_coverage": "taker fee recomputed with an assumed rate; maker rebates present as activity rows only if requested",
+   "reconciliation": {
+    "positions_in_window": 147,
+    "wallet_api_realized_usd": 279.2376,
+    "wallet_replay_realized_usd": 395.8296849485254,
+    "tie_order_interval_width_usd": 0.0,
+    "short_beyond_observed_shares": 29482.398264
+   }
+  },
+  {
+   "wallet": "wa470ad88",
+   "observed_window": {
+    "first_fill_ts": 1783331638,
+    "last_fill_ts": 1795799860,
+    "days": 144.308125
+   },
+   "n_fills": 3000,
+   "n_taker_rows": 3000,
+   "n_maker_rows_inferred": 0,
+   "distinct_markets": 366,
+   "distinct_events": 366,
+   "maker_taker_coverage": {
+    "both_feeds_fetched": true,
+    "maker_share_of_rows": 0.0,
+    "role_source": "inferred_by_multiset_match (no role field in the API)"
+   },
+   "truncated": {
+    "trades_all": true,
+    "trades_taker": true,
+    "positions": false,
+    "activity": false
+   },
+   "history_complete": false,
+   "starting_inventory_status": "UNKNOWN_history_truncated",
+   "transfer_coverage": "not_observable_via_data_api (no transfer activity type)",
+   "settlement_coverage": {
+    "redeem_rows": 504,
+    "closed_position_rows": 585,
+    "activity_types_requested_in_B2": "SPLIT,MERGE,REDEEM,REWARD,CONVERSION,MAKER_REBATE,TAKER_REBATE,YIELD,MIGRATION"
+   },
+   "split_merge_conversion_present": false,
+   "rewards_or_rebates_present": true,
+   "fee_coverage": "taker fee recomputed with an assumed rate; maker rebates present as activity rows only if requested",
+   "reconciliation": {
+    "positions_in_window": 128,
+    "wallet_api_realized_usd": 12514.8631,
+    "wallet_replay_realized_usd": 419606.4068634198,
+    "tie_order_interval_width_usd": 0.0,
+    "short_beyond_observed_shares": 0.0
+   }
+  },
+  {
+   "wallet": "w3a4169f4",
+   "observed_window": {
+    "first_fill_ts": 1770061124,
+    "last_fill_ts": 1783535138,
+    "days": 155.9492361111111
+   },
+   "n_fills": 3000,
+   "n_taker_rows": 3000,
+   "n_maker_rows_inferred": 0,
+   "distinct_markets": 1093,
+   "distinct_events": 1093,
+   "maker_taker_coverage": {
+    "both_feeds_fetched": true,
+    "maker_share_of_rows": 0.0,
+    "role_source": "inferred_by_multiset_match (no role field in the API)"
+   },
+   "truncated": {
+    "trades_all": true,
+    "trades_taker": true,
+    "positions": true,
+    "activity": true
+   },
+   "history_complete": false,
+   "starting_inventory_status": "UNKNOWN_history_truncated",
+   "transfer_coverage": "not_observable_via_data_api (no transfer activity type)",
+   "settlement_coverage": {
+    "redeem_rows": 1546,
+    "closed_position_rows": 3000,
+    "activity_types_requested_in_B2": "SPLIT,MERGE,REDEEM,REWARD,CONVERSION,MAKER_REBATE,TAKER_REBATE,YIELD,MIGRATION"
+   },
+   "split_merge_conversion_present": true,
+   "rewards_or_rebates_present": false,
+   "fee_coverage": "taker fee recomputed with an assumed rate; maker rebates present as activity rows only if requested",
+   "reconciliation": {
+    "positions_in_window": 712,
+    "wallet_api_realized_usd": 855.7194,
+    "wallet_replay_realized_usd": 10299.323921997237,
+    "tie_order_interval_width_usd": 0.112744079411641,
+    "short_beyond_observed_shares": 8213.42004
+   }
+  },
+  {
+   "wallet": "w0df10558",
+   "observed_window": {
+    "first_fill_ts": 1794679862,
+    "last_fill_ts": 1795821043,
+    "days": 13.208113425925927
+   },
+   "n_fills": 3000,
+   "n_taker_rows": 3000,
+   "n_maker_rows_inferred": 0,
+   "distinct_markets": 986,
+   "distinct_events": 986,
+   "maker_taker_coverage": {
+    "both_feeds_fetched": true,
+    "maker_share_of_rows": 0.0,
+    "role_source": "inferred_by_multiset_match (no role field in the API)"
+   },
+   "truncated": {
+    "trades_all": true,
+    "trades_taker": true,
+    "positions": true,
+    "activity": true
+   },
+   "history_complete": false,
+   "starting_inventory_status": "UNKNOWN_history_truncated",
+   "transfer_coverage": "not_observable_via_data_api (no transfer activity type)",
+   "settlement_coverage": {
+    "redeem_rows": 1506,
+    "closed_position_rows": 3000,
+    "activity_types_requested_in_B2": "SPLIT,MERGE,REDEEM,REWARD,CONVERSION,MAKER_REBATE,TAKER_REBATE,YIELD,MIGRATION"
+   },
+   "split_merge_conversion_present": true,
+   "rewards_or_rebates_present": true,
+   "fee_coverage": "taker fee recomputed with an assumed rate; maker rebates present as activity rows only if requested",
+   "reconciliation": {
+    "positions_in_window": 182,
+    "wallet_api_realized_usd": 730.924,
+    "wallet_replay_realized_usd": 733.1344801647473,
+    "tie_order_interval_width_usd": 0.003946140819607535,
+    "short_beyond_observed_shares": 12835.530821
+   }
+  },
+  {
+   "wallet": "wd916e300",
+   "observed_window": {
+    "first_fill_ts": 1789007877,
+    "last_fill_ts": 1795253680,
+    "days": 72.28938657407407
+   },
+   "n_fills": 3000,
+   "n_taker_rows": 3000,
+   "n_maker_rows_inferred": 0,
+   "distinct_markets": 1052,
+   "distinct_events": 1052,
+   "maker_taker_coverage": {
+    "both_feeds_fetched": true,
+    "maker_share_of_rows": 0.0,
+    "role_source": "inferred_by_multiset_match (no role field in the API)"
+   },
+   "truncated": {
+    "trades_all": true,
+    "trades_taker": true,
+    "positions": true,
+    "activity": false
+   },
+   "history_complete": false,
+   "starting_inventory_status": "UNKNOWN_history_truncated",
+   "transfer_coverage": "not_observable_via_data_api (no transfer activity type)",
+   "settlement_coverage": {
+    "redeem_rows": 1495,
+    "closed_position_rows": 3000,
+    "activity_types_requested_in_B2": "SPLIT,MERGE,REDEEM,REWARD,CONVERSION,MAKER_REBATE,TAKER_REBATE,YIELD,MIGRATION"
+   },
+   "split_merge_conversion_present": true,
+   "rewards_or_rebates_present": true,
+   "fee_coverage": "taker fee recomputed with an assumed rate; maker rebates present as activity rows only if requested",
+   "reconciliation": {
+    "positions_in_window": 720,
+    "wallet_api_realized_usd": 1975.6663,
+    "wallet_replay_realized_usd": 1729.8333539238063,
+    "tie_order_interval_width_usd": 0.0,
+    "short_beyond_observed_shares": 6746.691229
+   }
+  },
+  {
+   "wallet": "w48900428",
+   "observed_window": {
+    "first_fill_ts": 1795593019,
+    "last_fill_ts": 1795821494,
+    "days": 2.644386574074074
+   },
+   "n_fills": 3000,
+   "n_taker_rows": 3000,
+   "n_maker_rows_inferred": 0,
+   "distinct_markets": 951,
+   "distinct_events": 951,
+   "maker_taker_coverage": {
+    "both_feeds_fetched": true,
+    "maker_share_of_rows": 0.0,
+    "role_source": "inferred_by_multiset_match (no role field in the API)"
+   },
+   "truncated": {
+    "trades_all": true,
+    "trades_taker": true,
+    "positions": true,
+    "activity": true
+   },
+   "history_complete": false,
+   "starting_inventory_status": "UNKNOWN_history_truncated",
+   "transfer_coverage": "not_observable_via_data_api (no transfer activity type)",
+   "settlement_coverage": {
+    "redeem_rows": 287,
+    "closed_position_rows": 3000,
+    "activity_types_requested_in_B2": "SPLIT,MERGE,REDEEM,REWARD,CONVERSION,MAKER_REBATE,TAKER_REBATE,YIELD,MIGRATION"
+   },
+   "split_merge_conversion_present": true,
+   "rewards_or_rebates_present": true,
+   "fee_coverage": "taker fee recomputed with an assumed rate; maker rebates present as activity rows only if requested",
+   "reconciliation": {
+    "positions_in_window": 683,
+    "wallet_api_realized_usd": 409.7473999999999,
+    "wallet_replay_realized_usd": 5130.393019023138,
+    "tie_order_interval_width_usd": 0.0,
+    "short_beyond_observed_shares": 0.0
+   }
+  },
+  {
+   "wallet": "w50023d39",
+   "observed_window": {
+    "first_fill_ts": 1774672829,
+    "last_fill_ts": 1777359752,
+    "days": 31.098645833333332
+   },
+   "n_fills": 3000,
+   "n_taker_rows": 3000,
+   "n_maker_rows_inferred": 0,
+   "distinct_markets": 1352,
+   "distinct_events": 1352,
+   "maker_taker_coverage": {
+    "both_feeds_fetched": true,
+    "maker_share_of_rows": 0.0,
+    "role_source": "inferred_by_multiset_match (no role field in the API)"
+   },
+   "truncated": {
+    "trades_all": true,
+    "trades_taker": true,
+    "positions": true,
+    "activity": true
+   },
+   "history_complete": false,
+   "starting_inventory_status": "UNKNOWN_history_truncated",
+   "transfer_coverage": "not_observable_via_data_api (no transfer activity type)",
+   "settlement_coverage": {
+    "redeem_rows": 1852,
+    "closed_position_rows": 3000,
+    "activity_types_requested_in_B2": "SPLIT,MERGE,REDEEM,REWARD,CONVERSION,MAKER_REBATE,TAKER_REBATE,YIELD,MIGRATION"
+   },
+   "split_merge_conversion_present": true,
+   "rewards_or_rebates_present": true,
+   "fee_coverage": "taker fee recomputed with an assumed rate; maker rebates present as activity rows only if requested",
+   "reconciliation": {
+    "positions_in_window": 3,
+    "wallet_api_realized_usd": 2.8143000000000002,
+    "wallet_replay_realized_usd": 2.8188900553429352,
+    "tie_order_interval_width_usd": 0.06100000000000705,
+    "short_beyond_observed_shares": 31437.906009
+   }
+  },
+  {
+   "wallet": "wc82bf57f",
+   "observed_window": {
+    "first_fill_ts": 1794145122,
+    "last_fill_ts": 1795821242,
+    "days": 19.39953703703704
+   },
+   "n_fills": 3000,
+   "n_taker_rows": 3000,
+   "n_maker_rows_inferred": 0,
+   "distinct_markets": 2394,
+   "distinct_events": 2394,
+   "maker_taker_coverage": {
+    "both_feeds_fetched": true,
+    "maker_share_of_rows": 0.0,
+    "role_source": "inferred_by_multiset_match (no role field in the API)"
+   },
+   "truncated": {
+    "trades_all": true,
+    "trades_taker": true,
+    "positions": true,
+    "activity": true
+   },
+   "history_complete": false,
+   "starting_inventory_status": "UNKNOWN_history_truncated",
+   "transfer_coverage": "not_observable_via_data_api (no transfer activity type)",
+   "settlement_coverage": {
+    "redeem_rows": 1981,
+    "closed_position_rows": 3000,
+    "activity_types_requested_in_B2": "SPLIT,MERGE,REDEEM,REWARD,CONVERSION,MAKER_REBATE,TAKER_REBATE,YIELD,MIGRATION"
+   },
+   "split_merge_conversion_present": false,
+   "rewards_or_rebates_present": true,
+   "fee_coverage": "taker fee recomputed with an assumed rate; maker rebates present as activity rows only if requested",
+   "reconciliation": {
+    "positions_in_window": 1116,
+    "wallet_api_realized_usd": 5191.104,
+    "wallet_replay_realized_usd": 5371.597773979038,
+    "tie_order_interval_width_usd": 0.0,
+    "short_beyond_observed_shares": 170.637755
+   }
+  },
+  {
+   "wallet": "w6f8176ca",
+   "observed_window": {
+    "first_fill_ts": 1776444490,
+    "last_fill_ts": 1777373198,
+    "days": 10.748935185185186
+   },
+   "n_fills": 3000,
+   "n_taker_rows": 3000,
+   "n_maker_rows_inferred": 0,
+   "distinct_markets": 992,
+   "distinct_events": 992,
+   "maker_taker_coverage": {
+    "both_feeds_fetched": true,
+    "maker_share_of_rows": 0.0,
+    "role_source": "inferred_by_multiset_match (no role field in the API)"
+   },
+   "truncated": {
+    "trades_all": true,
+    "trades_taker": true,
+    "positions": true,
+    "activity": false
+   },
+   "history_complete": false,
+   "starting_inventory_status": "UNKNOWN_history_truncated",
+   "transfer_coverage": "not_observable_via_data_api (no transfer activity type)",
+   "settlement_coverage": {
+    "redeem_rows": 1,
+    "closed_position_rows": 3000,
+    "activity_types_requested_in_B2": "SPLIT,MERGE,REDEEM,REWARD,CONVERSION,MAKER_REBATE,TAKER_REBATE,YIELD,MIGRATION"
+   },
+   "split_merge_conversion_present": false,
+   "rewards_or_rebates_present": false,
+   "fee_coverage": "taker fee recomputed with an assumed rate; maker rebates present as activity rows only if requested",
+   "reconciliation": {
+    "positions_in_window": 827,
+    "wallet_api_realized_usd": -1.0948,
+    "wallet_replay_realized_usd": -1.0948000000000484,
+    "tie_order_interval_width_usd": 0.0,
+    "short_beyond_observed_shares": 50.0
+   }
+  },
+  {
+   "wallet": "w5119bca0",
+   "observed_window": {
+    "first_fill_ts": 1793497752,
+    "last_fill_ts": 1794835348,
+    "days": 15.481435185185186
+   },
+   "n_fills": 3000,
+   "n_taker_rows": 3000,
+   "n_maker_rows_inferred": 0,
+   "distinct_markets": 1278,
+   "distinct_events": 1278,
+   "maker_taker_coverage": {
+    "both_feeds_fetched": true,
+    "maker_share_of_rows": 0.0,
+    "role_source": "inferred_by_multiset_match (no role field in the API)"
+   },
+   "truncated": {
+    "trades_all": true,
+    "trades_taker": true,
+    "positions": true,
+    "activity": false
+   },
+   "history_complete": false,
+   "starting_inventory_status": "UNKNOWN_history_truncated",
+   "transfer_coverage": "not_observable_via_data_api (no transfer activity type)",
+   "settlement_coverage": {
+    "redeem_rows": 264,
+    "closed_position_rows": 3000,
+    "activity_types_requested_in_B2": "SPLIT,MERGE,REDEEM,REWARD,CONVERSION,MAKER_REBATE,TAKER_REBATE,YIELD,MIGRATION"
+   },
+   "split_merge_conversion_present": true,
+   "rewards_or_rebates_present": true,
+   "fee_coverage": "taker fee recomputed with an assumed rate; maker rebates present as activity rows only if requested",
+   "reconciliation": {
+    "positions_in_window": 899,
+    "wallet_api_realized_usd": -454.2549,
+    "wallet_replay_realized_usd": -227.2345703671432,
+    "tie_order_interval_width_usd": 1.5916157281026244e-12,
+    "short_beyond_observed_shares": 514.500619
+   }
+  },
+  {
+   "wallet": "w53f43fb1",
+   "observed_window": {
+    "first_fill_ts": 1777392266,
+    "last_fill_ts": 1792512855,
+    "days": 175.00681712962964
+   },
+   "n_fills": 3000,
+   "n_taker_rows": 3000,
+   "n_maker_rows_inferred": 0,
+   "distinct_markets": 1055,
+   "distinct_events": 1055,
+   "maker_taker_coverage": {
+    "both_feeds_fetched": true,
+    "maker_share_of_rows": 0.0,
+    "role_source": "inferred_by_multiset_match (no role field in the API)"
+   },
+   "truncated": {
+    "trades_all": true,
+    "trades_taker": true,
+    "positions": true,
+    "activity": true
+   },
+   "history_complete": false,
+   "starting_inventory_status": "UNKNOWN_history_truncated",
+   "transfer_coverage": "not_observable_via_data_api (no transfer activity type)",
+   "settlement_coverage": {
+    "redeem_rows": 1993,
+    "closed_position_rows": 3000,
+    "activity_types_requested_in_B2": "SPLIT,MERGE,REDEEM,REWARD,CONVERSION,MAKER_REBATE,TAKER_REBATE,YIELD,MIGRATION"
+   },
+   "split_merge_conversion_present": false,
+   "rewards_or_rebates_present": true,
+   "fee_coverage": "taker fee recomputed with an assumed rate; maker rebates present as activity rows only if requested",
+   "reconciliation": {
+    "positions_in_window": 1024,
+    "wallet_api_realized_usd": 1635.6112,
+    "wallet_replay_realized_usd": 1704.0648840955928,
+    "tie_order_interval_width_usd": 0.0,
+    "short_beyond_observed_shares": 746.35
+   }
+  },
+  {
+   "wallet": "w1bae0464",
+   "observed_window": {
+    "first_fill_ts": 1786481620,
+    "last_fill_ts": 1786932031,
+    "days": 5.213090277777778
+   },
+   "n_fills": 3000,
+   "n_taker_rows": 3000,
+   "n_maker_rows_inferred": 0,
+   "distinct_markets": 1304,
+   "distinct_events": 1304,
+   "maker_taker_coverage": {
+    "both_feeds_fetched": true,
+    "maker_share_of_rows": 0.0,
+    "role_source": "inferred_by_multiset_match (no role field in the API)"
+   },
+   "truncated": {
+    "trades_all": true,
+    "trades_taker": true,
+    "positions": true,
+    "activity": true
+   },
+   "history_complete": false,
+   "starting_inventory_status": "UNKNOWN_history_truncated",
+   "transfer_coverage": "not_observable_via_data_api (no transfer activity type)",
+   "settlement_coverage": {
+    "redeem_rows": 140,
+    "closed_position_rows": 3000,
+    "activity_types_requested_in_B2": "SPLIT,MERGE,REDEEM,REWARD,CONVERSION,MAKER_REBATE,TAKER_REBATE,YIELD,MIGRATION"
+   },
+   "split_merge_conversion_present": true,
+   "rewards_or_rebates_present": true,
+   "fee_coverage": "taker fee recomputed with an assumed rate; maker rebates present as activity rows only if requested",
+   "reconciliation": {
+    "positions_in_window": 1202,
+    "wallet_api_realized_usd": 960.8622,
+    "wallet_replay_realized_usd": 3.72590665224459,
+    "tie_order_interval_width_usd": 0.0,
+    "short_beyond_observed_shares": 0.0
+   }
+  },
+  {
+   "wallet": "w41ba8e6a",
+   "observed_window": {
+    "first_fill_ts": 1780254714,
+    "last_fill_ts": 1780292710,
+    "days": 0.4397685185185185
+   },
+   "n_fills": 3000,
+   "n_taker_rows": 3000,
+   "n_maker_rows_inferred": 0,
+   "distinct_markets": 604,
+   "distinct_events": 604,
+   "maker_taker_coverage": {
+    "both_feeds_fetched": true,
+    "maker_share_of_rows": 0.0,
+    "role_source": "inferred_by_multiset_match (no role field in the API)"
+   },
+   "truncated": {
+    "trades_all": true,
+    "trades_taker": true,
+    "positions": true,
+    "activity": true
+   },
+   "history_complete": false,
+   "starting_inventory_status": "UNKNOWN_history_truncated",
+   "transfer_coverage": "not_observable_via_data_api (no transfer activity type)",
+   "settlement_coverage": {
+    "redeem_rows": 787,
+    "closed_position_rows": 3000,
+    "activity_types_requested_in_B2": "SPLIT,MERGE,REDEEM,REWARD,CONVERSION,MAKER_REBATE,TAKER_REBATE,YIELD,MIGRATION"
+   },
+   "split_merge_conversion_present": true,
+   "rewards_or_rebates_present": true,
+   "fee_coverage": "taker fee recomputed with an assumed rate; maker rebates present as activity rows only if requested",
+   "reconciliation": {
+    "positions_in_window": 208,
+    "wallet_api_realized_usd": 278.2946,
+    "wallet_replay_realized_usd": 375.4672887614948,
+    "tie_order_interval_width_usd": 0.0,
+    "short_beyond_observed_shares": 3334.824608
+   }
+  },
+  {
+   "wallet": "w1ecf2edc",
+   "observed_window": {
+    "first_fill_ts": 1792494671,
+    "last_fill_ts": 1795810994,
+    "days": 38.38336805555556
+   },
+   "n_fills": 3000,
+   "n_taker_rows": 3000,
+   "n_maker_rows_inferred": 0,
+   "distinct_markets": 1099,
+   "distinct_events": 1099,
+   "maker_taker_coverage": {
+    "both_feeds_fetched": true,
+    "maker_share_of_rows": 0.0,
+    "role_source": "inferred_by_multiset_match (no role field in the API)"
+   },
+   "truncated": {
+    "trades_all": true,
+    "trades_taker": true,
+    "positions": true,
+    "activity": false
+   },
+   "history_complete": false,
+   "starting_inventory_status": "UNKNOWN_history_truncated",
+   "transfer_coverage": "not_observable_via_data_api (no transfer activity type)",
+   "settlement_coverage": {
+    "redeem_rows": 279,
+    "closed_position_rows": 3000,
+    "activity_types_requested_in_B2": "SPLIT,MERGE,REDEEM,REWARD,CONVERSION,MAKER_REBATE,TAKER_REBATE,YIELD,MIGRATION"
+   },
+   "split_merge_conversion_present": false,
+   "rewards_or_rebates_present": true,
+   "fee_coverage": "taker fee recomputed with an assumed rate; maker rebates present as activity rows only if requested",
+   "reconciliation": {
+    "positions_in_window": 779,
+    "wallet_api_realized_usd": -1556.6666,
+    "wallet_replay_realized_usd": -1503.3885167154947,
+    "tie_order_interval_width_usd": 0.0,
+    "short_beyond_observed_shares": 1933.255299
+   }
+  },
+  {
+   "wallet": "wce2b9532",
+   "observed_window": {
+    "first_fill_ts": 1788718573,
+    "last_fill_ts": 1793643276,
+    "days": 56.99887731481481
+   },
+   "n_fills": 3000,
+   "n_taker_rows": 3000,
+   "n_maker_rows_inferred": 0,
+   "distinct_markets": 1079,
+   "distinct_events": 1079,
+   "maker_taker_coverage": {
+    "both_feeds_fetched": true,
+    "maker_share_of_rows": 0.0,
+    "role_source": "inferred_by_multiset_match (no role field in the API)"
+   },
+   "truncated": {
+    "trades_all": true,
+    "trades_taker": true,
+    "positions": true,
+    "activity": true
+   },
+   "history_complete": false,
+   "starting_inventory_status": "UNKNOWN_history_truncated",
+   "transfer_coverage": "not_observable_via_data_api (no transfer activity type)",
+   "settlement_coverage": {
+    "redeem_rows": 2000,
+    "closed_position_rows": 3000,
+    "activity_types_requested_in_B2": "SPLIT,MERGE,REDEEM,REWARD,CONVERSION,MAKER_REBATE,TAKER_REBATE,YIELD,MIGRATION"
+   },
+   "split_merge_conversion_present": false,
+   "rewards_or_rebates_present": false,
+   "fee_coverage": "taker fee recomputed with an assumed rate; maker rebates present as activity rows only if requested",
+   "reconciliation": {
+    "positions_in_window": 994,
+    "wallet_api_realized_usd": 259.861,
+    "wallet_replay_realized_usd": 324.3696241619722,
+    "tie_order_interval_width_usd": 0.0,
+    "short_beyond_observed_shares": 0.0
+   }
+  }
+ ],
+ "acquisition_finding": {
+  "start_end_window_honoured": [
+   true,
+   true,
+   true
+  ],
+  "wallets": [
+   {
+    "cursor_exhausted": false,
+    "observed_window_s": [
+     1792240022,
+     1795826054
+    ],
+    "page_summaries": [
+     {
+      "n": 1000,
+      "newest": 1795826054,
+      "oldest": 1794877319,
+      "sorted_desc": true
+     },
+     {
+      "n": 1000,
+      "newest": 1794876940,
+      "oldest": 1793396731,
+      "sorted_desc": true
+     },
+     {
+      "n": 1000,
+      "newest": 1793396325,
+      "oldest": 1792728926,
+      "sorted_desc": true
+     },
+     {
+      "n": 1000,
+      "newest": 1792728680,
+      "oldest": 1792240022,
+      "sorted_desc": true
+     }
+    ],
+    "pages_walked": 4,
+    "wallet_tag": "w1964c6",
+    "window_filter_test": {
+     "all_inside_window": true,
+     "n": 0,
+     "requested": [
+      1794033038,
+      1794036638
+     ]
+    }
+   },
+   {
+    "cursor_exhausted": true,
+    "observed_window_s": [
+     1778320673,
+     1783008136
+    ],
+    "page_summaries": [
+     {
+      "n": 1000,
+      "newest": 1783008136,
+      "oldest": 1781913004,
+      "sorted_desc": true
+     },
+     {
+      "n": 1000,
+      "newest": 1781912930,
+      "oldest": 1780872825,
+      "sorted_desc": true
+     },
+     {
+      "n": 1000,
+      "newest": 1780872220,
+      "oldest": 1779805754,
+      "sorted_desc": true
+     },
+     {
+      "n": 439,
+      "newest": 1779802515,
+      "oldest": 1778320673,
+      "sorted_desc": true
+     }
+    ],
+    "pages_walked": 4,
+    "wallet_tag": "wa96bbb",
+    "window_filter_test": {
+     "all_inside_window": true,
+     "n": 0,
+     "requested": [
+      1780664404,
+      1780668004
+     ]
+    }
+   },
+   {
+    "cursor_exhausted": false,
+    "observed_window_s": [
+     1782489724,
+     1795814101
+    ],
+    "page_summaries": [
+     {
+      "n": 1000,
+      "newest": 1795814101,
+      "oldest": 1792126900,
+      "sorted_desc": true
+     },
+     {
+      "n": 1000,
+      "newest": 1792126894,
+      "oldest": 1788684658,
+      "sorted_desc": true
+     },
+     {
+      "n": 1000,
+      "newest": 1788684651,
+      "oldest": 1785781494,
+      "sorted_desc": true
+     },
+     {
+      "n": 1000,
+      "newest": 1785781482,
+      "oldest": 1782489724,
+      "sorted_desc": true
+     }
+    ],
+    "pages_walked": 4,
+    "wallet_tag": "we2b126",
+    "window_filter_test": {
+     "all_inside_window": true,
+     "n": 0,
+     "requested": [
+      1789151912,
+      1789155512
+     ]
+    }
+   }
+  ],
+  "wallets_where_cursor_continued_past_page_3": 2
+ }
+}

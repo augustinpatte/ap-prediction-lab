@@ -83,3 +83,6 @@ prices, could be tested only with a new pre-registration on new days.
 - Probed live APIs: maker rows, book order contradiction, exchange event layout verified on live receipts, free RPC endpoints unreliable.
 - Collected dataset D (5,760 snapshots), A2 (1,260 events), B2 (30 recon markets, 40 wallets, 0.45 GB cap hit).
 - Dev/validation run, freeze, A2 evaluation (four reads, see V3-A3 to A5). Answer: INCONCLUSIVE (L2 only, underpowered).
+
+## 2026-11-27 V3.1 data integrity campaign (no strategy research)
+Baseline e43dc84. Criteria written first (`config/data_readiness_criteria.yaml`), then probes, fixes and tests; 16 audit findings classified (15 confirmed, 1 partially confirmed) plus 2 more found. A2 marked consumed. Results: `reports/v3_1_quality/executive_report.md`. Rebuild offline with `.venv/bin/python -m appl v31-report`.

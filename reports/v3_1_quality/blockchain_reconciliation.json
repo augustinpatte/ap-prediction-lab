@@ -1,0 +1,363 @@
+{
+ "status": "BLOCKED at the required scale (300 transactions over three months): no archive-capable free endpoint configured",
+ "endpoint_state": "POLYGON_RPC_URL not set; the only reachable endpoint was a keyless public one",
+ "campaign": {
+  "endpoint": "https://1rpc.io/<redacted>",
+  "sample_size_planned": 40,
+  "transactions_tested": 28,
+  "calls": 32,
+  "bytes": 85767,
+  "stopped_by": "refused: HTTP 403 from https://1rpc.io/<redacted>. Not retried, not bypassed.",
+  "class_counts": {
+   "MISSING_ON_CHAIN": 25,
+   "EXACT": 3
+  },
+  "class_shares": {
+   "MISSING_ON_CHAIN": 0.8928571428571429,
+   "EXACT": 0.10714285714285714
+  },
+  "discrepancy_rate_unexplained_or_missing_in_api": 0.0,
+  "not_comparable_rate": 0.8928571428571429,
+  "archive_coverage_by_age": {
+   "180d+": {
+    "tested": 20,
+    "receipt_available": 2
+   },
+   "30-90d": {
+    "tested": 2,
+    "receipt_available": 1
+   },
+   "90-180d": {
+    "tested": 6,
+    "receipt_available": 0
+   }
+  },
+  "timestamp_equal_share": 1.0,
+  "timestamp_diff_s_max": 0,
+  "layouts_seen": {
+   "v1": 1,
+   "v2": 2
+  },
+  "exchange_addresses_seen": {
+   "0xc5d563a36ae78145c45a50134d48a1215220f80a": 3,
+   "0xe111180000d2663c0091e4f400237545b87b996b": 8
+  },
+  "unknown_layout_logs_from_known_exchanges": 0
+ },
+ "prior_v3_probe": {
+  "recorded_from": "interactive probe output, 2026-11-27 (endpoint 1rpc.io/matic, later returned 410 Gone)",
+  "transactions_verified": 3,
+  "block_number_example": 98077458,
+  "to_address_equals_docs_ctf_exchange": true,
+  "exchange_address": "0xe111180000d2663c0091e4f400237545b87b996b",
+  "api_timestamp_equals_block_timestamp": true,
+  "api_timestamp_resolution_s": 1,
+  "event_signature_topic0_matches_live_logs": {
+   "OrderFilled_v2_10_fields": true,
+   "OrdersMatched_v2": true,
+   "FeeCharged_address_uint256": true,
+   "OrderFilled_v1_8_fields": false
+  },
+  "taker_amounts_equal_api_row_in_one_transaction": true,
+  "scale": "3 receipts only; per-transaction reconciliation at scale BLOCKED (endpoint refused)",
+  "may_2026_transaction_receipt": "not available from the free node (pruned)",
+  "historical_exchange_versions": "NOT VERIFIED"
+ },
+ "classes_defined": [
+  "EXACT",
+  "WITHIN_PRECISION",
+  "AMBIGUOUS",
+  "MISSING_ON_CHAIN",
+  "MISSING_IN_API",
+  "RECEIPT_FAILED",
+  "UNEXPLAINED"
+ ],
+ "exchange_registry": {
+  "documented": [
+   "0xe111180000d2663c0091e4f400237545b87b996b",
+   "0xe2222d279d744050d28e00520010520000310f59",
+   "0xe3333700ca9d93003f00f0f71f8515005f6c00aa"
+  ],
+  "recalled_not_verified_but_seen_in_live_logs": {
+   "0xc5d563a36ae78145c45a50134d48a1215220f80a": 3,
+   "0xe111180000d2663c0091e4f400237545b87b996b": 8
+  },
+  "layouts_seen": {
+   "v1": 1,
+   "v2": 2
+  },
+  "unverified": "deployment and retirement dates of every exchange version; contract upgrades; FeeCharged and split/merge/redeem events were not reconciled"
+ },
+ "api_internal_checks": {
+  "markets": 30,
+  "rows": 35071,
+  "taker_rows": 14058,
+  "tx": 14058,
+  "balanced": 13722,
+  "unbalanced": 336,
+  "multi": 0,
+  "unmatched_taker_rows": 0,
+  "rows_with_ambiguous_role": 0,
+  "identical_twin_rows_beyond_first": 350,
+  "transactions_balanced_share": 0.9760990183525394,
+  "transactions_with_not_exactly_one_taker_row_share": 0.0,
+  "worst_relative_error_any_transaction": 0.16724250630310958,
+  "role_status": "INFERRED, not observed: the API exposes no role field and no per-fill id"
+ },
+ "not_done_because_blocked": [
+  "per-month stratified coverage",
+  "maker identity verification",
+  "fee event reconciliation",
+  "multi-fill transactions beyond what 28 receipts contained"
+ ],
+ "per_transaction_results": [
+  {
+   "class": "MISSING_ON_CHAIN",
+   "why": "no_receipt_returned",
+   "age_days": 455.0662568405684,
+   "month": "2025-08",
+   "category": "sports",
+   "size_bin": 0
+  },
+  {
+   "class": "MISSING_ON_CHAIN",
+   "why": "no_receipt_returned",
+   "age_days": 435.85749526649437,
+   "month": "2025-09",
+   "category": "sports",
+   "size_bin": 1
+  },
+  {
+   "class": "MISSING_ON_CHAIN",
+   "why": "no_receipt_returned",
+   "age_days": 397.1417429516796,
+   "month": "2025-10",
+   "category": "sports",
+   "size_bin": 1
+  },
+  {
+   "class": "MISSING_ON_CHAIN",
+   "why": "no_receipt_returned",
+   "age_days": 381.3138262850129,
+   "month": "2025-11",
+   "category": "politics",
+   "size_bin": 0
+  },
+  {
+   "class": "MISSING_ON_CHAIN",
+   "why": "call_error:Client error '404 Not Found' for url 'https://1rpc.io/matic'",
+   "age_days": 339.9732012850129,
+   "month": "2025-12",
+   "category": "sports",
+   "size_bin": 1
+  },
+  {
+   "class": "MISSING_ON_CHAIN",
+   "why": "no_receipt_returned",
+   "age_days": 275.0028887850129,
+   "month": "2026-02",
+   "category": "crypto",
+   "size_bin": 2
+  },
+  {
+   "class": "MISSING_ON_CHAIN",
+   "why": "no_receipt_returned",
+   "age_days": 241.22859480353142,
+   "month": "2026-03",
+   "category": "crypto",
+   "size_bin": 1
+  },
+  {
+   "class": "MISSING_ON_CHAIN",
+   "why": "no_receipt_returned",
+   "age_days": 240.27232165538325,
+   "month": "2026-04",
+   "category": "culture",
+   "size_bin": 1
+  },
+  {
+   "class": "MISSING_ON_CHAIN",
+   "why": "no_receipt_returned",
+   "age_days": 183.09824758130918,
+   "month": "2026-05",
+   "category": "crypto",
+   "size_bin": 2
+  },
+  {
+   "class": "MISSING_ON_CHAIN",
+   "why": "no_receipt_returned",
+   "age_days": 158.75879156279066,
+   "month": "2026-06",
+   "category": "weather",
+   "size_bin": 2
+  },
+  {
+   "class": "MISSING_ON_CHAIN",
+   "why": "no_receipt_returned",
+   "age_days": 145.18257628501289,
+   "month": "2026-07",
+   "category": "sports",
+   "size_bin": 0
+  },
+  {
+   "class": "MISSING_ON_CHAIN",
+   "why": "no_receipt_returned",
+   "age_days": 117.54641887760549,
+   "month": "2026-08",
+   "category": "politics",
+   "size_bin": 2
+  },
+  {
+   "class": "MISSING_ON_CHAIN",
+   "why": "no_receipt_returned",
+   "age_days": 85.52660406279067,
+   "month": "2026-09",
+   "category": "sports",
+   "size_bin": 0
+  },
+  {
+   "class": "MISSING_ON_CHAIN",
+   "why": "no_receipt_returned",
+   "age_days": 432.46038878501287,
+   "month": "2025-09",
+   "category": "sports",
+   "size_bin": 2
+  },
+  {
+   "class": "MISSING_ON_CHAIN",
+   "why": "no_receipt_returned",
+   "age_days": 386.47903461834625,
+   "month": "2025-11",
+   "category": "sports",
+   "size_bin": 2
+  },
+  {
+   "layouts": [
+    "v1"
+   ],
+   "timestamp_equal": true,
+   "class": "EXACT",
+   "taker_wallet_equal": true,
+   "token_equal": true,
+   "side_equal": true,
+   "shares_abs_err": 0.0,
+   "price_abs_err": 1.1102230246251565e-16,
+   "age_days": 339.9149836924203,
+   "month": "2025-12",
+   "category": "politics",
+   "size_bin": 0
+  },
+  {
+   "class": "MISSING_ON_CHAIN",
+   "why": "no_receipt_returned",
+   "age_days": 273.31222906279066,
+   "month": "2026-02",
+   "category": "culture",
+   "size_bin": 2
+  },
+  {
+   "class": "MISSING_ON_CHAIN",
+   "why": "no_receipt_returned",
+   "age_days": 256.3991735072351,
+   "month": "2026-03",
+   "category": "sports",
+   "size_bin": 2
+  },
+  {
+   "class": "MISSING_ON_CHAIN",
+   "why": "no_receipt_returned",
+   "age_days": 216.32772674797585,
+   "month": "2026-04",
+   "category": "sports",
+   "size_bin": 1
+  },
+  {
+   "class": "MISSING_ON_CHAIN",
+   "why": "no_receipt_returned",
+   "age_days": 209.41073600723513,
+   "month": "2026-05",
+   "category": "sports",
+   "size_bin": 0
+  },
+  {
+   "class": "MISSING_ON_CHAIN",
+   "why": "no_receipt_returned",
+   "age_days": 152.4708285998277,
+   "month": "2026-06",
+   "category": "crypto",
+   "size_bin": 2
+  },
+  {
+   "class": "MISSING_ON_CHAIN",
+   "why": "no_receipt_returned",
+   "age_days": 123.04050452575363,
+   "month": "2026-07",
+   "category": "politics",
+   "size_bin": 1
+  },
+  {
+   "class": "MISSING_ON_CHAIN",
+   "why": "no_receipt_returned",
+   "age_days": 110.02153461834622,
+   "month": "2026-08",
+   "category": "sports",
+   "size_bin": 2
+  },
+  {
+   "layouts": [
+    "v2"
+   ],
+   "timestamp_equal": true,
+   "class": "EXACT",
+   "taker_wallet_equal": true,
+   "token_equal": true,
+   "side_equal": true,
+   "shares_abs_err": 0.0,
+   "price_abs_err": 1.1102230246251565e-16,
+   "age_days": 67.03954387760548,
+   "month": "2026-09",
+   "category": "tech",
+   "size_bin": 1
+  },
+  {
+   "class": "MISSING_ON_CHAIN",
+   "why": "no_receipt_returned",
+   "age_days": 384.70877998871657,
+   "month": "2025-11",
+   "category": "sports",
+   "size_bin": 0
+  },
+  {
+   "class": "MISSING_ON_CHAIN",
+   "why": "no_receipt_returned",
+   "age_days": 276.0687915627907,
+   "month": "2026-02",
+   "category": "sports",
+   "size_bin": 0
+  },
+  {
+   "class": "MISSING_ON_CHAIN",
+   "why": "no_receipt_returned",
+   "age_days": 256.9881549887166,
+   "month": "2026-03",
+   "category": "politics",
+   "size_bin": 0
+  },
+  {
+   "layouts": [
+    "v2"
+   ],
+   "timestamp_equal": true,
+   "class": "EXACT",
+   "taker_wallet_equal": true,
+   "token_equal": true,
+   "side_equal": true,
+   "shares_abs_err": 0.0,
+   "price_abs_err": 4.999556324492005e-11,
+   "age_days": 199.25300452575362,
+   "month": "2026-05",
+   "category": "culture",
+   "size_bin": 0
+  }
+ ]
+}

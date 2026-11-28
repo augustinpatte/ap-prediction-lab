@@ -1,0 +1,47 @@
+{
+ "download_ledger_total_bytes": 3312660044,
+ "download_ceiling_bytes": 5000000000,
+ "remaining_bytes": 1687339956,
+ "v31_bytes": 73960112,
+ "v31_entries": [
+  {
+   "label": "V3.1 probes",
+   "bytes": 10752443,
+   "note": "requests=37"
+  },
+  {
+   "label": "V3.1 orderbook sample s1",
+   "bytes": 56614731,
+   "note": "requests=847"
+  },
+  {
+   "label": "V3.1 orderbook sample s2",
+   "bytes": 2877996,
+   "note": "requests=820; markets reused from s1"
+  },
+  {
+   "label": "V3.1 orderbook sample s2",
+   "bytes": 2878230,
+   "note": "requests=820; markets reused from s1"
+  },
+  {
+   "label": "V3.1 chain campaign",
+   "bytes": 85767,
+   "note": "rpc calls=32; endpoint=https://1rpc.io/<redacted>"
+  },
+  {
+   "label": "V3.1 timestamp probes",
+   "bytes": 750945,
+   "note": "requests=57"
+  }
+ ],
+ "local_storage_bytes": 250372885,
+ "storage_ceiling_bytes": 5000000000,
+ "monetary_spend_usd": 0,
+ "ledger_estimate_entries": [
+  "ingest polymarket_smoke (killed at listing page 2860)",
+  "manual API probes 2026-11-27",
+  "priceset history (stopped by hand to add threads)"
+ ],
+ "ledger_never_reset": true
+}

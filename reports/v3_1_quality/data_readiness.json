@@ -1,0 +1,455 @@
+{
+ "criteria_file": "config/data_readiness_criteria.yaml (written before the first V3.1 measurement)",
+ "components": [
+  {
+   "component": "Token identity",
+   "previous_quality": "assumed correct (V2 normalization and tests)",
+   "current_verified_quality": "202,475 stored trade rows over 252 markets: token in own market 100.000%, outcome_index agrees 100.000%",
+   "status": "PASS",
+   "remaining_issue": "condition-filtered Dataset B only; the global feed (sentinel outcome_index 999) and the second position system (PositionManager ids) were not tested",
+   "scope_statuses": {},
+   "n_verified": 202475,
+   "n_discrepancies": 0,
+   "discrepancy_rate": 0.0,
+   "source_code": "src/appl/v31/wallet_quality.py::token_identity; src/appl/normalization/polymarket.py",
+   "limitations": [
+    "CTF tokens only",
+    "token_id decides, outcome_index never trusted"
+   ],
+   "suitable_for_future_quantitative_research": "yes, for CTF markets",
+   "criterion": "token_identity"
+  },
+  {
+   "component": "Transaction uniqueness (unique market executions)",
+   "previous_quality": "taker rows counted once; chain check on 3 transactions",
+   "current_verified_quality": "API-internal: 14,058 transactions in 30 markets each with exactly one taker row (100.0%), volume counted once; on chain: 28 receipts requested, 3 comparable and matching",
+   "status": "PARTIAL",
+   "remaining_issue": "identical twin rows cannot be separated without log indexes; on-chain verification at the required scale (300 transactions over 3 months) is BLOCKED for lack of an archive-capable free endpoint",
+   "scope_statuses": {},
+   "n_verified": 14058,
+   "n_discrepancies": 336,
+   "discrepancy_rate": 0.02390098164746052,
+   "source_code": "src/appl/wallet_accounting/ledger.py::unique_executions, src/appl/v31/chain_campaign.py",
+   "limitations": [
+    "350 identical twin rows kept as separate fills (never merged)",
+    "336 transactions do not balance (unexplained)"
+   ],
+   "suitable_for_future_quantitative_research": "partly: descriptive volume yes; exact fill identity no",
+   "criterion": "transaction_uniqueness"
+  },
+  {
+   "component": "Participant attribution (maker and taker)",
+   "previous_quality": "roles recovered by multiset matching, stated as verified (exact sub-multiset in 3 markets)",
+   "current_verified_quality": "roles are INFERRED (no role field exists); 13,722 of 14,058 transactions balance (97.6%); on chain 3 exact taker matches among 28 receipts requested",
+   "status": "BLOCKED",
+   "remaining_issue": "needs OrdersMatched/OrderFilled logs for at least 300 transactions across months: the keyless endpoint refused after about 30 calls and prunes old receipts; owner must configure a free-tier personal endpoint",
+   "scope_statuses": {},
+   "n_verified": 28,
+   "n_discrepancies": 336,
+   "discrepancy_rate": 0.02390098164746052,
+   "source_code": "src/appl/wallet_accounting/ledger.py::assign_roles, src/appl/v31/chain_campaign.py::classify_tx",
+   "limitations": [
+    "role_source field marks every row as inferred",
+    "maker identity cannot be verified without chain logs"
+   ],
+   "suitable_for_future_quantitative_research": "no, until chain verification at scale",
+   "criterion": "participant_attribution_maker_taker"
+  },
+  {
+   "component": "Wallet-history completeness",
+   "previous_quality": "39 of 40 histories flagged truncated, described as a partial sample",
+   "current_verified_quality": "1 of 40 complete; truncation was a self-imposed 3-page cap, not an API limit (cursor continued past page 3 in the probe); B2 windows cover median 4.8% of the Dataset B period",
+   "status": "FAIL",
+   "remaining_issue": "re-acquisition from the first event needs a download plan within the remaining budget; start=1 plus the keyset cursor gives full history for one wallet at a time",
+   "scope_statuses": {},
+   "n_verified": 40,
+   "n_discrepancies": 39,
+   "discrepancy_rate": 0.975,
+   "source_code": "src/appl/ingestion/wallet_b2.py::paged (max_pages cap), src/appl/v31/wallet_metrics.py::history_coverage",
+   "limitations": [
+    "transfers of outcome tokens between wallets are not observable from the Data API"
+   ],
+   "suitable_for_future_quantitative_research": "no",
+   "criterion": "wallet_history_completeness"
+  },
+  {
+   "component": "Wallet accounting reconciliation",
+   "previous_quality": "median signed relative difference 41.8%, 'share within 10 percent' 20.5% reported as context",
+   "current_verified_quality": "39 wallets: median absolute relative error 94.6%, mean 19.2x, p90 15.6x; within 1% or 1 USD 5.3%; median absolute dollar difference 817 USD",
+   "status": "FAIL",
+   "remaining_issue": "cause only partly understood (unobserved starting inventory in 29 wallets, split/merge in 25, settlement of losers not in the fill feed); the API's WAC realized P&L is itself a reference, not truth",
+   "scope_statuses": {},
+   "n_verified": 39,
+   "n_discrepancies": 36,
+   "discrepancy_rate": 0.9473684210526316,
+   "source_code": "src/appl/wallet_accounting/ledger.py::replay, src/appl/v31/wallet_metrics.py::error_metrics",
+   "limitations": [
+    "complete histories: only 1 wallet, itself far off",
+    "tie-order ambiguity adds an interval, median width 0"
+   ],
+   "suitable_for_future_quantitative_research": "no",
+   "criterion": "wallet_accounting_reconciliation"
+  },
+  {
+   "component": "Price-history semantics (/prices-history)",
+   "previous_quality": "'not documented (trade-derived versus midpoint)', labelled an assumption",
+   "current_verified_quality": "documented displayed-price rule (midpoint unless spread above 0.10, then last trade); live probe n=37: last point equals midpoint 75.7%, rule 79.4%, last trade 29.6%",
+   "status": "PARTIAL",
+   "remaining_issue": "below the 95 percent criterion on probes whose instants differ; past (closed-market) series cannot be compared with a book that no longer exists",
+   "scope_statuses": {},
+   "n_verified": 37,
+   "n_discrepancies": null,
+   "discrepancy_rate": null,
+   "source_code": "src/appl/v31/orderbook.py::analyze",
+   "limitations": [
+    "history last point is 10 s to 6 min old at fetch time (median ~80 s)",
+    "no price in the series is an executable quote"
+   ],
+   "suitable_for_future_quantitative_research": "L1 yes; execution never",
+   "criterion": "price_history_semantics"
+  },
+  {
+   "component": "Quote freshness",
+   "previous_quality": "book timestamp treated as freshness (Dataset D age median 72 s, p99 10.9 days, reported as a staleness finding)",
+   "current_verified_quality": "exchange book timestamp is the time of the LAST CHANGE of the book, not a delivery time: age vs receipt p50 5.5s, p90 335s, p99 6067s; true fetch latency is only the local round trip",
+   "status": "PARTIAL",
+   "remaining_issue": "the preregistered descriptive criterion (p99 age below the polling interval) is NOT met as written because the timestamp measures idleness; execution research has no historical quote at all",
+   "scope_statuses": {
+    "descriptive": "PARTIAL",
+    "execution": "FAIL"
+   },
+   "n_verified": 382,
+   "n_discrepancies": null,
+   "discrepancy_rate": null,
+   "source_code": "src/appl/v31/orderbook.py::normalize_book (age_ms), src/appl/collectors/book_poller.py",
+   "limitations": [
+    "a quiet book looks stale by construction"
+   ],
+   "suitable_for_future_quantitative_research": "descriptive yes; execution no",
+   "criterion": "quote_freshness"
+  },
+  {
+   "component": "Bid/ask correctness",
+   "previous_quality": "best prices never depend on list order (tested); spread numbers questioned in the audit",
+   "current_verified_quality": "191 markets, 382 books: structural defects 0, crossed 0, locked 0, one-sided 100, empty 29; mirror law exact 96.0%, within one tick 99.2% over 126 pairs",
+   "status": "PASS",
+   "remaining_issue": "Gamma bestBid/bestAsk disagree with the CLOB book in many markets (different instant): preserved, never merged",
+   "scope_statuses": {},
+   "n_verified": 382,
+   "n_discrepancies": 0,
+   "discrepancy_rate": 0.0,
+   "source_code": "src/appl/v31/orderbook.py::normalize_book, complement_check",
+   "limitations": [
+    "one collection window (time of day 03 UTC, a Friday night in the US)"
+   ],
+   "suitable_for_future_quantitative_research": "yes",
+   "criterion": "bid_ask_correctness"
+  },
+  {
+   "component": "Depth accuracy",
+   "previous_quality": "complement ladder assumed equal to 1 minus the other ladder (MIRROR ASSUMPTION); unmeasured",
+   "current_verified_quality": "mirror reconstruction measured on 126 two-sided pairs: ratio ask-ladder/mirror-bid-ladder within 5c has p10 1.0 and p90 1.0",
+   "status": "PARTIAL",
+   "remaining_issue": "recorded books exist only for live markets; historical simulations still assume unlimited depth (no ladder)",
+   "scope_statuses": {
+    "recorded_live_books": "PASS",
+    "historical_L2_simulation": "FAIL"
+   },
+   "n_verified": 126,
+   "n_discrepancies": null,
+   "discrepancy_rate": null,
+   "source_code": "src/appl/v31/orderbook.py::analyze",
+   "limitations": [
+    "depth within 5 cents of the touch only",
+    "size at exchange minimum order granularity not tested"
+   ],
+   "suitable_for_future_quantitative_research": "recorded books yes; historical no",
+   "criterion": "depth_accuracy"
+  },
+  {
+   "component": "Timestamp precision",
+   "previous_quality": "block timestamp equals API timestamp (3 transactions); clock offset +/-0.5 s",
+   "current_verified_quality": "server clock 1 s resolution, offset uncertainty +/-577 ms; API timestamp equals block time in 100.0% of 3 comparable receipts (max difference 0 s)",
+   "status": "PARTIAL",
+   "remaining_issue": "exchange match time (ms) is not exposed by any REST feed used; sub-second order inside one second cannot be established",
+   "scope_statuses": {},
+   "n_verified": 28,
+   "n_discrepancies": 0,
+   "discrepancy_rate": null,
+   "source_code": "src/appl/v31/timing.py",
+   "limitations": [
+    "local receipt time is wall clock plus monotonic clock; wall clock can jump"
+   ],
+   "suitable_for_future_quantitative_research": "partly",
+   "criterion": "timestamp_precision"
+  },
+  {
+   "component": "Information availability",
+   "previous_quality": "block time and API time treated as equal; D 'age' reported",
+   "current_verified_quality": "public trade feed: newest row age at receipt median 71 s (min 3, max 138) over 45 polls; only 20 distinct rows in 45 polls: the feed repeats responses",
+   "status": "PARTIAL",
+   "remaining_issue": "fewer than 100 independent observations; every historical dataset (A, A2, B, B2) has no receipt time at all: information availability unverifiable",
+   "scope_statuses": {
+    "live_feeds": "PARTIAL",
+    "historical_datasets": "FAIL"
+   },
+   "n_verified": 45,
+   "n_discrepancies": null,
+   "discrepancy_rate": null,
+   "source_code": "src/appl/v31/timing.py::usable_at",
+   "limitations": [
+    "publication delay is an upper bound that includes block-to-API lag and response caching"
+   ],
+   "suitable_for_future_quantitative_research": "live yes; historical no",
+   "criterion": "information_availability"
+  },
+  {
+   "component": "Historical execution verification",
+   "previous_quality": "L2 trade-price sensitivity, 'first accessible price' with no maximum wait",
+   "current_verified_quality": "A2: 203 of 331 accepted fills (61.3%) waited longer than 300 s after decision plus latency (median wait 3008 s); development/validation: 82.6%; zero at or after Gamma closed time; none is VERIFIED_L3",
+   "status": "FAIL",
+   "remaining_issue": "no recorded executable quote exists for any historical entry; the open/closed state of a past market is unobservable",
+   "scope_statuses": {},
+   "n_verified": 704,
+   "n_discrepancies": 511,
+   "discrepancy_rate": 0.7258522727272727,
+   "source_code": "src/appl/entry_models/decide.py::first_price_at_or_after, src/appl/v31/execution_checks.py",
+   "limitations": [
+    "L2 results can never be promoted to L3"
+   ],
+   "suitable_for_future_quantitative_research": "no",
+   "criterion": "historical_execution_verification"
+  },
+  {
+   "component": "Portfolio accounting",
+   "previous_quality": "settled P&L plus mark-to-market on a 6-hour grid, 'executable equity'",
+   "current_verified_quality": "hand-calculated scenarios reproduce cash, realized P&L and quantity flows to 1e-9; identifier collisions refused; invariants exported in every summary; depth is ASSUMED unlimited and marks are 6-hourly (labelled, drawdown is a sampled lower bound)",
+   "status": "PARTIAL",
+   "remaining_issue": "unlimited assumed depth and sparse marks cannot be removed without recorded books",
+   "scope_statuses": {},
+   "n_verified": 12,
+   "n_discrepancies": 0,
+   "discrepancy_rate": 0.0,
+   "source_code": "src/appl/portfolio/mtm.py, src/appl/portfolio_accounting/sim.py, tests/test_v31_portfolio_accounting.py",
+   "limitations": [
+    "exit fees are inside net proceeds, not separately counted in fees_paid",
+    "complementary positions are accounted separately"
+   ],
+   "suitable_for_future_quantitative_research": "arithmetic yes; risk numbers no",
+   "criterion": "portfolio_accounting"
+  },
+  {
+   "component": "Chronological integrity",
+   "previous_quality": "V3 walk-forward purged by closed time plus 2-day embargo; A2 described as an independent test",
+   "current_verified_quality": "A2 is a retrospective disjoint-period test (trained on outcomes known up to 2026-10-01, decisions made earlier); outcome known time measured: resolved_at minus closed time p10 48 s, p99 361 s, disputed 0.7% of 150",
+   "status": "PARTIAL",
+   "remaining_issue": "outcome-known time is implemented and tested (chronology.py) but the V3 walk-forward still uses closed time plus embargo; no forward chronological evaluation exists yet",
+   "scope_statuses": {},
+   "n_verified": 150,
+   "n_discrepancies": null,
+   "discrepancy_rate": null,
+   "source_code": "src/appl/v31/chronology.py, src/appl/v3/pipeline.py::train_bundle",
+   "limitations": [
+    "a dispute can delay the outcome by days: handled by a margin when resolved_at is unknown"
+   ],
+   "suitable_for_future_quantitative_research": "yes for future code paths",
+   "criterion": "chronological_integrity"
+  },
+  {
+   "component": "Holdout protection",
+   "previous_quality": "one access per configuration hash; A2 opened 4 times under 4 hashes",
+   "current_verified_quality": "access is per DATASET: any ledgered access locks it permanently (A2 now marked consumed), every frozen input is verified by recomputed hash before opening, refusal precedes the ledger entry; V2 final holdout untouched",
+   "status": "PASS",
+   "remaining_issue": "protection remains procedural (a file reader can open the parquet): the gate guarantees the sanctioned path is ledgered, not that nobody can read the file",
+   "scope_statuses": {},
+   "n_verified": null,
+   "n_discrepancies": null,
+   "discrepancy_rate": null,
+   "source_code": "src/appl/v3/a2_gate.py, src/appl/v3/fingerprint.py::verify, tests/test_a2_gate.py, tests/test_v31_reproducibility.py",
+   "limitations": [
+    "A2 itself is consumed and can never again count as independent"
+   ],
+   "suitable_for_future_quantitative_research": "yes, for new datasets",
+   "criterion": "holdout_protection"
+  },
+  {
+   "component": "Reproducibility",
+   "previous_quality": "fingerprint stored, never verified; evaluator read mutable module constants",
+   "current_verified_quality": "fingerprints are recomputed and compared before a protected dataset opens; evaluator takes frozen parameters and refuses on drift; the original V3 manifest no longer verifies on 3 components (code and config changed since e43dc84: expected, and the refusal is the point)",
+   "status": "PARTIAL",
+   "remaining_issue": "a clean-clone test run was done but a from-scratch virtual environment was not rebuilt (no package downloads); results of V3 cannot be reproduced bit-for-bit from the current code by design",
+   "scope_statuses": {},
+   "n_verified": 16,
+   "n_discrepancies": 3,
+   "discrepancy_rate": 0.1875,
+   "source_code": "src/appl/v3/fingerprint.py, src/appl/v3/run_all.py::frozen_params",
+   "limitations": [
+    "code fingerprint covers ingestion/execution/models groups only"
+   ],
+   "suitable_for_future_quantitative_research": "yes",
+   "criterion": "reproducibility"
+  },
+  {
+   "component": "Collector reliability",
+   "previous_quality": "REST poller every 30 s with heartbeats, dedup by exchange hash, checkpoints",
+   "current_verified_quality": "hardened and tested: missing/equal exchange hash can no longer suppress a changed book, keyframes every 20 polls, resume from a segment, tolerant reads of interrupted gzip, sequence numbers and monotonic times, periodic clock checks; Dataset D had 0 missing hashes and all 3545 of 3545 unchanged rows kept the previous server timestamp (the latent defect did not affect D)",
+   "status": "PARTIAL",
+   "remaining_issue": "REST polling at 30 s is not event-level coverage (38.5% of polls found a changed book; changes between polls are invisible); the public WebSocket would improve this but is blocked by the owner rule",
+   "scope_statuses": {},
+   "n_verified": 5760,
+   "n_discrepancies": 0,
+   "discrepancy_rate": 0.0,
+   "source_code": "src/appl/collectors/book_poller.py, src/appl/v31/stream.py",
+   "limitations": [
+    "never run as a daemon",
+    "stream processor is tested with synthetic messages only"
+   ],
+   "suitable_for_future_quantitative_research": "descriptive yes; event-level no",
+   "criterion": "collector_reliability"
+  }
+ ],
+ "answers": [
+  {
+   "q": 1,
+   "question": "Can we trust the identification of individual market executions?",
+   "answer": "PARTIALLY",
+   "why": "every one of 14,058 transactions has exactly one taker row and token identity has 0 mismatches in 202,475 rows, but 336 transactions do not balance, identical twins cannot be separated, and chain verification is BLOCKED at scale"
+  },
+  {
+   "q": 2,
+   "question": "Can we trust maker and taker attribution?",
+   "answer": "BLOCKED",
+   "why": "roles are inferred from the taker-only feed; verification needs at least 300 on-chain transactions and no free endpoint reached that scale"
+  },
+  {
+   "q": 3,
+   "question": "Can we trust reconstructed wallet positions and profitability?",
+   "answer": "NO",
+   "why": "median absolute relative error 94.6%; 39 of 40 histories incomplete"
+  },
+  {
+   "q": 4,
+   "question": "Can we establish when information became observable?",
+   "answer": "PARTIALLY",
+   "why": "measured for live feeds (an upper bound with caching), unverifiable for every historical dataset"
+  },
+  {
+   "q": 5,
+   "question": "Can we trust recorded bid, ask and depth?",
+   "answer": "PARTIALLY",
+   "why": "structurally sound and mirror-consistent for freshly recorded books; Gamma fields disagree and the V3 spread sample was unrepresentative; recorded depth exists only for 72 V3 markets plus one 200-market snapshot"
+  },
+  {
+   "q": 6,
+   "question": "Can we establish whether a simulated historical position was actually executable?",
+   "answer": "NO",
+   "why": "no recorded quote exists for any historical entry and the open state of a past market is unobservable"
+  },
+  {
+   "q": 7,
+   "question": "Can the collector reliably observe new events?",
+   "answer": "PARTIALLY",
+   "why": "hardened and tested; REST polling is intermittent by construction; WebSocket blocked by owner rule"
+  },
+  {
+   "q": 8,
+   "question": "Can we trust portfolio and P&L calculations?",
+   "answer": "PARTIALLY",
+   "why": "arithmetic verified exactly on hand-calculated scenarios; depth assumed unlimited and marks sparse, so risk figures are not trustworthy"
+  },
+  {
+   "q": 9,
+   "question": "Can future model evaluations be protected against leakage?",
+   "answer": "PARTIALLY",
+   "why": "per-dataset lock and verified fingerprints exist and are tested; the walk-forward still purges by closed time and no new untouched dataset exists yet"
+  },
+  {
+   "q": 10,
+   "question": "Is the infrastructure ready for a scientifically valid V4 research campaign?",
+   "answer": "NO",
+   "why": "execution verification, wallet accounting and on-chain attribution are FAIL or BLOCKED; a V4 restricted to L1 predictive questions on new data could rely on the checked parts"
+  }
+ ],
+ "criteria": {
+  "token_identity": {
+   "pass_when": "At least 1,000 trade rows over at least 30 markets were checked, the token_id of every row belongs to the clobTokenIds of its own market, outcome_index agrees with the token position, and the discrepancy rate is at most 0.1 percent with every discrepancy listed (sentinel outcome_index 999 counted separately).\n",
+   "partial_when": "checked but fewer rows or markets than above, or discrepancies unexplained",
+   "fail_when": "more than 1 percent of rows map to a token outside their market"
+  },
+  "transaction_uniqueness": {
+   "pass_when": "At least 300 transactions reconciled against on-chain logs (receipt status, fill count per transaction), from at least 3 calendar months, with at most 1 percent unexplained differences.\n",
+   "partial_when": "API-internal checks only (no duplicates, role multiset consistent) or fewer than 300 chain-checked transactions",
+   "blocked_when": "no Polygon endpoint configured and API-internal checks are the only evidence available",
+   "cap_without_chain": "PARTIAL"
+  },
+  "participant_attribution_maker_taker": {
+   "pass_when": "At least 300 transactions on chain: the taker of the OrdersMatched event equals the API taker row wallet in at least 99 percent of comparable transactions, and maker counts agree in at least 99 percent.\n",
+   "cap_without_chain": "PARTIAL",
+   "note": "The API has no role field and no fill id. Roles are inferred by multiset matching; this must be stated wherever used."
+  },
+  "wallet_history_completeness": {
+   "pass_when": "Every wallet used in an accounting study has its cursor exhausted from the earliest observable event to now (no page cap reached), with first and last event times recorded.\n",
+   "partial_when": "complete and incomplete histories are separated and only complete ones are used for accounting claims",
+   "fail_when": "incomplete histories are used for accounting claims or described as complete"
+  },
+  "wallet_accounting_reconciliation": {
+   "pass_when": "On COMPLETE histories (at least 20 wallets), the median absolute relative error of replayed realized P&L versus the API's own realized P&L is at most 1 percent and at least 90 percent of wallets are within max(1 percent, 1 USD). Wallets with near-zero reference P&L (absolute value below 10 USD) are reported separately, not in the relative metric.\n",
+   "partial_when": "reconcilable wallets exist but fewer than 20, or the pass thresholds are missed with explained causes",
+   "fail_when": "median absolute relative error above 10 percent on complete histories with unexplained causes",
+   "note": "The API convention is documented only as weighted-average cost, fee-exclusive entry basis. Disagreement is therefore not automatically our error."
+  },
+  "price_history_semantics": {
+   "pass_when": "A live probe on at least 30 markets establishes what the /prices-history value is (book midpoint, last trade, or the documented displayed price rule: midpoint unless the spread exceeds 0.10, then last trade), with at least 95 percent of probe points consistent with one stated rule.\n",
+   "partial_when": "documented but not confirmed by a probe, or confirmed on fewer than 30 markets",
+   "note": "Historical (closed-market) series semantics cannot be probed against a book that no longer exists: capped at PARTIAL for historical use.",
+   "cap_historical_use": "PARTIAL"
+  },
+  "quote_freshness": {
+   "descriptive_pass_when": "For recorded books, the 99th percentile of (local receipt time minus exchange book timestamp) is below the polling interval and the server timestamp is present on at least 99 percent of non-empty books.\n",
+   "execution_pass_when": "a recorded book exists within the preregistered maximum quote age of the simulated decision (L3 only)",
+   "note": "Historical L2 simulations have no quote at all: execution scope FAIL by construction."
+  },
+  "bid_ask_correctness": {
+   "pass_when": "On at least 100 markets with both outcome tokens fetched, zero books with unsorted-after-normalization levels, duplicate price levels, off-tick prices, non-positive sizes or prices outside (0,1); crossed and locked books are counted and excluded from spread statistics; complement consistency (best ask of one token versus 1 minus best bid of the other) is within one tick for at least 95 percent of two-sided pairs, and every disagreement is preserved.\n",
+   "partial_when": "checks done on fewer markets or consistency below 95 percent with documented cause"
+  },
+  "depth_accuracy": {
+   "pass_when": "depth is observed (recorded ladder) and the complement-ladder reconstruction error is measured on at least 100 markets",
+   "note": "Depth reconstructed from the complementary token is an assumption. It is graded PARTIAL at best unless measured.",
+   "cap_unmeasured": "FAIL"
+  },
+  "timestamp_precision": {
+   "pass_when": "Resolution and uncertainty of every timestamp used (trade API, block time, book exchange time, local receipt) are measured or documented, the local clock offset against the exchange is measured with its uncertainty, and no decision uses a timestamp that was not available at decision time.\n",
+   "partial_when": "some links of the chain (block time versus API time versus receipt) are measured, others documented only",
+   "blocked_when": "block timestamps unavailable (no endpoint)"
+  },
+  "information_availability": {
+   "pass_when": "The delay between the event time and the time our collector could have seen it is measured for each source used, with at least 100 observations per source.\n",
+   "partial_when": "measured for some sources only",
+   "note": "Historical datasets (A, A2, B, B2) carry no receipt time: information availability is unverifiable for them (L1/L2 only)."
+  },
+  "historical_execution_verification": {
+   "pass_when": "recorded-book evidence (L3) within the maximum quote age and market-open verification for every simulated fill",
+   "note": "Historical trade prices are not executable quotes. Without recorded books the status is FAIL for execution research."
+  },
+  "portfolio_accounting": {
+   "pass_when": "Synthetic hand-calculated scenarios (purchase, partial and full liquidation, settlement, complementary positions, fees, cash constraint) reproduce expected cash, realized and unrealized P&L to 1e-9, and quantity and cash flows reconcile exactly; per-position and aggregate P&L agree.\n",
+   "partial_when": "arithmetic verified but depth is assumed unlimited or marks are sparse (these are labelled, not hidden)"
+  },
+  "chronological_integrity": {
+   "pass_when": "A chronological evaluation enforces that every training outcome was known (final outcome availability, not market closure) strictly before the evaluated decision, with boundary tests.\n",
+   "note": "A2 is a retrospective disjoint-period test (trained on later data than it evaluated). It never counts as chronological evidence."
+  },
+  "holdout_protection": {
+   "pass_when": "One access per dataset (not per configuration hash), every frozen input verified by content hash before opening, a consumed dataset can never be reopened, and tests prove refusal on reuse and on any modified input.\n"
+  },
+  "reproducibility": {
+   "pass_when": "Fingerprints of code, config, datasets and model parameters are VERIFIED (recomputed and compared) before cached results or protected datasets are used; a material change produces a refusal; the test suite passes in a clean environment.\n"
+  },
+  "collector_reliability": {
+   "descriptive_pass_when": "Restart, interrupted write, duplicate, gap and missing-hash behaviour are covered by tests, and the measured sampling interval and miss risk are reported.\n",
+   "continuous_event_coverage": "REST polling every N seconds is NOT continuous event-level coverage. The component can be at most PARTIAL for event-level questions, whatever the tests show.\n",
+   "cap_rest_polling": "PARTIAL"
+  }
+ }
+}

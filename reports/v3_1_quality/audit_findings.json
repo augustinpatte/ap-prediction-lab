@@ -1,0 +1,179 @@
+{
+ "audited_baseline": "e43dc84",
+ "classification_scale": [
+  "confirmed",
+  "rejected",
+  "partially confirmed",
+  "unverifiable"
+ ],
+ "counts": {
+  "confirmed": 17,
+  "rejected": 0,
+  "partially confirmed": 1,
+  "unverifiable": 0
+ },
+ "findings": [
+  {
+   "id": 1,
+   "claim": "EM1 was trained on 2026 data and evaluated on 2025 data (disjoint retrospective test, not forward chronological).",
+   "classification": "confirmed",
+   "evidence": "frozen manifest: training outcomes known before 2026-10-01; A2 decision timestamps span 2024-12-07 to 2025-12-31. Label assigned: retrospective_disjoint_period.",
+   "source_code": "src/appl/v3/run_all.py::freeze_candidate (cutoff 2026-10-01), a2_evaluate",
+   "fix_or_label": "A2 relabelled retrospective_disjoint_period (v31/chronology.py::retrospective_label); original a2.json untouched; annotation in v3_report_annotations.md",
+   "regression_test": "tests/test_v31_chronology.py"
+  },
+  {
+   "id": 2,
+   "claim": "Historical execution prices remain assumptions rather than observed executable quotes.",
+   "classification": "confirmed",
+   "evidence": "every A2 and development journal row has evidence_level L2, available_qty null, best_bid_observed null, best_ask_observed null; ask = grid price + assumed half-spread",
+   "source_code": "src/appl/entry_models/decide.py (docstring and journal fields)",
+   "fix_or_label": "fills can now only be VERIFIED_L3 (recorded book) or UNVERIFIED_BUT_CONSISTENT/CONTRADICTED; L2 never promoted",
+   "regression_test": "tests/test_v31_execution_checks.py"
+  },
+  {
+   "id": 3,
+   "claim": "first_price_at_or_after() has no maximum acceptable waiting time.",
+   "classification": "confirmed",
+   "evidence": "A2: 203 of 331 accepted fills (61.3%) waited more than 300 s; wait quantiles (s) {'0.1': 5.0, '0.5': 3008.0, '0.9': 85806.0, '0.99': 85817.7}; by series {'h': {'n': 107, 'contradicted': 107}, 'd': {'n': 96, 'contradicted': 96}, 'm': {'n': 128, 'contradicted': 0}}. Development/validation: 308 of 373 (82.6%).",
+   "source_code": "src/appl/entry_models/decide.py::first_price_at_or_after",
+   "fix_or_label": "max_wait parameter and ExecRules; decide(exec_rules=...) rejects contradicted fills; legacy behaviour kept only to reproduce frozen V3 results",
+   "regression_test": "tests/test_v31_execution_checks.py"
+  },
+  {
+   "id": 4,
+   "claim": "Entry simulation does not establish that the market was still accepting orders.",
+   "classification": "partially confirmed",
+   "evidence": "V3 code had no open-state check (confirmed). Measured: 0 accepted fills at or after the stored Gamma closed time in A2 or development. But the closed time is not a trading stop (closed minus scheduled end spans -7.7 to 21.9 days at p10 and p99) and the acceptingOrders flag exists for live markets only.",
+   "source_code": "src/appl/entry_models/decide.py::decide",
+   "fix_or_label": "closed-time check added; open state of a past market stays UNVERIFIABLE (no historical series of the flag exists)",
+   "regression_test": "tests/test_v31_execution_checks.py"
+  },
+  {
+   "id": 5,
+   "claim": "Historical spread assumptions rest on only 72 live markets with repeated observations and selection bias.",
+   "classification": "confirmed",
+   "evidence": "Dataset D: 5760 snapshots of 72 markets (80 per market); the 0.25-0.40 band holds 12 markets behind 960 snapshots; selection rule: first 100 markets per end-date day in Gamma default order, within 30 days, stratified by price only (never by activity); fee types {'tech_fees': 5, 'sports_fees_v3': 44, 'culture_fees': 5, 'none': 1, 'economics_fees': 8, 'finance_prices_fees': 3, 'politics_elections_fees': 4, 'politics_fees': 1, 'weather_fees': 1}. The 22 to 25 cent medians are real observations of that population. A stratified sample of 191 markets gives a market-level median half-spread of 0.0050 (quartiles 0.0050 to 0.0200).",
+   "source_code": "src/appl/collectors/book_poller.py::select_tokens, src/appl/v3/execution_quality.py",
+   "fix_or_label": "market-level reporting in v31/orderbook.py; D bands are never treated as representative",
+   "regression_test": "tests/test_v31_orderbook.py"
+  },
+  {
+   "id": 6,
+   "claim": "Wallet reconciliation reports a median signed rather than absolute relative difference.",
+   "classification": "confirmed",
+   "evidence": "V3 reported 41.8% (signed). Same accounts, absolute: median 94.6%, mean 19.2x, p90 15.6x; within 1% or 1 USD 5.3%.",
+   "source_code": "src/appl/wallet_accounting/b2_analysis.py::reconcile_replay",
+   "fix_or_label": "v31/wallet_metrics.py::error_metrics (signed and absolute, dollar differences, tolerances, near-zero reference separated)",
+   "regression_test": "tests/test_v31_wallet_metrics.py"
+  },
+  {
+   "id": 7,
+   "claim": "Thirty-nine of forty wallet histories are truncated.",
+   "classification": "confirmed",
+   "evidence": "39 of 40 truncated. Cause: self-imposed page cap (3 pages of 1,000); probe walked 4+ pages with the cursor still open.",
+   "source_code": "src/appl/ingestion/wallet_b2.py::run (pages={'trades':3,...})",
+   "fix_or_label": "documented; history_coverage() never labels a truncated history complete",
+   "regression_test": "tests/test_v31_wallet_metrics.py"
+  },
+  {
+   "id": 8,
+   "claim": "Wallet position histories do not overlap the original analysis period sufficiently.",
+   "classification": "confirmed",
+   "evidence": "Dataset B trades span 526 days; B2 windows are the newest rows (median 36 days); 25 of 40 wallets overlap the B period at all; median share of the B period covered 4.8%.",
+   "source_code": "src/appl/ingestion/wallet_b2.py",
+   "fix_or_label": "labelled; no wallet claim is made from B2",
+   "regression_test": "n/a (data property)"
+  },
+  {
+   "id": 9,
+   "claim": "Blockchain reconciliation was verified on only three transactions.",
+   "classification": "confirmed",
+   "evidence": "V3.1 campaign with the only reachable endpoint (keyless public): 28 transactions tested in 32 calls, then refused (refused: HTTP 403 from https://1rpc.io/<redacted>. Not retri); classes {'MISSING_ON_CHAIN': 25, 'EXACT': 3}; archive coverage by age {'180d+': {'tested': 20, 'receipt_available': 2}, '30-90d': {'tested': 2, 'receipt_available': 1}, '90-180d': {'tested': 6, 'receipt_available': 0}}. Scale of 300 is BLOCKED.",
+   "source_code": "src/appl/v31/chain_campaign.py",
+   "fix_or_label": "campaign, classifier and v1/v2 decoders built and tested; run `v31-chain` once an endpoint exists",
+   "regression_test": "tests/test_v31_chain_campaign.py"
+  },
+  {
+   "id": 10,
+   "claim": "The primary power estimate uses A2 outcome variability although preregistration requires training-based estimates.",
+   "classification": "confirmed",
+   "evidence": "A2 reported SD 0.217 (events needed for a 3c edge 411); development SD 0.935 (7618 events). Power at 5c with A2 events: 84.3% (retrospective) versus 12.3% with the training SD.",
+   "source_code": "src/appl/v3/run_all.py::a2_evaluate",
+   "fix_or_label": "power.training_based_plan (frozen training SD in the manifest) is primary; retrospective_plan is labelled descriptive-only",
+   "regression_test": "tests/test_power.py"
+  },
+  {
+   "id": 11,
+   "claim": "A2 was accessed four times under different configuration hashes.",
+   "classification": "confirmed",
+   "evidence": "ledger: 4 accesses, 4 distinct hashes. A2 marked consumed (2026-11-28T03:07:52.589665+00:00).",
+   "source_code": "src/appl/v3/a2_gate.py",
+   "fix_or_label": "access is per dataset; a consumed dataset is locked permanently; ledger preserved",
+   "regression_test": "tests/test_a2_gate.py"
+  },
+  {
+   "id": 12,
+   "claim": "Portfolio valuation assumes unlimited depth and uses sparse time-grid marks.",
+   "classification": "confirmed",
+   "evidence": "quote_fn returns size 1e9 for bid and ask; marks every 21,600 s; summary fields now carry depth_basis, valuation_basis, mark_grid_seconds, drawdown_basis=grid_sampled_marks_lower_bound",
+   "source_code": "src/appl/portfolio_accounting/sim.py, src/appl/portfolio/mtm.py",
+   "fix_or_label": "labelled in every summary; no continuous maximum drawdown is claimed",
+   "regression_test": "tests/test_v31_portfolio_accounting.py"
+  },
+  {
+   "id": 13,
+   "claim": "The collector polls REST snapshots rather than receiving a continuous event stream.",
+   "classification": "confirmed",
+   "evidence": "poll gap median 30.1 s; 38.5% of polls found a changed book, so intermediate changes are invisible. The public market WebSocket exists (docs) but the owner rule forbids a WebSocket client.",
+   "source_code": "src/appl/collectors/book_poller.py",
+   "fix_or_label": "hardened (see collector_reliability.json); transport-independent stream processor built and tested; WebSocket client BLOCKED pending owner amendment",
+   "regression_test": "tests/test_v31_collector.py"
+  },
+  {
+   "id": 14,
+   "claim": "The frozen candidate manifest does not bind and verify every material input during evaluation.",
+   "classification": "confirmed",
+   "evidence": "the manifest stores a fingerprint (datasets, configs, code groups, libraries, model parameters) but no code compared it (grep at e43dc84); a2_gate checked only the manifest's own body hash; the evaluator read module constants PRIMARY/SENSITIVITY instead of the frozen values. Today the V3 manifest fails to verify on 3 components: ['code:execution', 'code:models', 'code:sampling']",
+   "source_code": "src/appl/v3/a2_gate.py, src/appl/v3/fingerprint.py, src/appl/v3/run_all.py",
+   "fix_or_label": "fingerprint.verify/require_verified before any outcome opens; frozen_params() refuses on drift",
+   "regression_test": "tests/test_v31_reproducibility.py"
+  },
+  {
+   "id": 15,
+   "claim": "The reported eligible opportunity count is not the number of economically eligible decisions.",
+   "classification": "confirmed",
+   "evidence": "A2: observed 12005, reported eligible 7489, accepted 331. eligible = observed minus input_outside_valid_range, so it contains the 7017 rejections for no positive EV. Economically eligible decisions = accepted = 331 (2.8% of observed).",
+   "source_code": "src/appl/v3/pipeline.py::rejection_table, src/appl/research_reporting/v3_report.py",
+   "fix_or_label": "terminology corrected in v3_report_annotations.md; original report preserved",
+   "regression_test": "tests/test_v31_reporting.py"
+  },
+  {
+   "id": 16,
+   "claim": "Narrative descriptions of the V2 calibration leads reverse their mathematical direction.",
+   "classification": "confirmed",
+   "evidence": "see the sign table in v3_report_annotations.md: L1 to L3 (side B at 55 to 75 percent) have positive gaps, so the mirror first-listed contract at 25 to 45 percent won LESS often than priced; L4 and L5 favourites won MORE often than priced (+3.7c, +1.9c, not significant). V3 text said the opposite for both groups.",
+   "source_code": "src/appl/v3/leads.py (note), reports/v3/executive_report.md line 68",
+   "fix_or_label": "generator note corrected; original report preserved; annotation written",
+   "regression_test": "tests/test_v31_outcome_conventions.py"
+  },
+  {
+   "id": 17,
+   "claim": "(additional, found during this audit) Dataset-D collector could mark every later book unchanged when the exchange hash is absent.",
+   "classification": "confirmed as a latent defect; not triggered in Dataset D",
+   "evidence": "prev hash == new hash with both None suppressed changes; Dataset D had 0 missing hashes in 5760 rows and all 3545 unchanged rows kept the previous server timestamp",
+   "source_code": "src/appl/collectors/book_poller.py::Collector.record",
+   "fix_or_label": "own content hash, keyframes, restore after restart",
+   "regression_test": "tests/test_v31_collector.py"
+  },
+  {
+   "id": 18,
+   "claim": "(additional) Reported spread cost equalled the nominal half-spread even when the ask was clipped to the valid price range.",
+   "classification": "confirmed as a defect; zero occurrences in the stored journals",
+   "evidence": "A2 accepted positions with clipped ask: 0, negative spread paid: 0; development: 0",
+   "source_code": "src/appl/v3/pipeline.py::economics",
+   "fix_or_label": "spread_paid = ask - reference recorded; identity gross - spread - fee = net tested",
+   "regression_test": "tests/test_v31_execution_checks.py"
+  }
+ ]
+}

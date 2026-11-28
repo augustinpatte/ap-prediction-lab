@@ -1,0 +1,313 @@
+{
+ "conventions": "average cost; settlement from REDEEM rows; taker fee recomputed (assumed rate); roles inferred; reference = API realized_pnl (WAC, fee-exclusive entry basis per docs)",
+ "n_wallets_in_B2": 40,
+ "n_wallets_with_any_comparable_position": 40,
+ "n_wallets_complete_history": 1,
+ "wallet_level_V3_selection_rule": {
+  "rule": ">=20 API positions started inside the window and |API realized| > 1 USD",
+  "n": 39,
+  "v3_metric_median_signed_relative": 0.41753719752828933,
+  "metrics": {
+   "n_accounts": 39,
+   "n_relative": 38,
+   "n_near_zero_reference": 1,
+   "near_zero_threshold_usd": 10.0,
+   "relative_error": {
+    "median_signed": 0.4586506909912806,
+    "median_absolute": 0.9464065900823957,
+    "mean_absolute": 19.195449670753515,
+    "p90_absolute": 15.647697214676473,
+    "max_absolute": 430.86449650221925
+   },
+   "share_within": {
+    "1pct_or_1usd": 0.05263157894736842,
+    "5pct_or_1usd": 0.18421052631578946,
+    "10pct_or_1usd": 0.18421052631578946
+   },
+   "absolute_dollar_difference": {
+    "median": 817.3390428311984,
+    "mean": 24370.040397748242,
+    "p90": 25979.836887888858,
+    "max": 407091.5437634198,
+    "sum_signed": 920305.3877384552
+   },
+   "near_zero_reference_accounts": {
+    "median_abs_diff_usd": 4.8405723873656825e-14,
+    "max_abs_diff_usd": 4.8405723873656825e-14,
+    "share_within_1usd": 1.0
+   }
+  }
+ },
+ "levels_all_comparable_wallets": {
+  "token_position": {
+   "n_accounts": 30722,
+   "n_relative": 3226,
+   "n_near_zero_reference": 27496,
+   "near_zero_threshold_usd": 10.0,
+   "relative_error": {
+    "median_signed": 0.03883265851880683,
+    "median_absolute": 1.0,
+    "mean_absolute": 2.72994000215435,
+    "p90_absolute": 1.7556116094225076,
+    "max_absolute": 592.1367217951176
+   },
+   "share_within": {
+    "1pct_or_1usd": 0.28952262864228145,
+    "5pct_or_1usd": 0.3512089274643521,
+    "10pct_or_1usd": 0.3853068815871048
+   },
+   "absolute_dollar_difference": {
+    "median": 0.025980000106769596,
+    "mean": 35.40762309592924,
+    "p90": 5.436330000000005,
+    "max": 24394.30462892876,
+    "sum_signed": 920305.3923285105
+   },
+   "near_zero_reference_accounts": {
+    "median_abs_diff_usd": 0.0174,
+    "max_abs_diff_usd": 6666.0,
+    "share_within_1usd": 0.8857652022112307
+   }
+  },
+  "market": {
+   "n_accounts": 29798,
+   "n_relative": 2982,
+   "n_near_zero_reference": 26816,
+   "near_zero_threshold_usd": 10.0,
+   "relative_error": {
+    "median_signed": 0.04233891408388476,
+    "median_absolute": 1.0,
+    "mean_absolute": 3.0662870836218215,
+    "p90_absolute": 1.8967411595940655,
+    "max_absolute": 593.7575144716852
+   },
+   "share_within": {
+    "1pct_or_1usd": 0.2813547954393025,
+    "5pct_or_1usd": 0.3474178403755869,
+    "10pct_or_1usd": 0.386317907444668
+   },
+   "absolute_dollar_difference": {
+    "median": 0.025220309365998922,
+    "mean": 35.60999136191566,
+    "p90": 5.0,
+    "max": 24394.30462892876,
+    "sum_signed": 920305.3923285103
+   },
+   "near_zero_reference_accounts": {
+    "median_abs_diff_usd": 0.017200000070000335,
+    "max_abs_diff_usd": 6666.0,
+    "share_within_1usd": 0.8898045942720764
+   }
+  },
+  "wallet": {
+   "n_accounts": 40,
+   "n_relative": 38,
+   "n_near_zero_reference": 2,
+   "near_zero_threshold_usd": 10.0,
+   "relative_error": {
+    "median_signed": 0.4586506909912806,
+    "median_absolute": 0.9464065900823957,
+    "mean_absolute": 19.195449670753515,
+    "p90_absolute": 15.647697214676473,
+    "max_absolute": 430.86449650221925
+   },
+   "share_within": {
+    "1pct_or_1usd": 0.05263157894736842,
+    "5pct_or_1usd": 0.18421052631578946,
+    "10pct_or_1usd": 0.18421052631578946
+   },
+   "absolute_dollar_difference": {
+    "median": 531.5859944536961,
+    "mean": 23760.78950255592,
+    "p90": 25716.35028266883,
+    "max": 407091.5437634198,
+    "sum_signed": 920305.3923285106
+   },
+   "near_zero_reference_accounts": {
+    "median_abs_diff_usd": 0.0022950276714917006,
+    "max_abs_diff_usd": 0.0045900553429349955,
+    "share_within_1usd": 1.0
+   }
+  }
+ },
+ "variant_B_losers_settled_at_zero_INFERRED": {
+  "purpose": "isolates the dominant cause: V3 replay settled only tokens with a REDEEM row, so worthless tokens stayed open and their losses never entered realized P&L",
+  "wallet": {
+   "n_accounts": 40,
+   "n_relative": 38,
+   "n_near_zero_reference": 2,
+   "near_zero_threshold_usd": 10.0,
+   "relative_error": {
+    "median_signed": -0.25451351126914434,
+    "median_absolute": 2.406131371585535,
+    "mean_absolute": 31.183183656071993,
+    "p90_absolute": 88.40859401775157,
+    "max_absolute": 430.8644938987681
+   },
+   "share_within": {
+    "1pct_or_1usd": 0.05263157894736842,
+    "5pct_or_1usd": 0.13157894736842105,
+    "10pct_or_1usd": 0.15789473684210525
+   },
+   "absolute_dollar_difference": {
+    "median": 1866.360798060498,
+    "mean": 36933.23724281282,
+    "p90": 52188.19627509432,
+    "max": 407091.5279276674,
+    "sum_signed": 260504.79899840336
+   },
+   "near_zero_reference_accounts": {
+    "median_abs_diff_usd": 3.350007908076158e-05,
+    "max_abs_diff_usd": 6.700015811311744e-05,
+    "share_within_1usd": 1.0
+   }
+  },
+  "token_position": {
+   "n_accounts": 30722,
+   "n_relative": 3226,
+   "n_near_zero_reference": 27496,
+   "near_zero_threshold_usd": 10.0,
+   "relative_error": {
+    "median_signed": 7.245848488544908e-11,
+    "median_absolute": 1.0,
+    "mean_absolute": 4.354867501682165,
+    "p90_absolute": 5.0028217307991545,
+    "max_absolute": 592.1367217951176
+   },
+   "share_within": {
+    "1pct_or_1usd": 0.3174209547427154,
+    "5pct_or_1usd": 0.37910725356478614,
+    "10pct_or_1usd": 0.41196528208307504
+   },
+   "absolute_dollar_difference": {
+    "median": 0.03795849999988288,
+    "mean": 52.336777334713666,
+    "p90": 45.15423999994758,
+    "max": 24394.30462892876,
+    "sum_signed": 260504.79899840357
+   },
+   "near_zero_reference_accounts": {
+    "median_abs_diff_usd": 0.024950500050494095,
+    "max_abs_diff_usd": 6666.0,
+    "share_within_1usd": 0.7367980797206867
+   }
+  }
+ },
+ "wallet_level_no_split_merge_and_no_unobserved_inventory": {
+  "n_wallets": 7,
+  "metrics": {
+   "n_accounts": 7,
+   "n_relative": 7,
+   "n_near_zero_reference": 0,
+   "near_zero_threshold_usd": 10.0,
+   "relative_error": {
+    "median_signed": 0.9650006883003556,
+    "median_absolute": 1.030466944366642,
+    "mean_absolute": 8.851519877421163,
+    "p90_absolute": 28.177637688039432,
+    "max_absolute": 32.52864538034138
+   },
+   "share_within": {
+    "1pct_or_1usd": 0.0,
+    "5pct_or_1usd": 0.0,
+    "10pct_or_1usd": 0.0
+   },
+   "absolute_dollar_difference": {
+    "median": 817.3390428311984,
+    "mean": 109237.16339343046,
+    "p90": 374914.9577125545,
+    "max": 407091.5437634198,
+    "sum_signed": 764517.9829395259
+   }
+  },
+  "token_position": {
+   "n_accounts": 10915,
+   "n_relative": 461,
+   "n_near_zero_reference": 10454,
+   "near_zero_threshold_usd": 10.0,
+   "relative_error": {
+    "median_signed": 0.045003926746263745,
+    "median_absolute": 0.045003926746263745,
+    "mean_absolute": 11.327380421321891,
+    "p90_absolute": 36.7566527884856,
+    "max_absolute": 422.7203630873791
+   },
+   "share_within": {
+    "1pct_or_1usd": 0.46637744034707157,
+    "5pct_or_1usd": 0.5184381778741866,
+    "10pct_or_1usd": 0.5314533622559653
+   },
+   "absolute_dollar_difference": {
+    "median": 0.003499999999997158,
+    "mean": 70.07638411151328,
+    "p90": 0.093,
+    "max": 24394.30462892876,
+    "sum_signed": 764517.9829395257
+   },
+   "near_zero_reference_accounts": {
+    "median_abs_diff_usd": 0.003499999999997158,
+    "max_abs_diff_usd": 3245.451,
+    "share_within_1usd": 0.9937822842930936
+   }
+  }
+ },
+ "wallet_level_complete_histories_only": {
+  "n_accounts": 1,
+  "n_relative": 1,
+  "n_near_zero_reference": 0,
+  "near_zero_threshold_usd": 10.0,
+  "relative_error": {
+   "median_signed": 192.5180086381228,
+   "median_absolute": 192.5180086381228,
+   "mean_absolute": 192.5180086381228,
+   "p90_absolute": 192.5180086381228,
+   "max_absolute": 192.5180086381228
+  },
+  "share_within": {
+   "1pct_or_1usd": 0.0,
+   "5pct_or_1usd": 0.0,
+   "10pct_or_1usd": 0.0
+  },
+  "absolute_dollar_difference": {
+   "median": 25452.863677448808,
+   "mean": 25452.863677448808,
+   "p90": 25452.863677448808,
+   "max": 25452.863677448808,
+   "sum_signed": 25452.863677448808
+  }
+ },
+ "fill_level_and_transaction_level": {
+  "markets": 30,
+  "rows": 35071,
+  "taker_rows": 14058,
+  "tx": 14058,
+  "balanced": 13722,
+  "unbalanced": 336,
+  "multi": 0,
+  "unmatched_taker_rows": 0,
+  "rows_with_ambiguous_role": 0,
+  "identical_twin_rows_beyond_first": 350,
+  "transactions_balanced_share": 0.9760990183525394,
+  "transactions_with_not_exactly_one_taker_row_share": 0.0,
+  "worst_relative_error_any_transaction": 0.16724250630310958,
+  "role_status": "INFERRED, not observed: the API exposes no role field and no per-fill id"
+ },
+ "tie_ordering_ambiguity": {
+  "wallets_with_ambiguous_token_second_groups": 11,
+  "median_interval_width_usd": 0.0,
+  "max_interval_width_usd": 0.9936625398913748
+ },
+ "role_ambiguity": {
+  "wallets_with_ambiguous_role_rows": 0,
+  "ambiguous_role_rows": 0,
+  "total_fill_rows": 117279
+ },
+ "starting_inventory": {
+  "wallets_with_short_beyond_observed_shares": 29
+ },
+ "wallet_uses_split_merge_or_conversion": 25,
+ "token_position_alignment": {
+  "positions_compared": 30722,
+  "positions_started_before_window": 79780
+ }
+}

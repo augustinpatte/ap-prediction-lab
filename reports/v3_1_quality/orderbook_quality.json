@@ -1,0 +1,377 @@
+{
+ "verdict_on_V3_22_to_25_cent_half_spreads": {
+  "classification": "genuine observations of a selected, mostly illiquid population (selection artefact for any general statement); NOT a processing error",
+  "why_not_a_processing_error": "the same normalization applied to 382 fresh books finds no structural defect; mirror law exact in 96.0% of pairs; CLOB /midpoint equals the book mid in 94.6% and /spread in 89.2%",
+  "why_a_selection_artefact": "Dataset D drew the first 100 markets per end-date day in Gamma default order (no activity stratification), 72 markets, fee types {'tech_fees': 5, 'sports_fees_v3': 44, 'culture_fees': 5, 'none': 1, 'economics_fees': 8, 'finance_prices_fees': 3, 'politics_elections_fees': 4, 'politics_fees': 1, 'weather_fees': 1}; Gamma's own spread at selection had median 0.165 and p90 0.912. Snapshot counts overstate evidence: 80 snapshots per market.",
+  "dataset_D_market_level_by_folded_mid_band": {
+   "0.00-0.10": {
+    "snapshots": 1229,
+    "distinct_markets": 16,
+    "snapshot_level_median_half_spread": 0.01150000000000001,
+    "market_level_median_half_spread": 0.01200000000000001
+   },
+   "0.10-0.25": {
+    "snapshots": 1360,
+    "distinct_markets": 17,
+    "snapshot_level_median_half_spread": 0.045,
+    "market_level_median_half_spread": 0.045
+   },
+   "0.25-0.40": {
+    "snapshots": 960,
+    "distinct_markets": 12,
+    "snapshot_level_median_half_spread": 0.22499999999999998,
+    "market_level_median_half_spread": 0.22499999999999998
+   },
+   "0.40-0.50": {
+    "snapshots": 1040,
+    "distinct_markets": 13,
+    "snapshot_level_median_half_spread": 0.25,
+    "market_level_median_half_spread": 0.25
+   }
+  },
+  "stratified_sample_by_folded_mid_band": {
+   "0.00-0.10": {
+    "half_spread_median": 0.001,
+    "half_spread_p25": 0.0005,
+    "half_spread_p75": 0.0049999999999999975,
+    "n_markets": 29
+   },
+   "0.10-0.25": {
+    "half_spread_median": 0.0050000000000000044,
+    "half_spread_p25": 0.0050000000000000044,
+    "half_spread_p75": 0.020000000000000004,
+    "n_markets": 37
+   },
+   "0.25-0.40": {
+    "half_spread_median": 0.0050000000000000044,
+    "half_spread_p25": 0.0050000000000000044,
+    "half_spread_p75": 0.021250000000000012,
+    "n_markets": 40
+   },
+   "0.40-0.50": {
+    "half_spread_median": 0.010000000000000009,
+    "half_spread_p25": 0.0050000000000000044,
+    "half_spread_p75": 0.065,
+    "n_markets": 21
+   }
+  },
+  "reading": "Wide spreads are real for the illiquid population (zero 24h volume markets: see by_activity_band) but are not the spread of the markets the A2 simulation accepted (entry prices mostly above 0.85, i.e. the 0.00-0.10 folded band)."
+ },
+ "sampling": {
+  "method": "pool: Gamma open events per tag slice (most active, middle, least active by volume24hr), markets with an order book accepting orders; strata: activity band x price band of outcome 0; up to 10 markets per cell chosen by sha256(seed:conditionId); both outcome tokens fetched",
+  "never_used": "outcomes, realized profit, later prices",
+  "limitations": [
+   "single collection window per run: time-of-day coverage requires several runs",
+   "markets per stratum capped; rare cells small",
+   "activity bands use Gamma volume24hr (definition unverified)",
+   "descriptive: no inference about profitability or execution of any strategy"
+  ],
+  "first_attempt": "s1 collected the pool and the sample but its 45 MB cap was consumed by the event pool (285 events), so every book request was refused by the byte cap: no books. The same markets were re-collected as s2."
+ },
+ "unit_of_evidence": {
+  "distinct_markets": 191,
+  "distinct_events": 81,
+  "distinct_tokens": 382,
+  "collection_utc_hours": [
+   3
+  ],
+  "categories": {
+   "crypto": 12,
+   "economy": 10,
+   "finance": 26,
+   "geopolitics": 3,
+   "politics": 28,
+   "sports": 107,
+   "weather": 5
+  }
+ },
+ "analysis": {
+  "book_age_ms_vs_local_receipt": {
+   "0.5": 5476.0,
+   "0.9": 334614.3,
+   "0.99": 6066913.81
+  },
+  "by_activity_band": {
+   "vol24<=1k": {
+    "half_spread_median": 0.010000000000000009,
+    "half_spread_p25": 0.0050000000000000044,
+    "half_spread_p75": 0.07,
+    "n_markets": 29,
+    "share_half_spread_above_0.05": 0.3448275862068966
+   },
+   "vol24<=50k": {
+    "half_spread_median": 0.0050000000000000044,
+    "half_spread_p25": 0.00499999999999997,
+    "half_spread_p75": 0.015000000000000013,
+    "n_markets": 36,
+    "share_half_spread_above_0.05": 0.027777777777777776
+   },
+   "vol24=0": {
+    "half_spread_median": 0.024999999999999994,
+    "half_spread_p25": 0.010000000000000009,
+    "half_spread_p75": 0.065,
+    "n_markets": 21,
+    "share_half_spread_above_0.05": 0.38095238095238093
+   },
+   "vol24>50k": {
+    "half_spread_median": 0.0050000000000000044,
+    "half_spread_p25": 0.0015000000000000013,
+    "half_spread_p75": 0.0050000000000000044,
+    "n_markets": 41,
+    "share_half_spread_above_0.05": 0.024390243902439025
+   }
+  },
+  "by_category": {
+   "crypto": {
+    "half_spread_median": 0.0005000000000000004,
+    "half_spread_p25": 0.0005000000000000004,
+    "half_spread_p75": 0.0049999999999999975,
+    "n_markets": 11,
+    "share_half_spread_above_0.05": 0.0
+   },
+   "economy": {
+    "half_spread_median": 0.02275,
+    "half_spread_p25": 0.006250000000000002,
+    "half_spread_p75": 0.048249999999999994,
+    "n_markets": 10,
+    "share_half_spread_above_0.05": 0.2
+   },
+   "finance": {
+    "half_spread_median": 0.0050000000000000044,
+    "half_spread_p25": 0.0050000000000000044,
+    "half_spread_p75": 0.0050000000000000044,
+    "n_markets": 26,
+    "share_half_spread_above_0.05": 0.0
+   },
+   "geopolitics": {
+    "half_spread_median": 0.0050000000000000044,
+    "half_spread_p25": 0.0030000000000000027,
+    "half_spread_p75": 0.010000000000000009,
+    "n_markets": 3,
+    "share_half_spread_above_0.05": 0.0
+   },
+   "politics": {
+    "half_spread_median": 0.001,
+    "half_spread_p25": 0.0005,
+    "half_spread_p75": 0.005000000000000001,
+    "n_markets": 23,
+    "share_half_spread_above_0.05": 0.0
+   },
+   "sports": {
+    "half_spread_median": 0.017000000000000015,
+    "half_spread_p25": 0.010000000000000009,
+    "half_spread_p75": 0.065,
+    "n_markets": 51,
+    "share_half_spread_above_0.05": 0.3333333333333333
+   },
+   "weather": {
+    "half_spread_median": 0.015,
+    "half_spread_p25": 0.012500000000000004,
+    "half_spread_p75": 0.08249999999999999,
+    "n_markets": 3,
+    "share_half_spread_above_0.05": 0.3333333333333333
+   }
+  },
+  "by_folded_mid_band": {
+   "0.00-0.10": {
+    "half_spread_median": 0.001,
+    "half_spread_p25": 0.0005,
+    "half_spread_p75": 0.0049999999999999975,
+    "n_markets": 29
+   },
+   "0.10-0.25": {
+    "half_spread_median": 0.0050000000000000044,
+    "half_spread_p25": 0.0050000000000000044,
+    "half_spread_p75": 0.020000000000000004,
+    "n_markets": 37
+   },
+   "0.25-0.40": {
+    "half_spread_median": 0.0050000000000000044,
+    "half_spread_p25": 0.0050000000000000044,
+    "half_spread_p75": 0.021250000000000012,
+    "n_markets": 40
+   },
+   "0.40-0.50": {
+    "half_spread_median": 0.010000000000000009,
+    "half_spread_p25": 0.0050000000000000044,
+    "half_spread_p75": 0.065,
+    "n_markets": 21
+   }
+  },
+  "by_price_band_of_outcome0": {
+   "0.00-0.15": {
+    "half_spread_median": 0.0005000000000000004,
+    "half_spread_p25": 0.0005,
+    "half_spread_p75": 0.004249999999999997,
+    "n_markets": 20,
+    "share_half_spread_above_0.05": 0.05
+   },
+   "0.15-0.35": {
+    "half_spread_median": 0.009999999999999995,
+    "half_spread_p25": 0.0050000000000000044,
+    "half_spread_p75": 0.028000000000000004,
+    "n_markets": 37,
+    "share_half_spread_above_0.05": 0.1891891891891892
+   },
+   "0.35-0.65": {
+    "half_spread_median": 0.009999999999999995,
+    "half_spread_p25": 0.0050000000000000044,
+    "half_spread_p75": 0.015000000000000013,
+    "n_markets": 22,
+    "share_half_spread_above_0.05": 0.09090909090909091
+   },
+   "0.65-0.85": {
+    "half_spread_median": 0.010000000000000009,
+    "half_spread_p25": 0.0050000000000000044,
+    "half_spread_p75": 0.06375,
+    "n_markets": 34,
+    "share_half_spread_above_0.05": 0.29411764705882354
+   },
+   "0.85-1.00": {
+    "half_spread_median": 0.0050000000000000044,
+    "half_spread_p25": 0.0038749999999999896,
+    "half_spread_p75": 0.0050000000000000044,
+    "n_markets": 14,
+    "share_half_spread_above_0.05": 0.0
+   }
+  },
+  "bytes": 2878230,
+  "clob_vs_gamma_metadata": {
+   "abs_diff_ask_quantiles": {
+    "0.1": 0.0,
+    "0.25": 0.0,
+    "0.5": 0.0,
+    "0.75": 0.030000000000000027,
+    "0.9": 0.13599999999999998
+   },
+   "abs_diff_bid_quantiles": {
+    "0.1": 0.0,
+    "0.25": 0.0,
+    "0.5": 0.0,
+    "0.75": 0.04499999999999996,
+    "0.9": 0.15000000000000002
+   },
+   "n_comparable": 126,
+   "note": "Gamma fields are a separately computed snapshot at a different instant; disagreement is preserved, never resolved in favour of either source",
+   "share_ask_equal": 0.6031746031746031,
+   "share_bid_equal": 0.5793650793650794,
+   "share_either_differs_by_more_than_one_tick": 0.42857142857142855
+  },
+  "complement_consistency": {
+   "abs_diff_ticks_quantiles": {
+    "0.1": 0.0,
+    "0.25": 0.0,
+    "0.5": 2.7755575615628914e-15,
+    "0.75": 1.0928757898653885e-14,
+    "0.9": 1.3877787807814457e-14
+   },
+   "n_comparable_two_sided_both": 126,
+   "n_pairs": 191,
+   "share_exact": 0.9603174603174603,
+   "share_within_one_tick": 0.9920634920634921
+  },
+  "depth_complement_reconstruction": {
+   "n": 126,
+   "note": "ratio 1 means the ask ladder of token 0 equals the mirrored bid ladder of token 1 within 5 cents of the touch",
+   "ratio_ask0_over_mirror_bid1_within_5c_quantiles": {
+    "0.1": 1.0,
+    "0.25": 1.0,
+    "0.5": 1.0,
+    "0.75": 1.0,
+    "0.9": 1.0
+   }
+  },
+  "events_read": 285,
+  "flags_over_all_books": {
+   "book_error_or_missing": 18,
+   "crossed": 0,
+   "empty": 29,
+   "locked": 0,
+   "one_sided": 100
+  },
+  "label": "s2",
+  "limitations": [
+   "single collection window per run: time-of-day coverage requires several runs",
+   "markets per stratum capped; rare cells small",
+   "activity bands use Gamma volume24hr (definition unverified)",
+   "descriptive: no inference about profitability or execution of any strategy"
+  ],
+  "market_level": {
+   "categories": {
+    "crypto": 12,
+    "economy": 10,
+    "finance": 26,
+    "geopolitics": 3,
+    "politics": 28,
+    "sports": 107,
+    "weather": 5
+   },
+   "collection_utc_hours": [
+    3
+   ],
+   "half_spread_quantiles": {
+    "0.1": 0.0005000000000000004,
+    "0.25": 0.004999999999999994,
+    "0.5": 0.0050000000000000044,
+    "0.75": 0.019999999999999983,
+    "0.9": 0.07400000000000004
+   },
+   "market_age_days_quantiles": {
+    "0.1": 0.8360888351041665,
+    "0.25": 1.2677209252835648,
+    "0.5": 2.0248464819212963,
+    "0.75": 13.16737376564236,
+    "0.9": 272.23549853069443
+   },
+   "n_events": 81,
+   "n_markets": 191,
+   "n_tokens": 382,
+   "n_two_sided": 127,
+   "share_spread_above_0.10_of_two_sided": 0.15748031496062992,
+   "share_two_sided": 0.6649214659685864
+  },
+  "n_markets_sampled": 200,
+  "other_quote_endpoints": {
+   "last_trade_endpoint_equals_book_last_trade": 0.16071428571428573,
+   "midpoint_endpoint_equals_book_mid": 0.9459459459459459,
+   "n_markets_probed": 56,
+   "price_BUY_equals_best_ask_share": 0.0,
+   "price_BUY_equals_best_bid_share": 0.918918918918919,
+   "price_SELL_equals_best_ask_share": 0.9459459459459459,
+   "price_SELL_equals_best_bid_share": 0.0,
+   "spread_endpoint_equals_book_spread": 0.8918918918918919
+  },
+  "pool_size": 7939,
+  "price_history_semantics_probe": {
+   "caveat": "last history point and book are different instants; a match is evidence for a rule, a mismatch may be timing",
+   "last_point_age_s_quantiles": {
+    "0.1": 9.838000011444091,
+    "0.25": 35.62700009346008,
+    "0.5": 80.1340000629425,
+    "0.75": 182.60599994659424,
+    "0.9": 349.5980000019073
+   },
+   "last_point_equals_book_mid_share": 0.7567567567567568,
+   "last_point_equals_displayed_rule_share": 0.7941176470588235,
+   "last_point_equals_last_trade_share": 0.2962962962962963,
+   "n": 37,
+   "n_with_spread_above_0.10": 8,
+   "on_wide_spread_markets": {
+    "equals_last_trade": 0.2,
+    "equals_mid": 0.25
+   },
+   "tolerance_abs": 0.006
+  },
+  "raw_list_order_observed": {
+   "asks_descending": 285,
+   "asks_other": 97,
+   "bids_ascending": 283,
+   "bids_other": 99
+  },
+  "requests": 820,
+  "reused_markets_from": "s1",
+  "timestamp_units": {
+   "ms": 382
+  }
+ }
+}

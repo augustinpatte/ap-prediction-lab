@@ -1,0 +1,1002 @@
+{
+ "probe_date_utc": "2026-11-28T03:01:12+00:00",
+ "documentation": "docs.polymarket.com (read 2026-11-27)",
+ "endpoints": [
+  {
+   "id": "gamma_markets",
+   "host": "gamma-api.polymarket.com",
+   "path": "/markets, /markets/keyset, /events, /events/keyset",
+   "method": "GET",
+   "used_for": "market and event metadata, listings, live status",
+   "pagination": "limit capped at 100; offset or keyset cursor; keyset recommended for stable walks",
+   "rate_limit": "documented, paced by the client at 4 to 12 requests per second",
+   "update_frequency": "continuous (fields recomputed server-side; updatedAt per row)",
+   "evidence": [
+    "gamma_market_fields"
+   ]
+  },
+  {
+   "id": "data_trades",
+   "host": "data-api.polymarket.com",
+   "path": "/v2/trades",
+   "method": "GET",
+   "used_for": "public fills (taker rows by default, maker rows with taker_only=false)",
+   "pagination": "keyset cursor on (block_timestamp, sequence_id), page size up to 1000; start/end windows honoured on the user shape only; condition and event shapes serve a fixed three-year window",
+   "rate_limit": "429 with Retry-After for heavy queries, per-client allowance",
+   "update_frequency": "ingestion lag bounded by /v2/status watermark; see measured delay",
+   "evidence": [
+    "trade_feed_receipt_delay",
+    "wallet_trade_pagination",
+    "data_status"
+   ]
+  },
+  {
+   "id": "data_activity",
+   "host": "data-api.polymarket.com",
+   "path": "/v2/activity",
+   "method": "GET",
+   "used_for": "non-trade wallet activity (split, merge, redeem, conversion, rewards, rebates)",
+   "pagination": "keyset cursor, DESC default or ASC; type filter; deposits and withdrawals opt-in",
+   "update_frequency": "feed lag per /v2/status",
+   "evidence": [
+    "activity_positions_shape"
+   ]
+  },
+  {
+   "id": "data_positions",
+   "host": "data-api.polymarket.com",
+   "path": "/v2/positions",
+   "method": "GET",
+   "used_for": "per-wallet open and closed positions with the API's own realized P&L",
+   "pagination": "keyset on the active sort key; start/end bound last_event_at",
+   "update_frequency": "per /v2/status",
+   "evidence": [
+    "activity_positions_shape"
+   ]
+  },
+  {
+   "id": "data_resolutions",
+   "host": "data-api.polymarket.com",
+   "path": "/v2/resolutions",
+   "method": "GET",
+   "used_for": "resolution lifecycle timing (proposal, dispute, resolved_at)",
+   "pagination": "non-paginated rows per condition",
+   "update_frequency": "event-driven",
+   "evidence": [
+    "resolution_lag"
+   ]
+  },
+  {
+   "id": "data_status",
+   "host": "data-api.polymarket.com",
+   "path": "/v2/status",
+   "method": "GET",
+   "used_for": "serving watermark and per-stream ingestion cursors",
+   "update_frequency": "seconds",
+   "evidence": [
+    "data_status"
+   ]
+  },
+  {
+   "id": "clob_book",
+   "host": "clob.polymarket.com",
+   "path": "/book",
+   "method": "GET",
+   "used_for": "order book of one outcome token",
+   "pagination": "none (whole book)",
+   "update_frequency": "on request; book `timestamp` is the time of the last book change, not of the request",
+   "evidence": [
+    "orderbook_s2"
+   ]
+  },
+  {
+   "id": "clob_quotes",
+   "host": "clob.polymarket.com",
+   "path": "/midpoint, /spread, /price, /last-trade-price, /tick-size",
+   "method": "GET",
+   "used_for": "cross-checks of recorded books",
+   "evidence": [
+    "orderbook_s2"
+   ]
+  },
+  {
+   "id": "clob_prices_history",
+   "host": "clob.polymarket.com",
+   "path": "/prices-history",
+   "method": "GET",
+   "used_for": "historical price series per token",
+   "pagination": "none; windows via startTs/endTs; fine grids limited to short windows (about 14 days)",
+   "evidence": [
+    "orderbook_s2"
+   ]
+  },
+  {
+   "id": "clob_time",
+   "host": "clob.polymarket.com",
+   "path": "/time",
+   "method": "GET",
+   "used_for": "server clock",
+   "update_frequency": "1 s resolution (integer seconds)",
+   "evidence": [
+    "clock_clob_time"
+   ]
+  },
+  {
+   "id": "polygon_rpc",
+   "host": "POLYGON_RPC_URL (owner configured)",
+   "path": "eth_blockNumber, eth_getLogs, eth_getBlockByNumber, eth_getTransactionReceipt",
+   "method": "POST (JSON-RPC)",
+   "used_for": "on-chain reconciliation",
+   "pagination": "provider-specific block range caps",
+   "rate_limit": "provider-specific; keyless public endpoint measured: refused after 32 calls",
+   "evidence": [
+    "chain_campaign"
+   ]
+  },
+  {
+   "id": "ws_market",
+   "host": "ws-subscriptions-clob.polymarket.com",
+   "path": "/ws/market (WebSocket)",
+   "method": "NOT IMPLEMENTED",
+   "used_for": "event-level book updates",
+   "note": "public and unauthenticated per documentation; blocked by the owner rule in CLAUDE.md until amended; see docs/v31_websocket_assessment.md"
+  }
+ ],
+ "fields": [
+  {
+   "field": "market creation time",
+   "endpoint": "gamma /markets createdAt, startDate",
+   "definition": "undocumented beyond the field name; createdAt is a timestamptz string with microseconds, startDate is when trading is scheduled to open (ASSUMPTION)",
+   "type": "ISO-8601 string, UTC",
+   "timestamp_semantics": "wall time of record creation or scheduled open; not an order-book event",
+   "coverage": "all listed markets",
+   "pagination": "see gamma_markets",
+   "missing": "populated on 100 percent of live rows in the probe",
+   "update": "static after creation",
+   "anomalies": "startDate can precede the first order; createdAt can follow startDate by seconds",
+   "kind": "OBSERVED",
+   "historical_availability": "yes, stored with the listing"
+  },
+  {
+   "field": "scheduled market end",
+   "endpoint": "gamma /markets endDate (market) and endDate (event)",
+   "definition": "the date the market is expected to end; NOT the moment trading stops (ASSUMPTION confirmed by data: stored closed time differs from it by days)",
+   "type": "ISO-8601 string, UTC; some rows date-only",
+   "timestamp_semantics": "schedule, can be edited",
+   "coverage": "all",
+   "missing": "populated on 100 percent of live rows",
+   "update": "can change",
+   "anomalies": "closedTime minus endDate has 10th percentile -7.7 days and 99th 21.9 days in 150 sampled markets",
+   "kind": "OBSERVED",
+   "historical_availability": "as stored at listing time only; later edits not observable"
+  },
+  {
+   "field": "actual trading closure",
+   "endpoint": "gamma acceptingOrders and acceptingOrdersTimestamp (live only)",
+   "definition": "flag that the market accepts orders now; the timestamp of its last change",
+   "type": "bool and timestamp",
+   "timestamp_semantics": "state change time",
+   "coverage": "LIVE markets only",
+   "missing": "closedTime absent on live markets",
+   "update": "continuous",
+   "anomalies": "no historical series of the flag exists in any endpoint used",
+   "kind": "OBSERVED live, NOT AVAILABLE historically",
+   "historical_availability": "NO: cannot establish that a historical market was accepting orders at a past instant (execution must stay UNVERIFIED)"
+  },
+  {
+   "field": "resolution time",
+   "endpoint": "data /v2/resolutions resolved_at, status, was_disputed",
+   "definition": "resolution lifecycle: initialized, posed, proposed, challenged, reproposed, disputed, resolved",
+   "type": "ISO or unix seconds (the API mixes both: parser accepts either)",
+   "timestamp_semantics": "time the resolution reached the stated status",
+   "coverage": "resolved conditions",
+   "missing": "resolved_at absent until resolved",
+   "update": "event-driven",
+   "anomalies": "resolved_at came 48 s to 361 s after the stored closed time (10th to 99th percentile of 150 markets); 0.7% disputed",
+   "kind": "OBSERVED",
+   "historical_availability": "yes for resolved markets"
+  },
+  {
+   "field": "closed time (stored closed_ts)",
+   "endpoint": "gamma /markets closedTime",
+   "definition": "undocumented; the data shows it equals the resolution record's last_update_timestamp in a minority of markets and precedes resolved_at by minutes",
+   "type": "timestamptz string",
+   "timestamp_semantics": "market closure marker, NOT trading stop and NOT final outcome availability",
+   "coverage": "closed markets",
+   "missing": "absent on live markets",
+   "update": "set at closure",
+   "anomalies": "see chronology.py",
+   "kind": "OBSERVED",
+   "historical_availability": "yes"
+  },
+  {
+   "field": "settlement time",
+   "endpoint": "data /v2/activity type REDEEM (timestamp); on-chain PayoutRedemption",
+   "definition": "when a holder redeemed; payout becomes possible after resolution",
+   "type": "unix seconds",
+   "timestamp_semantics": "redemption is optional and holder-timed: it is NOT the settlement time of the market",
+   "coverage": "per wallet",
+   "missing": "losing tokens may never be redeemed",
+   "update": "event-driven",
+   "anomalies": "losers need no redemption for the position to be economically over",
+   "kind": "OBSERVED (redemption) / INFERRED (settlement)",
+   "historical_availability": "redemption yes; economic settlement time = resolved_at (inferred)"
+  },
+  {
+   "field": "last traded price",
+   "endpoint": "clob /book last_trade_price; clob /last-trade-price; gamma lastTradePrice",
+   "definition": "price of the most recent trade of the token",
+   "type": "decimal string, USDC per share (0 to 1)",
+   "timestamp_semantics": "time of last trade not provided in /book",
+   "coverage": "live",
+   "missing": "documented default 0.5 with empty side when none (ASSUMPTION: do not read 0.5 as a trade)",
+   "update": "per trade",
+   "anomalies": "the /last-trade-price endpoint equalled the book field in 16.1% of probed markets (different instants)",
+   "kind": "OBSERVED",
+   "historical_availability": "no (only live)"
+  },
+  {
+   "field": "midpoint price",
+   "endpoint": "clob /midpoint; derived from /book",
+   "definition": "average of best bid and best ask (docs)",
+   "type": "decimal string",
+   "timestamp_semantics": "instant of the request",
+   "coverage": "live",
+   "missing": "undefined for one-sided books",
+   "update": "on request",
+   "anomalies": "endpoint equalled the book midpoint within half a tick in 94.6% of probed markets",
+   "kind": "OBSERVED / DERIVED",
+   "historical_availability": "no (only if recorded)"
+  },
+  {
+   "field": "best bid, best ask",
+   "endpoint": "clob /book (authoritative); gamma bestBid and bestAsk (separate snapshot)",
+   "definition": "highest bid and lowest ask of the token's own book",
+   "type": "decimal string",
+   "timestamp_semantics": "book `timestamp` (ms) is the time of the LAST CHANGE of the book, so a quiet book looks old; it is not a fetch-latency measure",
+   "coverage": "live",
+   "missing": "empty or one-sided books (100 of 382 of probed tokens)",
+   "update": "on request",
+   "anomalies": "LIST ORDER: bids ascending and asks descending, best last (documented 2026-11 and observed); Gamma bestBid/bestAsk equal the book in 57.9% (bid) and 60.3% (ask) of markets (different instant)",
+   "kind": "OBSERVED",
+   "historical_availability": "NO (not for past dates unless recorded by us)"
+  },
+  {
+   "field": "historical price series",
+   "endpoint": "clob /prices-history",
+   "definition": "documented only as 'historical price data'; the platform displays the midpoint, or the last trade price when the spread exceeds $0.10 (docs, concepts/prices-orderbook)",
+   "type": "[{t: unix s, p: decimal}]",
+   "timestamp_semantics": "grid time at the requested fidelity; filled at every interval (a flat run means no change, not no trade)",
+   "coverage": "whole life daily; fine grids only for windows of about 14 days or less",
+   "missing": "empty for closed markets with interval=max and fine fidelity",
+   "update": "grid",
+   "anomalies": "live probe: last point matched the midpoint in 75.7% and the displayed-price rule in 79.4% of 37 probed markets (the preregistered criterion is 95 percent); matched the last trade in 29.6%. NO executable quote is implied",
+   "kind": "INFERRED semantics (documented, partially confirmed)",
+   "historical_availability": "series yes; its semantics at past dates NOT verifiable"
+  },
+  {
+   "field": "transaction size",
+   "endpoint": "data /v2/trades size",
+   "definition": "SHARES (docs: bare size is shares, _usdc fields are USD); USD = size x price",
+   "type": "float, shares",
+   "timestamp_semantics": "fill",
+   "coverage": "fills of at least filter_amount (default 0.01 shares)",
+   "missing": "fills below the default minimum are not returned",
+   "update": "feed",
+   "anomalies": "default filter_amount hides dust fills",
+   "kind": "OBSERVED",
+   "historical_availability": "three years on the condition shape; full history on user shape with start=1"
+  },
+  {
+   "field": "token identity",
+   "endpoint": "data /v2/trades token_id + gamma clobTokenIds",
+   "definition": "token_id is the CLOB asset id; outcome_index is a convenience with sentinel 999 meaning unlabeled",
+   "type": "decimal string (up to 78 digits)",
+   "timestamp_semantics": "n/a",
+   "coverage": "all fills",
+   "missing": "outcome_index 999 in the global feed",
+   "update": "n/a",
+   "anomalies": "two position systems exist (CTF ERC-1155 tokenId and PositionManager positionId, docs onchain-position-data); this project's data so far is CTF tokens",
+   "kind": "OBSERVED",
+   "historical_availability": "yes; 0 mismatches in 202,475 stored rows over 252 markets"
+  },
+  {
+   "field": "participant identity",
+   "endpoint": "data /v2/trades proxy_wallet",
+   "definition": "the wallet that the row belongs to; an account that owns other wallets is returned under its active wallet with each row naming its own wallet (docs)",
+   "type": "0x address",
+   "timestamp_semantics": "n/a",
+   "coverage": "all",
+   "missing": "none",
+   "update": "n/a",
+   "anomalies": "one person can control several wallets; wallet is not a person; profile fields discarded at download",
+   "kind": "OBSERVED",
+   "historical_availability": "yes"
+  },
+  {
+   "field": "maker/taker attribution",
+   "endpoint": "data /v2/trades with taker_only true and false",
+   "definition": "NO role field and NO per-fill id exist; roles are recovered by multiset matching of the taker-only feed inside the all-rows feed",
+   "type": "inferred label",
+   "timestamp_semantics": "n/a",
+   "coverage": "inferred for every row",
+   "missing": "n/a",
+   "update": "n/a",
+   "anomalies": "identical twin rows exist (350 in the 30-market sample) and cannot be told apart; 336 of 14,058 transactions do not balance",
+   "kind": "INFERRED",
+   "historical_availability": "inferred roles reproducible; truth needs on-chain OrdersMatched (BLOCKED at scale)"
+  },
+  {
+   "field": "fees",
+   "endpoint": "none per row; gamma feeType per market",
+   "definition": "the trade feed has no fee column; fee = size x rate x p x (1-p) is RECOMPUTED with category rates from config (ASSUMPTION; effective dates unknown); on chain: FeeCharged and the fee field of OrderFilled",
+   "type": "USDC",
+   "timestamp_semantics": "n/a",
+   "coverage": "recomputed only",
+   "missing": "n/a",
+   "update": "n/a",
+   "anomalies": "rates and schedule changes not verified historically",
+   "kind": "INFERRED",
+   "historical_availability": "NO (not observed)"
+  },
+  {
+   "field": "position balances",
+   "endpoint": "data /v2/positions",
+   "definition": "current_size, avg_price (weighted average entry price), entry_cost_usdc (fee-exclusive), total_cost_usdc = entry cost + fees, realized_pnl cumulative per position, total_size = lifetime bought shares (the WAC denominator)",
+   "type": "floats, shares and USDC",
+   "timestamp_semantics": "last_event_at, first_entry_at",
+   "coverage": "newest-first by default; start/end bound last_event_at",
+   "missing": "positions without native economics have no last_event_at",
+   "update": "per /v2/status",
+   "anomalies": "the replay of public fills did not reproduce realized_pnl (median absolute relative error 94.6% over 39 wallets); cause only partly understood",
+   "kind": "OBSERVED (API accounting, convention documented as WAC)",
+   "historical_availability": "yes, but a position's path is not recoverable from the final row"
+  },
+  {
+   "field": "market status",
+   "endpoint": "gamma active, closed, enableOrderBook, acceptingOrders; data /v2/resolutions status",
+   "definition": "flags; many 'active' and 'not closed' markets have no order book (acceptingOrders false, spread 1)",
+   "type": "bool / enum",
+   "timestamp_semantics": "state at request time",
+   "coverage": "live",
+   "missing": "n/a",
+   "update": "continuous",
+   "anomalies": "active=true and closed=false does NOT imply tradable (observed on stale 2025 markets)",
+   "kind": "OBSERVED",
+   "historical_availability": "no history"
+  }
+ ],
+ "probes": [
+  {
+   "id": "clock_clob_time",
+   "utc": "2026-11-28T03:00:22+00:00",
+   "endpoint": "GET clob /time",
+   "params": {},
+   "structure": "int",
+   "observations": {
+    "n": 8,
+    "offset_ms_median": 11.0,
+    "offset_ms_range": [
+     -480.0,
+     413.0
+    ],
+    "offset_uncertainty_ms": 577.5,
+    "rtt_ms_median": 155.0,
+    "server_value_is_integer_seconds": true
+   },
+   "conclusion": "server time has 1 s resolution (integer: True); local-minus-server offset is known only to about +/-578 ms, so sub-second ordering against exchange timestamps is NOT establishable from /time"
+  },
+  {
+   "id": "data_status",
+   "utc": "2026-11-28T03:00:23+00:00",
+   "endpoint": "GET data /v2/status",
+   "params": {},
+   "structure": {
+    "data": {
+     "age_seconds": "int",
+     "computed_at": "str",
+     "ingestion": {
+      "chain_id": "int",
+      "cursors": "int",
+      "lagging": "list[5]",
+      "max_synced_block": "int",
+      "min_synced_block": "int",
+      "most_lagged": {
+       "behind_max": "int",
+       "block": "int",
+       "source": "str"
+      },
+      "network": "str"
+     },
+     "serving": {
+      "lag_seconds": "int",
+      "mechanisms": "list[3]",
+      "worst": "str"
+     }
+    }
+   },
+   "observations": {
+    "max_synced_block": 98086225,
+    "n_cursors": 201,
+    "serving_lag_seconds": 4
+   },
+   "conclusion": "the Data API publishes its own freshness watermark (seconds and blocks behind); it bounds, but does not measure, per-trade publication delay"
+  },
+  {
+   "id": "trade_feed_receipt_delay",
+   "utc": "2026-11-28T03:01:03+00:00",
+   "endpoint": "GET data /v2/trades (bare feed)",
+   "params": {
+    "limit": 100
+   },
+   "structure": {
+    "data": [
+     {
+      "bio": "str",
+      "condition_id": "str",
+      "event_slug": "str",
+      "icon": "str",
+      "name": "str",
+      "outcome": "str",
+      "outcome_index": "int",
+      "price": "float",
+      "profile_image": "str",
+      "profile_image_optimized": "str",
+      "proxy_wallet": "str",
+      "pseudonym": "str",
+      "side": "str",
+      "size": "float",
+      "slug": "str",
+      "timestamp": "int",
+      "title": "str",
+      "token_id": "str",
+      "transaction_hash": "str"
+     }
+    ],
+    "pagination": {
+     "has_more": "bool",
+     "limit": "int",
+     "next_cursor": "str",
+     "offset": "int"
+    }
+   },
+   "observations": {
+    "distinct_rows_seen": 100,
+    "median_row_age_s": 39.54035556316376,
+    "n_polls": 10,
+    "newest_row_age_s": {
+     "max": 55.79977488517761,
+     "median": 37.54035556316376,
+     "min": 19.272005796432495
+    },
+    "timestamp_resolution_s": 1
+   },
+   "conclusion": "age of the newest published trade at receipt (seconds): block time to our receipt, an upper bound that includes the 1 s timestamp resolution"
+  },
+  {
+   "id": "gamma_market_fields",
+   "utc": "2026-11-28T03:01:04+00:00",
+   "endpoint": "GET gamma /markets",
+   "params": {
+    "active": "true",
+    "closed": "false",
+    "limit": 100
+   },
+   "structure": {
+    "acceptingOrders": "bool",
+    "acceptingOrdersTimestamp": "str",
+    "active": "bool",
+    "approved": "bool",
+    "archived": "bool",
+    "automaticallyActive": "bool",
+    "bestAsk": "float",
+    "bestBid": "float",
+    "clearBookOnStart": "bool",
+    "clobRewards": "list",
+    "clobTokenIds": "str",
+    "closed": "bool",
+    "comboStatus": "str",
+    "competitive": "float",
+    "conditionId": "str",
+    "createdAt": "str",
+    "customLiveness": "int",
+    "cyom": "bool",
+    "deploying": "bool",
+    "deployingTimestamp": "str",
+    "description": "str",
+    "enableOrderBook": "bool",
+    "endDate": "str",
+    "endDateIso": "str",
+    "events": "list",
+    "fallbackResolutionType": "str",
+    "featured": "bool",
+    "feeSchedule": "dict",
+    "feeType": "str",
+    "feesEnabled": "bool",
+    "funded": "bool",
+    "groupItemThreshold": "str",
+    "groupItemTitle": "str",
+    "hasReviewedDates": "bool",
+    "holdingRewardsEnabled": "bool",
+    "icon": "str",
+    "id": "str",
+    "image": "str",
+    "lastTradePrice": "float",
+    "liquidity": "str",
+    "liquidityClob": "float",
+    "liquidityNum": "float",
+    "makerBaseFee": "int",
+    "manualActivation": "bool",
+    "negRisk": "bool",
+    "negRiskOther": "bool",
+    "negRiskRequestID": "str",
+    "new": "bool",
+    "oneDayPriceChange": "float",
+    "oneHourPriceChange": "float",
+    "oneMonthPriceChange": "float",
+    "oneWeekPriceChange": "float",
+    "oneYearPriceChange": "float",
+    "orderMinSize": "int",
+    "orderPriceMinTickSize": "float",
+    "outcomePrices": "str",
+    "outcomes": "str",
+    "pendingDeployment": "bool",
+    "positionIds": "list",
+    "question": "str",
+    "questionID": "str",
+    "ready": "bool",
+    "resolutionMechanism": "str",
+    "resolutionSource": "str",
+    "resolvedBy": "str",
+    "restricted": "bool",
+    "rewardsMaxSpread": "float",
+    "rewardsMinSize": "int",
+    "rfqEnabled": "bool",
+    "slug": "str",
+    "spread": "float",
+    "startDate": "str",
+    "startDateIso": "str",
+    "submitted_by": "str",
+    "takerBaseFee": "int",
+    "tradingEligible": "bool",
+    "umaBond": "str",
+    "umaResolutionStatuses": "str",
+    "umaReward": "str",
+    "updatedAt": "str",
+    "version": "str",
+    "volume": "str",
+    "volume1mo": "float",
+    "volume1moClob": "float",
+    "volume1wk": "float",
+    "volume1wkClob": "float",
+    "volume1yr": "float",
+    "volume1yrClob": "float",
+    "volume24hr": "float",
+    "volume24hrClob": "float",
+    "volumeClob": "float",
+    "volumeNum": "float"
+   },
+   "observations": {
+    "keys_present_in_any_row": [
+     "acceptingOrders",
+     "acceptingOrdersTimestamp",
+     "active",
+     "approved",
+     "archived",
+     "automaticallyActive",
+     "bestAsk",
+     "bestBid",
+     "clearBookOnStart",
+     "clobRewards",
+     "clobTokenIds",
+     "closed",
+     "comboStatus",
+     "competitive",
+     "conditionId",
+     "createdAt",
+     "customLiveness",
+     "cyom",
+     "deploying",
+     "deployingTimestamp",
+     "description",
+     "enableOrderBook",
+     "endDate",
+     "endDateIso",
+     "events",
+     "fallbackResolutionType",
+     "featured",
+     "feeSchedule",
+     "feeType",
+     "feesEnabled",
+     "funded",
+     "groupItemThreshold",
+     "groupItemTitle",
+     "hasReviewedDates",
+     "holdingRewardsEnabled",
+     "icon",
+     "id",
+     "image",
+     "lastTradePrice",
+     "liquidity",
+     "liquidityClob",
+     "liquidityNum",
+     "makerBaseFee",
+     "manualActivation",
+     "marketMakerAddress",
+     "negRisk",
+     "negRiskMarketID",
+     "negRiskOther",
+     "negRiskRequestID",
+     "new",
+     "oneDayPriceChange",
+     "oneHourPriceChange",
+     "oneMonthPriceChange",
+     "oneWeekPriceChange",
+     "oneYearPriceChange",
+     "orderMinSize",
+     "orderPriceMinTickSize",
+     "outcomePrices",
+     "outcomes",
+     "pendingDeployment",
+     "positionIds",
+     "question",
+     "questionID",
+     "ready",
+     "resolutionMechanism",
+     "resolutionSource",
+     "resolvedBy",
+     "restricted",
+     "rewardsMaxSpread",
+     "rewardsMinSize",
+     "rfqEnabled",
+     "seriesColor",
+     "showGmpOutcome",
+     "showGmpSeries",
+     "slug",
+     "spread",
+     "startDate",
+     "startDateIso",
+     "submitted_by",
+     "takerBaseFee",
+     "tradingEligible",
+     "umaBond",
+     "umaResolutionStatus",
+     "umaResolutionStatuses",
+     "umaReward",
+     "updatedAt",
+     "version",
+     "volume",
+     "volume1mo",
+     "volume1moClob",
+     "volume1wk",
+     "volume1wkClob",
+     "volume1yr",
+     "volume1yrClob",
+     "volume24hr",
+     "volume24hrClob",
+     "volumeClob",
+     "volumeNum"
+    ],
+    "n_markets": 100,
+    "share_populated": {
+     "acceptingOrders": 1.0,
+     "acceptingOrdersTimestamp": 1.0,
+     "bestAsk": 1.0,
+     "bestBid": 0.71,
+     "clobTokenIds": 1.0,
+     "closedTime": 0.0,
+     "createdAt": 1.0,
+     "enableOrderBook": 1.0,
+     "endDate": 1.0,
+     "feeType": 0.99,
+     "lastTradePrice": 1.0,
+     "liquidityNum": 1.0,
+     "negRisk": 1.0,
+     "orderMinSize": 1.0,
+     "orderPriceMinTickSize": 1.0,
+     "outcomePrices": 1.0,
+     "resolvedBy": 1.0,
+     "spread": 1.0,
+     "startDate": 1.0,
+     "umaEndDate": 0.0,
+     "umaResolutionStatus": 0.01,
+     "updatedAt": 1.0,
+     "version": 1.0,
+     "volume24hr": 0.69,
+     "volumeNum": 1.0
+    }
+   },
+   "conclusion": "field availability and population shares of the Gamma market record (live markets); semantics of each field are documented in docs/v31_data_source_inventory.md"
+  },
+  {
+   "id": "wallet_trade_pagination",
+   "utc": "2026-11-28T03:01:11+00:00",
+   "endpoint": "GET data /v2/trades?user=",
+   "params": {
+    "limit": 1000,
+    "pages_max": 4,
+    "start": 1,
+    "taker_only": "false"
+   },
+   "structure": "{data: [Trade], pagination: {next_cursor, has_more}}",
+   "observations": {
+    "start_end_window_honoured": [
+     true,
+     true,
+     true
+    ],
+    "wallets": [
+     {
+      "cursor_exhausted": false,
+      "observed_window_s": [
+       1792240022,
+       1795826054
+      ],
+      "page_summaries": [
+       {
+        "n": 1000,
+        "newest": 1795826054,
+        "oldest": 1794877319,
+        "sorted_desc": true
+       },
+       {
+        "n": 1000,
+        "newest": 1794876940,
+        "oldest": 1793396731,
+        "sorted_desc": true
+       },
+       {
+        "n": 1000,
+        "newest": 1793396325,
+        "oldest": 1792728926,
+        "sorted_desc": true
+       },
+       {
+        "n": 1000,
+        "newest": 1792728680,
+        "oldest": 1792240022,
+        "sorted_desc": true
+       }
+      ],
+      "pages_walked": 4,
+      "wallet_tag": "w1964c6",
+      "window_filter_test": {
+       "all_inside_window": true,
+       "n": 0,
+       "requested": [
+        1794033038,
+        1794036638
+       ]
+      }
+     },
+     {
+      "cursor_exhausted": true,
+      "observed_window_s": [
+       1778320673,
+       1783008136
+      ],
+      "page_summaries": [
+       {
+        "n": 1000,
+        "newest": 1783008136,
+        "oldest": 1781913004,
+        "sorted_desc": true
+       },
+       {
+        "n": 1000,
+        "newest": 1781912930,
+        "oldest": 1780872825,
+        "sorted_desc": true
+       },
+       {
+        "n": 1000,
+        "newest": 1780872220,
+        "oldest": 1779805754,
+        "sorted_desc": true
+       },
+       {
+        "n": 439,
+        "newest": 1779802515,
+        "oldest": 1778320673,
+        "sorted_desc": true
+       }
+      ],
+      "pages_walked": 4,
+      "wallet_tag": "wa96bbb",
+      "window_filter_test": {
+       "all_inside_window": true,
+       "n": 0,
+       "requested": [
+        1780664404,
+        1780668004
+       ]
+      }
+     },
+     {
+      "cursor_exhausted": false,
+      "observed_window_s": [
+       1782489724,
+       1795814101
+      ],
+      "page_summaries": [
+       {
+        "n": 1000,
+        "newest": 1795814101,
+        "oldest": 1792126900,
+        "sorted_desc": true
+       },
+       {
+        "n": 1000,
+        "newest": 1792126894,
+        "oldest": 1788684658,
+        "sorted_desc": true
+       },
+       {
+        "n": 1000,
+        "newest": 1788684651,
+        "oldest": 1785781494,
+        "sorted_desc": true
+       },
+       {
+        "n": 1000,
+        "newest": 1785781482,
+        "oldest": 1782489724,
+        "sorted_desc": true
+       }
+      ],
+      "pages_walked": 4,
+      "wallet_tag": "we2b126",
+      "window_filter_test": {
+       "all_inside_window": true,
+       "n": 0,
+       "requested": [
+        1789151912,
+        1789155512
+       ]
+      }
+     }
+    ],
+    "wallets_where_cursor_continued_past_page_3": 2
+   },
+   "conclusion": "the cursor and the start/end window allow history acquisition beyond the 3 x 1,000 rows previously fetched; the earlier truncation was a self-imposed page cap, not an API limit (see observations for the walk)"
+  },
+  {
+   "id": "activity_positions_shape",
+   "utc": "2026-11-28T03:01:12+00:00",
+   "endpoint": "GET data /v2/activity, /v2/positions",
+   "params": {
+    "limit": 100
+   },
+   "structure": {
+    "activity_row": {
+     "bio": "str",
+     "condition_id": "str",
+     "event_slug": "str",
+     "icon": "str",
+     "name": "str",
+     "outcome": "str",
+     "outcome_index": "int",
+     "price": "float",
+     "profile_image": "str",
+     "profile_image_optimized": "str",
+     "proxy_wallet": "str",
+     "pseudonym": "str",
+     "side": "str",
+     "size": "float",
+     "slug": "str",
+     "timestamp": "int",
+     "title": "str",
+     "token_id": "str",
+     "transaction_hash": "str",
+     "type": "str",
+     "usdc_size": "float"
+    },
+    "position_row": {
+     "archived": "bool",
+     "avg_price": "float",
+     "condition_id": "str",
+     "current_price": "float",
+     "current_size": "float",
+     "current_value": "float",
+     "end_date": "str",
+     "entry_cost_usdc": "float",
+     "entry_fees_usdc": "float",
+     "event_id": "str",
+     "event_slug": "str",
+     "event_title": "str",
+     "first_entry_at": "int",
+     "group_item_title": "str",
+     "icon": "str",
+     "last_event_at": "int",
+     "mergeable": "bool",
+     "name": "str",
+     "negative_risk": "bool",
+     "opposite_outcome": "str",
+     "opposite_token_id": "str",
+     "outcome": "str",
+     "outcome_index": "int",
+     "percent_pnl": "float",
+     "percent_realized_pnl": "float",
+     "profile_image": "str",
+     "proxy_wallet": "str",
+     "realized_pnl": "float",
+     "redeemable": "bool",
+     "slug": "str",
+     "status": "str",
+     "title": "str",
+     "token_id": "str",
+     "total_cost_usdc": "float",
+     "total_pnl": "float",
+     "total_size": "float",
+     "unrealized_pnl": "float",
+     "verified": "bool"
+    }
+   },
+   "observations": {
+    "activity_types_in_first_page": {
+     "REDEEM": 7,
+     "TRADE": 91,
+     "YIELD": 2
+    },
+    "n_positions": 100,
+    "position_sort_default_for_closed": "REALIZED_PNL (documented); TIMESTAMP requested here"
+   },
+   "conclusion": "row structure of the two wallet feeds used by the accounting ledger"
+  },
+  {
+   "id": "resolution_lag",
+   "utc": "2026-11-28T03:12:32+00:00",
+   "endpoint": "GET data /v2/resolutions?condition=",
+   "params": {
+    "condition": "<one id>"
+   },
+   "structure": [
+    "condition_id",
+    "extended_review",
+    "last_update_timestamp",
+    "log_index",
+    "new_version_q",
+    "payouts",
+    "price",
+    "proposed_price",
+    "question_id",
+    "reproposed_price",
+    "resolution_source",
+    "resolved_at",
+    "resolved_block",
+    "status",
+    "transaction_hash",
+    "was_arbitrated",
+    "was_disputed"
+   ],
+   "observations": {
+    "n_requested": 150,
+    "n_with_record": 150,
+    "status_counts": {
+     "resolved": 150
+    },
+    "share_disputed": 0.006666666666666667,
+    "last_update_minus_closed_ts_s": {
+     "0.1": -4056.0,
+     "0.5": -45.0,
+     "0.9": 0.0,
+     "0.99": 240.29999999999973
+    },
+    "share_last_update_equals_closed_ts": 0.36,
+    "resolved_at_minus_closed_ts_s": {
+     "0.1": 48.0,
+     "0.5": 162.0,
+     "0.9": 300.20000000000005,
+     "0.99": 361.21999999999997
+    },
+    "closed_ts_minus_scheduled_end_s": {
+     "0.1": -666204.7,
+     "0.5": 9283.0,
+     "0.9": 119210.49999999988,
+     "0.99": 1891592.8499999936
+    }
+   },
+   "conclusion": "relation between the stored closed time, the resolution lifecycle timestamps and the scheduled end: the stored closed time is a market-closure timestamp from Gamma, NOT a verified trading-stop time and not necessarily the time the final outcome became public"
+  }
+ ]
+}

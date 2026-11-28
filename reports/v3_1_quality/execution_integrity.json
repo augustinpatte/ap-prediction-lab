@@ -1,0 +1,99 @@
+{
+ "evidence_levels": {
+  "L1": "predictive signal study",
+  "L2": "trade-price sensitivity (all V3 results)",
+  "L3": "recorded-order-book simulation (none exists)",
+  "L4": "prospective paper evaluation (none exists)"
+ },
+ "rules": "see src/appl/v31/execution_checks.py",
+ "audit_of_v3_journals": {
+  "a2": {
+   "journal": "journal_a2.jsonl",
+   "rows": 12005,
+   "accepted_positions": 331,
+   "rules": {
+    "max_wait_s": 300.0
+   },
+   "fill_status": {
+    "contradicted": 203,
+    "reason:fill_waited_over_max": 203,
+    "unverified_but_consistent": 128
+   },
+   "wait_after_decision_plus_latency_s_quantiles": {
+    "0.1": 5.0,
+    "0.5": 3008.0,
+    "0.9": 85806.0,
+    "0.99": 85817.7
+   },
+   "share_waiting_over_max_wait": 0.6132930513595166,
+   "by_entry_series": {
+    "h": {
+     "n": 107,
+     "contradicted": 107
+    },
+    "d": {
+     "n": 96,
+     "contradicted": 96
+    },
+    "m": {
+     "n": 128,
+     "contradicted": 0
+    }
+   },
+   "positions_with_clipped_ask": 0,
+   "positions_with_negative_spread_paid": 0,
+   "positions_with_reference_price_out_of_bounds": 0
+  },
+  "development_validation": {
+   "journal": "journal_development_validation.jsonl",
+   "rows": 26694,
+   "accepted_positions": 373,
+   "rules": {
+    "max_wait_s": 300.0
+   },
+   "fill_status": {
+    "contradicted": 308,
+    "reason:fill_waited_over_max": 308,
+    "unverified_but_consistent": 65
+   },
+   "wait_after_decision_plus_latency_s_quantiles": {
+    "0.1": 72.0,
+    "0.5": 3064.0,
+    "0.9": 85823.8,
+    "0.99": 85883.4
+   },
+   "share_waiting_over_max_wait": 0.8257372654155496,
+   "by_entry_series": {
+    "h": {
+     "n": 191,
+     "contradicted": 191
+    },
+    "d": {
+     "n": 117,
+     "contradicted": 117
+    },
+    "m": {
+     "n": 65,
+     "contradicted": 0
+    }
+   },
+   "positions_with_clipped_ask": 0,
+   "positions_with_negative_spread_paid": 0,
+   "positions_with_reference_price_out_of_bounds": 0
+  }
+ },
+ "unverified_status": "no V3 fill is VERIFIED_L3; fills passing every timing rule are only unverified_but_consistent",
+ "spread_accounting": "decompose_cost(): ask clipped to [0.001, 0.999]; spread_paid = ask - reference; identity gross - spread_paid - fee = net verified to 1e-12 on hand examples",
+ "eligible_breakdown": {
+  "observed": 12005,
+  "reported_eligible": 7489,
+  "accepted": 331,
+  "rejected_by_reason": {
+   "no_positive_ev_at_decision": 7017,
+   "input_outside_valid_range": 4516,
+   "assumed_ask_above_ceiling": 136,
+   "no_price_after_latency": 5
+  },
+  "reading": "reported 'eligible' = observed minus input_outside_valid_range: observations with a fitted model and valid inputs. It still contains the rejected-for-no-positive-EV observations."
+ }
+}

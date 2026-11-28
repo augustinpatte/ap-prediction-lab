@@ -23,3 +23,8 @@ fetch transactions older than a few days from a keyless node (a May 2026 transac
 
 Free tiers cap `eth_getLogs` block ranges and monthly calls; the client surfaces those errors and does not work around
 them. Historical depth beyond the provider's retention needs an archive plan, which is paid: out of scope.
+
+## Measured on 2026-11-27 (V3.1)
+- A keyless public endpoint (`1rpc.io/matic`) answered 32 calls, returned receipts for recent transactions, had no receipts for most transactions older than about 90 days, and then refused with HTTP 403. The client stopped at the refusal (no retry, no workaround). Details: `reports/v3_1_quality/blockchain_reconciliation.json`.
+- Run the bounded campaign once your own endpoint is in `.env`: `.venv/bin/python -m appl v31-chain --n 300 --max-calls 900 --max-mb 40`, then `.venv/bin/python -m appl v31-report`.
+- Free plans differ in archive depth and monthly call quotas: the campaign reports the archive coverage by transaction age and the calls used, so the free quota is measured, not assumed.

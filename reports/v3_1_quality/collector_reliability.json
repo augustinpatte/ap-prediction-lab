@@ -1,0 +1,64 @@
+{
+ "dataset_D": {
+  "records": 5842,
+  "book_rows": 5760,
+  "exchange_hash_missing_rows": 0,
+  "unchanged_rows": 3545,
+  "unchanged_rows_with_same_server_timestamp_as_last_full_row": 3545,
+  "poll_gap_s_quantiles": {
+   "0.05": 30.019,
+   "0.5": 30.054,
+   "0.95": 30.113,
+   "0.99": 30.157
+  },
+  "share_polls_with_changed_book": 0.38454861111111116,
+  "segment_read_report": {
+   "truncated_tail": false,
+   "bad_lines": 0
+  },
+  "heartbeats": 80,
+  "clock_start": {
+   "local_send_ms": 1795821362536,
+   "local_recv_ms": 1795821362796,
+   "server_time_s": 1795821362,
+   "rtt_ms": 260,
+   "offset_ms_est": -166,
+   "resolution_ms": 1000
+  },
+  "clock_end": {
+   "local_send_ms": 1795823763436,
+   "local_recv_ms": 1795823763655,
+   "server_time_s": 1795823763,
+   "rtt_ms": 219,
+   "offset_ms_est": -45,
+   "resolution_ms": 1000
+  }
+ },
+ "defects_fixed": [
+  "missing exchange hash suppressing later rows",
+  "no keyframes",
+  "no resume",
+  "intolerant reads of an interrupted gzip",
+  "no sequence numbers or monotonic times",
+  "clock measured only at both ends"
+ ],
+ "tested_behaviours": [
+  "missing hash",
+  "equal hash with different levels",
+  "keyframes",
+  "server timestamp regression",
+  "interrupted gzip write",
+  "restart and resume",
+  "periodic clock check",
+  "stream: duplicates, out-of-order, change before snapshot, best quote disagreement, heartbeat silence, REST reconciliation"
+ ],
+ "websocket": {
+  "decision": "NOT IMPLEMENTED (BLOCKED by the owner rule in CLAUDE.md); assessment in docs/v31_websocket_assessment.md",
+  "stream_processor": "src/appl/v31/stream.py (no socket)"
+ },
+ "measured_observation_model": {
+  "poll_interval_s_median": 30.054,
+  "share_polls_with_changed_book": 0.38454861111111116,
+  "missed_event_risk": "any number of book changes between two polls collapses into one observation; the count of missed changes is not observable from REST data"
+ }
+}

@@ -1,0 +1,240 @@
+{
+ "a2_classification": {
+  "a2_decision_window_unix": [
+   1733572800,
+   1767178800
+  ],
+  "training_outcomes_known_before": "2026-10-01",
+  "label": "retrospective_disjoint_period"
+ },
+ "sample_independence": {
+  "a2": {
+   "journal": "journal_a2.jsonl",
+   "observations": 12005,
+   "observation_distinct_markets": 3133,
+   "observation_distinct_events": 1160,
+   "observations_per_market_median": 4.0,
+   "horizons": [
+    "14d",
+    "1h",
+    "24h",
+    "30d",
+    "6h",
+    "72h",
+    "7d"
+   ],
+   "accepted": {
+    "positions": 331,
+    "distinct_markets": 242,
+    "distinct_events": 166,
+    "positions_per_event": {
+     "median": 1.0,
+     "max": 9,
+     "p90": 4.0
+    },
+    "events_with_more_than_one_market": 55,
+    "markets_with_positions_at_several_horizons": 59,
+    "markets_with_both_sides_held": 0,
+    "share_of_positions_that_are_not_the_first_in_their_event": 0.49848942598187307,
+    "kish_effective_events_after_event_weighting": 166.0,
+    "inflation_if_positions_were_treated_as_independent": 1.9939759036144578
+   }
+  },
+  "development_validation": {
+   "journal": "journal_development_validation.jsonl",
+   "observations": 26694,
+   "observation_distinct_markets": 6379,
+   "observation_distinct_events": 2048,
+   "observations_per_market_median": 4.0,
+   "horizons": [
+    "14d",
+    "1h",
+    "24h",
+    "30d",
+    "6h",
+    "72h",
+    "7d"
+   ],
+   "accepted": {
+    "positions": 373,
+    "distinct_markets": 324,
+    "distinct_events": 216,
+    "positions_per_event": {
+     "median": 1.0,
+     "max": 7,
+     "p90": 3.0
+    },
+    "events_with_more_than_one_market": 76,
+    "markets_with_positions_at_several_horizons": 37,
+    "markets_with_both_sides_held": 0,
+    "share_of_positions_that_are_not_the_first_in_their_event": 0.420911528150134,
+    "kish_effective_events_after_event_weighting": 216.0,
+    "inflation_if_positions_were_treated_as_independent": 1.7268518518518519
+   }
+  }
+ },
+ "power": {
+  "a2_reported_primary": {
+   "event_sd": 0.21721926353936094,
+   "events": 166,
+   "needed_3c": 411.49241944975176,
+   "power_5c": 0.8427266598667982
+  },
+  "training_development_sd": {
+   "event_sd": 0.9346269787073687,
+   "events": 216,
+   "needed_3c": 7618.014436965243,
+   "power_5c": 0.12326845098635994
+  },
+  "rule": "training-based power is primary; the test-sample variance is retrospective and descriptive only"
+ },
+ "uncertainty": {
+  "horizons": {
+   "24h": {
+    "n_rows": 5527,
+    "n_events": 1823,
+    "category": "crypto",
+    "points": [
+     {
+      "p": 0.3,
+      "p_hat": 0.2551192811717931,
+      "model_se": 0.02331416803372015,
+      "event_bootstrap_sd": 0.016117946456034815,
+      "ratio_bootstrap_over_model": 0.6913369772716241
+     },
+     {
+      "p": 0.6,
+      "p_hat": 0.5743053788323168,
+      "model_se": 0.030719540974056075,
+      "event_bootstrap_sd": 0.023241912524659545,
+      "ratio_bootstrap_over_model": 0.7565839783963016
+     },
+     {
+      "p": 0.9,
+      "p_hat": 0.9055275299293055,
+      "model_se": 0.017060504924798117,
+      "event_bootstrap_sd": 0.012915002966449613,
+      "ratio_bootstrap_over_model": 0.7570117662623893
+     }
+    ]
+   },
+   "72h": {
+    "n_rows": 4877,
+    "n_events": 1667,
+    "category": "crypto",
+    "points": [
+     {
+      "p": 0.3,
+      "p_hat": 0.2641022965474513,
+      "model_se": 0.021912205040521233,
+      "event_bootstrap_sd": 0.015444028062481645,
+      "ratio_bootstrap_over_model": 0.7048139625346566
+     },
+     {
+      "p": 0.6,
+      "p_hat": 0.5782763404197956,
+      "model_se": 0.02911054858407953,
+      "event_bootstrap_sd": 0.023666296500291745,
+      "ratio_bootstrap_over_model": 0.8129800931760788
+     },
+     {
+      "p": 0.9,
+      "p_hat": 0.903163880008281,
+      "model_se": 0.016754261658541516,
+      "event_bootstrap_sd": 0.013857045332928032,
+      "ratio_bootstrap_over_model": 0.8270758577930858
+     }
+    ]
+   },
+   "7d": {
+    "n_rows": 2790,
+    "n_events": 1054,
+    "category": "sports",
+    "points": [
+     {
+      "p": 0.3,
+      "p_hat": 0.2406617408223163,
+      "model_se": 0.021413648386155254,
+      "event_bootstrap_sd": 0.012500088443487293,
+      "ratio_bootstrap_over_model": 0.5837439850543675
+     },
+     {
+      "p": 0.6,
+      "p_hat": 0.5644198035773464,
+      "model_se": 0.02870881688407168,
+      "event_bootstrap_sd": 0.015832716736203675,
+      "ratio_bootstrap_over_model": 0.5514931806537815
+     },
+     {
+      "p": 0.9,
+      "p_hat": 0.9066292413066527,
+      "model_se": 0.019043758001238992,
+      "event_bootstrap_sd": 0.009425578920208644,
+      "ratio_bootstrap_over_model": 0.4949432207443202
+     }
+    ]
+   }
+  },
+  "ratio_median": 0.7048139625346566,
+  "ratio_min": 0.4949432207443202,
+  "bootstrap_draws": 40,
+  "reading": "ratio above 1 means the model's SE understates event-clustered sampling variability of p_hat",
+  "not_covered_by_either_number": [
+   "Bernoulli outcome noise (an outcome is 0 or 1, not p_hat)",
+   "model misspecification",
+   "temporal dependence across weeks",
+   "rare adverse outcomes (a high-priced contract losing: the downside is 1 minus the price)",
+   "unequal weighting effects on the Hessian (weights are not frequency weights)"
+  ]
+ },
+ "holdout": {
+  "consumed_utc": "2026-11-28T03:07:52.589665+00:00",
+  "dataset": "priceset_a2",
+  "distinct_configuration_hashes": 4,
+  "ledger_sha256": "b8712ddc3e5e4816b2853daac304691f25d3fdd152da6a56a14d58364816f277",
+  "n_ledgered_accesses": 4,
+  "reason": "audit V3.1: ledger already holds 4 accesses under 4 configuration hashes (e43dc84)",
+  "rule": "one evaluation per DATASET; a new configuration hash does not make seen outcomes independent again"
+ },
+ "outcome_known_time": {
+  "n_requested": 150,
+  "n_with_record": 150,
+  "status_counts": {
+   "resolved": 150
+  },
+  "share_disputed": 0.006666666666666667,
+  "last_update_minus_closed_ts_s": {
+   "0.1": -4056.0,
+   "0.5": -45.0,
+   "0.9": 0.0,
+   "0.99": 240.29999999999973
+  },
+  "share_last_update_equals_closed_ts": 0.36,
+  "resolved_at_minus_closed_ts_s": {
+   "0.1": 48.0,
+   "0.5": 162.0,
+   "0.9": 300.20000000000005,
+   "0.99": 361.21999999999997
+  },
+  "closed_ts_minus_scheduled_end_s": {
+   "0.1": -666204.7,
+   "0.5": 9283.0,
+   "0.9": 119210.49999999988,
+   "0.99": 1891592.8499999936
+  }
+ },
+ "model_uncertainty_audit": {
+  "se_definition": "delta-method SE of p_hat from the inverse Hessian of a weighted ridge logistic fit (src/appl/entry_models/em1.py::predict)",
+  "covers": [
+   "parameter estimation under the fitted specification"
+  ],
+  "does_not_cover": [
+   "Bernoulli outcome noise (an outcome is 0 or 1, not p_hat)",
+   "model misspecification",
+   "temporal dependence across weeks",
+   "rare adverse outcomes (a high-priced contract losing: the downside is 1 minus the price)",
+   "unequal weighting effects on the Hessian (weights are not frequency weights)"
+  ],
+  "decision_use": "ceiling = p_hat - k*se with k=1 (preregistered): a haircut, not a predictive bound"
+ }
+}

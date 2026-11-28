@@ -1,0 +1,31 @@
+{
+ "v3_frozen_manifest_components_that_no_longer_verify": [
+  "code:execution",
+  "code:models",
+  "code:sampling"
+ ],
+ "n_components_compared": 16,
+ "a2_ledger_accesses": 4,
+ "a2_distinct_configuration_hashes": 4,
+ "a2_consumed_marker": {
+  "consumed_utc": "2026-11-28T03:07:52.589665+00:00",
+  "dataset": "priceset_a2",
+  "distinct_configuration_hashes": 4,
+  "ledger_sha256": "b8712ddc3e5e4816b2853daac304691f25d3fdd152da6a56a14d58364816f277",
+  "n_ledgered_accesses": 4,
+  "reason": "audit V3.1: ledger already holds 4 accesses under 4 configuration hashes (e43dc84)",
+  "rule": "one evaluation per DATASET; a new configuration hash does not make seen outcomes independent again"
+ },
+ "stored_fingerprint_was_ever_verified_in_v3": false,
+ "evidence_v3_never_verified": "no call to fingerprint.compare or equivalent exists in src/appl before V3.1 (grep at e43dc84); a2_gate checked only the manifest's own body hash",
+ "fixed": [
+  "fingerprint verification before protected outcomes open",
+  "evaluator takes frozen parameters, refuses on drift",
+  "per-dataset holdout lock"
+ ],
+ "not_done": [
+  "clean virtual environment rebuilt from requirements-lock.txt (needs package downloads; not performed)",
+  "bit-for-bit reproduction of V3 numbers (code and config changed on purpose)"
+ ],
+ "clean_checkout_test": "see test_results.json (run on a fresh git clone when recorded)"
+}

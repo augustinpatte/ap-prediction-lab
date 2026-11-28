@@ -1,0 +1,114 @@
+{
+ "timeline_definitions": [
+  "trade_time",
+  "match_time (ms, exchange)",
+  "block_time (s)",
+  "api_publish_time (not exposed)",
+  "local_recv_wall_ms and local_recv_mono_ns",
+  "normalized_wall_ms",
+  "engine_ready_wall_ms",
+  "next_quote_wall_ms"
+ ],
+ "rule": "usable_at() returns the local receipt time or later, never an upstream timestamp (src/appl/v31/timing.py); simultaneous events are grouped, not ordered; out-of-order arrivals are flagged by arrival position",
+ "measurements": {
+  "server_clock": {
+   "n": 12,
+   "server_value_is_integer_seconds": true,
+   "offset_ms_median": 21.5,
+   "offset_ms_range": [
+    -429.0,
+    472.0
+   ],
+   "rtt_ms_median": 153.5,
+   "offset_uncertainty_ms": 576.75
+  },
+  "public_trade_feed_receipt_delay": {
+   "n_polls": 45,
+   "newest_row_age_s": {
+    "min": 3.4011361598968506,
+    "median": 70.7347981929779,
+    "max": 137.89973092079163
+   },
+   "median_row_age_s": 70.7347981929779,
+   "distinct_rows_seen": 20,
+   "timestamp_resolution_s": 1
+  },
+  "first_delay_probe": {
+   "distinct_rows_seen": 100,
+   "median_row_age_s": 39.54035556316376,
+   "n_polls": 10,
+   "newest_row_age_s": {
+    "max": 55.79977488517761,
+    "median": 37.54035556316376,
+    "min": 19.272005796432495
+   },
+   "timestamp_resolution_s": 1
+  },
+  "data_api_status": {
+   "max_synced_block": 98086225,
+   "n_cursors": 201,
+   "serving_lag_seconds": 4
+  },
+  "block_time_vs_api_timestamp": {
+   "transactions": 28,
+   "equal_share": 1.0,
+   "max_diff_s": 0
+  },
+  "resolution_lag_seconds": {
+   "n_requested": 150,
+   "n_with_record": 150,
+   "status_counts": {
+    "resolved": 150
+   },
+   "share_disputed": 0.006666666666666667,
+   "last_update_minus_closed_ts_s": {
+    "0.1": -4056.0,
+    "0.5": -45.0,
+    "0.9": 0.0,
+    "0.99": 240.29999999999973
+   },
+   "share_last_update_equals_closed_ts": 0.36,
+   "resolved_at_minus_closed_ts_s": {
+    "0.1": 48.0,
+    "0.5": 162.0,
+    "0.9": 300.20000000000005,
+    "0.99": 361.21999999999997
+   },
+   "closed_ts_minus_scheduled_end_s": {
+    "0.1": -666204.7,
+    "0.5": 9283.0,
+    "0.9": 119210.49999999988,
+    "0.99": 1891592.8499999936
+   }
+  },
+  "book_timestamp_semantics": {
+   "v3_dataset_d_age_vs_receipt": {
+    "truncated": 39,
+    "wallets": 40,
+    "share_within_10": 0.20512820512820512,
+    "median_signed": 0.41753719752828933,
+    "d_age_median_ms": 72282.0,
+    "d_age_p99_ms": 939111831.15,
+    "chain_tx": 3
+   },
+   "fresh_sample_age_vs_receipt_ms": {
+    "0.5": 5476.0,
+    "0.9": 334614.3,
+    "0.99": 6066913.81
+   },
+   "meaning": "the book `timestamp` is the time of the last change of that book; for quiet books it is old by construction. It cannot measure delivery latency."
+  }
+ },
+ "precision": {
+  "api_trade_timestamp": "1 s (block time)",
+  "clob_server_time": "1 s integer",
+  "book_timestamp": "1 ms (when present)",
+  "local_clock_vs_exchange": "about +/-0.58 s (limited by the 1 s server clock and round trip)"
+ },
+ "unavailable": [
+  "exchange match time for trades (REST feeds expose block time only)",
+  "API publication timestamp (never stated)",
+  "any receipt time for historical datasets A, A2, B, B2"
+ ],
+ "chain": "block timestamps verified on received receipts only; the rest is BLOCKED (see blockchain_reconciliation.json)"
+}
