@@ -1,0 +1,21 @@
+version: v4.1-em1-proposed-2026-11-28
+registered_utc: '2026-11-28T17:03:42Z'
+status: proposed; prospective evaluation must not start until implementation and independence controls are verified and this amendment is frozen
+historical_analysis: exploratory on previously consumed derived A2 journal; baseline results already known; not independent
+reference: EM1-R0 exact frozen V3 model and original repeated-horizon allocation
+side_arms: [EM1-A, EM1-B, EM1-AB]
+symmetry_model: not authorized for training on consumed A2; only investigate if independently permissible training data and motivation are available
+latency_arms_seconds: [600, 300]
+maximum_additional_wait_seconds: 60
+risk_arms:
+  P0: original repeated-horizon policy
+  P1: at most one open position per market
+  P2: 5 percent initial capital maximum open event acquisition cost
+  P3: P1 and P2
+primary_endpoint: equal event weighted net return per acquisition dollar after recorded depth and fees
+secondary: [cash_constrained_portfolio_return, event_cluster_uncertainty, time_block_uncertainty, cost_basis_drawdown, exposure, turnover]
+multiple_testing: report all arms; Holm adjustment for prespecified secondary pairwise tests
+independent_prospective_window: '2026-11-29T00:00:00Z through 2027-11-29T00:00:00Z; only if operational readiness and amendment freeze occur before start; otherwise propose a new future window without backdating'
+sampling: deterministic event-based sampling; all eligible categories; outcome-blind overlap screening; no significance stopping; require observed settlement
+budget: {download_cumulative_bytes: 5000000000, local_storage_bytes: 5000000000, incremental_usd: 0}
+restrictions: no actual orders; no protected holdout or consumed A2 outcomes; derived A2 journal only for exploratory analysis
