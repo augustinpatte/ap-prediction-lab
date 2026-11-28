@@ -1,27 +1,100 @@
 {
-  "implemented_building_blocks": [
-    "SQLite persistence",
-    "future horizon scheduling and schedule changes",
-    "frozen-model invocation with caller-supplied reference",
-    "record both side calculations",
-    "six separate cash ledgers",
-    "depth simulation using existing primitive",
-    "P1 and P2 checks",
-    "synthetic idempotent settlement",
-    "cost-basis financial summary"
-  ],
-  "missing": [
-    "operational CLI and live orchestrator",
-    "outcome-blind independence verification and rolling admission",
-    "live reference provenance",
-    "websocket and REST verification integration",
-    "live execution scheduling",
-    "tick and fee validation",
-    "verified public settlement adapter",
-    "state-driven dashboard",
-    "live end-to-end and restart tests",
-    "complete resource attribution",
-    "frozen prospective preregistration"
-  ],
-  "operational": false
+  "baseline": "747ac65",
+  "milestones": {
+    "M1": {
+      "name": "Runnable CLI and orchestrator",
+      "status": "in_progress",
+      "files_implemented": [
+        "src/appl/__main__.py",
+        "src/appl/em1_paper/orchestrator.py"
+      ],
+      "tests_executed": [
+        "CLI --help",
+        "bounded empty-state CLI startup and shutdown",
+        "full suite: 358 passed, 5 skipped"
+      ],
+      "actual_failures": [],
+      "alternatives_investigated": [],
+      "remaining_work": [
+        "Connect discovery, observation, decision, execution, settlement and reporting to loop"
+      ]
+    },
+    "M2": {
+      "name": "Robust market discovery",
+      "status": "pending",
+      "files_implemented": [],
+      "tests_executed": [],
+      "actual_failures": [],
+      "alternatives_investigated": [],
+      "remaining_work": [
+        "Implement and verify milestone"
+      ]
+    },
+    "M3": {
+      "name": "Point-in-time market observations",
+      "status": "pending",
+      "files_implemented": [],
+      "tests_executed": [],
+      "actual_failures": [],
+      "alternatives_investigated": [],
+      "remaining_work": [
+        "Implement and verify milestone"
+      ]
+    },
+    "M4": {
+      "name": "Actual model and execution integration",
+      "status": "pending",
+      "files_implemented": [],
+      "tests_executed": [],
+      "actual_failures": [],
+      "alternatives_investigated": [],
+      "remaining_work": [
+        "Implement and verify milestone"
+      ]
+    },
+    "M5": {
+      "name": "Persistent portfolio and settlement adapter",
+      "status": "pending",
+      "files_implemented": [],
+      "tests_executed": [],
+      "actual_failures": [],
+      "alternatives_investigated": [],
+      "remaining_work": [
+        "Implement and verify milestone"
+      ]
+    },
+    "M6": {
+      "name": "State-driven financial reporting",
+      "status": "pending",
+      "files_implemented": [],
+      "tests_executed": [],
+      "actual_failures": [],
+      "alternatives_investigated": [],
+      "remaining_work": [
+        "Implement and verify milestone"
+      ]
+    },
+    "M7": {
+      "name": "Complete end-to-end and restart tests",
+      "status": "pending",
+      "files_implemented": [],
+      "tests_executed": [],
+      "actual_failures": [],
+      "alternatives_investigated": [],
+      "remaining_work": [
+        "Implement and verify milestone"
+      ]
+    },
+    "M8": {
+      "name": "Measured live diagnostic and publication",
+      "status": "pending",
+      "files_implemented": [],
+      "tests_executed": [],
+      "actual_failures": [],
+      "alternatives_investigated": [],
+      "remaining_work": [
+        "Implement and verify milestone"
+      ]
+    }
+  }
 }

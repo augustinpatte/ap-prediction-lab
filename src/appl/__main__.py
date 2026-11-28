@@ -493,6 +493,11 @@ def cmd_v31_report(cfg, args) -> int:
     return 0
 
 
+def cmd_em1_paper(cfg, args) -> int:
+    from .em1_paper.orchestrator import run
+    return run(cfg, args)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="appl", description="AP Prediction Lab (research and simulation only)")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -505,6 +510,13 @@ def main(argv=None) -> int:
         return p
 
     add("doctor", cmd_doctor)
+    p = add("em1-paper", cmd_em1_paper)
+    p.add_argument("--mode", choices=["diagnostic"], required=True)
+    p.add_argument("--minutes", type=float, default=1)
+    p.add_argument("--state", required=True)
+    p.add_argument("--resume", action="store_true")
+    p.add_argument("--max-markets", type=int, default=10)
+    p.add_argument("--max-mb", type=float, default=5)
     add("audit-sources", cmd_audit_sources)
     p = add("ingest", cmd_ingest)
     p.add_argument("--profile", choices=["smoke", "research"], required=True)
