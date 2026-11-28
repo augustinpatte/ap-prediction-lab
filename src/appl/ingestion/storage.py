@@ -61,14 +61,19 @@ class DownloadLedger:
         return sum(e["bytes"] for e in self.entries)
 
     def add(self, label: str, nbytes: int, note: str = "") -> None:
+        import fcntl
         import time
-        # Long-running collectors can overlap; refresh rather than overwrite entries appended since construction.
-        if self.path.exists():
-            self.entries = json.loads(self.path.read_text())["entries"]
-        self.entries.append({"unix": int(time.time()), "label": label, "bytes": int(nbytes), "note": note})
-        write_json_atomic(self.path, {"entries": self.entries})
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        with self.path.with_suffix(self.path.suffix + '.lock').open('a') as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            if self.path.exists():
+                self.entries = json.loads(self.path.read_text())["entries"]
+            self.entries.append({"unix": int(time.time()), "label": label, "bytes": int(nbytes), "note": note})
+            write_json_atomic(self.path, {"entries": self.entries})
 
     def remaining(self, max_gb: float) -> int:
+        if self.path.exists():
+            self.entries = json.loads(self.path.read_text())["entries"]
         return int(max_gb * 1e9) - self.total()
 
 

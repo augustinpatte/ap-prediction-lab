@@ -66,3 +66,13 @@ def test_restart_replays_prior_frames_and_flags_gap(tmp_cfg):
     assert second['processor_counters']['duplicate'] == 1
     with pytest.raises(ValueError, match='subscription'):
         asyncio.run(ws.collect(tmp_cfg, ['456'], .002, 100000, connect=connect, resume=first['output_file']))
+
+
+def test_restart_rejects_a_truncated_file(tmp_cfg):
+    out = tmp_cfg.path('data', 'market_ws')
+    out.mkdir(parents=True)
+    log = out / 'capture.jsonl'
+    log.write_text('')
+    log.with_suffix('.checkpoint.json').write_text(json.dumps({'output': log.name, 'offset': 10, 'assets': ['123']}))
+    with pytest.raises(ValueError, match='shorter'):
+        asyncio.run(ws.collect(tmp_cfg, ['123'], .001, 1000, connect=lambda *a, **k: None, resume=str(log)))

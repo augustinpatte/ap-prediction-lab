@@ -29,3 +29,4 @@ threadpoolctl==3.8.0
 typing-extensions==4.16.0
 typing-inspection==0.4.5
 tzdata==2026.6
+websockets==16.1.1

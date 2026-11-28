@@ -67,7 +67,7 @@ def mark_consumed(cfg: Config, reason: str) -> dict:
 
 
 def read_outcomes(cfg: Config, manifest: Path | None = None, outcomes_dir: Path | None = None, verify_inputs: bool = True,
-                  model_states: dict | None = None, sampling_rules: dict | None = None) -> pl.DataFrame:
+                  model_states: dict | None = None, sampling_rules: dict | None = None, *, legacy_v3: bool = False) -> pl.DataFrame:
     """Open the outcomes of the independent test set ONCE PER DATASET. Refuses when: no frozen manifest, the manifest was edited,
     the dataset is already consumed (any earlier ledgered access, whatever its configuration hash), or any frozen input
     (datasets, configs, code groups, library versions, model parameters) no longer matches the fingerprint stored at freezing."""
@@ -85,6 +85,19 @@ def read_outcomes(cfg: Config, manifest: Path | None = None, outcomes_dir: Path 
         mark_consumed(cfg, "ledger already contains an access")
         raise A2Consumed(f"dataset A2 was already accessed {len(prior)} time(s) (configuration hashes: {len({p['body_sha256'] for p in prior})}); "
                          "a new freeze does not restore independence")
+    if not legacy_v3 and (not verify_inputs or not doc['body'].get('fingerprint') or model_states is None or sampling_rules is None):
+        raise A2Locked('strict evaluation requires a fingerprint, model state, sampling rules and input verification')
+    if not legacy_v3:
+        fp = doc['body']['fingerprint']
+        required_data = {f'data/processed/{dataset}/{name}.parquet' for dataset in ('priceset', 'priceset_a2')
+                         for name in ('observations', 'markets', 'series_daily', 'series_hourly', 'series_five')}
+        required_data.add('data/processed/priceset/outcomes_research.parquet')
+        research_markets = cfg.path('data', 'processed', 'priceset', 'markets.parquet')
+        if research_markets.exists() and 'outcome_known_ts' not in pl.read_parquet_schema(research_markets):
+            required_data.add('data/processed/priceset/outcome_availability.parquet')
+        required_configs = {f'config/{name}.yaml' for name in ('research', 'execution', 'preregistration_v2', 'preregistration_v3')}
+        if not required_data <= set(fp.get('datasets', {})) or not required_configs <= set(fp.get('configs', {})):
+            raise A2Locked('strict fingerprint omits required material datasets or configuration')
     if verify_inputs and doc["body"].get("fingerprint"):
         from . import fingerprint as FP
         try:

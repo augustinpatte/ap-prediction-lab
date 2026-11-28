@@ -20,3 +20,8 @@ def test_missing_cursor_with_claimed_more_is_incomplete():
 def test_explicit_end_of_pagination_is_complete():
     rows, truncated = paged(Pages([{'data': [{'x': 1}], 'pagination': {'has_more': False}}]), '/v2/trades', {}, 10, ('x',))
     assert not truncated and len(rows) == 1
+
+
+def test_short_page_without_pagination_metadata_does_not_prove_completeness():
+    rows, truncated = paged(Pages([[{'x': 1}]]), '/v2/trades', {}, 10, ('x',))
+    assert truncated and len(rows) == 1

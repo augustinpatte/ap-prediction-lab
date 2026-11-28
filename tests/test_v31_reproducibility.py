@@ -33,7 +33,7 @@ def _freeze_with_fingerprint(tmp_cfg, model=None):
 
 def test_unchanged_inputs_verify_clean_and_the_gate_opens(tmp_cfg):
     _freeze_with_fingerprint(tmp_cfg)
-    assert G.read_outcomes(tmp_cfg, model_states={"beta": [1.0]}, sampling_rules={"win": 1}).height == 1
+    assert G.read_outcomes(tmp_cfg, model_states={"beta": [1.0]}, sampling_rules={"win": 1}, legacy_v3=True).height == 1
 
 
 @pytest.mark.parametrize("mutate,needle", [
@@ -46,7 +46,7 @@ def test_any_modified_frozen_input_makes_the_gate_refuse_before_any_outcome_is_r
     root = _freeze_with_fingerprint(tmp_cfg)
     mutate(root)
     with pytest.raises(G.A2Locked, match="frozen inputs changed") as e:
-        G.read_outcomes(tmp_cfg, model_states={"beta": [1.0]}, sampling_rules={"win": 1})
+        G.read_outcomes(tmp_cfg, model_states={"beta": [1.0]}, sampling_rules={"win": 1}, legacy_v3=True)
     assert needle in str(e.value)
     assert not G.ledger_path(tmp_cfg).exists()                                 # nothing was ledgered: the refusal precedes the access
 
@@ -54,7 +54,7 @@ def test_any_modified_frozen_input_makes_the_gate_refuse_before_any_outcome_is_r
 def test_a_different_model_than_the_frozen_one_is_refused(tmp_cfg):
     _freeze_with_fingerprint(tmp_cfg, model={"beta": [1.0]})
     with pytest.raises(G.A2Locked, match="model_parameters_sha256"):
-        G.read_outcomes(tmp_cfg, model_states={"beta": [1.0000001]})
+        G.read_outcomes(tmp_cfg, model_states={"beta": [1.0000001]}, sampling_rules={"win": 1}, legacy_v3=True)
 
 
 def test_verify_reports_every_difference_not_just_the_first(tmp_cfg):

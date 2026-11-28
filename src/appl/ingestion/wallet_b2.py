@@ -48,8 +48,8 @@ def paged(client: ReadOnlyClient, path: str, params: dict, max_pages: int, keep:
         if pg.get("has_more") is False:
             return rows, False
         if not cursor:
-            # A claimed continuation or a full unpaginated page cannot establish completeness.
-            return rows, bool(pg.get("has_more") is True or len(data) >= 1000)
+            # A short page without an explicit end marker is not evidence of lifetime coverage.
+            return rows, True
         if cursor in seen or not data:
             return rows, True
         seen.add(cursor)

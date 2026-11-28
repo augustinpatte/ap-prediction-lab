@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import ssl
 import time
 from pathlib import Path
 
@@ -47,14 +48,20 @@ async def collect(cfg, assets, minutes, max_bytes=10_000_000, connect=None, resu
         raise ValueError('bounded run requires 0 < minutes <= 10 and 0 < bytes <= 40 MB')
     if connect is None:
         try:
+            import certifi
             from websockets.asyncio.client import connect
         except ImportError:
             raise RuntimeError('websockets package is required for the public recorder') from None
+        connect_options = {'ssl': ssl.create_default_context(cafile=certifi.where())}
+    else:
+        connect_options = {}
     ledger = DownloadLedger(cfg.path('data', 'download_ledger.json'))
     allowance = min(max_bytes, ledger.remaining(cfg.budgets.max_download_gb))
     if allowance <= 0:
         raise RuntimeError('project download budget exhausted')
-    check_budget(cfg.path('data'), cfg.budgets.max_storage_gb, extra_bytes=allowance)
+    # JSON envelopes can be larger than downloaded payloads. Reserve a bounded amount for them.
+    output_allowance = allowance * 4
+    check_budget(cfg.path('data'), cfg.budgets.max_storage_gb, extra_bytes=output_allowance)
     outdir = cfg.path('data', 'market_ws')
     outdir.mkdir(parents=True, exist_ok=True)
     output = outdir / ('market_' + str(time.time_ns()) + '.jsonl') if resume is None else Path(resume).resolve()
@@ -66,6 +73,8 @@ async def collect(cfg, assets, minutes, max_bytes=10_000_000, connect=None, resu
         saved = json.loads(checkpoint.read_text())
         if saved.get('assets') != assets or saved.get('output') != output.name:
             raise ValueError('resume checkpoint does not match subscription')
+        if output.stat().st_size < saved.get('offset', 0):
+            raise ValueError('resume file is shorter than its checkpoint')
         with output.open('rb') as previous:
             for line in previous:
                 if not line.endswith(b'\n'):
@@ -82,12 +91,23 @@ async def collect(cfg, assets, minutes, max_bytes=10_000_000, connect=None, resu
     downloaded = 0
     stats = {'frames': 0, 'events': 0, 'reconnects': 0, 'rest_comparisons': 0, 'rest_disagreements': 0, 'stopped': 'deadline', 'rest_comparison_atomic': False, 'resumed': resume is not None}
     delays = []
+    written = 0
+    class OutputBudgetExceeded(Exception):
+        pass
+    def persist(sink, record):
+        nonlocal written
+        line = json.dumps(record, separators=(',', ':')) + '\n'
+        size = len(line.encode('utf-8'))
+        if written + size > output_allowance:
+            raise OutputBudgetExceeded
+        sink.write(line)
+        written += size
     deadline = time.monotonic() + minutes * 60
     try:
         with output.open('a', encoding='utf-8') as sink:
             while time.monotonic() < deadline:
                 try:
-                    async with connect(ENDPOINT, open_timeout=10, max_size=min(1_000_000, allowance), ping_interval=None) as socket:
+                    async with connect(ENDPOINT, open_timeout=10, max_size=min(1_000_000, allowance), ping_interval=None, **connect_options) as socket:
                         await socket.send(sub)
                         processor.last_message_mono_ns = time.monotonic_ns()
                         ping_at, reconcile_at = 0.0, time.monotonic() + 15
@@ -112,7 +132,7 @@ async def collect(cfg, assets, minutes, max_bytes=10_000_000, connect=None, resu
                                 for record in process_frame(processor, raw, wall, mono):
                                     if record.get('exchange_ts_ms') is not None:
                                         delays.append(wall - record['exchange_ts_ms'])
-                                    sink.write(json.dumps(record, separators=(',', ':')) + '\n')
+                                    persist(sink, record)
                                     stats['events'] += record['classification'] != 'pong'
                                 sink.flush()
                                 stats['frames'] += 1
@@ -134,11 +154,14 @@ async def collect(cfg, assets, minutes, max_bytes=10_000_000, connect=None, resu
                                     result['state_verified'] = False
                                     stats['rest_comparisons'] += 1
                                     stats['rest_disagreements'] += not result['agrees']
-                                    sink.write(json.dumps({'rest_reconciliation': result, 'recv_wall_ms': time.time_ns() // 1_000_000, 'recv_mono_ns': time.monotonic_ns(), 'non_atomic': True}) + '\n')
+                                    persist(sink, {'rest_reconciliation': result, 'recv_wall_ms': time.time_ns() // 1_000_000, 'recv_mono_ns': time.monotonic_ns(), 'non_atomic': True})
                                     sink.flush()
                                 reconcile_at = time.monotonic() + 60
                 except AccessRefused:
                     stats['stopped'] = 'REST access refused'
+                    break
+                except OutputBudgetExceeded:
+                    stats['stopped'] = 'output storage budget'
                     break
                 except (OSError, ConnectionError, asyncio.TimeoutError):
                     if time.monotonic() >= deadline:
@@ -157,6 +180,7 @@ async def collect(cfg, assets, minutes, max_bytes=10_000_000, connect=None, resu
     finally:
         stats['websocket_bytes'] = downloaded
         stats['rest_bytes'] = rest.bytes_downloaded
+        stats['output_bytes_written'] = written
         stats['processor_counters'] = dict(processor.counters)
         if delays:
             ordered = sorted(delays)

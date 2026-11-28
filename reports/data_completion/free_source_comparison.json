@@ -17,7 +17,8 @@
     "bytes": "unknown, dry run required",
     "blocker_addressed": "potentially historical receipts, logs and transfers; archive coverage and costs unverified",
     "partitioning": "Google documents monthly partitioning by block_timestamp; a short date filter can still scan a monthly partition.",
-    "freshness": "Google documents approximately 24 hours behind chain tip; not probed."
+    "freshness": "Google documents approximately 24 hours behind chain tip; not probed.",
+    "local_access": "bq executable absent; no authenticated project or query execution established."
   },
   "pmxt": {
     "documentation": "https://archive.pmxt.dev/docs/v2-data-overview",
@@ -28,7 +29,9 @@
     "credentials": "none documented",
     "license": "CC BY 4.0 per Hugging Face derivative attribution",
     "bytes": "individual examples 22.9 to 484 MB, range projection unmeasured",
-    "blocker_addressed": "potential historical books, execution quality unverified"
+    "blocker_addressed": "potential historical books, execution quality unverified",
+    "schema_metadata": "Hourly ZSTD Parquet; sorted by market, asset_id, timestamp_received; book, price_change, last_trade_price, tick_size_change; documented ~100\u2013400 MB per hour.",
+    "measured_quality": "No independent historical reconstruction or range-read byte measurement; metadata search returned documentation but direct page fetch timed out."
   },
   "huggingface": {
     "documentation": "https://huggingface.co/datasets/Joseph3222/polymarket-orderbook",
@@ -40,7 +43,9 @@
     "license": "CC BY 4.0",
     "bytes": "raw typical 8 GB/day; derived minute books 1.2 GB/day; selective bytes unmeasured",
     "quality": "provider reports 10-15% crossed books in naive replay; source v1 incomplete",
-    "blocker_addressed": "potential historical books, not yet execution-quality verified"
+    "blocker_addressed": "potential historical books, not yet execution-quality verified",
+    "schema_metadata": "Viewer exposed 17 event columns including event_ts_ms, asset_id, bids_json, asks_json, price, size, side, best_bid and best_ask; one-minute schema includes full-depth JSON and level counts.",
+    "measured_quality": "Viewer and dataset card inspected; no independent replay or range-read byte measurement. Provider-reported gaps and crossed books are not independently verified."
   },
   "rocklabs": {
     "documentation": "https://github.com/rocklabs-io/polymarket-dataset",

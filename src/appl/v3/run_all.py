@@ -229,7 +229,7 @@ def a2_evaluate(cfg: Config, B: int = 1000) -> dict:
     body = doc["body"]
     frozen = frozen_params(body)                                # refuses on drift BEFORE any outcome is opened
     bundle = Bundle.from_state(body["entry_model"])
-    outcomes = a2_gate.read_outcomes(cfg, model_states=bundle.state())   # ledgered, one access per DATASET, fingerprints verified
+    outcomes = a2_gate.read_outcomes(cfg, model_states=bundle.state(), legacy_v3=True)   # explicitly labelled V3 replay
     bands = [tuple(b) for b in body["half_spread_bands"]]
     costs = cfg.prereg_v2["costs_for_sensitivity"]
     from ..priceset.build import processed_dir

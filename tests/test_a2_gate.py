@@ -19,10 +19,18 @@ def test_locked_without_a_frozen_manifest(tmp_cfg):
         G.read_outcomes(tmp_cfg)
 
 
+def test_strict_path_rejects_missing_material_fingerprint_before_access(tmp_cfg):
+    setup(tmp_cfg)
+    G.freeze(tmp_cfg, {'k': 1.0})
+    with pytest.raises(G.A2Locked, match='requires a fingerprint'):
+        G.read_outcomes(tmp_cfg, model_states={}, sampling_rules={})
+    assert not G.ledger_path(tmp_cfg).exists()
+
+
 def test_opens_once_then_refuses_the_same_configuration(tmp_cfg):
     setup(tmp_cfg)
     G.freeze(tmp_cfg, {"k": 1.0, "model": [1, 2, 3]})
-    assert G.read_outcomes(tmp_cfg).height == 1
+    assert G.read_outcomes(tmp_cfg, legacy_v3=True).height == 1
     with pytest.raises(G.A2Locked, match="consumed"):
         G.read_outcomes(tmp_cfg)
 
@@ -32,7 +40,7 @@ def test_a_new_freeze_does_not_reopen_a_consumed_dataset(tmp_cfg):
     changing a hash (audit finding 11), so access is per dataset."""
     setup(tmp_cfg)
     G.freeze(tmp_cfg, {"k": 1.0, "model": [1, 2, 3]})
-    G.read_outcomes(tmp_cfg)
+    G.read_outcomes(tmp_cfg, legacy_v3=True)
     G.freeze(tmp_cfg, {"k": 1.0, "model": [1, 2, 4]})
     with pytest.raises(G.A2Consumed):
         G.read_outcomes(tmp_cfg)

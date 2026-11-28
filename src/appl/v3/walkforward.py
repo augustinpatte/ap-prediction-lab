@@ -94,8 +94,26 @@ def _fit_predict(name: str, train: pl.DataFrame, test: pl.DataFrame) -> np.ndarr
     return mdl.predict(test)
 
 
+def evaluation_fingerprint(cfg, rules: dict) -> dict:
+    from . import fingerprint as FP
+    d = processed_dir(cfg)
+    names = ['observations.parquet', 'markets.parquet', 'outcomes_research.parquet']
+    if 'outcome_known_ts' not in pl.read_parquet_schema(d / 'markets.parquet'):
+        names.append('outcome_availability.parquet')
+    configs = [cfg.path('config', n) for n in ('research.yaml', 'preregistration_v2.yaml', 'preregistration_v3.yaml')]
+    return FP.fingerprint(cfg.root, [d / n for n in names], configs, {}, rules)
+
+
 def evaluate(cfg, embargo_days: int, B: int = 2000, models=("logistic", "isotonic", "hierarchical", "regime"),
-             min_train: int = 50, *, legacy_v3: bool = False) -> dict:
+             min_train: int = 50, *, legacy_v3: bool = False, frozen_fingerprint: dict | None = None) -> dict:
+    if not legacy_v3:
+        from . import fingerprint as FP
+        if not frozen_fingerprint:
+            raise FP.FingerprintMismatch('strict evaluation requires a frozen material-input fingerprint')
+        rules = {'embargo_days': embargo_days, 'B': B, 'models': list(models), 'min_train': min_train}
+        differences = [x for x in FP.compare(frozen_fingerprint, evaluation_fingerprint(cfg, rules)) if x != 'git:commit']
+        if differences:
+            raise FP.FingerprintMismatch('frozen inputs changed since freezing: ' + ', '.join(differences))
     obs = load(cfg, legacy_v3=legacy_v3)
     res = {}
     for h in HORIZONS:
@@ -139,8 +157,8 @@ def run(cfg, B: int = 2000) -> dict:
     obs = load(cfg, legacy_v3=True)
     out = {"kind": "v3_purged_walk_forward", "created": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
            "is_independent_validation": False,
-           "note": ("Same V2 validation outcomes, now with outcome-availability-aware training. Validation was seen in V2, "
-                    "so this removes a leakage defect but is not new independent evidence."),
+           "note": ("Legacy V3 reproduction uses market closure as the assumed availability time. "
+                    "Validation was seen in V2 and is not independent evidence."),
            "leakage_audit_v2_design": leakage_audit(obs), "by_embargo_days": {}}
     for e in EMBARGO_DAYS:
         out["by_embargo_days"][str(e)] = evaluate(cfg, e, B, legacy_v3=True)

@@ -45,6 +45,10 @@ def reconcile_participants(api_rows: list[dict], decoded: dict) -> dict:
     matched = decoded['matched']
     taker_hashes = {x['taker_order_hash'].lower() for x in matched}
     fills = [x for x in decoded['filled'] if x['order_hash'].lower() not in taker_hashes]
+    taker_fills = defaultdict(list)
+    for fill in decoded['filled']:
+        if fill['order_hash'].lower() in taker_hashes:
+            taker_fills[fill['order_hash'].lower()].append(fill)
     remaining = list(api_rows)
     unique, duplicates, unmatched, unsupported, fee_checked, fee_mismatch = 0, 0, 0, 0, 0, 0
     for item, role in [(x, 'taker') for x in matched] + [(x, 'maker') for x in fills]:
@@ -71,13 +75,15 @@ def reconcile_participants(api_rows: list[dict], decoded: dict) -> dict:
         unique += len(hits) == 1
         row = hits[0]
         remaining.remove(row)
-        if role == 'maker' and row.get('fee_native_units') is not None:
+        fee_fill = item if role == 'maker' else (taker_fills[item['taker_order_hash'].lower()][0]
+                                                  if len(taker_fills[item['taker_order_hash'].lower()]) == 1 else None)
+        if fee_fill is not None and row.get('fee_native_units') is not None:
             fee_checked += 1
-            fee_mismatch += int(int(row['fee_native_units']) != item['fee'])
+            fee_mismatch += int(int(row['fee_native_units']) != fee_fill['fee'])
     return {'matched_unique': unique, 'matched_ambiguous': duplicates, 'unmatched_chain_orders': unmatched,
             'unmatched_api_rows': len(remaining), 'unsupported_orders': unsupported,
             'fees_compared': fee_checked, 'fee_mismatches': fee_mismatch,
-            'fees_complete': bool(fills) and fee_checked == len(fills) and fee_mismatch == 0,
+            'fees_complete': bool(matched or fills) and fee_checked == len(matched) + len(fills) and fee_mismatch == 0,
             'status': 'UNVERIFIED' if unsupported or unmatched or remaining or duplicates else 'ORDERS_MATCHED_FEES_UNVERIFIED'}
 
 
@@ -204,7 +210,8 @@ def classify_tx(api_rows: list[dict], receipt: dict | None, block_ts: int | None
     participant = reconcile_makers(api_rows, mk_chain, base["tx"])
     return {**base, "class": cls, "taker_class": cls, "participant_reconciliation": "NOT_VERIFIED",
             **participant, "fees_class": "NOT_VERIFIED", "transaction_accounting": "NOT_VERIFIED",
-            "fill_fee_native_units": sum(x["fee"] for x in d["filled"]),
+            "fill_fees_by_log": [{"log_index": x["log_index"], "fee_native_units": x["fee"], "layout": x["layout"], "side": x.get("side")}
+                                 for x in d["filled"]],
             "fee_note": "Fill fees are chain values; API trade rows have no comparable fee field and units can depend on side and layout.",
             **cmp_, "maker_logs": len(mk_chain), "api_maker_rows": len(api_rows) - 1}
 
