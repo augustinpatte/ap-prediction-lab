@@ -1,0 +1,21 @@
+version: v4-em1-1
+frozen_before_new_evaluation_outcomes_utc: '2026-11-28T16:31:00Z'
+candidate: exact V3 EM1 frozen manifest, including covariance and seven horizons
+training_cutoff: '2026-10-01T00:00:00Z'
+primary_test: event-cluster weighted net profit divided by deployed acquisition capital, after recorded-depth execution costs, on chronologically valid independent events
+primary_eligibility: decision-time two-sided selected-token half-spread at most 0.01; original valid range and category; both side decision asks available; original k=1 price ceiling; recorded full depth and observable market acceptance required
+reference_price: original V3 price-history observable convention; if unavailable, midpoint is a separately labelled modified-input arm
+latency_seconds: 600
+max_post_latency_wait_seconds: 60
+max_observation_age_seconds: 60
+fees: original category rates from preregistration_v2, multiplier 1; historical validity unverified
+portfolio: {initial_usd: [100, 500, 1000, 5000, 10000], stake_fraction_initial: 0.01, minimum_shares: 5, leverage: false, primary: repeated horizons once each, robustness: single position per market, settlement: hold}
+secondary: [event_cluster_bootstrap, temporal_dependence, category_concentration, remove_best_event, remove_best_five_events, doubled_fees, latency_1200s, depth_half]
+stopping: fixed prospective observation window 2026-11-29T00:00:00Z through 2027-02-27T00:00:00Z, then wait for settlement; no significance stopping
+prospective_universe: all publicly listed active binary markets discovered at start, filter only valid category, token ids, accepting orders and end dates enabling seven fixed horizons; deterministic sha256 rank seed v4-em1-2026; cap 100 markets; log all exclusions; no outcome or profitability selection
+verdict_rules:
+  POSITIVE_ECONOMIC_EVIDENCE: independent chronological L3 or L4, at least training-variance powered event count, cluster 95% lower bound above zero and adverse cost robustness
+  PROMISING_BUT_INCONCLUSIVE: positive net independent L3 or L4 point estimate without meeting positive evidence criteria
+  NO_POSITIVE_ECONOMIC_EVIDENCE: adequately powered independent L3 or L4 with no positive economic edge, including uncertainty bounds
+  INSUFFICIENT_EXECUTION-QUALITY_DATA: no adequate eligible independent recorded-depth evaluation
+holdout: V2 final sealed; A2 consumed, derived artifacts exploratory only
