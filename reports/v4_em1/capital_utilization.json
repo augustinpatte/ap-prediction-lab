@@ -1,0 +1,35 @@
+{
+  "evidence": "L2 retrospective cost-basis marks",
+  "portfolios": {
+    "100": {
+      "capital_utilization_time_weighted": 0.003157169856045446,
+      "capital_days_deployed": 110.07666840046296,
+      "max_concurrent_positions": 3,
+      "max_same_event_committed_usd": 1.046
+    },
+    "500": {
+      "capital_utilization_time_weighted": 0.3301253961124273,
+      "capital_days_deployed": 101497.41405882349,
+      "max_concurrent_positions": 181,
+      "max_same_event_committed_usd": 101.52250000000005
+    },
+    "1000": {
+      "capital_utilization_time_weighted": 0.3301253961124273,
+      "capital_days_deployed": 202994.82811764698,
+      "max_concurrent_positions": 181,
+      "max_same_event_committed_usd": 203.0450000000001
+    },
+    "5000": {
+      "capital_utilization_time_weighted": 0.3301253961124272,
+      "capital_days_deployed": 1014974.140588235,
+      "max_concurrent_positions": 181,
+      "max_same_event_committed_usd": 1015.2250000000001
+    },
+    "10000": {
+      "capital_utilization_time_weighted": 0.3301253961124272,
+      "capital_days_deployed": 2029948.28117647,
+      "max_concurrent_positions": 181,
+      "max_same_event_committed_usd": 2030.4500000000003
+    }
+  }
+}

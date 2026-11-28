@@ -57,3 +57,23 @@ def execute(decision, book, observed_ts, accepting_orders, budget, min_shares=5)
         shares+=q; cost+=q*price; fees+=q*fee(price,decision['rate']); remaining-=q*unit;filled.append([price,q])
     if shares<min_shares: return {**row,'reason':'insufficient_depth_or_budget','available_shares_under_ceiling':shares}
     return {**row,'executed':True,'reason':'recorded_depth_fill','shares':shares,'acquisition_notional':cost,'fees':fees,'total_acquisition_cost':cost+fees,'levels':filled,'execution_bid':bids[0][0],'execution_ask':asks[0][0],'execution_half_spread':(asks[0][0]-bids[0][0])/2,'book_age_seconds':observed_ts-book['received_at']}
+
+
+def execute_first(decision, observations, budget, min_shares=5):
+    """Use the first valid received book after latency, never a later favorable one.
+
+    Each observation carries observed_ts, book and contemporaneous accepting_orders.
+    The caller is responsible for providing the complete observed interval for the chosen token.
+    """
+    if not decision['accepted']:
+        return {**decision, 'executed': False, 'reason': 'decision_rejected'}
+    start = decision['earliest_exec_ts']
+    for item in sorted(observations, key=lambda x: x['observed_ts']):
+        t = item['observed_ts']
+        if t < start:
+            continue
+        if t > start + 60:
+            break
+        if _book(item.get('book'), t, 60):
+            return execute(decision, item['book'], t, item.get('accepting_orders') is True, budget, min_shares)
+    return {**decision, 'executed': False, 'reason': 'no_valid_post_latency_book'}

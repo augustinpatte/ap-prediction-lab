@@ -1,0 +1,5779 @@
+{
+  "evidence": "L2 retrospective cost-basis marks",
+  "capital_1000": {
+    "2024-12-07": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": true
+    },
+    "2024-12-08": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 1.1368683772161603e-13,
+      "partial": false
+    },
+    "2024-12-09": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2024-12-10": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2024-12-11": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2024-12-12": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2024-12-13": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2024-12-14": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2024-12-15": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2024-12-16": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2024-12-17": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2024-12-18": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2024-12-19": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2024-12-20": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2024-12-21": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2024-12-22": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2024-12-23": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2024-12-24": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2024-12-25": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2024-12-26": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2024-12-27": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2024-12-28": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2024-12-29": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2024-12-30": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2024-12-31": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-01-01": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-01-02": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-01-03": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-01-04": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-01-05": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-01-06": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-01-07": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-01-08": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-01-09": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-01-10": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-01-11": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-01-12": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-01-13": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-01-14": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-01-15": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-01-16": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-01-17": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-01-18": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-01-19": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-01-20": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-01-21": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-01-22": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-01-23": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-01-24": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-01-25": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-01-26": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-01-27": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-01-28": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-01-29": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-01-30": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-01-31": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0,
+      "net_pnl": -1.1368683772161603e-13,
+      "partial": false
+    },
+    "2025-02-01": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-02-02": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-02-03": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-02-04": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-02-05": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-02-06": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-02-07": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 1.1368683772161603e-13,
+      "partial": false
+    },
+    "2025-02-08": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-02-09": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-02-10": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-02-11": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-02-12": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-02-13": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-02-14": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0,
+      "net_pnl": -1.1368683772161603e-13,
+      "partial": false
+    },
+    "2025-02-15": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-02-16": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-02-17": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-02-18": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-02-19": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-02-20": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-02-21": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-02-22": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-02-23": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-02-24": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-02-25": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-02-26": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-02-27": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-02-28": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-03-01": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-03-02": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-03-03": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-03-04": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-03-05": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-03-06": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-03-07": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-03-08": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-03-09": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-03-10": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-03-11": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-03-12": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-03-13": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-03-14": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-03-15": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-03-16": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-03-17": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-03-18": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-03-19": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-03-20": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-03-21": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-03-22": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-03-23": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-03-24": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-03-25": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-03-26": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-03-27": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-03-28": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-03-29": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-03-30": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-03-31": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-04-01": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-04-02": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-04-03": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-04-04": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-04-05": {
+      "opening_equity": 1000.0,
+      "closing_equity": 943.723434478507,
+      "net_pnl": -56.27656552149301,
+      "partial": false
+    },
+    "2025-04-06": {
+      "opening_equity": 943.723434478507,
+      "closing_equity": 943.723434478507,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-04-07": {
+      "opening_equity": 943.723434478507,
+      "closing_equity": 943.723434478507,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-04-08": {
+      "opening_equity": 943.723434478507,
+      "closing_equity": 943.723434478507,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-04-09": {
+      "opening_equity": 943.723434478507,
+      "closing_equity": 943.723434478507,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-04-10": {
+      "opening_equity": 943.723434478507,
+      "closing_equity": 943.723434478507,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-04-11": {
+      "opening_equity": 943.723434478507,
+      "closing_equity": 943.723434478507,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-04-12": {
+      "opening_equity": 943.723434478507,
+      "closing_equity": 943.723434478507,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-04-13": {
+      "opening_equity": 943.723434478507,
+      "closing_equity": 943.723434478507,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-04-14": {
+      "opening_equity": 943.723434478507,
+      "closing_equity": 943.723434478507,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-04-15": {
+      "opening_equity": 943.723434478507,
+      "closing_equity": 943.723434478507,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-04-16": {
+      "opening_equity": 943.723434478507,
+      "closing_equity": 943.723434478507,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-04-17": {
+      "opening_equity": 943.723434478507,
+      "closing_equity": 943.723434478507,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-04-18": {
+      "opening_equity": 943.723434478507,
+      "closing_equity": 943.723434478507,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-04-19": {
+      "opening_equity": 943.723434478507,
+      "closing_equity": 943.723434478507,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-04-20": {
+      "opening_equity": 943.723434478507,
+      "closing_equity": 943.723434478507,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-04-21": {
+      "opening_equity": 943.723434478507,
+      "closing_equity": 943.723434478507,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-04-22": {
+      "opening_equity": 943.723434478507,
+      "closing_equity": 943.723434478507,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-04-23": {
+      "opening_equity": 943.723434478507,
+      "closing_equity": 943.723434478507,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-04-24": {
+      "opening_equity": 943.723434478507,
+      "closing_equity": 943.723434478507,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-04-25": {
+      "opening_equity": 943.723434478507,
+      "closing_equity": 943.723434478507,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-04-26": {
+      "opening_equity": 943.723434478507,
+      "closing_equity": 943.723434478507,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-04-27": {
+      "opening_equity": 943.723434478507,
+      "closing_equity": 943.723434478507,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-04-28": {
+      "opening_equity": 943.723434478507,
+      "closing_equity": 943.723434478507,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-04-29": {
+      "opening_equity": 943.723434478507,
+      "closing_equity": 943.723434478507,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-04-30": {
+      "opening_equity": 943.723434478507,
+      "closing_equity": 943.723434478507,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-05-01": {
+      "opening_equity": 943.723434478507,
+      "closing_equity": 944.9483895346867,
+      "net_pnl": 1.2249550561797378,
+      "partial": false
+    },
+    "2025-05-02": {
+      "opening_equity": 944.9483895346867,
+      "closing_equity": 944.9483895346867,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-05-03": {
+      "opening_equity": 944.9483895346867,
+      "closing_equity": 944.9483895346867,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-05-04": {
+      "opening_equity": 944.9483895346867,
+      "closing_equity": 944.9483895346867,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-05-05": {
+      "opening_equity": 944.9483895346867,
+      "closing_equity": 944.9483895346867,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-05-06": {
+      "opening_equity": 944.9483895346867,
+      "closing_equity": 945.1866949366324,
+      "net_pnl": 0.23830540194569494,
+      "partial": false
+    },
+    "2025-05-07": {
+      "opening_equity": 945.1866949366324,
+      "closing_equity": 945.1866949366324,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-05-08": {
+      "opening_equity": 945.1866949366324,
+      "closing_equity": 945.1866949366324,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-05-09": {
+      "opening_equity": 945.1866949366324,
+      "closing_equity": 945.1866949366324,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-05-10": {
+      "opening_equity": 945.1866949366324,
+      "closing_equity": 945.1866949366324,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-05-11": {
+      "opening_equity": 945.1866949366324,
+      "closing_equity": 945.1866949366324,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-05-12": {
+      "opening_equity": 945.1866949366324,
+      "closing_equity": 945.1866949366324,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-05-13": {
+      "opening_equity": 945.1866949366324,
+      "closing_equity": 945.1866949366324,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-05-14": {
+      "opening_equity": 945.1866949366324,
+      "closing_equity": 945.1866949366324,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-05-15": {
+      "opening_equity": 945.1866949366324,
+      "closing_equity": 945.1866949366324,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-05-16": {
+      "opening_equity": 945.1866949366324,
+      "closing_equity": 945.1866949366324,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-05-17": {
+      "opening_equity": 945.1866949366324,
+      "closing_equity": 945.1866949366324,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-05-18": {
+      "opening_equity": 945.1866949366324,
+      "closing_equity": 945.1866949366324,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-05-19": {
+      "opening_equity": 945.1866949366324,
+      "closing_equity": 955.2802851724424,
+      "net_pnl": 10.093590235809984,
+      "partial": false
+    },
+    "2025-05-20": {
+      "opening_equity": 955.2802851724424,
+      "closing_equity": 955.2802851724424,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-05-21": {
+      "opening_equity": 955.2802851724424,
+      "closing_equity": 955.2802851724424,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-05-22": {
+      "opening_equity": 955.2802851724424,
+      "closing_equity": 955.2802851724424,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-05-23": {
+      "opening_equity": 955.2802851724424,
+      "closing_equity": 955.2802851724424,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-05-24": {
+      "opening_equity": 955.2802851724424,
+      "closing_equity": 955.2802851724424,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-05-25": {
+      "opening_equity": 955.2802851724424,
+      "closing_equity": 955.2802851724424,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-05-26": {
+      "opening_equity": 955.2802851724424,
+      "closing_equity": 955.2802851724424,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-05-27": {
+      "opening_equity": 955.2802851724424,
+      "closing_equity": 955.2802851724424,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-05-28": {
+      "opening_equity": 955.2802851724424,
+      "closing_equity": 955.2802851724424,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-05-29": {
+      "opening_equity": 955.2802851724424,
+      "closing_equity": 955.2802851724424,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-05-30": {
+      "opening_equity": 955.2802851724424,
+      "closing_equity": 955.2802851724424,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-05-31": {
+      "opening_equity": 955.2802851724424,
+      "closing_equity": 955.2802851724424,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-06-01": {
+      "opening_equity": 955.2802851724424,
+      "closing_equity": 955.2802851724424,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-06-02": {
+      "opening_equity": 955.2802851724424,
+      "closing_equity": 955.2802851724425,
+      "net_pnl": 1.1368683772161603e-13,
+      "partial": false
+    },
+    "2025-06-03": {
+      "opening_equity": 955.2802851724425,
+      "closing_equity": 955.2802851724425,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-06-04": {
+      "opening_equity": 955.2802851724425,
+      "closing_equity": 955.2802851724425,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-06-05": {
+      "opening_equity": 955.2802851724425,
+      "closing_equity": 955.2802851724425,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-06-06": {
+      "opening_equity": 955.2802851724425,
+      "closing_equity": 955.2802851724425,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-06-07": {
+      "opening_equity": 955.2802851724425,
+      "closing_equity": 955.2802851724425,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-06-08": {
+      "opening_equity": 955.2802851724425,
+      "closing_equity": 955.2802851724425,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-06-09": {
+      "opening_equity": 955.2802851724425,
+      "closing_equity": 955.2802851724425,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-06-10": {
+      "opening_equity": 955.2802851724425,
+      "closing_equity": 955.2802851724424,
+      "net_pnl": -1.1368683772161603e-13,
+      "partial": false
+    },
+    "2025-06-11": {
+      "opening_equity": 955.2802851724424,
+      "closing_equity": 955.2802851724424,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-06-12": {
+      "opening_equity": 955.2802851724424,
+      "closing_equity": 955.2802851724424,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-06-13": {
+      "opening_equity": 955.2802851724424,
+      "closing_equity": 955.2802851724424,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-06-14": {
+      "opening_equity": 955.2802851724424,
+      "closing_equity": 955.2802851724425,
+      "net_pnl": 1.1368683772161603e-13,
+      "partial": false
+    },
+    "2025-06-15": {
+      "opening_equity": 955.2802851724425,
+      "closing_equity": 955.2802851724425,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-06-16": {
+      "opening_equity": 955.2802851724425,
+      "closing_equity": 955.2802851724423,
+      "net_pnl": -2.2737367544323206e-13,
+      "partial": false
+    },
+    "2025-06-17": {
+      "opening_equity": 955.2802851724423,
+      "closing_equity": 955.2802851724423,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-06-18": {
+      "opening_equity": 955.2802851724423,
+      "closing_equity": 955.2802851724423,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-06-19": {
+      "opening_equity": 955.2802851724423,
+      "closing_equity": 955.2802851724422,
+      "net_pnl": -1.1368683772161603e-13,
+      "partial": false
+    },
+    "2025-06-20": {
+      "opening_equity": 955.2802851724422,
+      "closing_equity": 955.2802851724423,
+      "net_pnl": 1.1368683772161603e-13,
+      "partial": false
+    },
+    "2025-06-21": {
+      "opening_equity": 955.2802851724423,
+      "closing_equity": 955.2802851724423,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-06-22": {
+      "opening_equity": 955.2802851724423,
+      "closing_equity": 934.7927851724422,
+      "net_pnl": -20.487500000000068,
+      "partial": false
+    },
+    "2025-06-23": {
+      "opening_equity": 934.7927851724422,
+      "closing_equity": 934.7927851724422,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-06-24": {
+      "opening_equity": 934.7927851724422,
+      "closing_equity": 934.7927851724422,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-06-25": {
+      "opening_equity": 934.7927851724422,
+      "closing_equity": 934.9769650908928,
+      "net_pnl": 0.18417991845058168,
+      "partial": false
+    },
+    "2025-06-26": {
+      "opening_equity": 934.9769650908928,
+      "closing_equity": 934.9769650908927,
+      "net_pnl": -1.1368683772161603e-13,
+      "partial": false
+    },
+    "2025-06-27": {
+      "opening_equity": 934.9769650908927,
+      "closing_equity": 934.9769650908927,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-06-28": {
+      "opening_equity": 934.9769650908927,
+      "closing_equity": 934.9769650908927,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-06-29": {
+      "opening_equity": 934.9769650908927,
+      "closing_equity": 938.0102660619041,
+      "net_pnl": 3.0333009710113856,
+      "partial": false
+    },
+    "2025-06-30": {
+      "opening_equity": 938.0102660619041,
+      "closing_equity": 938.0102660619041,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-07-01": {
+      "opening_equity": 938.0102660619041,
+      "closing_equity": 961.4852685655615,
+      "net_pnl": 23.47500250365738,
+      "partial": false
+    },
+    "2025-07-02": {
+      "opening_equity": 961.4852685655615,
+      "closing_equity": 942.0712795545726,
+      "net_pnl": -19.41398901098887,
+      "partial": false
+    },
+    "2025-07-03": {
+      "opening_equity": 942.0712795545726,
+      "closing_equity": 948.5373458625137,
+      "net_pnl": 6.466066307941105,
+      "partial": false
+    },
+    "2025-07-04": {
+      "opening_equity": 948.5373458625137,
+      "closing_equity": 941.6677937638133,
+      "net_pnl": -6.86955209870041,
+      "partial": false
+    },
+    "2025-07-05": {
+      "opening_equity": 941.6677937638133,
+      "closing_equity": 946.1190924272878,
+      "net_pnl": 4.4512986634745175,
+      "partial": false
+    },
+    "2025-07-06": {
+      "opening_equity": 946.1190924272878,
+      "closing_equity": 941.662420030667,
+      "net_pnl": -4.456672396620775,
+      "partial": false
+    },
+    "2025-07-07": {
+      "opening_equity": 941.662420030667,
+      "closing_equity": 978.1875557347798,
+      "net_pnl": 36.52513570411281,
+      "partial": false
+    },
+    "2025-07-08": {
+      "opening_equity": 978.1875557347798,
+      "closing_equity": 990.6168926484926,
+      "net_pnl": 12.429336913712746,
+      "partial": false
+    },
+    "2025-07-09": {
+      "opening_equity": 990.6168926484926,
+      "closing_equity": 997.6486333694039,
+      "net_pnl": 7.03174072091133,
+      "partial": false
+    },
+    "2025-07-10": {
+      "opening_equity": 997.6486333694039,
+      "closing_equity": 1034.9923550068575,
+      "net_pnl": 37.34372163745354,
+      "partial": false
+    },
+    "2025-07-11": {
+      "opening_equity": 1034.9923550068575,
+      "closing_equity": 1065.3461707734655,
+      "net_pnl": 30.353815766608022,
+      "partial": false
+    },
+    "2025-07-12": {
+      "opening_equity": 1065.3461707734655,
+      "closing_equity": 1075.7461317756276,
+      "net_pnl": 10.399961002162172,
+      "partial": false
+    },
+    "2025-07-13": {
+      "opening_equity": 1075.7461317756276,
+      "closing_equity": 1091.5647015710101,
+      "net_pnl": 15.818569795382473,
+      "partial": false
+    },
+    "2025-07-14": {
+      "opening_equity": 1091.5647015710101,
+      "closing_equity": 1090.6509426281987,
+      "net_pnl": -0.9137589428114552,
+      "partial": false
+    },
+    "2025-07-15": {
+      "opening_equity": 1090.6509426281987,
+      "closing_equity": 1070.1037189125193,
+      "net_pnl": -20.547223715679365,
+      "partial": false
+    },
+    "2025-07-16": {
+      "opening_equity": 1070.1037189125193,
+      "closing_equity": 1129.5421588461875,
+      "net_pnl": 59.43843993366818,
+      "partial": false
+    },
+    "2025-07-17": {
+      "opening_equity": 1129.5421588461875,
+      "closing_equity": 1120.497821544815,
+      "net_pnl": -9.04433730137248,
+      "partial": false
+    },
+    "2025-07-18": {
+      "opening_equity": 1120.497821544815,
+      "closing_equity": 1136.2937019746355,
+      "net_pnl": 15.7958804298205,
+      "partial": false
+    },
+    "2025-07-19": {
+      "opening_equity": 1136.2937019746355,
+      "closing_equity": 1157.0923530700043,
+      "net_pnl": 20.79865109536877,
+      "partial": false
+    },
+    "2025-07-20": {
+      "opening_equity": 1157.0923530700043,
+      "closing_equity": 1180.1806013963214,
+      "net_pnl": 23.08824832631717,
+      "partial": false
+    },
+    "2025-07-21": {
+      "opening_equity": 1180.1806013963214,
+      "closing_equity": 1144.536857520572,
+      "net_pnl": -35.64374387574935,
+      "partial": false
+    },
+    "2025-07-22": {
+      "opening_equity": 1144.536857520572,
+      "closing_equity": 1157.5076714740605,
+      "net_pnl": 12.97081395348846,
+      "partial": false
+    },
+    "2025-07-23": {
+      "opening_equity": 1157.5076714740605,
+      "closing_equity": 1164.3023090579532,
+      "net_pnl": 6.794637583892609,
+      "partial": false
+    },
+    "2025-07-24": {
+      "opening_equity": 1164.3023090579532,
+      "closing_equity": 1161.6453586653918,
+      "net_pnl": -2.6569503925613844,
+      "partial": false
+    },
+    "2025-07-25": {
+      "opening_equity": 1161.6453586653918,
+      "closing_equity": 1146.5210248363364,
+      "net_pnl": -15.124333829055331,
+      "partial": false
+    },
+    "2025-07-26": {
+      "opening_equity": 1146.5210248363364,
+      "closing_equity": 1149.8293581696696,
+      "net_pnl": 3.3083333333331666,
+      "partial": false
+    },
+    "2025-07-27": {
+      "opening_equity": 1149.8293581696696,
+      "closing_equity": 1135.9557664200254,
+      "net_pnl": -13.87359174964422,
+      "partial": false
+    },
+    "2025-07-28": {
+      "opening_equity": 1135.9557664200254,
+      "closing_equity": 1171.7843223455993,
+      "net_pnl": 35.82855592557394,
+      "partial": false
+    },
+    "2025-07-29": {
+      "opening_equity": 1171.7843223455993,
+      "closing_equity": 1168.7934659960993,
+      "net_pnl": -2.9908563495000635,
+      "partial": false
+    },
+    "2025-07-30": {
+      "opening_equity": 1168.7934659960993,
+      "closing_equity": 1161.0697753850295,
+      "net_pnl": -7.723690611069742,
+      "partial": false
+    },
+    "2025-07-31": {
+      "opening_equity": 1161.0697753850295,
+      "closing_equity": 1168.122292479047,
+      "net_pnl": 7.052517094017503,
+      "partial": false
+    },
+    "2025-08-01": {
+      "opening_equity": 1168.122292479047,
+      "closing_equity": 1192.4416315069923,
+      "net_pnl": 24.31933902794526,
+      "partial": false
+    },
+    "2025-08-02": {
+      "opening_equity": 1192.4416315069923,
+      "closing_equity": 1206.0321159377318,
+      "net_pnl": 13.59048443073948,
+      "partial": false
+    },
+    "2025-08-03": {
+      "opening_equity": 1206.0321159377318,
+      "closing_equity": 1223.8292501219566,
+      "net_pnl": 17.797134184224888,
+      "partial": false
+    },
+    "2025-08-04": {
+      "opening_equity": 1223.8292501219566,
+      "closing_equity": 1262.9190280787093,
+      "net_pnl": 39.08977795675264,
+      "partial": false
+    },
+    "2025-08-05": {
+      "opening_equity": 1262.9190280787093,
+      "closing_equity": 1267.7857426380963,
+      "net_pnl": 4.866714559386992,
+      "partial": false
+    },
+    "2025-08-06": {
+      "opening_equity": 1267.7857426380963,
+      "closing_equity": 1259.098936279715,
+      "net_pnl": -8.686806358381318,
+      "partial": false
+    },
+    "2025-08-07": {
+      "opening_equity": 1259.098936279715,
+      "closing_equity": 1262.3072696130482,
+      "net_pnl": 3.2083333333332575,
+      "partial": false
+    },
+    "2025-08-08": {
+      "opening_equity": 1262.3072696130482,
+      "closing_equity": 1260.780842391068,
+      "net_pnl": -1.526427221980157,
+      "partial": false
+    },
+    "2025-08-09": {
+      "opening_equity": 1260.780842391068,
+      "closing_equity": 1268.0314147049253,
+      "net_pnl": 7.250572313857219,
+      "partial": false
+    },
+    "2025-08-10": {
+      "opening_equity": 1268.0314147049253,
+      "closing_equity": 1286.2917778760016,
+      "net_pnl": 18.26036317107628,
+      "partial": false
+    },
+    "2025-08-11": {
+      "opening_equity": 1286.2917778760016,
+      "closing_equity": 1299.1212828038394,
+      "net_pnl": 12.829504927837888,
+      "partial": false
+    },
+    "2025-08-12": {
+      "opening_equity": 1299.1212828038394,
+      "closing_equity": 1239.823760281317,
+      "net_pnl": -59.29752252252251,
+      "partial": false
+    },
+    "2025-08-13": {
+      "opening_equity": 1239.823760281317,
+      "closing_equity": 1248.6389561185815,
+      "net_pnl": 8.815195837264582,
+      "partial": false
+    },
+    "2025-08-14": {
+      "opening_equity": 1248.6389561185815,
+      "closing_equity": 1261.8891887974598,
+      "net_pnl": 13.25023267887832,
+      "partial": false
+    },
+    "2025-08-15": {
+      "opening_equity": 1261.8891887974598,
+      "closing_equity": 1260.9517746899526,
+      "net_pnl": -0.9374141075072657,
+      "partial": false
+    },
+    "2025-08-16": {
+      "opening_equity": 1260.9517746899526,
+      "closing_equity": 1244.8522016270203,
+      "net_pnl": -16.099573062932222,
+      "partial": false
+    },
+    "2025-08-17": {
+      "opening_equity": 1244.8522016270203,
+      "closing_equity": 1247.6142880769207,
+      "net_pnl": 2.76208644990038,
+      "partial": false
+    },
+    "2025-08-18": {
+      "opening_equity": 1247.6142880769207,
+      "closing_equity": 1252.8926068407131,
+      "net_pnl": 5.278318763792413,
+      "partial": false
+    },
+    "2025-08-19": {
+      "opening_equity": 1252.8926068407131,
+      "closing_equity": 1277.3774044705663,
+      "net_pnl": 24.48479762985312,
+      "partial": false
+    },
+    "2025-08-20": {
+      "opening_equity": 1277.3774044705663,
+      "closing_equity": 1288.2813169251035,
+      "net_pnl": 10.903912454537249,
+      "partial": false
+    },
+    "2025-08-21": {
+      "opening_equity": 1288.2813169251035,
+      "closing_equity": 1281.7741067703346,
+      "net_pnl": -6.507210154768927,
+      "partial": false
+    },
+    "2025-08-22": {
+      "opening_equity": 1281.7741067703346,
+      "closing_equity": 1276.5506318668597,
+      "net_pnl": -5.22347490347488,
+      "partial": false
+    },
+    "2025-08-23": {
+      "opening_equity": 1276.5506318668597,
+      "closing_equity": 1306.6849886815678,
+      "net_pnl": 30.1343568147081,
+      "partial": false
+    },
+    "2025-08-24": {
+      "opening_equity": 1306.6849886815678,
+      "closing_equity": 1284.3107873568038,
+      "net_pnl": -22.374201324764044,
+      "partial": false
+    },
+    "2025-08-25": {
+      "opening_equity": 1284.3107873568038,
+      "closing_equity": 1286.201185543663,
+      "net_pnl": 1.8903981868593291,
+      "partial": false
+    },
+    "2025-08-26": {
+      "opening_equity": 1286.201185543663,
+      "closing_equity": 1249.1252232274892,
+      "net_pnl": -37.0759623161739,
+      "partial": false
+    },
+    "2025-08-27": {
+      "opening_equity": 1249.1252232274892,
+      "closing_equity": 1198.09046141586,
+      "net_pnl": -51.034761811629096,
+      "partial": false
+    },
+    "2025-08-28": {
+      "opening_equity": 1198.09046141586,
+      "closing_equity": 1200.5417430750385,
+      "net_pnl": 2.4512816591784485,
+      "partial": false
+    },
+    "2025-08-29": {
+      "opening_equity": 1200.5417430750385,
+      "closing_equity": 1180.354321812768,
+      "net_pnl": -20.187421262270618,
+      "partial": false
+    },
+    "2025-08-30": {
+      "opening_equity": 1180.354321812768,
+      "closing_equity": 1181.1576326235786,
+      "net_pnl": 0.8033108108106717,
+      "partial": false
+    },
+    "2025-08-31": {
+      "opening_equity": 1181.1576326235786,
+      "closing_equity": 1187.1412038567157,
+      "net_pnl": 5.983571233137127,
+      "partial": false
+    },
+    "2025-09-01": {
+      "opening_equity": 1187.1412038567157,
+      "closing_equity": 1189.7792884918651,
+      "net_pnl": 2.6380846351494256,
+      "partial": false
+    },
+    "2025-09-02": {
+      "opening_equity": 1189.7792884918651,
+      "closing_equity": 1134.808723514285,
+      "net_pnl": -54.970564977580125,
+      "partial": false
+    },
+    "2025-09-03": {
+      "opening_equity": 1134.808723514285,
+      "closing_equity": 1149.7162700264284,
+      "net_pnl": 14.907546512143426,
+      "partial": false
+    },
+    "2025-09-04": {
+      "opening_equity": 1149.7162700264284,
+      "closing_equity": 1151.9284922486506,
+      "net_pnl": 2.212222222222181,
+      "partial": false
+    },
+    "2025-09-05": {
+      "opening_equity": 1151.9284922486506,
+      "closing_equity": 1158.3438715410755,
+      "net_pnl": 6.415379292424859,
+      "partial": false
+    },
+    "2025-09-06": {
+      "opening_equity": 1158.3438715410755,
+      "closing_equity": 1159.205436758467,
+      "net_pnl": 0.8615652173914441,
+      "partial": false
+    },
+    "2025-09-07": {
+      "opening_equity": 1159.205436758467,
+      "closing_equity": 1140.2916896320298,
+      "net_pnl": -18.9137471264371,
+      "partial": false
+    },
+    "2025-09-08": {
+      "opening_equity": 1140.2916896320298,
+      "closing_equity": 1136.6225726449159,
+      "net_pnl": -3.6691169871139664,
+      "partial": false
+    },
+    "2025-09-09": {
+      "opening_equity": 1136.6225726449159,
+      "closing_equity": 1147.2355684894071,
+      "net_pnl": 10.612995844491252,
+      "partial": false
+    },
+    "2025-09-10": {
+      "opening_equity": 1147.2355684894071,
+      "closing_equity": 1178.270619489221,
+      "net_pnl": 31.035050999813848,
+      "partial": false
+    },
+    "2025-09-11": {
+      "opening_equity": 1178.270619489221,
+      "closing_equity": 1181.9422496262075,
+      "net_pnl": 3.6716301369865505,
+      "partial": false
+    },
+    "2025-09-12": {
+      "opening_equity": 1181.9422496262075,
+      "closing_equity": 1214.3843631529728,
+      "net_pnl": 32.4421135267653,
+      "partial": false
+    },
+    "2025-09-13": {
+      "opening_equity": 1214.3843631529728,
+      "closing_equity": 1259.4425657790196,
+      "net_pnl": 45.05820262604675,
+      "partial": false
+    },
+    "2025-09-14": {
+      "opening_equity": 1259.4425657790196,
+      "closing_equity": 1260.7276152685258,
+      "net_pnl": 1.2850494895062639,
+      "partial": false
+    },
+    "2025-09-15": {
+      "opening_equity": 1260.7276152685258,
+      "closing_equity": 1223.2566908862532,
+      "net_pnl": -37.47092438227264,
+      "partial": false
+    },
+    "2025-09-16": {
+      "opening_equity": 1223.2566908862532,
+      "closing_equity": 1241.8832673579693,
+      "net_pnl": 18.626576471716135,
+      "partial": false
+    },
+    "2025-09-17": {
+      "opening_equity": 1241.8832673579693,
+      "closing_equity": 1266.7654574703452,
+      "net_pnl": 24.882190112375838,
+      "partial": false
+    },
+    "2025-09-18": {
+      "opening_equity": 1266.7654574703452,
+      "closing_equity": 1281.6424734063214,
+      "net_pnl": 14.87701593597626,
+      "partial": false
+    },
+    "2025-09-19": {
+      "opening_equity": 1281.6424734063214,
+      "closing_equity": 1286.6360670247623,
+      "net_pnl": 4.993593618440855,
+      "partial": false
+    },
+    "2025-09-20": {
+      "opening_equity": 1286.6360670247623,
+      "closing_equity": 1278.1432729071153,
+      "net_pnl": -8.492794117647009,
+      "partial": false
+    },
+    "2025-09-21": {
+      "opening_equity": 1278.1432729071153,
+      "closing_equity": 1213.091951671427,
+      "net_pnl": -65.05132123568819,
+      "partial": false
+    },
+    "2025-09-22": {
+      "opening_equity": 1213.091951671427,
+      "closing_equity": 1215.3573911028238,
+      "net_pnl": 2.2654394313967714,
+      "partial": false
+    },
+    "2025-09-23": {
+      "opening_equity": 1215.3573911028238,
+      "closing_equity": 1195.5313379672452,
+      "net_pnl": -19.826053135578604,
+      "partial": false
+    },
+    "2025-09-24": {
+      "opening_equity": 1195.5313379672452,
+      "closing_equity": 1206.3151048371392,
+      "net_pnl": 10.783766869893952,
+      "partial": false
+    },
+    "2025-09-25": {
+      "opening_equity": 1206.3151048371392,
+      "closing_equity": 1255.2843481414122,
+      "net_pnl": 48.96924330427305,
+      "partial": false
+    },
+    "2025-09-26": {
+      "opening_equity": 1255.2843481414122,
+      "closing_equity": 1299.2676859581697,
+      "net_pnl": 43.98333781675751,
+      "partial": false
+    },
+    "2025-09-27": {
+      "opening_equity": 1299.2676859581697,
+      "closing_equity": 1284.2252292871979,
+      "net_pnl": -15.042456670971887,
+      "partial": false
+    },
+    "2025-09-28": {
+      "opening_equity": 1284.2252292871979,
+      "closing_equity": 1285.7064821607612,
+      "net_pnl": 1.481252873563335,
+      "partial": false
+    },
+    "2025-09-29": {
+      "opening_equity": 1285.7064821607612,
+      "closing_equity": 1286.4464424240605,
+      "net_pnl": 0.739960263299281,
+      "partial": false
+    },
+    "2025-09-30": {
+      "opening_equity": 1286.4464424240605,
+      "closing_equity": 1286.4464424240605,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-10-01": {
+      "opening_equity": 1286.4464424240605,
+      "closing_equity": 1304.4473561556615,
+      "net_pnl": 18.00091373160103,
+      "partial": false
+    },
+    "2025-10-02": {
+      "opening_equity": 1304.4473561556615,
+      "closing_equity": 1398.1126701614605,
+      "net_pnl": 93.66531400579902,
+      "partial": false
+    },
+    "2025-10-03": {
+      "opening_equity": 1398.1126701614605,
+      "closing_equity": 1412.1106175385448,
+      "net_pnl": 13.997947377084301,
+      "partial": false
+    },
+    "2025-10-04": {
+      "opening_equity": 1412.1106175385448,
+      "closing_equity": 1401.5099920069008,
+      "net_pnl": -10.600625531644027,
+      "partial": false
+    },
+    "2025-10-05": {
+      "opening_equity": 1401.5099920069008,
+      "closing_equity": 1347.728784368498,
+      "net_pnl": -53.78120763840275,
+      "partial": false
+    },
+    "2025-10-06": {
+      "opening_equity": 1347.728784368498,
+      "closing_equity": 1353.0156916338428,
+      "net_pnl": 5.28690726534478,
+      "partial": false
+    },
+    "2025-10-07": {
+      "opening_equity": 1353.0156916338428,
+      "closing_equity": 1332.809191633843,
+      "net_pnl": -20.206499999999778,
+      "partial": false
+    },
+    "2025-10-08": {
+      "opening_equity": 1332.809191633843,
+      "closing_equity": 1321.6506523286748,
+      "net_pnl": -11.158539305168233,
+      "partial": false
+    },
+    "2025-10-09": {
+      "opening_equity": 1321.6506523286748,
+      "closing_equity": 1329.3988815189377,
+      "net_pnl": 7.748229190262919,
+      "partial": false
+    },
+    "2025-10-10": {
+      "opening_equity": 1329.3988815189377,
+      "closing_equity": 1338.668063363909,
+      "net_pnl": 9.269181844971172,
+      "partial": false
+    },
+    "2025-10-11": {
+      "opening_equity": 1338.668063363909,
+      "closing_equity": 1384.3506236855674,
+      "net_pnl": 45.68256032165846,
+      "partial": false
+    },
+    "2025-10-12": {
+      "opening_equity": 1384.3506236855674,
+      "closing_equity": 1365.0549796025145,
+      "net_pnl": -19.29564408305282,
+      "partial": false
+    },
+    "2025-10-13": {
+      "opening_equity": 1365.0549796025145,
+      "closing_equity": 1402.421967414097,
+      "net_pnl": 37.366987811582476,
+      "partial": false
+    },
+    "2025-10-14": {
+      "opening_equity": 1402.421967414097,
+      "closing_equity": 1402.4219674140968,
+      "net_pnl": -2.2737367544323206e-13,
+      "partial": false
+    },
+    "2025-10-15": {
+      "opening_equity": 1402.4219674140968,
+      "closing_equity": 1404.5990893653163,
+      "net_pnl": 2.177121951219533,
+      "partial": false
+    },
+    "2025-10-16": {
+      "opening_equity": 1404.5990893653163,
+      "closing_equity": 1413.7188361380431,
+      "net_pnl": 9.119746772726785,
+      "partial": false
+    },
+    "2025-10-17": {
+      "opening_equity": 1413.7188361380431,
+      "closing_equity": 1511.043114507727,
+      "net_pnl": 97.32427836968395,
+      "partial": false
+    },
+    "2025-10-18": {
+      "opening_equity": 1511.043114507727,
+      "closing_equity": 1526.4595895928794,
+      "net_pnl": 15.416475085152342,
+      "partial": false
+    },
+    "2025-10-19": {
+      "opening_equity": 1526.4595895928794,
+      "closing_equity": 1515.9394033859028,
+      "net_pnl": -10.520186206976632,
+      "partial": false
+    },
+    "2025-10-20": {
+      "opening_equity": 1515.9394033859028,
+      "closing_equity": 1504.158615459249,
+      "net_pnl": -11.78078792665383,
+      "partial": false
+    },
+    "2025-10-21": {
+      "opening_equity": 1504.158615459249,
+      "closing_equity": 1464.1945531232911,
+      "net_pnl": -39.964062335957806,
+      "partial": false
+    },
+    "2025-10-22": {
+      "opening_equity": 1464.1945531232911,
+      "closing_equity": 1576.487617055929,
+      "net_pnl": 112.29306393263778,
+      "partial": false
+    },
+    "2025-10-23": {
+      "opening_equity": 1576.487617055929,
+      "closing_equity": 1585.2581904668082,
+      "net_pnl": 8.770573410879251,
+      "partial": false
+    },
+    "2025-10-24": {
+      "opening_equity": 1585.2581904668082,
+      "closing_equity": 1586.854692241709,
+      "net_pnl": 1.5965017749008439,
+      "partial": false
+    },
+    "2025-10-25": {
+      "opening_equity": 1586.854692241709,
+      "closing_equity": 1558.1777167405771,
+      "net_pnl": -28.676975501131892,
+      "partial": false
+    },
+    "2025-10-26": {
+      "opening_equity": 1558.1777167405771,
+      "closing_equity": 1561.1871886561607,
+      "net_pnl": 3.0094719155836174,
+      "partial": false
+    },
+    "2025-10-27": {
+      "opening_equity": 1561.1871886561607,
+      "closing_equity": 1572.5548258850606,
+      "net_pnl": 11.367637228899866,
+      "partial": false
+    },
+    "2025-10-28": {
+      "opening_equity": 1572.5548258850606,
+      "closing_equity": 1576.279245503452,
+      "net_pnl": 3.7244196183914937,
+      "partial": false
+    },
+    "2025-10-29": {
+      "opening_equity": 1576.279245503452,
+      "closing_equity": 1577.9252102044952,
+      "net_pnl": 1.6459647010431127,
+      "partial": false
+    },
+    "2025-10-30": {
+      "opening_equity": 1577.9252102044952,
+      "closing_equity": 1577.9252102044952,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-10-31": {
+      "opening_equity": 1577.9252102044952,
+      "closing_equity": 1579.0263213156063,
+      "net_pnl": 1.101111111111095,
+      "partial": false
+    },
+    "2025-11-01": {
+      "opening_equity": 1579.0263213156063,
+      "closing_equity": 1566.5572730145825,
+      "net_pnl": -12.469048301023804,
+      "partial": false
+    },
+    "2025-11-02": {
+      "opening_equity": 1566.5572730145825,
+      "closing_equity": 1604.9449198841412,
+      "net_pnl": 38.387646869558694,
+      "partial": false
+    },
+    "2025-11-03": {
+      "opening_equity": 1604.9449198841412,
+      "closing_equity": 1606.621810562175,
+      "net_pnl": 1.6768906780337147,
+      "partial": false
+    },
+    "2025-11-04": {
+      "opening_equity": 1606.621810562175,
+      "closing_equity": 1601.6067887935642,
+      "net_pnl": -5.015021768610723,
+      "partial": false
+    },
+    "2025-11-05": {
+      "opening_equity": 1601.6067887935642,
+      "closing_equity": 1591.8107114462066,
+      "net_pnl": -9.796077347357595,
+      "partial": false
+    },
+    "2025-11-06": {
+      "opening_equity": 1591.8107114462066,
+      "closing_equity": 1608.5391908247964,
+      "net_pnl": 16.728479378589782,
+      "partial": false
+    },
+    "2025-11-07": {
+      "opening_equity": 1608.5391908247964,
+      "closing_equity": 1634.2045583322358,
+      "net_pnl": 25.66536750743944,
+      "partial": false
+    },
+    "2025-11-08": {
+      "opening_equity": 1634.2045583322358,
+      "closing_equity": 1608.9811240733507,
+      "net_pnl": -25.223434258885163,
+      "partial": false
+    },
+    "2025-11-09": {
+      "opening_equity": 1608.9811240733507,
+      "closing_equity": 1623.8215629054616,
+      "net_pnl": 14.840438832110976,
+      "partial": false
+    },
+    "2025-11-10": {
+      "opening_equity": 1623.8215629054616,
+      "closing_equity": 1630.5947105830458,
+      "net_pnl": 6.77314767758412,
+      "partial": false
+    },
+    "2025-11-11": {
+      "opening_equity": 1630.5947105830458,
+      "closing_equity": 1630.3814282599271,
+      "net_pnl": -0.2132823231186194,
+      "partial": false
+    },
+    "2025-11-12": {
+      "opening_equity": 1630.3814282599271,
+      "closing_equity": 1667.0491372977954,
+      "net_pnl": 36.667709037868235,
+      "partial": false
+    },
+    "2025-11-13": {
+      "opening_equity": 1667.0491372977954,
+      "closing_equity": 1659.797480290173,
+      "net_pnl": -7.251657007622271,
+      "partial": false
+    },
+    "2025-11-14": {
+      "opening_equity": 1659.797480290173,
+      "closing_equity": 1725.6093724491698,
+      "net_pnl": 65.81189215899667,
+      "partial": false
+    },
+    "2025-11-15": {
+      "opening_equity": 1725.6093724491698,
+      "closing_equity": 1796.8377878679803,
+      "net_pnl": 71.22841541881053,
+      "partial": false
+    },
+    "2025-11-16": {
+      "opening_equity": 1796.8377878679803,
+      "closing_equity": 1799.5512076915406,
+      "net_pnl": 2.7134198235603435,
+      "partial": false
+    },
+    "2025-11-17": {
+      "opening_equity": 1799.5512076915406,
+      "closing_equity": 1843.4776354190544,
+      "net_pnl": 43.92642772751378,
+      "partial": false
+    },
+    "2025-11-18": {
+      "opening_equity": 1843.4776354190544,
+      "closing_equity": 1833.4331354190545,
+      "net_pnl": -10.044499999999971,
+      "partial": false
+    },
+    "2025-11-19": {
+      "opening_equity": 1833.4331354190545,
+      "closing_equity": 1882.748758159472,
+      "net_pnl": 49.31562274041744,
+      "partial": false
+    },
+    "2025-11-20": {
+      "opening_equity": 1882.748758159472,
+      "closing_equity": 1852.6207655229596,
+      "net_pnl": -30.127992636512317,
+      "partial": false
+    },
+    "2025-11-21": {
+      "opening_equity": 1852.6207655229596,
+      "closing_equity": 1894.719357376219,
+      "net_pnl": 42.09859185325945,
+      "partial": false
+    },
+    "2025-11-22": {
+      "opening_equity": 1894.719357376219,
+      "closing_equity": 1957.4222698812353,
+      "net_pnl": 62.70291250501623,
+      "partial": false
+    },
+    "2025-11-23": {
+      "opening_equity": 1957.4222698812353,
+      "closing_equity": 1938.8157465881327,
+      "net_pnl": -18.606523293102555,
+      "partial": false
+    },
+    "2025-11-24": {
+      "opening_equity": 1938.8157465881327,
+      "closing_equity": 1932.1094718685956,
+      "net_pnl": -6.7062747195370775,
+      "partial": false
+    },
+    "2025-11-25": {
+      "opening_equity": 1932.1094718685956,
+      "closing_equity": 1919.973670865927,
+      "net_pnl": -12.135801002668586,
+      "partial": false
+    },
+    "2025-11-26": {
+      "opening_equity": 1919.973670865927,
+      "closing_equity": 2048.5604319077142,
+      "net_pnl": 128.5867610417872,
+      "partial": false
+    },
+    "2025-11-27": {
+      "opening_equity": 2048.5604319077142,
+      "closing_equity": 2080.6999502160625,
+      "net_pnl": 32.139518308348215,
+      "partial": false
+    },
+    "2025-11-28": {
+      "opening_equity": 2080.6999502160625,
+      "closing_equity": 2032.5917748540187,
+      "net_pnl": -48.10817536204377,
+      "partial": false
+    },
+    "2025-11-29": {
+      "opening_equity": 2032.5917748540187,
+      "closing_equity": 1992.1579673268725,
+      "net_pnl": -40.4338075271462,
+      "partial": false
+    },
+    "2025-11-30": {
+      "opening_equity": 1992.1579673268725,
+      "closing_equity": 1971.3060029357446,
+      "net_pnl": -20.85196439112792,
+      "partial": false
+    },
+    "2025-12-01": {
+      "opening_equity": 1971.3060029357446,
+      "closing_equity": 1978.9738668413258,
+      "net_pnl": 7.667863905581271,
+      "partial": false
+    },
+    "2025-12-02": {
+      "opening_equity": 1978.9738668413258,
+      "closing_equity": 1990.6082603683526,
+      "net_pnl": 11.63439352702676,
+      "partial": false
+    },
+    "2025-12-03": {
+      "opening_equity": 1990.6082603683526,
+      "closing_equity": 1980.0177204649685,
+      "net_pnl": -10.59053990338407,
+      "partial": false
+    },
+    "2025-12-04": {
+      "opening_equity": 1980.0177204649685,
+      "closing_equity": 1934.4749386440903,
+      "net_pnl": -45.54278182087819,
+      "partial": false
+    },
+    "2025-12-05": {
+      "opening_equity": 1934.4749386440903,
+      "closing_equity": 1900.628764790817,
+      "net_pnl": -33.846173853273285,
+      "partial": false
+    },
+    "2025-12-06": {
+      "opening_equity": 1900.628764790817,
+      "closing_equity": 2028.2545969055777,
+      "net_pnl": 127.62583211476067,
+      "partial": false
+    },
+    "2025-12-07": {
+      "opening_equity": 2028.2545969055777,
+      "closing_equity": 2094.270021792469,
+      "net_pnl": 66.0154248868912,
+      "partial": false
+    },
+    "2025-12-08": {
+      "opening_equity": 2094.270021792469,
+      "closing_equity": 2159.2199653738644,
+      "net_pnl": 64.94994358139547,
+      "partial": false
+    },
+    "2025-12-09": {
+      "opening_equity": 2159.2199653738644,
+      "closing_equity": 2202.278236836291,
+      "net_pnl": 43.058271462426546,
+      "partial": false
+    },
+    "2025-12-10": {
+      "opening_equity": 2202.278236836291,
+      "closing_equity": 2226.9866806881537,
+      "net_pnl": 24.70844385186274,
+      "partial": false
+    },
+    "2025-12-11": {
+      "opening_equity": 2226.9866806881537,
+      "closing_equity": 2253.7651026304134,
+      "net_pnl": 26.778421942259683,
+      "partial": false
+    },
+    "2025-12-12": {
+      "opening_equity": 2253.7651026304134,
+      "closing_equity": 2201.1883726028673,
+      "net_pnl": -52.57673002754609,
+      "partial": false
+    },
+    "2025-12-13": {
+      "opening_equity": 2201.1883726028673,
+      "closing_equity": 2184.4057522180074,
+      "net_pnl": -16.78262038485991,
+      "partial": false
+    },
+    "2025-12-14": {
+      "opening_equity": 2184.4057522180074,
+      "closing_equity": 2231.6288778716607,
+      "net_pnl": 47.22312565365337,
+      "partial": false
+    },
+    "2025-12-15": {
+      "opening_equity": 2231.6288778716607,
+      "closing_equity": 2248.3017864723224,
+      "net_pnl": 16.672908600661685,
+      "partial": false
+    },
+    "2025-12-16": {
+      "opening_equity": 2248.3017864723224,
+      "closing_equity": 2185.5430074345068,
+      "net_pnl": -62.75877903781566,
+      "partial": false
+    },
+    "2025-12-17": {
+      "opening_equity": 2185.5430074345068,
+      "closing_equity": 2290.775355191984,
+      "net_pnl": 105.23234775747733,
+      "partial": false
+    },
+    "2025-12-18": {
+      "opening_equity": 2290.775355191984,
+      "closing_equity": 2291.7951738140096,
+      "net_pnl": 1.0198186220254684,
+      "partial": false
+    },
+    "2025-12-19": {
+      "opening_equity": 2291.7951738140096,
+      "closing_equity": 2317.919470456056,
+      "net_pnl": 26.124296642046374,
+      "partial": false
+    },
+    "2025-12-20": {
+      "opening_equity": 2317.919470456056,
+      "closing_equity": 2299.301791822232,
+      "net_pnl": -18.617678633823743,
+      "partial": false
+    },
+    "2025-12-21": {
+      "opening_equity": 2299.301791822232,
+      "closing_equity": 2368.160551790892,
+      "net_pnl": 68.8587599686598,
+      "partial": false
+    },
+    "2025-12-22": {
+      "opening_equity": 2368.160551790892,
+      "closing_equity": 2481.0536804938474,
+      "net_pnl": 112.89312870295544,
+      "partial": false
+    },
+    "2025-12-23": {
+      "opening_equity": 2481.0536804938474,
+      "closing_equity": 2482.192327397489,
+      "net_pnl": 1.1386469036415292,
+      "partial": false
+    },
+    "2025-12-24": {
+      "opening_equity": 2482.192327397489,
+      "closing_equity": 2447.498807357699,
+      "net_pnl": -34.693520039789746,
+      "partial": false
+    },
+    "2025-12-25": {
+      "opening_equity": 2447.498807357699,
+      "closing_equity": 2435.594472279018,
+      "net_pnl": -11.904335078681015,
+      "partial": false
+    },
+    "2025-12-26": {
+      "opening_equity": 2435.594472279018,
+      "closing_equity": 2460.8058683472264,
+      "net_pnl": 25.21139606820816,
+      "partial": false
+    },
+    "2025-12-27": {
+      "opening_equity": 2460.8058683472264,
+      "closing_equity": 2433.399620490767,
+      "net_pnl": -27.40624785645923,
+      "partial": false
+    },
+    "2025-12-28": {
+      "opening_equity": 2433.399620490767,
+      "closing_equity": 2413.2517703484727,
+      "net_pnl": -20.147850142294374,
+      "partial": false
+    },
+    "2025-12-29": {
+      "opening_equity": 2413.2517703484727,
+      "closing_equity": 2431.785875661329,
+      "net_pnl": 18.534105312856354,
+      "partial": false
+    },
+    "2025-12-30": {
+      "opening_equity": 2431.785875661329,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 14.53136635650435,
+      "partial": false
+    },
+    "2025-12-31": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-01-01": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-01-02": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-01-03": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-01-04": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-01-05": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-01-06": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-01-07": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-01-08": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-01-09": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-01-10": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-01-11": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-01-12": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-01-13": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-01-14": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-01-15": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-01-16": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-01-17": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-01-18": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-01-19": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-01-20": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-01-21": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-01-22": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-01-23": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-01-24": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-01-25": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-01-26": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-01-27": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-01-28": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-01-29": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-01-30": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-01-31": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-02-01": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-02-02": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-02-03": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-02-04": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-02-05": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-02-06": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-02-07": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-02-08": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-02-09": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-02-10": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-02-11": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-02-12": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-02-13": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-02-14": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-02-15": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-02-16": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-02-17": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-02-18": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-02-19": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-02-20": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-02-21": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-02-22": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-02-23": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2469.8767765603966,
+      "net_pnl": 23.559534542563142,
+      "partial": true
+    }
+  },
+  "equity_cash_committed_drawdown": [
+    {
+      "date": "2024-12-07",
+      "equity": 1000.0,
+      "cash": 979.981,
+      "committed": 20.019,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2024-12-08",
+      "equity": 1000.0000000000001,
+      "cash": 919.9116000000001,
+      "committed": 80.0884,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2024-12-09",
+      "equity": 1000.0000000000001,
+      "cash": 919.9116000000001,
+      "committed": 80.0884,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2024-12-10",
+      "equity": 1000.0000000000001,
+      "cash": 919.9116000000001,
+      "committed": 80.0884,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2024-12-11",
+      "equity": 1000.0000000000001,
+      "cash": 919.9116000000001,
+      "committed": 80.0884,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2024-12-12",
+      "equity": 1000.0000000000001,
+      "cash": 919.9116000000001,
+      "committed": 80.0884,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2024-12-13",
+      "equity": 1000.0000000000001,
+      "cash": 919.9116000000001,
+      "committed": 80.0884,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2024-12-14",
+      "equity": 1000.0000000000001,
+      "cash": 919.9116000000001,
+      "committed": 80.0884,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2024-12-15",
+      "equity": 1000.0000000000001,
+      "cash": 919.9116000000001,
+      "committed": 80.0884,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2024-12-16",
+      "equity": 1000.0000000000001,
+      "cash": 919.9116000000001,
+      "committed": 80.0884,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2024-12-17",
+      "equity": 1000.0000000000001,
+      "cash": 919.9116000000001,
+      "committed": 80.0884,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2024-12-18",
+      "equity": 1000.0000000000001,
+      "cash": 919.9116000000001,
+      "committed": 80.0884,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2024-12-19",
+      "equity": 1000.0000000000001,
+      "cash": 919.9116000000001,
+      "committed": 80.0884,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2024-12-20",
+      "equity": 1000.0000000000001,
+      "cash": 919.9116000000001,
+      "committed": 80.0884,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2024-12-21",
+      "equity": 1000.0000000000001,
+      "cash": 919.9116000000001,
+      "committed": 80.0884,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2024-12-22",
+      "equity": 1000.0000000000001,
+      "cash": 919.9116000000001,
+      "committed": 80.0884,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2024-12-23",
+      "equity": 1000.0000000000001,
+      "cash": 919.9116000000001,
+      "committed": 80.0884,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2024-12-24",
+      "equity": 1000.0000000000001,
+      "cash": 919.9116000000001,
+      "committed": 80.0884,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2024-12-25",
+      "equity": 1000.0000000000001,
+      "cash": 919.9116000000001,
+      "committed": 80.0884,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2024-12-26",
+      "equity": 1000.0000000000001,
+      "cash": 919.9116000000001,
+      "committed": 80.0884,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2024-12-27",
+      "equity": 1000.0000000000001,
+      "cash": 919.9116000000001,
+      "committed": 80.0884,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2024-12-28",
+      "equity": 1000.0000000000001,
+      "cash": 919.9116000000001,
+      "committed": 80.0884,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2024-12-29",
+      "equity": 1000.0000000000001,
+      "cash": 919.9116000000001,
+      "committed": 80.0884,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2024-12-30",
+      "equity": 1000.0000000000001,
+      "cash": 919.9116000000001,
+      "committed": 80.0884,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2024-12-31",
+      "equity": 1000.0000000000001,
+      "cash": 919.9116000000001,
+      "committed": 80.0884,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-01-01",
+      "equity": 1000.0000000000001,
+      "cash": 919.9116000000001,
+      "committed": 80.0884,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-01-02",
+      "equity": 1000.0000000000001,
+      "cash": 919.9116000000001,
+      "committed": 80.0884,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-01-03",
+      "equity": 1000.0000000000001,
+      "cash": 919.9116000000001,
+      "committed": 80.0884,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-01-04",
+      "equity": 1000.0000000000001,
+      "cash": 919.9116000000001,
+      "committed": 80.0884,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-01-05",
+      "equity": 1000.0000000000001,
+      "cash": 919.9116000000001,
+      "committed": 80.0884,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-01-06",
+      "equity": 1000.0000000000001,
+      "cash": 919.9116000000001,
+      "committed": 80.0884,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-01-07",
+      "equity": 1000.0000000000001,
+      "cash": 919.9116000000001,
+      "committed": 80.0884,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-01-08",
+      "equity": 1000.0000000000001,
+      "cash": 919.9116000000001,
+      "committed": 80.0884,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-01-09",
+      "equity": 1000.0000000000001,
+      "cash": 919.9116000000001,
+      "committed": 80.0884,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-01-10",
+      "equity": 1000.0000000000001,
+      "cash": 919.9116000000001,
+      "committed": 80.0884,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-01-11",
+      "equity": 1000.0000000000001,
+      "cash": 919.9116000000001,
+      "committed": 80.0884,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-01-12",
+      "equity": 1000.0000000000001,
+      "cash": 919.9116000000001,
+      "committed": 80.0884,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-01-13",
+      "equity": 1000.0000000000001,
+      "cash": 919.9116000000001,
+      "committed": 80.0884,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-01-14",
+      "equity": 1000.0000000000001,
+      "cash": 919.9116000000001,
+      "committed": 80.0884,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-01-15",
+      "equity": 1000.0000000000001,
+      "cash": 919.9116000000001,
+      "committed": 80.0884,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-01-16",
+      "equity": 1000.0000000000001,
+      "cash": 889.5733500000001,
+      "committed": 110.42665,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-01-17",
+      "equity": 1000.0000000000001,
+      "cash": 889.5733500000001,
+      "committed": 110.42665,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-01-18",
+      "equity": 1000.0000000000001,
+      "cash": 889.5733500000001,
+      "committed": 110.42665,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-01-19",
+      "equity": 1000.0000000000001,
+      "cash": 889.5733500000001,
+      "committed": 110.42665,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-01-20",
+      "equity": 1000.0000000000001,
+      "cash": 889.5733500000001,
+      "committed": 110.42665,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-01-21",
+      "equity": 1000.0000000000001,
+      "cash": 889.5733500000001,
+      "committed": 110.42665,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-01-22",
+      "equity": 1000.0000000000001,
+      "cash": 889.5733500000001,
+      "committed": 110.42665,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-01-23",
+      "equity": 1000.0000000000001,
+      "cash": 889.5733500000001,
+      "committed": 110.42665,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-01-24",
+      "equity": 1000.0000000000001,
+      "cash": 889.5733500000001,
+      "committed": 110.42665,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-01-25",
+      "equity": 1000.0000000000001,
+      "cash": 879.5710000000001,
+      "committed": 120.429,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-01-26",
+      "equity": 1000.0000000000001,
+      "cash": 879.5710000000001,
+      "committed": 120.429,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-01-27",
+      "equity": 1000.0000000000001,
+      "cash": 879.5710000000001,
+      "committed": 120.429,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-01-28",
+      "equity": 1000.0000000000001,
+      "cash": 879.5710000000001,
+      "committed": 120.429,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-01-29",
+      "equity": 1000.0000000000001,
+      "cash": 879.5710000000001,
+      "committed": 120.429,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-01-30",
+      "equity": 1000.0000000000001,
+      "cash": 879.5710000000001,
+      "committed": 120.429,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-01-31",
+      "equity": 1000.0,
+      "cash": 849.0282500000001,
+      "committed": 150.97175,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-02-01",
+      "equity": 1000.0,
+      "cash": 849.0282500000001,
+      "committed": 150.97175,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-02-02",
+      "equity": 1000.0,
+      "cash": 849.0282500000001,
+      "committed": 150.97175,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-02-03",
+      "equity": 1000.0,
+      "cash": 849.0282500000001,
+      "committed": 150.97175,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-02-04",
+      "equity": 1000.0,
+      "cash": 849.0282500000001,
+      "committed": 150.97175,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-02-05",
+      "equity": 1000.0,
+      "cash": 849.0282500000001,
+      "committed": 150.97175,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-02-06",
+      "equity": 1000.0,
+      "cash": 849.0282500000001,
+      "committed": 150.97175,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-02-07",
+      "equity": 1000.0000000000001,
+      "cash": 839.0082500000001,
+      "committed": 160.99175,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-02-08",
+      "equity": 1000.0000000000001,
+      "cash": 839.0082500000001,
+      "committed": 160.99175,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-02-09",
+      "equity": 1000.0000000000001,
+      "cash": 839.0082500000001,
+      "committed": 160.99175,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-02-10",
+      "equity": 1000.0000000000001,
+      "cash": 839.0082500000001,
+      "committed": 160.99175,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-02-11",
+      "equity": 1000.0000000000001,
+      "cash": 839.0082500000001,
+      "committed": 160.99175,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-02-12",
+      "equity": 1000.0000000000001,
+      "cash": 839.0082500000001,
+      "committed": 160.99175,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-02-13",
+      "equity": 1000.0000000000001,
+      "cash": 828.9775000000001,
+      "committed": 171.0225,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-02-14",
+      "equity": 1000.0,
+      "cash": 788.56575,
+      "committed": 211.43425,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-02-15",
+      "equity": 1000.0,
+      "cash": 788.56575,
+      "committed": 211.43425,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-02-16",
+      "equity": 1000.0,
+      "cash": 788.56575,
+      "committed": 211.43425,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-02-17",
+      "equity": 1000.0,
+      "cash": 788.56575,
+      "committed": 211.43425,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-02-18",
+      "equity": 1000.0,
+      "cash": 788.56575,
+      "committed": 211.43425,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-02-19",
+      "equity": 1000.0,
+      "cash": 788.56575,
+      "committed": 211.43425,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-02-20",
+      "equity": 1000.0,
+      "cash": 788.56575,
+      "committed": 211.43425,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-02-21",
+      "equity": 1000.0,
+      "cash": 788.56575,
+      "committed": 211.43425,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-02-22",
+      "equity": 1000.0,
+      "cash": 788.56575,
+      "committed": 211.43425,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-02-23",
+      "equity": 1000.0,
+      "cash": 788.56575,
+      "committed": 211.43425,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-02-24",
+      "equity": 1000.0,
+      "cash": 788.56575,
+      "committed": 211.43425,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-02-25",
+      "equity": 1000.0,
+      "cash": 788.56575,
+      "committed": 211.43425,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-02-26",
+      "equity": 1000.0,
+      "cash": 788.56575,
+      "committed": 211.43425,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-02-27",
+      "equity": 1000.0,
+      "cash": 788.56575,
+      "committed": 211.43425,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-02-28",
+      "equity": 1000.0,
+      "cash": 788.56575,
+      "committed": 211.43425,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-03-01",
+      "equity": 1000.0,
+      "cash": 788.56575,
+      "committed": 211.43425,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-03-02",
+      "equity": 1000.0,
+      "cash": 788.56575,
+      "committed": 211.43425,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-03-03",
+      "equity": 1000.0,
+      "cash": 788.56575,
+      "committed": 211.43425,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-03-04",
+      "equity": 1000.0,
+      "cash": 788.56575,
+      "committed": 211.43425,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-03-05",
+      "equity": 1000.0,
+      "cash": 788.56575,
+      "committed": 211.43425,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-03-06",
+      "equity": 1000.0,
+      "cash": 788.56575,
+      "committed": 211.43425,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-03-07",
+      "equity": 1000.0,
+      "cash": 788.56575,
+      "committed": 211.43425,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-03-08",
+      "equity": 1000.0,
+      "cash": 788.56575,
+      "committed": 211.43425,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-03-09",
+      "equity": 1000.0,
+      "cash": 788.56575,
+      "committed": 211.43425,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-03-10",
+      "equity": 1000.0,
+      "cash": 788.56575,
+      "committed": 211.43425,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-03-11",
+      "equity": 1000.0,
+      "cash": 788.56575,
+      "committed": 211.43425,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-03-12",
+      "equity": 1000.0,
+      "cash": 788.56575,
+      "committed": 211.43425,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-03-13",
+      "equity": 1000.0,
+      "cash": 788.56575,
+      "committed": 211.43425,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-03-14",
+      "equity": 1000.0,
+      "cash": 788.56575,
+      "committed": 211.43425,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-03-15",
+      "equity": 1000.0,
+      "cash": 788.56575,
+      "committed": 211.43425,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-03-16",
+      "equity": 1000.0,
+      "cash": 788.56575,
+      "committed": 211.43425,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-03-17",
+      "equity": 1000.0,
+      "cash": 788.56575,
+      "committed": 211.43425,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-03-18",
+      "equity": 1000.0,
+      "cash": 788.56575,
+      "committed": 211.43425,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-03-19",
+      "equity": 1000.0,
+      "cash": 788.56575,
+      "committed": 211.43425,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-03-20",
+      "equity": 1000.0,
+      "cash": 788.56575,
+      "committed": 211.43425,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-03-21",
+      "equity": 1000.0,
+      "cash": 788.56575,
+      "committed": 211.43425,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-03-22",
+      "equity": 1000.0,
+      "cash": 788.56575,
+      "committed": 211.43425,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-03-23",
+      "equity": 1000.0,
+      "cash": 788.56575,
+      "committed": 211.43425,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-03-24",
+      "equity": 1000.0,
+      "cash": 788.56575,
+      "committed": 211.43425,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-03-25",
+      "equity": 1000.0,
+      "cash": 788.56575,
+      "committed": 211.43425,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-03-26",
+      "equity": 1000.0,
+      "cash": 788.56575,
+      "committed": 211.43425,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-03-27",
+      "equity": 1000.0,
+      "cash": 788.56575,
+      "committed": 211.43425,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-03-28",
+      "equity": 1000.0,
+      "cash": 788.56575,
+      "committed": 211.43425,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-03-29",
+      "equity": 1000.0,
+      "cash": 788.56575,
+      "committed": 211.43425,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-03-30",
+      "equity": 1000.0,
+      "cash": 788.56575,
+      "committed": 211.43425,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-03-31",
+      "equity": 1000.0,
+      "cash": 778.55475,
+      "committed": 221.44525,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-04-01",
+      "equity": 1000.0,
+      "cash": 778.55475,
+      "committed": 221.44525,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-04-02",
+      "equity": 1000.0,
+      "cash": 778.55475,
+      "committed": 221.44525,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-04-03",
+      "equity": 1000.0,
+      "cash": 778.55475,
+      "committed": 221.44525,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-04-04",
+      "equity": 1000.0,
+      "cash": 778.55475,
+      "committed": 221.44525,
+      "drawdown": 1.1102230246251565e-16
+    },
+    {
+      "date": "2025-04-05",
+      "equity": 943.723434478507,
+      "cash": 843.621684478507,
+      "committed": 100.10175,
+      "drawdown": 0.05627656552149307
+    },
+    {
+      "date": "2025-04-06",
+      "equity": 943.723434478507,
+      "cash": 843.621684478507,
+      "committed": 100.10175,
+      "drawdown": 0.05627656552149307
+    },
+    {
+      "date": "2025-04-07",
+      "equity": 943.723434478507,
+      "cash": 843.621684478507,
+      "committed": 100.10175,
+      "drawdown": 0.05627656552149307
+    },
+    {
+      "date": "2025-04-08",
+      "equity": 943.723434478507,
+      "cash": 843.621684478507,
+      "committed": 100.10175,
+      "drawdown": 0.05627656552149307
+    },
+    {
+      "date": "2025-04-09",
+      "equity": 943.723434478507,
+      "cash": 843.621684478507,
+      "committed": 100.10175,
+      "drawdown": 0.05627656552149307
+    },
+    {
+      "date": "2025-04-10",
+      "equity": 943.723434478507,
+      "cash": 843.621684478507,
+      "committed": 100.10175,
+      "drawdown": 0.05627656552149307
+    },
+    {
+      "date": "2025-04-11",
+      "equity": 943.723434478507,
+      "cash": 843.621684478507,
+      "committed": 100.10175,
+      "drawdown": 0.05627656552149307
+    },
+    {
+      "date": "2025-04-12",
+      "equity": 943.723434478507,
+      "cash": 843.621684478507,
+      "committed": 100.10175,
+      "drawdown": 0.05627656552149307
+    },
+    {
+      "date": "2025-04-13",
+      "equity": 943.723434478507,
+      "cash": 843.621684478507,
+      "committed": 100.10175,
+      "drawdown": 0.05627656552149307
+    },
+    {
+      "date": "2025-04-14",
+      "equity": 943.723434478507,
+      "cash": 843.621684478507,
+      "committed": 100.10175,
+      "drawdown": 0.05627656552149307
+    },
+    {
+      "date": "2025-04-15",
+      "equity": 943.723434478507,
+      "cash": 843.621684478507,
+      "committed": 100.10175,
+      "drawdown": 0.05627656552149307
+    },
+    {
+      "date": "2025-04-16",
+      "equity": 943.723434478507,
+      "cash": 843.621684478507,
+      "committed": 100.10175,
+      "drawdown": 0.05627656552149307
+    },
+    {
+      "date": "2025-04-17",
+      "equity": 943.723434478507,
+      "cash": 843.621684478507,
+      "committed": 100.10175,
+      "drawdown": 0.05627656552149307
+    },
+    {
+      "date": "2025-04-18",
+      "equity": 943.723434478507,
+      "cash": 843.621684478507,
+      "committed": 100.10175,
+      "drawdown": 0.05627656552149307
+    },
+    {
+      "date": "2025-04-19",
+      "equity": 943.723434478507,
+      "cash": 843.621684478507,
+      "committed": 100.10175,
+      "drawdown": 0.05627656552149307
+    },
+    {
+      "date": "2025-04-20",
+      "equity": 943.723434478507,
+      "cash": 843.621684478507,
+      "committed": 100.10175,
+      "drawdown": 0.05627656552149307
+    },
+    {
+      "date": "2025-04-21",
+      "equity": 943.723434478507,
+      "cash": 843.621684478507,
+      "committed": 100.10175,
+      "drawdown": 0.05627656552149307
+    },
+    {
+      "date": "2025-04-22",
+      "equity": 943.723434478507,
+      "cash": 843.621684478507,
+      "committed": 100.10175,
+      "drawdown": 0.05627656552149307
+    },
+    {
+      "date": "2025-04-23",
+      "equity": 943.723434478507,
+      "cash": 843.621684478507,
+      "committed": 100.10175,
+      "drawdown": 0.05627656552149307
+    },
+    {
+      "date": "2025-04-24",
+      "equity": 943.723434478507,
+      "cash": 843.621684478507,
+      "committed": 100.10175,
+      "drawdown": 0.05627656552149307
+    },
+    {
+      "date": "2025-04-25",
+      "equity": 943.723434478507,
+      "cash": 843.621684478507,
+      "committed": 100.10175,
+      "drawdown": 0.05627656552149307
+    },
+    {
+      "date": "2025-04-26",
+      "equity": 943.723434478507,
+      "cash": 843.621684478507,
+      "committed": 100.10175,
+      "drawdown": 0.05627656552149307
+    },
+    {
+      "date": "2025-04-27",
+      "equity": 943.723434478507,
+      "cash": 843.621684478507,
+      "committed": 100.10175,
+      "drawdown": 0.05627656552149307
+    },
+    {
+      "date": "2025-04-28",
+      "equity": 943.723434478507,
+      "cash": 843.621684478507,
+      "committed": 100.10175,
+      "drawdown": 0.05627656552149307
+    },
+    {
+      "date": "2025-04-29",
+      "equity": 943.723434478507,
+      "cash": 843.621684478507,
+      "committed": 100.10175,
+      "drawdown": 0.05627656552149307
+    },
+    {
+      "date": "2025-04-30",
+      "equity": 943.723434478507,
+      "cash": 843.621684478507,
+      "committed": 100.10175,
+      "drawdown": 0.05627656552149307
+    },
+    {
+      "date": "2025-05-01",
+      "equity": 944.9483895346867,
+      "cash": 854.8576395346868,
+      "committed": 90.09075,
+      "drawdown": 0.05505161046531337
+    },
+    {
+      "date": "2025-05-02",
+      "equity": 944.9483895346867,
+      "cash": 854.8576395346868,
+      "committed": 90.09075,
+      "drawdown": 0.05505161046531337
+    },
+    {
+      "date": "2025-05-03",
+      "equity": 944.9483895346867,
+      "cash": 854.8576395346868,
+      "committed": 90.09075,
+      "drawdown": 0.05505161046531337
+    },
+    {
+      "date": "2025-05-04",
+      "equity": 944.9483895346867,
+      "cash": 854.8576395346868,
+      "committed": 90.09075,
+      "drawdown": 0.05505161046531337
+    },
+    {
+      "date": "2025-05-05",
+      "equity": 944.9483895346867,
+      "cash": 854.8576395346868,
+      "committed": 90.09075,
+      "drawdown": 0.05505161046531337
+    },
+    {
+      "date": "2025-05-06",
+      "equity": 945.1866949366324,
+      "cash": 865.0982949366324,
+      "committed": 80.0884,
+      "drawdown": 0.05481330506336768
+    },
+    {
+      "date": "2025-05-07",
+      "equity": 945.1866949366324,
+      "cash": 865.0982949366324,
+      "committed": 80.0884,
+      "drawdown": 0.05481330506336768
+    },
+    {
+      "date": "2025-05-08",
+      "equity": 945.1866949366324,
+      "cash": 865.0982949366324,
+      "committed": 80.0884,
+      "drawdown": 0.05481330506336768
+    },
+    {
+      "date": "2025-05-09",
+      "equity": 945.1866949366324,
+      "cash": 865.0982949366324,
+      "committed": 80.0884,
+      "drawdown": 0.05481330506336768
+    },
+    {
+      "date": "2025-05-10",
+      "equity": 945.1866949366324,
+      "cash": 865.0982949366324,
+      "committed": 80.0884,
+      "drawdown": 0.05481330506336768
+    },
+    {
+      "date": "2025-05-11",
+      "equity": 945.1866949366324,
+      "cash": 865.0982949366324,
+      "committed": 80.0884,
+      "drawdown": 0.05481330506336768
+    },
+    {
+      "date": "2025-05-12",
+      "equity": 945.1866949366324,
+      "cash": 865.0982949366324,
+      "committed": 80.0884,
+      "drawdown": 0.05481330506336768
+    },
+    {
+      "date": "2025-05-13",
+      "equity": 945.1866949366324,
+      "cash": 865.0982949366324,
+      "committed": 80.0884,
+      "drawdown": 0.05481330506336768
+    },
+    {
+      "date": "2025-05-14",
+      "equity": 945.1866949366324,
+      "cash": 865.0982949366324,
+      "committed": 80.0884,
+      "drawdown": 0.05481330506336768
+    },
+    {
+      "date": "2025-05-15",
+      "equity": 945.1866949366324,
+      "cash": 865.0982949366324,
+      "committed": 80.0884,
+      "drawdown": 0.05481330506336768
+    },
+    {
+      "date": "2025-05-16",
+      "equity": 945.1866949366324,
+      "cash": 865.0982949366324,
+      "committed": 80.0884,
+      "drawdown": 0.05481330506336768
+    },
+    {
+      "date": "2025-05-17",
+      "equity": 945.1866949366324,
+      "cash": 865.0982949366324,
+      "committed": 80.0884,
+      "drawdown": 0.05481330506336768
+    },
+    {
+      "date": "2025-05-18",
+      "equity": 945.1866949366324,
+      "cash": 865.0982949366324,
+      "committed": 80.0884,
+      "drawdown": 0.05481330506336768
+    },
+    {
+      "date": "2025-05-19",
+      "equity": 955.2802851724424,
+      "cash": 955.2802851724424,
+      "committed": 0,
+      "drawdown": 0.044719714827557655
+    },
+    {
+      "date": "2025-05-20",
+      "equity": 955.2802851724424,
+      "cash": 955.2802851724424,
+      "committed": 0,
+      "drawdown": 0.044719714827557655
+    },
+    {
+      "date": "2025-05-21",
+      "equity": 955.2802851724424,
+      "cash": 955.2802851724424,
+      "committed": 0,
+      "drawdown": 0.044719714827557655
+    },
+    {
+      "date": "2025-05-22",
+      "equity": 955.2802851724424,
+      "cash": 955.2802851724424,
+      "committed": 0,
+      "drawdown": 0.044719714827557655
+    },
+    {
+      "date": "2025-05-23",
+      "equity": 955.2802851724424,
+      "cash": 955.2802851724424,
+      "committed": 0,
+      "drawdown": 0.044719714827557655
+    },
+    {
+      "date": "2025-05-24",
+      "equity": 955.2802851724424,
+      "cash": 955.2802851724424,
+      "committed": 0,
+      "drawdown": 0.044719714827557655
+    },
+    {
+      "date": "2025-05-25",
+      "equity": 955.2802851724424,
+      "cash": 955.2802851724424,
+      "committed": 0,
+      "drawdown": 0.044719714827557655
+    },
+    {
+      "date": "2025-05-26",
+      "equity": 955.2802851724424,
+      "cash": 955.2802851724424,
+      "committed": 0,
+      "drawdown": 0.044719714827557655
+    },
+    {
+      "date": "2025-05-27",
+      "equity": 955.2802851724424,
+      "cash": 955.2802851724424,
+      "committed": 0,
+      "drawdown": 0.044719714827557655
+    },
+    {
+      "date": "2025-05-28",
+      "equity": 955.2802851724424,
+      "cash": 955.2802851724424,
+      "committed": 0,
+      "drawdown": 0.044719714827557655
+    },
+    {
+      "date": "2025-05-29",
+      "equity": 955.2802851724424,
+      "cash": 955.2802851724424,
+      "committed": 0,
+      "drawdown": 0.044719714827557655
+    },
+    {
+      "date": "2025-05-30",
+      "equity": 955.2802851724424,
+      "cash": 955.2802851724424,
+      "committed": 0,
+      "drawdown": 0.044719714827557655
+    },
+    {
+      "date": "2025-05-31",
+      "equity": 955.2802851724424,
+      "cash": 955.2802851724424,
+      "committed": 0,
+      "drawdown": 0.044719714827557655
+    },
+    {
+      "date": "2025-06-01",
+      "equity": 955.2802851724424,
+      "cash": 955.2802851724424,
+      "committed": 0,
+      "drawdown": 0.044719714827557655
+    },
+    {
+      "date": "2025-06-02",
+      "equity": 955.2802851724425,
+      "cash": 904.5887851724425,
+      "committed": 50.691500000000005,
+      "drawdown": 0.044719714827557544
+    },
+    {
+      "date": "2025-06-03",
+      "equity": 955.2802851724425,
+      "cash": 904.5887851724425,
+      "committed": 50.691500000000005,
+      "drawdown": 0.044719714827557544
+    },
+    {
+      "date": "2025-06-04",
+      "equity": 955.2802851724425,
+      "cash": 884.5019851724425,
+      "committed": 70.7783,
+      "drawdown": 0.044719714827557544
+    },
+    {
+      "date": "2025-06-05",
+      "equity": 955.2802851724425,
+      "cash": 884.5019851724425,
+      "committed": 70.7783,
+      "drawdown": 0.044719714827557544
+    },
+    {
+      "date": "2025-06-06",
+      "equity": 955.2802851724425,
+      "cash": 884.5019851724425,
+      "committed": 70.7783,
+      "drawdown": 0.044719714827557544
+    },
+    {
+      "date": "2025-06-07",
+      "equity": 955.2802851724425,
+      "cash": 884.5019851724425,
+      "committed": 70.7783,
+      "drawdown": 0.044719714827557544
+    },
+    {
+      "date": "2025-06-08",
+      "equity": 955.2802851724425,
+      "cash": 884.5019851724425,
+      "committed": 70.7783,
+      "drawdown": 0.044719714827557544
+    },
+    {
+      "date": "2025-06-09",
+      "equity": 955.2802851724425,
+      "cash": 884.5019851724425,
+      "committed": 70.7783,
+      "drawdown": 0.044719714827557544
+    },
+    {
+      "date": "2025-06-10",
+      "equity": 955.2802851724424,
+      "cash": 864.4369851724424,
+      "committed": 90.8433,
+      "drawdown": 0.044719714827557655
+    },
+    {
+      "date": "2025-06-11",
+      "equity": 955.2802851724424,
+      "cash": 864.4369851724424,
+      "committed": 90.8433,
+      "drawdown": 0.044719714827557655
+    },
+    {
+      "date": "2025-06-12",
+      "equity": 955.2802851724424,
+      "cash": 864.4369851724424,
+      "committed": 90.8433,
+      "drawdown": 0.044719714827557655
+    },
+    {
+      "date": "2025-06-13",
+      "equity": 955.2802851724424,
+      "cash": 864.4369851724424,
+      "committed": 90.8433,
+      "drawdown": 0.044719714827557655
+    },
+    {
+      "date": "2025-06-14",
+      "equity": 955.2802851724425,
+      "cash": 824.1277351724425,
+      "committed": 131.15255,
+      "drawdown": 0.044719714827557544
+    },
+    {
+      "date": "2025-06-15",
+      "equity": 955.2802851724425,
+      "cash": 824.1277351724425,
+      "committed": 131.15255,
+      "drawdown": 0.044719714827557544
+    },
+    {
+      "date": "2025-06-16",
+      "equity": 955.2802851724423,
+      "cash": 753.6212351724423,
+      "committed": 201.65905,
+      "drawdown": 0.044719714827557766
+    },
+    {
+      "date": "2025-06-17",
+      "equity": 955.2802851724423,
+      "cash": 733.4012351724423,
+      "committed": 221.87905,
+      "drawdown": 0.044719714827557766
+    },
+    {
+      "date": "2025-06-18",
+      "equity": 955.2802851724423,
+      "cash": 733.4012351724423,
+      "committed": 221.87905,
+      "drawdown": 0.044719714827557766
+    },
+    {
+      "date": "2025-06-19",
+      "equity": 955.2802851724422,
+      "cash": 713.3861351724422,
+      "committed": 241.89415,
+      "drawdown": 0.04471971482755788
+    },
+    {
+      "date": "2025-06-20",
+      "equity": 955.2802851724423,
+      "cash": 673.3136351724422,
+      "committed": 281.96665,
+      "drawdown": 0.044719714827557766
+    },
+    {
+      "date": "2025-06-21",
+      "equity": 955.2802851724423,
+      "cash": 663.1486351724423,
+      "committed": 292.13165,
+      "drawdown": 0.044719714827557766
+    },
+    {
+      "date": "2025-06-22",
+      "equity": 934.7927851724422,
+      "cash": 632.9068851724422,
+      "committed": 301.8859,
+      "drawdown": 0.06520721482755787
+    },
+    {
+      "date": "2025-06-23",
+      "equity": 934.7927851724422,
+      "cash": 632.9068851724422,
+      "committed": 301.8859,
+      "drawdown": 0.06520721482755787
+    },
+    {
+      "date": "2025-06-24",
+      "equity": 934.7927851724422,
+      "cash": 622.8873851724422,
+      "committed": 311.9054,
+      "drawdown": 0.06520721482755787
+    },
+    {
+      "date": "2025-06-25",
+      "equity": 934.9769650908928,
+      "cash": 623.0710650908928,
+      "committed": 311.9059,
+      "drawdown": 0.06502303490910732
+    },
+    {
+      "date": "2025-06-26",
+      "equity": 934.9769650908927,
+      "cash": 583.0443650908927,
+      "committed": 351.9326,
+      "drawdown": 0.06502303490910744
+    },
+    {
+      "date": "2025-06-27",
+      "equity": 934.9769650908927,
+      "cash": 482.8283650908927,
+      "committed": 452.1486,
+      "drawdown": 0.06502303490910744
+    },
+    {
+      "date": "2025-06-28",
+      "equity": 934.9769650908927,
+      "cash": 472.5058650908927,
+      "committed": 462.4711,
+      "drawdown": 0.06502303490910744
+    },
+    {
+      "date": "2025-06-29",
+      "equity": 938.0102660619041,
+      "cash": 424.67566606190405,
+      "committed": 513.3346,
+      "drawdown": 0.06198973393809604
+    },
+    {
+      "date": "2025-06-30",
+      "equity": 938.0102660619041,
+      "cash": 394.47216606190403,
+      "committed": 543.5381,
+      "drawdown": 0.06198973393809604
+    },
+    {
+      "date": "2025-07-01",
+      "equity": 961.4852685655615,
+      "cash": 438.66616856556146,
+      "committed": 522.8191,
+      "drawdown": 0.03851473143443862
+    },
+    {
+      "date": "2025-07-02",
+      "equity": 942.0712795545726,
+      "cash": 359.1496795545725,
+      "committed": 582.9216,
+      "drawdown": 0.05792872044542752
+    },
+    {
+      "date": "2025-07-03",
+      "equity": 948.5373458625137,
+      "cash": 405.6169958625137,
+      "committed": 542.92035,
+      "drawdown": 0.05146265413748641
+    },
+    {
+      "date": "2025-07-04",
+      "equity": 941.6677937638133,
+      "cash": 508.84809376381327,
+      "committed": 432.8197,
+      "drawdown": 0.058332206236186845
+    },
+    {
+      "date": "2025-07-05",
+      "equity": 946.1190924272878,
+      "cash": 512.6853924272878,
+      "committed": 433.4337,
+      "drawdown": 0.053880907572712355
+    },
+    {
+      "date": "2025-07-06",
+      "equity": 941.662420030667,
+      "cash": 467.98322003066704,
+      "committed": 473.6792,
+      "drawdown": 0.05833757996933309
+    },
+    {
+      "date": "2025-07-07",
+      "equity": 978.1875557347798,
+      "cash": 524.7222057347799,
+      "committed": 453.46535,
+      "drawdown": 0.02181244426522022
+    },
+    {
+      "date": "2025-07-08",
+      "equity": 990.6168926484926,
+      "cash": 344.9260426484926,
+      "committed": 645.69085,
+      "drawdown": 0.009383107351507491
+    },
+    {
+      "date": "2025-07-09",
+      "equity": 997.6486333694039,
+      "cash": 382.15878336940386,
+      "committed": 615.48985,
+      "drawdown": 0.0023513666305962078
+    },
+    {
+      "date": "2025-07-10",
+      "equity": 1034.9923550068575,
+      "cash": 480.4335050068575,
+      "committed": 554.55885,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-07-11",
+      "equity": 1065.3461707734655,
+      "cash": 591.3335207734655,
+      "committed": 474.01265,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-07-12",
+      "equity": 1075.7461317756276,
+      "cash": 641.7309817756276,
+      "committed": 434.01515,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-07-13",
+      "equity": 1091.5647015710101,
+      "cash": 617.2771515710102,
+      "committed": 474.28755,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-07-14",
+      "equity": 1090.6509426281987,
+      "cash": 475.1726426281987,
+      "committed": 615.4783,
+      "drawdown": 0.0008371092812879954
+    },
+    {
+      "date": "2025-07-15",
+      "equity": 1070.1037189125193,
+      "cash": 443.6364689125194,
+      "committed": 626.4672499999999,
+      "drawdown": 0.0196607517883306
+    },
+    {
+      "date": "2025-07-16",
+      "equity": 1129.5421588461875,
+      "cash": 696.3291588461875,
+      "committed": 433.213,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-07-17",
+      "equity": 1120.497821544815,
+      "cash": 597.183121544815,
+      "committed": 523.3147,
+      "drawdown": 0.008007082542727861
+    },
+    {
+      "date": "2025-07-18",
+      "equity": 1136.2937019746355,
+      "cash": 723.0783019746356,
+      "committed": 413.2154,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-07-19",
+      "equity": 1157.0923530700043,
+      "cash": 824.5079530700043,
+      "committed": 332.5844,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-07-20",
+      "equity": 1180.1806013963214,
+      "cash": 878.0070013963214,
+      "committed": 302.1736,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-07-21",
+      "equity": 1144.536857520572,
+      "cash": 882.3924575205722,
+      "committed": 262.1444,
+      "drawdown": 0.03020194013829558
+    },
+    {
+      "date": "2025-07-22",
+      "equity": 1157.5076714740605,
+      "cash": 825.1812714740605,
+      "committed": 332.3264,
+      "drawdown": 0.019211407046883844
+    },
+    {
+      "date": "2025-07-23",
+      "equity": 1164.3023090579532,
+      "cash": 821.651059057953,
+      "committed": 342.65125,
+      "drawdown": 0.013454120767263933
+    },
+    {
+      "date": "2025-07-24",
+      "equity": 1161.6453586653918,
+      "cash": 818.5211086653917,
+      "committed": 343.12425,
+      "drawdown": 0.015705429075007493
+    },
+    {
+      "date": "2025-07-25",
+      "equity": 1146.5210248363364,
+      "cash": 753.6637248363363,
+      "committed": 392.8573,
+      "drawdown": 0.028520699730330223
+    },
+    {
+      "date": "2025-07-26",
+      "equity": 1149.8293581696696,
+      "cash": 736.9300581696697,
+      "committed": 412.8993,
+      "drawdown": 0.02571745645602208
+    },
+    {
+      "date": "2025-07-27",
+      "equity": 1135.9557664200254,
+      "cash": 673.3953164200253,
+      "committed": 462.56045,
+      "drawdown": 0.03747293839940413
+    },
+    {
+      "date": "2025-07-28",
+      "equity": 1171.7843223455993,
+      "cash": 780.0174223455994,
+      "committed": 391.7669,
+      "drawdown": 0.007114401847300389
+    },
+    {
+      "date": "2025-07-29",
+      "equity": 1168.7934659960993,
+      "cash": 777.0415659960992,
+      "committed": 391.7519,
+      "drawdown": 0.009648638002310528
+    },
+    {
+      "date": "2025-07-30",
+      "equity": 1161.0697753850295,
+      "cash": 789.3232253850296,
+      "committed": 371.74655,
+      "drawdown": 0.016193136871323843
+    },
+    {
+      "date": "2025-07-31",
+      "equity": 1168.122292479047,
+      "cash": 625.804892479047,
+      "committed": 542.3174,
+      "drawdown": 0.010217342077142866
+    },
+    {
+      "date": "2025-08-01",
+      "equity": 1192.4416315069923,
+      "cash": 850.0747315069923,
+      "committed": 342.3669,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-08-02",
+      "equity": 1206.0321159377318,
+      "cash": 823.2377159377317,
+      "committed": 382.7944,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-08-03",
+      "equity": 1223.8292501219566,
+      "cash": 851.5513501219567,
+      "committed": 372.2779,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-08-04",
+      "equity": 1262.9190280787093,
+      "cash": 911.1023280787093,
+      "committed": 351.8167,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-08-05",
+      "equity": 1267.7857426380963,
+      "cash": 895.6575426380963,
+      "committed": 372.1282,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-08-06",
+      "equity": 1259.098936279715,
+      "cash": 887.0142362797149,
+      "committed": 372.0847,
+      "drawdown": 0.006851951450649096
+    },
+    {
+      "date": "2025-08-07",
+      "equity": 1262.3072696130482,
+      "cash": 840.0513196130482,
+      "committed": 422.25595,
+      "drawdown": 0.004321292502980856
+    },
+    {
+      "date": "2025-08-08",
+      "equity": 1260.780842391068,
+      "cash": 818.666392391068,
+      "committed": 442.11445,
+      "drawdown": 0.005525302905246332
+    },
+    {
+      "date": "2025-08-09",
+      "equity": 1268.0314147049253,
+      "cash": 532.6897147049254,
+      "committed": 735.3417,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-08-10",
+      "equity": 1286.2917778760016,
+      "cash": 561.2385778760015,
+      "committed": 725.0532,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-08-11",
+      "equity": 1299.1212828038394,
+      "cash": 563.8517328038395,
+      "committed": 735.26955,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-08-12",
+      "equity": 1239.823760281317,
+      "cash": 514.7282102813169,
+      "committed": 725.09555,
+      "drawdown": 0.04564433152426162
+    },
+    {
+      "date": "2025-08-13",
+      "equity": 1248.6389561185815,
+      "cash": 472.3594061185815,
+      "committed": 776.27955,
+      "drawdown": 0.038858825079290504
+    },
+    {
+      "date": "2025-08-14",
+      "equity": 1261.8891887974598,
+      "cash": 475.59863879745984,
+      "committed": 786.2905499999999,
+      "drawdown": 0.02865944427145639
+    },
+    {
+      "date": "2025-08-15",
+      "equity": 1260.9517746899526,
+      "cash": 403.37102468995255,
+      "committed": 857.58075,
+      "drawdown": 0.029381019785548634
+    },
+    {
+      "date": "2025-08-16",
+      "equity": 1244.8522016270203,
+      "cash": 548.2054516270202,
+      "committed": 696.64675,
+      "drawdown": 0.04177368340828991
+    },
+    {
+      "date": "2025-08-17",
+      "equity": 1247.6142880769207,
+      "cash": 450.2927880769208,
+      "committed": 797.3215,
+      "drawdown": 0.0396475644027271
+    },
+    {
+      "date": "2025-08-18",
+      "equity": 1252.8926068407131,
+      "cash": 525.418006840713,
+      "committed": 727.4746,
+      "drawdown": 0.03558457287633132
+    },
+    {
+      "date": "2025-08-19",
+      "equity": 1277.3774044705663,
+      "cash": 439.51205447056617,
+      "committed": 837.86535,
+      "drawdown": 0.016737373654863275
+    },
+    {
+      "date": "2025-08-20",
+      "equity": 1288.2813169251035,
+      "cash": 449.9650669251036,
+      "committed": 838.31625,
+      "drawdown": 0.008344075354797087
+    },
+    {
+      "date": "2025-08-21",
+      "equity": 1281.7741067703346,
+      "cash": 372.3761067703347,
+      "committed": 909.398,
+      "drawdown": 0.013353007346677548
+    },
+    {
+      "date": "2025-08-22",
+      "equity": 1276.5506318668597,
+      "cash": 205.56973186685977,
+      "committed": 1070.9809,
+      "drawdown": 0.017373782752805433
+    },
+    {
+      "date": "2025-08-23",
+      "equity": 1306.6849886815678,
+      "cash": 438.3125886815678,
+      "committed": 868.3724,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-08-24",
+      "equity": 1284.3107873568038,
+      "cash": 417.29458735680373,
+      "committed": 867.0162,
+      "drawdown": 0.01712287316267358
+    },
+    {
+      "date": "2025-08-25",
+      "equity": 1286.201185543663,
+      "cash": 408.022085543663,
+      "committed": 878.1791,
+      "drawdown": 0.01567616014214157
+    },
+    {
+      "date": "2025-08-26",
+      "equity": 1249.1252232274892,
+      "cash": 361.28987322748924,
+      "committed": 887.83535,
+      "drawdown": 0.044050223238698005
+    },
+    {
+      "date": "2025-08-27",
+      "equity": 1198.09046141586,
+      "cash": 452.68786141586,
+      "committed": 745.4026,
+      "drawdown": 0.08310689126020998
+    },
+    {
+      "date": "2025-08-28",
+      "equity": 1200.5417430750385,
+      "cash": 434.3643930750385,
+      "committed": 766.17735,
+      "drawdown": 0.08123093670313508
+    },
+    {
+      "date": "2025-08-29",
+      "equity": 1180.354321812768,
+      "cash": 434.7024718127679,
+      "committed": 745.65185,
+      "drawdown": 0.09668027716172534
+    },
+    {
+      "date": "2025-08-30",
+      "equity": 1181.1576326235786,
+      "cash": 405.2845826235787,
+      "committed": 775.87305,
+      "drawdown": 0.09606550710025763
+    },
+    {
+      "date": "2025-08-31",
+      "equity": 1187.1412038567157,
+      "cash": 310.9756538567158,
+      "committed": 876.1655499999999,
+      "drawdown": 0.09148630761073528
+    },
+    {
+      "date": "2025-09-01",
+      "equity": 1189.7792884918651,
+      "cash": 162.75778849186514,
+      "committed": 1027.0215,
+      "drawdown": 0.0894673935970286
+    },
+    {
+      "date": "2025-09-02",
+      "equity": 1134.808723514285,
+      "cash": 78.11047351428515,
+      "committed": 1056.69825,
+      "drawdown": 0.1315361136433535
+    },
+    {
+      "date": "2025-09-03",
+      "equity": 1149.7162700264284,
+      "cash": 132.08602002642863,
+      "committed": 1017.6302499999999,
+      "drawdown": 0.12012743699881268
+    },
+    {
+      "date": "2025-09-04",
+      "equity": 1151.9284922486506,
+      "cash": 3.8859422486508457,
+      "committed": 1148.04255,
+      "drawdown": 0.11843443352713878
+    },
+    {
+      "date": "2025-09-05",
+      "equity": 1158.3438715410755,
+      "cash": 200.39667154107553,
+      "committed": 957.9472,
+      "drawdown": 0.11352477331982447
+    },
+    {
+      "date": "2025-09-06",
+      "equity": 1159.205436758467,
+      "cash": 110.07053675846683,
+      "committed": 1049.1349,
+      "drawdown": 0.11286542142946498
+    },
+    {
+      "date": "2025-09-07",
+      "equity": 1140.2916896320298,
+      "cash": 0.8537896320300433,
+      "committed": 1139.4379,
+      "drawdown": 0.1273400249416098
+    },
+    {
+      "date": "2025-09-08",
+      "equity": 1136.6225726449159,
+      "cash": 87.79167264491583,
+      "committed": 1048.8309,
+      "drawdown": 0.130147983262778
+    },
+    {
+      "date": "2025-09-09",
+      "equity": 1147.2355684894071,
+      "cash": 57.95421848940717,
+      "committed": 1089.28135,
+      "drawdown": 0.12202590645281963
+    },
+    {
+      "date": "2025-09-10",
+      "equity": 1178.270619489221,
+      "cash": 48.66296948922113,
+      "committed": 1129.60765,
+      "drawdown": 0.09827492494722512
+    },
+    {
+      "date": "2025-09-11",
+      "equity": 1181.9422496262075,
+      "cash": 1.6355996262074406,
+      "committed": 1180.30665,
+      "drawdown": 0.09546504332404127
+    },
+    {
+      "date": "2025-09-12",
+      "equity": 1214.3843631529728,
+      "cash": 115.38496315297293,
+      "committed": 1098.9994,
+      "drawdown": 0.0706372433509973
+    },
+    {
+      "date": "2025-09-13",
+      "equity": 1259.4425657790196,
+      "cash": 312.59616577901954,
+      "committed": 946.8464,
+      "drawdown": 0.0361544085313289
+    },
+    {
+      "date": "2025-09-14",
+      "equity": 1260.7276152685258,
+      "cash": 192.79196526852604,
+      "committed": 1067.93565,
+      "drawdown": 0.03517096607914083
+    },
+    {
+      "date": "2025-09-15",
+      "equity": 1223.2566908862532,
+      "cash": 395.99379088625324,
+      "committed": 827.2629,
+      "drawdown": 0.06384729182470594
+    },
+    {
+      "date": "2025-09-16",
+      "equity": 1241.8832673579693,
+      "cash": 264.2955673579693,
+      "committed": 977.5877,
+      "drawdown": 0.04959245869119744
+    },
+    {
+      "date": "2025-09-17",
+      "equity": 1266.7654574703452,
+      "cash": 489.1484574703452,
+      "committed": 777.617,
+      "drawdown": 0.030550233267392923
+    },
+    {
+      "date": "2025-09-18",
+      "equity": 1281.6424734063214,
+      "cash": 422.48047340632144,
+      "committed": 859.162,
+      "drawdown": 0.01916492153209326
+    },
+    {
+      "date": "2025-09-19",
+      "equity": 1286.6360670247623,
+      "cash": 428.55011702476236,
+      "committed": 858.08595,
+      "drawdown": 0.01534334734880105
+    },
+    {
+      "date": "2025-09-20",
+      "equity": 1278.1432729071153,
+      "cash": 289.49437290711523,
+      "committed": 988.6489,
+      "drawdown": 0.02184284354812316
+    },
+    {
+      "date": "2025-09-21",
+      "equity": 1213.091951671427,
+      "cash": 446.71615167142716,
+      "committed": 766.3758,
+      "drawdown": 0.07162631990176549
+    },
+    {
+      "date": "2025-09-22",
+      "equity": 1215.3573911028238,
+      "cash": 337.59679110282394,
+      "committed": 877.7606,
+      "drawdown": 0.06989258954516087
+    },
+    {
+      "date": "2025-09-23",
+      "equity": 1195.5313379672452,
+      "cash": 317.5513379672453,
+      "committed": 877.98,
+      "drawdown": 0.08506537664175318
+    },
+    {
+      "date": "2025-09-24",
+      "equity": 1206.3151048371392,
+      "cash": 358.18720483713923,
+      "committed": 848.1279,
+      "drawdown": 0.0768126095530498
+    },
+    {
+      "date": "2025-09-25",
+      "equity": 1255.2843481414122,
+      "cash": 418.5266981414123,
+      "committed": 836.75765,
+      "drawdown": 0.03933667332630664
+    },
+    {
+      "date": "2025-09-26",
+      "equity": 1299.2676859581697,
+      "cash": 381.81583595816966,
+      "committed": 917.45185,
+      "drawdown": 0.0056764275916891815
+    },
+    {
+      "date": "2025-09-27",
+      "equity": 1284.2252292871979,
+      "cash": 336.1737792871979,
+      "committed": 948.05145,
+      "drawdown": 0.017188350359049864
+    },
+    {
+      "date": "2025-09-28",
+      "equity": 1285.7064821607612,
+      "cash": 317.1830321607611,
+      "committed": 968.52345,
+      "drawdown": 0.016054754361243373
+    },
+    {
+      "date": "2025-09-29",
+      "equity": 1286.4464424240605,
+      "cash": 247.78249242406048,
+      "committed": 1038.66395,
+      "drawdown": 0.01548846618183608
+    },
+    {
+      "date": "2025-09-30",
+      "equity": 1286.4464424240605,
+      "cash": 57.02444242406045,
+      "committed": 1229.422,
+      "drawdown": 0.01548846618183608
+    },
+    {
+      "date": "2025-10-01",
+      "equity": 1304.4473561556615,
+      "cash": 45.00065615566149,
+      "committed": 1259.4467,
+      "drawdown": 0.001712449859980425
+    },
+    {
+      "date": "2025-10-02",
+      "equity": 1398.1126701614605,
+      "cash": 130.56382016146068,
+      "committed": 1267.54885,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-10-03",
+      "equity": 1412.1106175385448,
+      "cash": 306.28236753854486,
+      "committed": 1105.82825,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-10-04",
+      "equity": 1401.5099920069008,
+      "cash": 336.37024200690075,
+      "committed": 1065.13975,
+      "drawdown": 0.007506937062849994
+    },
+    {
+      "date": "2025-10-05",
+      "equity": 1347.728784368498,
+      "cash": 664.7653343684981,
+      "committed": 682.96345,
+      "drawdown": 0.0455926273554057
+    },
+    {
+      "date": "2025-10-06",
+      "equity": 1353.0156916338428,
+      "cash": 609.726991633843,
+      "committed": 743.2887,
+      "drawdown": 0.04184865206077881
+    },
+    {
+      "date": "2025-10-07",
+      "equity": 1332.809191633843,
+      "cash": 508.2756416338432,
+      "committed": 824.53355,
+      "drawdown": 0.05615808345307427
+    },
+    {
+      "date": "2025-10-08",
+      "equity": 1321.6506523286748,
+      "cash": 527.6855523286749,
+      "committed": 793.9651,
+      "drawdown": 0.06406011263306777
+    },
+    {
+      "date": "2025-10-09",
+      "equity": 1329.3988815189377,
+      "cash": 424.5114815189379,
+      "committed": 904.8874,
+      "drawdown": 0.05857312804841186
+    },
+    {
+      "date": "2025-10-10",
+      "equity": 1338.668063363909,
+      "cash": 352.8629133639089,
+      "committed": 985.80515,
+      "drawdown": 0.05200906590636212
+    },
+    {
+      "date": "2025-10-11",
+      "equity": 1384.3506236855674,
+      "cash": 407.61202368556746,
+      "committed": 976.7386,
+      "drawdown": 0.01965851223565329
+    },
+    {
+      "date": "2025-10-12",
+      "equity": 1365.0549796025145,
+      "cash": 247.1299296025144,
+      "committed": 1117.92505,
+      "drawdown": 0.0333229120662325
+    },
+    {
+      "date": "2025-10-13",
+      "equity": 1402.421967414097,
+      "cash": 394.44291741409694,
+      "committed": 1007.97905,
+      "drawdown": 0.0068611127231208435
+    },
+    {
+      "date": "2025-10-14",
+      "equity": 1402.4219674140968,
+      "cash": 273.7948174140968,
+      "committed": 1128.62715,
+      "drawdown": 0.006861112723121066
+    },
+    {
+      "date": "2025-10-15",
+      "equity": 1404.5990893653163,
+      "cash": 75.19623936531632,
+      "committed": 1329.40285,
+      "drawdown": 0.0053193624351624
+    },
+    {
+      "date": "2025-10-16",
+      "equity": 1413.7188361380431,
+      "cash": 43.6784861380432,
+      "committed": 1370.04035,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-10-17",
+      "equity": 1511.043114507727,
+      "cash": 241.02611450772707,
+      "committed": 1270.017,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-10-18",
+      "equity": 1526.4595895928794,
+      "cash": 125.47193959287935,
+      "committed": 1400.98765,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-10-19",
+      "equity": 1515.9394033859028,
+      "cash": 145.94125338590297,
+      "committed": 1369.99815,
+      "drawdown": 0.0068918864794726975
+    },
+    {
+      "date": "2025-10-20",
+      "equity": 1504.158615459249,
+      "cash": 183.86946545924897,
+      "committed": 1320.28915,
+      "drawdown": 0.014609606625471394
+    },
+    {
+      "date": "2025-10-21",
+      "equity": 1464.1945531232911,
+      "cash": 3.0987531232909973,
+      "committed": 1461.0958,
+      "drawdown": 0.040790491208611
+    },
+    {
+      "date": "2025-10-22",
+      "equity": 1576.487617055929,
+      "cash": 196.21936705592887,
+      "committed": 1380.26825,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-10-23",
+      "equity": 1585.2581904668082,
+      "cash": 285.2429404668083,
+      "committed": 1300.01525,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-10-24",
+      "equity": 1586.854692241709,
+      "cash": 396.4060422417091,
+      "committed": 1190.44865,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-10-25",
+      "equity": 1558.1777167405771,
+      "cash": 457.93631674057735,
+      "committed": 1100.2413999999999,
+      "drawdown": 0.01807158250931007
+    },
+    {
+      "date": "2025-10-26",
+      "equity": 1561.1871886561607,
+      "cash": 470.93278865616077,
+      "committed": 1090.2544,
+      "drawdown": 0.0161750812541559
+    },
+    {
+      "date": "2025-10-27",
+      "equity": 1572.5548258850606,
+      "cash": 480.43892588506054,
+      "committed": 1092.1159,
+      "drawdown": 0.00901145292417882
+    },
+    {
+      "date": "2025-10-28",
+      "equity": 1576.279245503452,
+      "cash": 342.39909550345214,
+      "committed": 1233.88015,
+      "drawdown": 0.006664407768374292
+    },
+    {
+      "date": "2025-10-29",
+      "equity": 1577.9252102044952,
+      "cash": 372.50911020449536,
+      "committed": 1205.4161,
+      "drawdown": 0.005627157975377939
+    },
+    {
+      "date": "2025-10-30",
+      "equity": 1577.9252102044952,
+      "cash": 352.00911020449536,
+      "committed": 1225.9161,
+      "drawdown": 0.005627157975377939
+    },
+    {
+      "date": "2025-10-31",
+      "equity": 1579.0263213156063,
+      "cash": 332.5327213156064,
+      "committed": 1246.4936,
+      "drawdown": 0.004933262613380007
+    },
+    {
+      "date": "2025-11-01",
+      "equity": 1566.5572730145825,
+      "cash": 329.0616730145825,
+      "committed": 1237.4956,
+      "drawdown": 0.012790975334012966
+    },
+    {
+      "date": "2025-11-02",
+      "equity": 1604.9449198841412,
+      "cash": 195.36971988414126,
+      "committed": 1409.5752,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-11-03",
+      "equity": 1606.621810562175,
+      "cash": 23.97076056217505,
+      "committed": 1582.65105,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-11-04",
+      "equity": 1601.6067887935642,
+      "cash": 292.77568879356414,
+      "committed": 1308.8311,
+      "drawdown": 0.0031214699910341315
+    },
+    {
+      "date": "2025-11-05",
+      "equity": 1591.8107114462066,
+      "cash": 99.88611144620653,
+      "committed": 1491.9246,
+      "drawdown": 0.009218783797529606
+    },
+    {
+      "date": "2025-11-06",
+      "equity": 1608.5391908247964,
+      "cash": 320.0060908247963,
+      "committed": 1288.5331,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-11-07",
+      "equity": 1634.2045583322358,
+      "cash": 395.8423083322359,
+      "committed": 1238.36225,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-11-08",
+      "equity": 1608.9811240733507,
+      "cash": 555.5668740733507,
+      "committed": 1053.41425,
+      "drawdown": 0.01543468602524678
+    },
+    {
+      "date": "2025-11-09",
+      "equity": 1623.8215629054616,
+      "cash": 611.9480629054615,
+      "committed": 1011.8735,
+      "drawdown": 0.006353546974174673
+    },
+    {
+      "date": "2025-11-10",
+      "equity": 1630.5947105830458,
+      "cash": 527.1817105830457,
+      "committed": 1103.413,
+      "drawdown": 0.0022089326154334232
+    },
+    {
+      "date": "2025-11-11",
+      "equity": 1630.3814282599271,
+      "cash": 294.39692825992717,
+      "committed": 1335.9845,
+      "drawdown": 0.0023394440144079987
+    },
+    {
+      "date": "2025-11-12",
+      "equity": 1667.0491372977954,
+      "cash": 430.8034872977953,
+      "committed": 1236.24565,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-11-13",
+      "equity": 1659.797480290173,
+      "cash": 423.5206302901732,
+      "committed": 1236.27685,
+      "drawdown": 0.004349995957153907
+    },
+    {
+      "date": "2025-11-14",
+      "equity": 1725.6093724491698,
+      "cash": 480.0852224491699,
+      "committed": 1245.52415,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-11-15",
+      "equity": 1796.8377878679803,
+      "cash": 531.6976378679805,
+      "committed": 1265.14015,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-11-16",
+      "equity": 1799.5512076915406,
+      "cash": 392.41955769154055,
+      "committed": 1407.13165,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-11-17",
+      "equity": 1843.4776354190544,
+      "cash": 334.7894354190543,
+      "committed": 1508.6882,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-11-18",
+      "equity": 1833.4331354190545,
+      "cash": 30.90343541905429,
+      "committed": 1802.5297,
+      "drawdown": 0.005448669301440501
+    },
+    {
+      "date": "2025-11-19",
+      "equity": 1882.748758159472,
+      "cash": 241.17680815947196,
+      "committed": 1641.57195,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-11-20",
+      "equity": 1852.6207655229596,
+      "cash": 161.46921552295942,
+      "committed": 1691.15155,
+      "drawdown": 0.01600213119564864
+    },
+    {
+      "date": "2025-11-21",
+      "equity": 1894.719357376219,
+      "cash": 214.33080737621898,
+      "committed": 1680.3885500000001,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-11-22",
+      "equity": 1957.4222698812353,
+      "cash": 488.8144198812351,
+      "committed": 1468.60785,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-11-23",
+      "equity": 1938.8157465881327,
+      "cash": 582.4373965881326,
+      "committed": 1356.37835,
+      "drawdown": 0.009505625627847514
+    },
+    {
+      "date": "2025-11-24",
+      "equity": 1932.1094718685956,
+      "cash": 503.8071218685957,
+      "committed": 1428.30235,
+      "drawdown": 0.012931700227450382
+    },
+    {
+      "date": "2025-11-25",
+      "equity": 1919.973670865927,
+      "cash": 331.40487086592697,
+      "committed": 1588.5688,
+      "drawdown": 0.01913158933129966
+    },
+    {
+      "date": "2025-11-26",
+      "equity": 2048.5604319077142,
+      "cash": 735.1030819077143,
+      "committed": 1313.45735,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-11-27",
+      "equity": 2080.6999502160625,
+      "cash": 697.2160002160624,
+      "committed": 1383.48395,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-11-28",
+      "equity": 2032.5917748540187,
+      "cash": 466.9023248540186,
+      "committed": 1565.68945,
+      "drawdown": 0.023121149859713364
+    },
+    {
+      "date": "2025-11-29",
+      "equity": 1992.1579673268725,
+      "cash": 699.9099673268726,
+      "committed": 1292.248,
+      "drawdown": 0.04255394098509768
+    },
+    {
+      "date": "2025-11-30",
+      "equity": 1971.3060029357446,
+      "cash": 668.5597029357446,
+      "committed": 1302.7463,
+      "drawdown": 0.05257555144794346
+    },
+    {
+      "date": "2025-12-01",
+      "equity": 1978.9738668413258,
+      "cash": 747.0352668413259,
+      "committed": 1231.9386,
+      "drawdown": 0.048890318550819045
+    },
+    {
+      "date": "2025-12-02",
+      "equity": 1990.6082603683526,
+      "cash": 727.0949103683528,
+      "committed": 1263.51335,
+      "drawdown": 0.04329874177117876
+    },
+    {
+      "date": "2025-12-03",
+      "equity": 1980.0177204649685,
+      "cash": 636.5799704649684,
+      "committed": 1343.43775,
+      "drawdown": 0.04838863467105814
+    },
+    {
+      "date": "2025-12-04",
+      "equity": 1934.4749386440903,
+      "cash": 652.6926886440904,
+      "committed": 1281.78225,
+      "drawdown": 0.07027683715606758
+    },
+    {
+      "date": "2025-12-05",
+      "equity": 1900.628764790817,
+      "cash": 568.668764790817,
+      "committed": 1331.96,
+      "drawdown": 0.08654356213472614
+    },
+    {
+      "date": "2025-12-06",
+      "equity": 2028.2545969055777,
+      "cash": 819.0653469055777,
+      "committed": 1209.18925,
+      "drawdown": 0.025205630107809962
+    },
+    {
+      "date": "2025-12-07",
+      "equity": 2094.270021792469,
+      "cash": 904.7115717924688,
+      "committed": 1189.55845,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-12-08",
+      "equity": 2159.2199653738644,
+      "cash": 1129.7223153738644,
+      "committed": 1029.49765,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-12-09",
+      "equity": 2202.278236836291,
+      "cash": 1253.9501868362909,
+      "committed": 948.32805,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-12-10",
+      "equity": 2226.9866806881537,
+      "cash": 1397.7069806881539,
+      "committed": 829.2796999999999,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-12-11",
+      "equity": 2253.7651026304134,
+      "cash": 1393.9096026304135,
+      "committed": 859.8555,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-12-12",
+      "equity": 2201.1883726028673,
+      "cash": 1362.133422602867,
+      "committed": 839.05495,
+      "drawdown": 0.02332839831719058
+    },
+    {
+      "date": "2025-12-13",
+      "equity": 2184.4057522180074,
+      "cash": 1426.359652218007,
+      "committed": 758.0461,
+      "drawdown": 0.030774879924911125
+    },
+    {
+      "date": "2025-12-14",
+      "equity": 2231.6288778716607,
+      "cash": 1454.5011778716605,
+      "committed": 777.1277,
+      "drawdown": 0.009821886377119338
+    },
+    {
+      "date": "2025-12-15",
+      "equity": 2248.3017864723224,
+      "cash": 1399.3824364723225,
+      "committed": 848.91935,
+      "drawdown": 0.0024240841034031124
+    },
+    {
+      "date": "2025-12-16",
+      "equity": 2185.5430074345068,
+      "cash": 1366.5219574345067,
+      "committed": 819.02105,
+      "drawdown": 0.03027027755300815
+    },
+    {
+      "date": "2025-12-17",
+      "equity": 2290.775355191984,
+      "cash": 1653.4970551919841,
+      "committed": 637.2783,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-12-18",
+      "equity": 2291.7951738140096,
+      "cash": 1543.1560238140096,
+      "committed": 748.63915,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-12-19",
+      "equity": 2317.919470456056,
+      "cash": 1548.573170456056,
+      "committed": 769.3462999999999,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-12-20",
+      "equity": 2299.301791822232,
+      "cash": 1509.850591822232,
+      "committed": 789.4512,
+      "drawdown": 0.008032064474681966
+    },
+    {
+      "date": "2025-12-21",
+      "equity": 2368.160551790892,
+      "cash": 1578.379351790892,
+      "committed": 789.7812,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-12-22",
+      "equity": 2481.0536804938474,
+      "cash": 1651.1601304938472,
+      "committed": 829.89355,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-12-23",
+      "equity": 2482.192327397489,
+      "cash": 1692.248977397489,
+      "committed": 789.94335,
+      "drawdown": 0.0
+    },
+    {
+      "date": "2025-12-24",
+      "equity": 2447.498807357699,
+      "cash": 1790.2193573576992,
+      "committed": 657.27945,
+      "drawdown": 0.013976966916244171
+    },
+    {
+      "date": "2025-12-25",
+      "equity": 2435.594472279018,
+      "cash": 1931.227622279018,
+      "committed": 504.36685,
+      "drawdown": 0.01877286244266463
+    },
+    {
+      "date": "2025-12-26",
+      "equity": 2460.8058683472264,
+      "cash": 2128.828018347226,
+      "committed": 331.97785,
+      "drawdown": 0.008615955667176545
+    },
+    {
+      "date": "2025-12-27",
+      "equity": 2433.399620490767,
+      "cash": 2151.549120490767,
+      "committed": 281.8505,
+      "drawdown": 0.019657101654922737
+    },
+    {
+      "date": "2025-12-28",
+      "equity": 2413.2517703484727,
+      "cash": 2081.2707703484725,
+      "committed": 331.981,
+      "drawdown": 0.027774059361990844
+    },
+    {
+      "date": "2025-12-29",
+      "equity": 2431.785875661329,
+      "cash": 2251.493975661329,
+      "committed": 180.2919,
+      "drawdown": 0.020307230499342355
+    },
+    {
+      "date": "2025-12-30",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2025-12-31",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-01-01",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-01-02",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-01-03",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-01-04",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-01-05",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-01-06",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-01-07",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-01-08",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-01-09",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-01-10",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-01-11",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-01-12",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-01-13",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-01-14",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-01-15",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-01-16",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-01-17",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-01-18",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-01-19",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-01-20",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-01-21",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-01-22",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-01-23",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-01-24",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-01-25",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-01-26",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-01-27",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-01-28",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-01-29",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-01-30",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-01-31",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-02-01",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-02-02",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-02-03",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-02-04",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-02-05",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-02-06",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-02-07",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-02-08",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-02-09",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-02-10",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-02-11",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-02-12",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-02-13",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-02-14",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-02-15",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-02-16",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-02-17",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-02-18",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-02-19",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-02-20",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-02-21",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-02-22",
+      "equity": 2446.3172420178335,
+      "cash": 2316.1263420178334,
+      "committed": 130.1909,
+      "drawdown": 0.014452983752983206
+    },
+    {
+      "date": "2026-02-23",
+      "equity": 2469.8767765603966,
+      "cash": 2469.8767765603966,
+      "committed": 0,
+      "drawdown": 0.004961561882678489
+    }
+  ]
+}

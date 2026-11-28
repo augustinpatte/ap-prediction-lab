@@ -1,0 +1,42 @@
+{
+  "evidence": "L2 retrospective exploratory; no selection adjustment",
+  "event_clusters": 599,
+  "positions": 2517,
+  "equal_event_weight_effective_sample_size": 599,
+  "event_cluster_bootstrap_5000": {
+    "estimate": 0.0442926315216163,
+    "n_events": 599,
+    "bootstrap_95_percentile": [
+      0.004936887075398668,
+      0.08527427688419467
+    ]
+  },
+  "exclude_best": {
+    "estimate": 0.04337145915515001,
+    "n_events": 598,
+    "bootstrap_95_percentile": [
+      0.0033710518759850583,
+      0.0843236143340663
+    ]
+  },
+  "exclude_best_five": {
+    "estimate": 0.03879794406973811,
+    "n_events": 594,
+    "bootstrap_95_percentile": [
+      -0.0018969657346013487,
+      0.07951695604828588
+    ]
+  },
+  "temporal_dependence": "cluster bootstrap assumes event independence; serial, shared-topic and related-group dependence are not estimated",
+  "calendar_weeks_with_decisions": 38,
+  "selection_adjusted_interval": null,
+  "selection_adjusted_interval_reason": "multiplicity dependence and entire scenario family joint bootstrap not preserved; nominal interval must not be interpreted as confirmatory",
+  "power_planning_training_based": {
+    "event_sd": 0.9346269787073687,
+    "source": "reports/v3_1_quality/statistical_integrity.json training_development_sd, standard cost scenario proxy not low-cost specific",
+    "required_independent_events_for_3_percent_edge_80pct_power_two_sided_5pct": 7619,
+    "required_independent_events_for_5_percent_edge": 2743,
+    "extra_data_bytes": null,
+    "extra_data_reason": "one public convenience sample gives no unbiased estimate of usable independent events per byte"
+  }
+}

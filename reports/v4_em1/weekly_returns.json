@@ -1,0 +1,395 @@
+{
+  "evidence": "L2 retrospective cost-basis marks",
+  "capital_1000": {
+    "2024-W49": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 1.1368683772161603e-13,
+      "partial": true
+    },
+    "2024-W50": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2024-W51": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2024-W52": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-W01": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-W02": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-W03": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-W04": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-W05": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0,
+      "net_pnl": -1.1368683772161603e-13,
+      "partial": false
+    },
+    "2025-W06": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 1.1368683772161603e-13,
+      "partial": false
+    },
+    "2025-W07": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0,
+      "net_pnl": -1.1368683772161603e-13,
+      "partial": false
+    },
+    "2025-W08": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-W09": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-W10": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-W11": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-W12": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-W13": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-W14": {
+      "opening_equity": 1000.0,
+      "closing_equity": 943.723434478507,
+      "net_pnl": -56.27656552149301,
+      "partial": false
+    },
+    "2025-W15": {
+      "opening_equity": 943.723434478507,
+      "closing_equity": 943.723434478507,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-W16": {
+      "opening_equity": 943.723434478507,
+      "closing_equity": 943.723434478507,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-W17": {
+      "opening_equity": 943.723434478507,
+      "closing_equity": 943.723434478507,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-W18": {
+      "opening_equity": 943.723434478507,
+      "closing_equity": 944.9483895346867,
+      "net_pnl": 1.2249550561797378,
+      "partial": false
+    },
+    "2025-W19": {
+      "opening_equity": 944.9483895346867,
+      "closing_equity": 945.1866949366324,
+      "net_pnl": 0.23830540194569494,
+      "partial": false
+    },
+    "2025-W20": {
+      "opening_equity": 945.1866949366324,
+      "closing_equity": 945.1866949366324,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-W21": {
+      "opening_equity": 945.1866949366324,
+      "closing_equity": 955.2802851724424,
+      "net_pnl": 10.093590235809984,
+      "partial": false
+    },
+    "2025-W22": {
+      "opening_equity": 955.2802851724424,
+      "closing_equity": 955.2802851724424,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-W23": {
+      "opening_equity": 955.2802851724424,
+      "closing_equity": 955.2802851724425,
+      "net_pnl": 1.1368683772161603e-13,
+      "partial": false
+    },
+    "2025-W24": {
+      "opening_equity": 955.2802851724425,
+      "closing_equity": 955.2802851724425,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-W25": {
+      "opening_equity": 955.2802851724425,
+      "closing_equity": 934.7927851724422,
+      "net_pnl": -20.487500000000296,
+      "partial": false
+    },
+    "2025-W26": {
+      "opening_equity": 934.7927851724422,
+      "closing_equity": 938.0102660619041,
+      "net_pnl": 3.2174808894618536,
+      "partial": false
+    },
+    "2025-W27": {
+      "opening_equity": 938.0102660619041,
+      "closing_equity": 941.662420030667,
+      "net_pnl": 3.6521539687629456,
+      "partial": false
+    },
+    "2025-W28": {
+      "opening_equity": 941.662420030667,
+      "closing_equity": 1091.5647015710101,
+      "net_pnl": 149.9022815403431,
+      "partial": false
+    },
+    "2025-W29": {
+      "opening_equity": 1091.5647015710101,
+      "closing_equity": 1180.1806013963214,
+      "net_pnl": 88.61589982531132,
+      "partial": false
+    },
+    "2025-W30": {
+      "opening_equity": 1180.1806013963214,
+      "closing_equity": 1135.9557664200254,
+      "net_pnl": -44.22483497629605,
+      "partial": false
+    },
+    "2025-W31": {
+      "opening_equity": 1135.9557664200254,
+      "closing_equity": 1223.8292501219566,
+      "net_pnl": 87.87348370193126,
+      "partial": false
+    },
+    "2025-W32": {
+      "opening_equity": 1223.8292501219566,
+      "closing_equity": 1286.2917778760016,
+      "net_pnl": 62.46252775404491,
+      "partial": false
+    },
+    "2025-W33": {
+      "opening_equity": 1286.2917778760016,
+      "closing_equity": 1247.6142880769207,
+      "net_pnl": -38.67748979908083,
+      "partial": false
+    },
+    "2025-W34": {
+      "opening_equity": 1247.6142880769207,
+      "closing_equity": 1284.3107873568038,
+      "net_pnl": 36.69649927988303,
+      "partial": false
+    },
+    "2025-W35": {
+      "opening_equity": 1284.3107873568038,
+      "closing_equity": 1187.1412038567157,
+      "net_pnl": -97.16958350008804,
+      "partial": false
+    },
+    "2025-W36": {
+      "opening_equity": 1187.1412038567157,
+      "closing_equity": 1140.2916896320298,
+      "net_pnl": -46.84951422468589,
+      "partial": false
+    },
+    "2025-W37": {
+      "opening_equity": 1140.2916896320298,
+      "closing_equity": 1260.7276152685258,
+      "net_pnl": 120.435925636496,
+      "partial": false
+    },
+    "2025-W38": {
+      "opening_equity": 1260.7276152685258,
+      "closing_equity": 1213.091951671427,
+      "net_pnl": -47.635663597098755,
+      "partial": false
+    },
+    "2025-W39": {
+      "opening_equity": 1213.091951671427,
+      "closing_equity": 1285.7064821607612,
+      "net_pnl": 72.61453048933413,
+      "partial": false
+    },
+    "2025-W40": {
+      "opening_equity": 1285.7064821607612,
+      "closing_equity": 1347.728784368498,
+      "net_pnl": 62.02230220773686,
+      "partial": false
+    },
+    "2025-W41": {
+      "opening_equity": 1347.728784368498,
+      "closing_equity": 1365.0549796025145,
+      "net_pnl": 17.326195234016495,
+      "partial": false
+    },
+    "2025-W42": {
+      "opening_equity": 1365.0549796025145,
+      "closing_equity": 1515.9394033859028,
+      "net_pnl": 150.88442378338823,
+      "partial": false
+    },
+    "2025-W43": {
+      "opening_equity": 1515.9394033859028,
+      "closing_equity": 1561.1871886561607,
+      "net_pnl": 45.247785270257964,
+      "partial": false
+    },
+    "2025-W44": {
+      "opening_equity": 1561.1871886561607,
+      "closing_equity": 1604.9449198841412,
+      "net_pnl": 43.75773122798046,
+      "partial": false
+    },
+    "2025-W45": {
+      "opening_equity": 1604.9449198841412,
+      "closing_equity": 1623.8215629054616,
+      "net_pnl": 18.876643021320433,
+      "partial": false
+    },
+    "2025-W46": {
+      "opening_equity": 1623.8215629054616,
+      "closing_equity": 1799.5512076915406,
+      "net_pnl": 175.729644786079,
+      "partial": false
+    },
+    "2025-W47": {
+      "opening_equity": 1799.5512076915406,
+      "closing_equity": 1938.8157465881327,
+      "net_pnl": 139.26453889659206,
+      "partial": false
+    },
+    "2025-W48": {
+      "opening_equity": 1938.8157465881327,
+      "closing_equity": 1971.3060029357446,
+      "net_pnl": 32.490256347611876,
+      "partial": false
+    },
+    "2025-W49": {
+      "opening_equity": 1971.3060029357446,
+      "closing_equity": 2094.270021792469,
+      "net_pnl": 122.96401885672435,
+      "partial": false
+    },
+    "2025-W50": {
+      "opening_equity": 2094.270021792469,
+      "closing_equity": 2231.6288778716607,
+      "net_pnl": 137.3588560791918,
+      "partial": false
+    },
+    "2025-W51": {
+      "opening_equity": 2231.6288778716607,
+      "closing_equity": 2368.160551790892,
+      "net_pnl": 136.53167391923125,
+      "partial": false
+    },
+    "2025-W52": {
+      "opening_equity": 2368.160551790892,
+      "closing_equity": 2413.2517703484727,
+      "net_pnl": 45.09121855758076,
+      "partial": false
+    },
+    "2026-W01": {
+      "opening_equity": 2413.2517703484727,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 33.065471669360704,
+      "partial": false
+    },
+    "2026-W02": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-W03": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-W04": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-W05": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-W06": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-W07": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-W08": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-W09": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2469.8767765603966,
+      "net_pnl": 23.559534542563142,
+      "partial": true
+    }
+  }
+}

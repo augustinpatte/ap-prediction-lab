@@ -1,0 +1,71 @@
+{
+  "PMXT": {
+    "url": "https://archive.pmxt.dev/",
+    "license": "CC BY 4.0 per archive",
+    "local_probe": "archive.pmxt.dev timed out after 8 seconds; documented r2v2.pmxt.dev returned TLS protocol alert; neither returned an HTTP response; no workaround used",
+    "directory_metadata": "indexed hourly v2 Parquet; actual current coverage not independently confirmed",
+    "range_projection_pruning": "not measured because connection failed",
+    "bytes_transferred": 0
+  },
+  "Hugging_Face": {
+    "url": "https://huggingface.co/datasets/Joseph3222/polymarket-orderbook",
+    "coverage": "2026-02-22 to 2026-08-10; no data after frozen model cutoff",
+    "raw": "daily raw book, price change and trade records",
+    "snapshots": "one-minute full-depth reconstruction, not valid for every latency",
+    "documented_quality": "missing June 12-17, 5-15% hourly gaps, crossed books from ordering; verify independently before use",
+    "receipt_timestamps": "not present in published schema",
+    "license": "CC BY 4.0, attribute pmxt",
+    "one_day_snapshot_example_bytes": 2365876687,
+    "transferred_dataset_bytes": 0,
+    "range_row_group_pruning": "not measured; data predate training cutoff and example file exceeds budget"
+  },
+  "Marketlens": {
+    "assessment": "previously studied convenience historical sample; no matching independent post-training synchronized observations located locally; do not treat previously evaluated events as confirmation",
+    "raw_local_sample_found": false
+  },
+  "Vike": {
+    "url": "https://vike.io/data/polymarket/historical-data",
+    "license": "personal non-commercial use per https://vike.io/data/licensing",
+    "free_sample_bytes": 11276686,
+    "free_sample_independent_events": 1,
+    "free_sample_usable_em1_decisions": 0,
+    "bytes_per_usable_decision": null,
+    "reason": "sample begins after all model horizons; cannot estimate scalable efficiency",
+    "manifest_bytes": 1282760,
+    "full_2026_11_27_depth_bytes": 25886605830,
+    "full_day_additional_download_allowance_bytes": 24310663589,
+    "access": "free sample and manifest no key; full archive requires provider API key. No key requested and no access control bypassed. Full-day size exceeds budget.",
+    "range_reads": "provider manifest says supported; selective transfer and row-group pruning efficiency not measured"
+  },
+  "public_websocket": {
+    "scope": "fresh public market books, diagnostic collector only",
+    "pilot": {
+      "assets": 10,
+      "events": 1827,
+      "frames": 1905,
+      "markets": 5,
+      "output_bytes_written": 2165860,
+      "processor_counters": {
+        "reconcile_disagreement": 34
+      },
+      "reconnects": 0,
+      "requested_minutes": 15.0,
+      "rest_bytes": 618064,
+      "rest_comparison_atomic": false,
+      "rest_comparisons": 150,
+      "rest_disagreements": 34,
+      "resumed": false,
+      "scope": "diagnostic only; no strategy decisions or profitability evaluation",
+      "stopped": "deadline",
+      "timestamp_delay_ms": {
+        "max": 203693,
+        "median": 76,
+        "min": 62,
+        "n": 1827,
+        "p95": 186
+      },
+      "websocket_bytes": 1157595
+    },
+    "limitations": "no guaranteed sequence; non-atomic REST comparisons; no point-in-time execution evaluator connected"
+  }
+}

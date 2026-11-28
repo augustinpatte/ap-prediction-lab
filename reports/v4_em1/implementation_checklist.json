@@ -1,0 +1,12 @@
+{
+  "frozen_model": "done",
+  "preregistration": "done before new outcome evaluation; timestamp correction recorded",
+  "original_443_reconstruction": "done from authorized derived journal, matches 2524 accepted and published return",
+  "complete_portfolio": "partial: cash-limited hold-to-settlement L2 reconstruction; actual marks, recorded depth, seven unresolved excluded",
+  "historical_sources": "investigated PMXT, Hugging Face, Marketlens, Vike",
+  "execution_quality_pilot": "one post-cutoff market, zero eligible model decisions",
+  "independent_overlap": "partial; conditions checked against journal only; token/event/group audit incomplete",
+  "prospective": "collector and decision primitives exist, no integrated L4 engine",
+  "tests": "full suite passed 350, skipped 5",
+  "verdict": "INSUFFICIENT EXECUTION-QUALITY DATA"
+}

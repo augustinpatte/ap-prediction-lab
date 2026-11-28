@@ -1,0 +1,45 @@
+{
+  "frozen_model": "original coefficients, covariance and encodings preserved",
+  "registration_commit": "ec1f592 plus timestamp correction 09c08f8",
+  "pilot": {
+    "assets": 10,
+    "events": 1827,
+    "frames": 1905,
+    "markets": 5,
+    "output_bytes_written": 2165860,
+    "processor_counters": {
+      "reconcile_disagreement": 34
+    },
+    "reconnects": 0,
+    "requested_minutes": 15.0,
+    "rest_bytes": 618064,
+    "rest_comparison_atomic": false,
+    "rest_comparisons": 150,
+    "rest_disagreements": 34,
+    "resumed": false,
+    "scope": "diagnostic only; no strategy decisions or profitability evaluation",
+    "stopped": "deadline",
+    "timestamp_delay_ms": {
+      "max": 203693,
+      "median": 76,
+      "min": 62,
+      "n": 1827,
+      "p95": 186
+    },
+    "websocket_bytes": 1157595
+  },
+  "evidence_level": "diagnostic only, not L4",
+  "operational_command": ".venv/bin/python scripts/v4_em1_live_pilot.py --minutes 60 --markets 5",
+  "command_scope": "foreground recording and REST checks only; not a complete paper simulation",
+  "missing": [
+    "frozen prospective universe and complete overlap audit",
+    "original displayed reference price and scheduled decision extraction",
+    "integration of frozen decision, first post-latency books, status and depth with collector",
+    "verified no-gap book state and exchange/receipt clock alignment",
+    "settlement and portfolio ledger integrated with live decision journal"
+  ],
+  "pending_positions": 0,
+  "paper_profit": null,
+  "power_limitation": "the preregistered fixed universe caps markets at 100 and therefore cannot by itself reach the illustrative 2743 or 7619 independent-event power targets; design amendment and larger independent sample required before the prospective period",
+  "future_evaluation": "do not call data L4 until all missing steps are completed before observations and preregistration has been amended before outcomes"
+}

@@ -1,0 +1,41 @@
+{
+  "evidence": "L2 retrospective only",
+  "exclude_best_event": {
+    "estimate": 0.04337145915515001,
+    "n_events": 598,
+    "bootstrap_95_percentile": [
+      0.002739084174232339,
+      0.08438449148059624
+    ]
+  },
+  "exclude_best_five_events": {
+    "estimate": 0.03879794406973811,
+    "n_events": 594,
+    "bootstrap_95_percentile": [
+      -0.0002476164306027899,
+      0.0797164159743703
+    ]
+  },
+  "timing_more_than_300s_after_latency": 1153,
+  "timing_at_most_300_seconds": {
+    "positions": 1364,
+    "event_ids": 430,
+    "event_weighted_return": 0.036819897703693975,
+    "bootstrap_95_percentile": [
+      -0.007331192993121603,
+      0.08031839410763801
+    ]
+  },
+  "timing_over_300_seconds": {
+    "positions": 1153,
+    "event_ids": 371,
+    "event_weighted_return": 0.0534540624039457,
+    "bootstrap_95_percentile": [
+      -0.0049884334663014285,
+      0.11239381268894769
+    ]
+  },
+  "timing_interpretation": "post hoc analysis of consumed A2 journal; groups can share event IDs, no recorded depth; not independent, no causal latency conclusion",
+  "adverse_fees_latency_and_depth": "no independent recorded-book evaluation; no basis to estimate depth sensitivity",
+  "single_market_portfolios": "see portfolio_results.json; exploratory repeated-use data, not a second test"
+}

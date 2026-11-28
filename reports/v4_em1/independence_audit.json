@@ -1,0 +1,10 @@
+{
+  "chronology": "sample timestamp is after 2026-10-01 training cutoff and after V2 final window; none of its data covers a model decision",
+  "condition_id_matches_a2_journal": false,
+  "condition_id_matches_dev_validation_journal": false,
+  "token_id_overlap": "not established for all prior experiments",
+  "event_id_overlap": "not established",
+  "related_event_group_overlap": "not established",
+  "decision_timestamp_overlap": "no model decision exists in sample",
+  "holdout": "V2 final not opened; sample cannot be promoted to independent evaluation without complete overlap audit"
+}

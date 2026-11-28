@@ -1,0 +1,33 @@
+{
+  "full_suite_command": ".venv/bin/python -m pytest -q",
+  "full_suite": "350 passed, 5 skipped in 64.63 seconds",
+  "targeted": "execution depth and reporting tests passed",
+  "live_pilot": {
+    "assets": 10,
+    "events": 1827,
+    "frames": 1905,
+    "markets": 5,
+    "output_bytes_written": 2165860,
+    "processor_counters": {
+      "reconcile_disagreement": 34
+    },
+    "reconnects": 0,
+    "requested_minutes": 15.0,
+    "rest_bytes": 618064,
+    "rest_comparison_atomic": false,
+    "rest_comparisons": 150,
+    "rest_disagreements": 34,
+    "resumed": false,
+    "scope": "diagnostic only; no strategy decisions or profitability evaluation",
+    "stopped": "deadline",
+    "timestamp_delay_ms": {
+      "max": 203693,
+      "median": 76,
+      "min": 62,
+      "n": 1827,
+      "p95": 186
+    },
+    "websocket_bytes": 1157595
+  },
+  "limitations": "live test is recording and REST consistency, not completed economic evaluation"
+}

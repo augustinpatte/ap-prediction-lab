@@ -1,0 +1,95 @@
+{
+  "evidence": "L2 retrospective cost-basis marks",
+  "capital_1000": {
+    "2024-12": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0000000000001,
+      "net_pnl": 1.1368683772161603e-13,
+      "partial": true
+    },
+    "2025-01": {
+      "opening_equity": 1000.0000000000001,
+      "closing_equity": 1000.0,
+      "net_pnl": -1.1368683772161603e-13,
+      "partial": false
+    },
+    "2025-02": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-03": {
+      "opening_equity": 1000.0,
+      "closing_equity": 1000.0,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2025-04": {
+      "opening_equity": 1000.0,
+      "closing_equity": 943.723434478507,
+      "net_pnl": -56.27656552149301,
+      "partial": false
+    },
+    "2025-05": {
+      "opening_equity": 943.723434478507,
+      "closing_equity": 955.2802851724424,
+      "net_pnl": 11.556850693935417,
+      "partial": false
+    },
+    "2025-06": {
+      "opening_equity": 955.2802851724424,
+      "closing_equity": 938.0102660619041,
+      "net_pnl": -17.27001911053833,
+      "partial": false
+    },
+    "2025-07": {
+      "opening_equity": 938.0102660619041,
+      "closing_equity": 1168.122292479047,
+      "net_pnl": 230.11202641714294,
+      "partial": false
+    },
+    "2025-08": {
+      "opening_equity": 1168.122292479047,
+      "closing_equity": 1187.1412038567157,
+      "net_pnl": 19.0189113776687,
+      "partial": false
+    },
+    "2025-09": {
+      "opening_equity": 1187.1412038567157,
+      "closing_equity": 1286.4464424240605,
+      "net_pnl": 99.30523856734476,
+      "partial": false
+    },
+    "2025-10": {
+      "opening_equity": 1286.4464424240605,
+      "closing_equity": 1579.0263213156063,
+      "net_pnl": 292.57987889154583,
+      "partial": false
+    },
+    "2025-11": {
+      "opening_equity": 1579.0263213156063,
+      "closing_equity": 1971.3060029357446,
+      "net_pnl": 392.27968162013826,
+      "partial": false
+    },
+    "2025-12": {
+      "opening_equity": 1971.3060029357446,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 475.0112390820889,
+      "partial": false
+    },
+    "2026-01": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2446.3172420178335,
+      "net_pnl": 0.0,
+      "partial": false
+    },
+    "2026-02": {
+      "opening_equity": 2446.3172420178335,
+      "closing_equity": 2469.8767765603966,
+      "net_pnl": 23.559534542563142,
+      "partial": true
+    }
+  }
+}

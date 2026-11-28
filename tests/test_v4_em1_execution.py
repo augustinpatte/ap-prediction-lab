@@ -22,3 +22,14 @@ def test_rejects_missing_liquidity_closed_market_and_stale_execution():
     assert execute(decision(),book(),700,False,100)['reason']=='market_not_accepting_orders'
     assert execute(decision(),book(),761,True,100)['reason']=='outside_execution_window'
     assert execute(decision(),{**book(),'verified':False},700,True,100)['reason']=='missing_or_invalid_execution_book'
+
+
+def test_first_valid_book_cannot_skip_an_unfavorable_price():
+    from appl.v4_em1.execution import execute_first
+    first = book([(.51, 100)])
+    later = {**book([(.40, 100)]), 'received_at': 701}
+    result = execute_first(decision(), [dict(observed_ts=701, book=later, accepting_orders=True),
+                                        dict(observed_ts=700, book=first, accepting_orders=True)], 100)
+    assert not result['executed']
+    assert result['reason'] == 'insufficient_depth_or_budget'
+    assert result['execution_observed_ts'] == 700

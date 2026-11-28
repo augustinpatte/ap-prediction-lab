@@ -1,0 +1,65 @@
+{
+  "model_parameter_sha256": "026af9814b9793f945f480476587aa9ba4e8abb9a78494144426848896502b1d",
+  "matches_frozen_model_parameter_hash": true,
+  "original_manifest_body_sha256": "f839704aafe73f36ba362f9b29d99575a1be201e77addcf16dd23c531bbc1e5c",
+  "horizons": [
+    "14d",
+    "1h",
+    "24h",
+    "30d",
+    "6h",
+    "72h",
+    "7d"
+  ],
+  "L3": {
+    "independent_economic_opportunities": 0,
+    "executions": 0,
+    "profit": null,
+    "reason": "sample contains no original scheduled decision time; no causal model reference price"
+  },
+  "L4": {
+    "independent_economic_opportunities": 0,
+    "executions": 0,
+    "profit": null,
+    "reason": "pilot is data collection only; prospective evaluation pipeline incomplete"
+  },
+  "L2": {
+    "accepted_assumed": 2524,
+    "settled_assumed": 2517,
+    "statistical_summary": {
+      "n_positions": 2517,
+      "n_events": 599,
+      "win_rate": 0.7743345252284466,
+      "mean_gross_per_share": 0.05043186332936035,
+      "mean_spread_cost": 0.01,
+      "mean_fee_cost": 0.006484578589590784,
+      "mean_net_per_share": 0.03394728473976956,
+      "net_per_dollar": {
+        "est": 0.0442926315216163,
+        "lo": 0.003352594191648738,
+        "hi": 0.08476167452287882,
+        "p": 0.03337483851646148
+      },
+      "top5_event_profit_share": 0.3080025339888825,
+      "net_per_dollar_without_top5_events": {
+        "est": 0.03879794406973811,
+        "lo": -0.00142743107292188,
+        "hi": 0.08172436570408158
+      },
+      "mean_entry_price": 0.7339026618990862,
+      "entry_price_quantiles": {
+        "0.1": 0.52,
+        "0.5": 0.745,
+        "0.9": 0.925
+      },
+      "holding_days_quantiles": {
+        "0.1": 0.2674675925925926,
+        "0.5": 2.374525462962963,
+        "0.9": 23.40320601851855
+      }
+    },
+    "warning": "retrospective, exploratory, assumed one-cent half-spread; no observed depth"
+  },
+  "price_equation": "p_side - se - price - rate*price*(1-price) >= 0; ceiling solved by bisection",
+  "actual_fees": "V3 category fee model, historical rates unverified; sample costs are not executions"
+}

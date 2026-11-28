@@ -1,0 +1,73 @@
+{
+  "label": "L2 retrospective exploratory; reconstructed from preserved A2 derived journal, assumed execution; not independent",
+  "accepted": 2524,
+  "settled": 2517,
+  "unsettled": 7,
+  "events": 599,
+  "markets": 1122,
+  "first_decision_utc": "2024-12-07T12:00:00+00:00",
+  "last_decision_utc": "2025-12-28T23:00:00+00:00",
+  "event_weighted_return": 0.04429263152161629,
+  "published_statistics": {
+    "n_positions": 2517,
+    "n_events": 599,
+    "win_rate": 0.7743345252284466,
+    "mean_gross_per_share": 0.05043186332936035,
+    "mean_spread_cost": 0.01,
+    "mean_fee_cost": 0.006484578589590784,
+    "mean_net_per_share": 0.03394728473976956,
+    "net_per_dollar": {
+      "est": 0.0442926315216163,
+      "lo": 0.003352594191648738,
+      "hi": 0.08476167452287882,
+      "p": 0.03337483851646148
+    },
+    "top5_event_profit_share": 0.3080025339888825,
+    "net_per_dollar_without_top5_events": {
+      "est": 0.03879794406973811,
+      "lo": -0.00142743107292188,
+      "hi": 0.08172436570408158
+    },
+    "mean_entry_price": 0.7339026618990862,
+    "entry_price_quantiles": {
+      "0.1": 0.52,
+      "0.5": 0.745,
+      "0.9": 0.925
+    },
+    "holding_days_quantiles": {
+      "0.1": 0.2674675925925926,
+      "0.5": 2.374525462962963,
+      "0.9": 23.40320601851855
+    }
+  },
+  "categories": {
+    "crypto": 158,
+    "politics": 396,
+    "weather": 142,
+    "economy": 148,
+    "pop-culture": 274,
+    "sports": 1309,
+    "geopolitics": 9,
+    "tech": 42,
+    "finance": 39
+  },
+  "horizons": {
+    "14d": 308,
+    "30d": 220,
+    "7d": 443,
+    "1h": 506,
+    "24h": 461,
+    "6h": 390,
+    "72h": 189
+  },
+  "side_counts": {
+    "B": 2517
+  },
+  "same_market_repeated_signals": 1395,
+  "waiting_over_300s": 1153,
+  "after_recorded_close": 0,
+  "extreme_entry_at_least_90c": 408,
+  "fee_model": "fee per share = category rate * ask * (1-ask), historical validity unverified",
+  "related_event_limit": "event_id used as cluster; broader related groups unavailable",
+  "selection_warning": "one of several post hoc sensitivity scenarios; nominal interval not selection adjusted"
+}

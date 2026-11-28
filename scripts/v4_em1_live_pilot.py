@@ -31,5 +31,6 @@ if not selected: raise RuntimeError('no eligible active binary market in public 
 local=cfg.path('data','v4_em1','pilot_universe.json'); write_json_atomic(local,{'scope':'diagnostic, not frozen evaluation universe','markets':selected})
 assets=[t for m in selected for t in tokens(m)]
 result=asyncio.run(collect(cfg,assets,args.minutes,40_000_000));result.update(markets=len(selected),assets=len(assets),requested_minutes=args.minutes,scope='diagnostic only; no strategy decisions or profitability evaluation')
+result.pop('output_file', None); result.pop('checkpoint_file', None)  # raw paths remain local
 write_json_atomic(cfg.path('reports','v4_em1','live_pilot.json'),result)
 print(json.dumps(result,indent=2))
