@@ -1,0 +1,186 @@
+"""Restartable EM1 paper-engine building blocks. No network or order placement.
+
+This module is deliberately not a live collector: its caller must establish the
+provenance and integrity of every observation and resolution before passing it in.
+"""
+from __future__ import annotations
+
+import json
+import sqlite3
+from pathlib import Path
+
+import polars as pl
+
+from appl.entry_models.pricing import ev_at, price_ceiling
+from appl.v4_em1.execution import _book, execute
+from appl.reporting.financial import summarize
+
+HORIZONS = {'30d': 2592000, '14d': 1209600, '7d': 604800, '72h': 259200,
+            '24h': 86400, '6h': 21600, '1h': 3600}
+ARMS = tuple(f'{p}-T{t}' for p in ('P0', 'P1', 'P2') for t in (300, 600))
+RATES = {'sports': .05, 'crypto': .05, 'politics': .01, 'geopolitics': 0.,
+         'economy': .01, 'finance': .05, 'tech': .05, 'weather': .01,
+         'pop-culture': .01, 'other': .05}
+
+
+def dumps(x):
+    return json.dumps(x, sort_keys=True, allow_nan=False)
+
+
+class Engine:
+    def __init__(self, path, bundle):
+        self.db = sqlite3.connect(str(path))
+        self.db.row_factory = sqlite3.Row
+        self.bundle = bundle
+        self.db.executescript('''
+        PRAGMA foreign_keys=ON;
+        CREATE TABLE IF NOT EXISTS markets (id TEXT PRIMARY KEY, event_id TEXT NOT NULL, metadata TEXT NOT NULL, observed REAL NOT NULL);
+        CREATE TABLE IF NOT EXISTS schedules (market TEXT NOT NULL, horizon TEXT NOT NULL, due REAL NOT NULL, end REAL NOT NULL, observed REAL NOT NULL, status TEXT NOT NULL, PRIMARY KEY(market,horizon));
+        CREATE TABLE IF NOT EXISTS decisions (id TEXT PRIMARY KEY, market TEXT NOT NULL, horizon TEXT NOT NULL, arm TEXT NOT NULL, payload TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS executions (id TEXT PRIMARY KEY, payload TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS positions (id TEXT PRIMARY KEY, arm TEXT NOT NULL, market TEXT NOT NULL, event_id TEXT NOT NULL, payload TEXT NOT NULL, settled INTEGER NOT NULL DEFAULT 0);
+        CREATE TABLE IF NOT EXISTS settlements (id TEXT PRIMARY KEY, payload TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS cash (arm TEXT PRIMARY KEY, amount REAL NOT NULL);
+        CREATE TABLE IF NOT EXISTS marks (arm TEXT NOT NULL, ts REAL NOT NULL, cash REAL NOT NULL, committed REAL NOT NULL, realized REAL NOT NULL, PRIMARY KEY(arm,ts));
+        CREATE TABLE IF NOT EXISTS liquidity (arm TEXT NOT NULL, book_id TEXT NOT NULL, price REAL NOT NULL, qty REAL NOT NULL, PRIMARY KEY(arm,book_id,price));
+        ''')
+        self.db.executemany('INSERT OR IGNORE INTO cash VALUES (?,1000)', [(a,) for a in ARMS])
+        self.db.commit()
+
+    def close(self):
+        self.db.close()
+
+    def admit(self, market, observed):
+        """Schedule only future horizons. A changed end cancels old pending schedules;
+        new future horizons are scheduled only if no decision already exists for it.
+        """
+        required = ('id', 'event_id', 'end', 'category', 'tokens', 'outcomes')
+        if any(k not in market for k in required) or len(market['tokens']) != 2 or len(market['outcomes']) != 2 or len(set(market['tokens'])) != 2:
+            raise ValueError('incomplete binary market metadata')
+        with self.db:
+            self.db.execute('INSERT INTO markets VALUES (?,?,?,?) ON CONFLICT(id) DO UPDATE SET event_id=excluded.event_id,metadata=excluded.metadata,observed=excluded.observed', (market['id'], market['event_id'], dumps(market), observed))
+            for h, seconds in HORIZONS.items():
+                existing = self.db.execute('SELECT status FROM schedules WHERE market=? AND horizon=?', (market['id'], h)).fetchone()
+                if existing and existing['status'] != 'pending':
+                    continue
+                due = float(market['end']) - seconds
+                status = 'pending' if due > observed else 'missed'
+                self.db.execute('INSERT INTO schedules VALUES (?,?,?,?,?,?) ON CONFLICT(market,horizon) DO UPDATE SET due=excluded.due,end=excluded.end,observed=excluded.observed,status=excluded.status', (market['id'], h, due, market['end'], observed, status))
+
+    def evaluate(self, market_id, horizon, now, reference, books, accepting):
+        """Evaluate at due time using a reference received by then; missed decisions are rejected.
+
+        Reference must explicitly say convention=original and carry source/receipt timestamps.
+        A midpoint cannot enter this path. Decisions are immutable and idempotent.
+        """
+        s = self.db.execute('SELECT * FROM schedules WHERE market=? AND horizon=?', (market_id, horizon)).fetchone()
+        if not s or s['status'] != 'pending':
+            return []
+        market = json.loads(self.db.execute('SELECT metadata FROM markets WHERE id=?', (market_id,)).fetchone()[0])
+        due = s['due']
+        if now < due:
+            return []
+        reason = None
+        if now > due + 1: reason = 'missed_decision'
+        elif not accepting: reason = 'market_not_accepting_orders'
+        elif not reference or reference.get('convention') != 'original' or not reference.get('source') or reference.get('timestamp', now+1) > due or reference.get('received_at', now+1) > due:
+            reason = 'missing_valid_original_reference'
+        elif not all(_book(books.get(side), due, 60) for side in ('A', 'B')):
+            reason = 'missing_or_invalid_decision_book'
+        base = {'decision_ts': due, 'scheduled_end': s['end'], 'end_observed_at': s['observed'], 'reference': reference, 'accepted': False, 'reason': reason}
+        if reason is None:
+            model = self.bundle.models.get(horizon)
+            d = pl.DataFrame({'p': [reference['value']], 'category': [market['category']]})
+            if model is None or not model.in_range(d)[0]:
+                base['reason'] = 'no_model_or_input_outside_valid_range'
+            else:
+                ph, se = (float(x[0]) for x in model.predict(d))
+                candidates = []
+                for side, probability in (('A', ph), ('B', 1-ph)):
+                    bids, asks = _book(books[side], due, 60)
+                    bid, ask = bids[0][0], asks[0][0]
+                    ceiling = price_ceiling(probability, se, 1., RATES[market['category']])
+                    eligible = ceiling is not None and ask <= ceiling + 1e-12 and (ask-bid)/2 <= .010000000001
+                    candidates.append({'side': side, 'probability': probability, 'ceiling': ceiling, 'bid': bid, 'ask': ask, 'eligible': eligible, 'ev': ev_at(probability, ask, RATES[market['category']])})
+                best = max(candidates, key=lambda x: (x['eligible'], x['ev']))
+                base.update(p_hat=ph, se=se, candidates=candidates, side=best['side'], ceiling=best['ceiling'], rate=RATES[market['category']], accepted=best['eligible'], reason='awaiting_post_latency_book' if best['eligible'] else 'no_eligible_side')
+        rows = []
+        with self.db:
+            for arm in ARMS:
+                row = dict(base, arm=arm, market=market_id, event_id=market['event_id'], horizon=horizon, earliest_exec_ts=due+int(arm.split('T')[1]))
+                ident = f'{arm}:{market_id}:{horizon}'
+                self.db.execute('INSERT OR IGNORE INTO decisions VALUES (?,?,?,?,?)', (ident, market_id, horizon, arm, dumps(row)))
+                rows.append(row)
+            self.db.execute("UPDATE schedules SET status='evaluated' WHERE market=? AND horizon=?", (market_id,horizon))
+        return rows
+
+    def attempt(self, decision_id, book_id, book, observed, accepting, min_shares=5):
+        prior = self.db.execute('SELECT payload FROM executions WHERE id=?', (decision_id,)).fetchone()
+        if prior: return json.loads(prior[0])
+        record = self.db.execute('SELECT payload FROM decisions WHERE id=?', (decision_id,)).fetchone()
+        if not record: raise KeyError(decision_id)
+        d = json.loads(record[0]); arm = d['arm']
+        if observed < d['earliest_exec_ts']: return None
+        # Invalid states are ignored within the window, allowing the first valid state.
+        if observed <= d['earliest_exec_ts']+60 and not _book(book, observed, 60): return None
+        cash = self.db.execute('SELECT amount FROM cash WHERE arm=?', (arm,)).fetchone()[0]
+        open_positions = [json.loads(r[0]) for r in self.db.execute('SELECT payload FROM positions WHERE arm=? AND settled=0', (arm,))]
+        event_used = sum(p['total_acquisition_cost'] for p in open_positions if p['event_id']==d['event_id'])
+        reason = None
+        if not d['accepted']: reason='decision_rejected'
+        elif observed > d['earliest_exec_ts']+60: reason='no_valid_post_latency_book'
+        elif arm.startswith('P1') and any(p['market']==d['market'] for p in open_positions): reason='single_open_market'
+        elif arm.startswith('P2') and event_used >= 50-1e-9: reason='event_cap'
+        elif cash <= 0: reason='cash_shortage'
+        if reason:
+            result = {'executed':False,'reason':reason}
+        else:
+            budget = min(10., cash, max(0., 50-event_used) if arm.startswith('P2') else 10.)
+            available = dict(book)
+            used = {r['price']:r['qty'] for r in self.db.execute('SELECT price,qty FROM liquidity WHERE arm=? AND book_id=?', (arm,book_id))}
+            available['asks'] = [[p, max(0., q-used.get(float(p),0.))] for p,q in book['asks']]
+            result = execute(d, available, observed, accepting, budget, min_shares)
+            if not result['executed'] and cash < 10 and result['reason']=='insufficient_depth_or_budget': result['reason']='cash_shortage_or_insufficient_depth'
+        with self.db:
+            self.db.execute('INSERT INTO executions VALUES (?,?)', (decision_id,dumps(result)))
+            if result['executed']:
+                position = dict(result, market=d['market'], event_id=d['event_id'], arm=arm, opened_at=observed)
+                self.db.execute('INSERT INTO positions VALUES (?,?,?,?,?,0)', (decision_id,arm,d['market'],d['event_id'],dumps(position)))
+                self.db.execute('UPDATE cash SET amount=amount-? WHERE arm=?', (result['total_acquisition_cost'],arm))
+                for p,q in result['levels']:
+                    self.db.execute('INSERT INTO liquidity VALUES (?,?,?,?) ON CONFLICT(arm,book_id,price) DO UPDATE SET qty=qty+excluded.qty', (arm,book_id,p,q))
+        return result
+
+    def settle(self, position_id, evidence):
+        """Require explicit final, available resolution and exact token/outcome mapping."""
+        row = self.db.execute('SELECT * FROM positions WHERE id=?', (position_id,)).fetchone()
+        if not row: raise KeyError(position_id)
+        if row['settled']: return False
+        market = json.loads(self.db.execute('SELECT metadata FROM markets WHERE id=?',(row['market'],)).fetchone()[0])
+        if not (evidence.get('final') is True and evidence.get('settlement_available') is True and evidence.get('source') and evidence.get('received_at') and evidence.get('winning_token') in market['tokens']):
+            return False
+        p = json.loads(row['payload']); token = market['tokens'][0 if p['side']=='A' else 1]
+        payout = p['shares'] if token == evidence['winning_token'] else 0.
+        settlement = dict(evidence, payout=payout, realized_pnl=payout-p['total_acquisition_cost'])
+        with self.db:
+            self.db.execute('INSERT INTO settlements VALUES (?,?)',(position_id,dumps(settlement)))
+            self.db.execute('UPDATE positions SET settled=1 WHERE id=?',(position_id,))
+            self.db.execute('UPDATE cash SET amount=amount+? WHERE arm=?',(payout,row['arm']))
+        return True
+
+    def report(self, arm, now):
+        cash = self.db.execute('SELECT amount FROM cash WHERE arm=?',(arm,)).fetchone()[0]
+        positions = [json.loads(r[0]) for r in self.db.execute('SELECT payload FROM positions WHERE arm=? AND settled=0',(arm,))]
+        settled = [json.loads(r[0]) for r in self.db.execute('SELECT s.payload FROM settlements s JOIN positions p ON p.id=s.id WHERE p.arm=?',(arm,))]
+        committed=sum(p['total_acquisition_cost'] for p in positions)
+        realized=sum(x['realized_pnl'] for x in settled)
+        with self.db:
+            self.db.execute('INSERT OR REPLACE INTO marks VALUES (?,?,?,?,?)',(arm,now,cash,committed,realized))
+        marks = self.db.execute('SELECT * FROM marks WHERE arm=? ORDER BY ts',(arm,)).fetchall()
+        financial = None
+        if len(marks)>=2:
+            points=[{'timestamp':r['ts'],'cash':r['cash'],'marked_value':r['committed'],'deployed_capital':r['committed'],'realized_pnl':r['realized'],'unrealized_pnl':0} for r in marks]
+            financial=summarize(points, [], [])
+            financial['max_drawdown_marked']=None
+            financial['valuation_basis']='cost basis; market-risk drawdown unavailable'
+        return {'arm':arm,'initial_equity':1000.,'cost_basis_equity':cash+committed,'cash':cash,'committed':committed,'pending_positions':len(positions),'settled_positions':len(settled),'realized_pnl':realized,'market_risk_drawdown':None,'financial':financial}
