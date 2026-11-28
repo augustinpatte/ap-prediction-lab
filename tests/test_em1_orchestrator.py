@@ -140,3 +140,35 @@ def test_rolling_discovery_admits_new_market(tmp_path, monkeypatch):
     assert db.execute('SELECT id FROM markets').fetchall() == [('new',)]
     assert db.execute('SELECT count(*) FROM discovery_runs').fetchone()[0] == 2
     db.close()
+
+
+def test_keyset_discovery_resumes_and_rejects_repeated_cursor(tmp_path):
+    from appl.em1_paper.public import discover_keyset
+    from appl.em1_paper.engine import Engine
+    from appl.entry_models.em1 import Bundle
+    manifest = json.loads(Path('experiments/manifests/frozen_v3_candidates.json').read_text())
+    engine = Engine(tmp_path/'keyset.db', Bundle.from_state(manifest['body']['entry_model']))
+    raw = {'restricted':False, 'active':True, 'closed':False, 'acceptingOrders':True,
+           'enableOrderBook':True, 'clobTokenIds':'["1","2"]', 'outcomes':'["A","B"]',
+           'conditionId':'c', 'endDate':'2030-01-01T00:00:00Z',
+           'events':[{'id':'e', 'restricted':False, 'tags':[{'slug':'sports'}]}]}
+    class Client:
+        def __init__(self): self.calls=[]
+        def get_json(self, url, params):
+            self.calls.append(params.copy())
+            if 'after_cursor' not in params:
+                return {'markets':[raw], 'next_cursor':'next'}
+            return {'markets':[]}
+    client = Client()
+    first, audit = discover_keyset(client, engine, 1000, max_pages=1)
+    assert len(first) == 1 and audit['unique_conditions'] == 1
+    engine.close()
+    engine = Engine(tmp_path/'keyset.db', Bundle.from_state(manifest['body']['entry_model']))
+    second, _ = discover_keyset(client, engine, 1001, max_pages=1)
+    assert not second and client.calls[-1]['after_cursor'] == 'next'
+    assert engine.db.execute("SELECT cursor, cycle FROM discovery_cursor").fetchone()['cycle'] == 1
+    class Loop:
+        def get_json(self, url, params): return {'markets':[], 'next_cursor':'loop'}
+    with pytest.raises(ValueError, match='cursor repeated'):
+        discover_keyset(Loop(), engine, 1002, max_pages=2)
+    engine.close()

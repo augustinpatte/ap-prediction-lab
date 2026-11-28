@@ -160,3 +160,97 @@ def validate_book(raw, token, condition, start, receipt):
         return payload, None
     except (ValueError, KeyError, TypeError, OverflowError) as exc:
         return None, str(exc)
+
+
+def discover_keyset(client, engine, now, max_pages=4, page_size=50):
+    """Checkpoint each completed keyset page; failed pages are replayed safely.
+
+    This is a diagnostic listing only. Embedded event tags and both explicit
+    restriction flags are required. No inference about public-use permission or
+    independence is made. The caller must keep confirmation disabled.
+    """
+    if not 1 <= page_size <= 100 or not 1 <= max_pages <= 20:
+        raise ValueError('invalid discovery page bounds')
+    db = engine.db
+    db.execute('CREATE TABLE IF NOT EXISTS discovery_cursor (name TEXT PRIMARY KEY, cursor TEXT, cycle INTEGER NOT NULL)')
+    db.execute('CREATE TABLE IF NOT EXISTS discovery_cursors_seen (cycle INTEGER NOT NULL, cursor TEXT NOT NULL, PRIMARY KEY(cycle,cursor))')
+    db.execute("INSERT OR IGNORE INTO discovery_cursor VALUES ('markets',NULL,0)")
+    db.commit()
+    state = db.execute("SELECT cursor,cycle FROM discovery_cursor WHERE name='markets'").fetchone()
+    cursor, cycle = state['cursor'], state['cycle']
+    counts = Counter()
+    seen_conditions, seen_tokens, seen_events = set(), set(), set()
+    admitted = []
+    progression = []
+    categories = [('sports','sports'), ('crypto','crypto'), ('weather','weather'),
+                  ('politics','politics'), ('elections','politics'), ('geopolitics','geopolitics'),
+                  ('economy','economy'), ('finance','finance'), ('tech','tech'),
+                  ('ai','tech'), ('pop-culture','pop-culture')]
+    for _ in range(max_pages):
+        params = {'closed':'false', 'limit':page_size, 'include_tag':'true'}
+        if cursor:
+            params['after_cursor'] = cursor
+        response = client.get_json('https://gamma-api.polymarket.com/markets/keyset', params)
+        if not isinstance(response, dict) or not isinstance(response.get('markets'), list):
+            raise ValueError('invalid keyset response')
+        counts['requests'] += 1
+        next_cursor = response.get('next_cursor')
+        if next_cursor is not None and (not isinstance(next_cursor, str) or not next_cursor):
+            raise ValueError('invalid keyset cursor')
+        if next_cursor and (next_cursor == cursor or db.execute(
+                'SELECT 1 FROM discovery_cursors_seen WHERE cycle=? AND cursor=?', (cycle, next_cursor)).fetchone()):
+            raise ValueError('keyset cursor repeated')
+        for raw in response['markets']:
+            counts['market_rows'] += 1
+            cid = raw.get('conditionId')
+            if not cid or cid in seen_conditions:
+                counts['duplicate_or_missing_condition'] += 1
+                continue
+            seen_conditions.add(cid)
+            tokens = _array(raw.get('clobTokenIds'))
+            if isinstance(tokens, list):
+                seen_tokens.update(str(x) for x in tokens)
+            events = raw.get('events') or []
+            if len(events) != 1:
+                counts['ambiguous_event'] += 1
+                continue
+            event = events[0]
+            seen_events.add(str(event.get('id')))
+            tags = event.get('tags')
+            if not isinstance(tags, list) or not tags:
+                counts['missing_event_tags'] += 1
+                continue
+            slugs = {x.get('slug') for x in tags if isinstance(x, dict)}
+            category = next((cat for tag, cat in categories if tag in slugs), 'other')
+            for flag in restriction_classifications(raw, event):
+                counts['restriction:'+flag] += 1
+            market, reason = normalize_market(raw, event, category)
+            if reason:
+                counts['rejected:'+reason] += 1
+                continue
+            try:
+                prior = db.execute('SELECT metadata FROM markets WHERE id=?', (market['id'],)).fetchone()
+                if not prior or json.loads(prior['metadata']) != market:
+                    engine.admit(market, now)
+            except ValueError:
+                counts['identity_conflict'] += 1
+                continue
+            admitted.append(market)
+            counts['admitted'] += 1
+            counts['category:'+category] += 1
+        # If interrupted before this point, replay is safe because admission is
+        # idempotent and schedules/identity are keyed to the original market.
+        with db:
+            if next_cursor:
+                db.execute('INSERT INTO discovery_cursors_seen VALUES (?,?)', (cycle, next_cursor))
+                db.execute("UPDATE discovery_cursor SET cursor=? WHERE name='markets'", (next_cursor,))
+            else:
+                db.execute('DELETE FROM discovery_cursors_seen WHERE cycle=?', (cycle,))
+                db.execute("UPDATE discovery_cursor SET cursor=NULL,cycle=cycle+1 WHERE name='markets'")
+        progression.append({'cursor_in':cursor, 'cursor_out':next_cursor})
+        cursor = next_cursor
+        if not cursor:
+            break
+    return admitted, {**counts, 'unique_conditions':len(seen_conditions), 'unique_tokens':len(seen_tokens),
+                      'unique_events':len(seen_events), 'cursor_progression':progression,
+                      'protocol':'Gamma markets keyset; diagnostic only'}
