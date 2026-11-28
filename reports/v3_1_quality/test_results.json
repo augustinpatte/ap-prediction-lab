@@ -1,5 +1,13 @@
 {
  "available": true,
+ "clean_clone_run": {
+  "method": "git clone of HEAD into a scratch folder, tests run with the existing virtual environment (no new package install), APPL_ROOT pointed at the clone",
+  "passed": 316,
+  "skipped": 6,
+  "failed": 0,
+  "extra_skip_vs_working_tree": "the live-data lead-sign test skips because data/ is git-ignored and absent from a clone",
+  "fresh_virtualenv_rebuilt": false
+ },
  "total": 322,
  "passed": 317,
  "failed": 0,

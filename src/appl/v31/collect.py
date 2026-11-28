@@ -144,7 +144,8 @@ def tests(cfg: Config) -> dict:
             if c.find("error") is not None:
                 err += 1
                 failed.append(f"{c.get('classname')}::{c.get('name')}")
-    return {"available": True, "total": tot, "passed": tot - fail - err - skip, "failed": fail, "errors": err, "skipped": skip, "failed_tests": failed, "skipped_tests": skipped,
+    cc = _load(cfg.path("data", "derived", "v31", "clean_clone.json"), None)
+    return {"available": True, "clean_clone_run": cc, "total": tot, "passed": tot - fail - err - skip, "failed": fail, "errors": err, "skipped": skip, "failed_tests": failed, "skipped_tests": skipped,
             "synthetic_vs_live": {"live_data_tests_declared": sorted(live_files), "note": "tests whose names or docstrings say LIVE-DATA read stored real data files and skip when they are absent; every other test uses synthetic inputs and proves logic only"}}
 
 
