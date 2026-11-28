@@ -48,7 +48,7 @@ def test_actual_orchestrator_midpoint_execution_and_restart(tmp_path, monkeypatc
     clock=Clock()
     monkeypatch.setattr(orchestrator,'time',clock)
     monkeypatch.setattr(orchestrator,'ReadOnlyClient',Client)
-    monkeypatch.setattr(orchestrator,'discover',lambda *a: ([market], {'admitted':1}))
+    monkeypatch.setattr(orchestrator,'discover_keyset',lambda client, engine, now, **kw: (engine.admit(market, now) or [market], {'admitted':1}))
     monkeypatch.setattr(orchestrator,'_refresh',lambda c,m: m)
     args=SimpleNamespace(state=str(tmp_path/'state.db'),resume=False,mode='diagnostic',minutes=10.2,
                          max_markets=1,max_mb=1,immediate_diagnostic=True)
@@ -60,7 +60,7 @@ def test_actual_orchestrator_midpoint_execution_and_restart(tmp_path, monkeypatc
     assert all(p['cash'] == pytest.approx(989.755) for p in report['portfolios'])
     args.resume=True
     args.minutes=.001
-    monkeypatch.setattr(orchestrator,'discover',lambda *a: ([], {'admitted':0}))
+    monkeypatch.setattr(orchestrator,'discover_keyset',lambda *a, **kw: ([], {'admitted':0}))
     def synthetic_resolution(engine, client, now):
         for row in engine.db.execute('SELECT id FROM positions WHERE settled=0').fetchall():
             assert engine.settle(row['id'], {'final':True,'settlement_available':True,
@@ -127,12 +127,14 @@ def test_rolling_discovery_admits_new_market(tmp_path, monkeypatch):
     market = {'id':'new', 'event_id':'e', 'tokens':['11','22'], 'outcomes':['A','B'],
               'end':200000., 'category':'tech', 'accepting':True}
     calls = []
-    def discover(client, now, max_markets, duration):
+    def discover(client, engine, now, **kw):
         calls.append(now)
+        if len(calls) > 1:
+            engine.admit(market, now)
         return ([] if len(calls) == 1 else [market]), {'admitted':int(len(calls)>1)}
     monkeypatch.setattr(orchestrator, 'time', clock)
     monkeypatch.setattr(orchestrator, 'ReadOnlyClient', Client)
-    monkeypatch.setattr(orchestrator, 'discover', discover)
+    monkeypatch.setattr(orchestrator, 'discover_keyset', discover)
     args = SimpleNamespace(state=str(tmp_path/'rolling.db'), resume=False, mode='diagnostic',
                            minutes=5.1, max_markets=1, max_mb=1, immediate_diagnostic=False)
     assert orchestrator.run(Config(), args) == 0

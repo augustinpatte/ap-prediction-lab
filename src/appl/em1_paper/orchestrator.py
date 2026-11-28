@@ -9,7 +9,7 @@ import time
 from pathlib import Path
 
 from appl.em1_paper.engine import ARMS, HORIZONS, RATES, Engine, dumps
-from appl.em1_paper.public import discover, normalize_market, validate_book
+from appl.em1_paper.public import discover_keyset, normalize_market, validate_book
 from appl.entry_models.em1 import Bundle
 from appl.ingestion.http import ReadOnlyClient
 from appl.ingestion.storage import DownloadLedger, check_budget, write_json_atomic
@@ -172,11 +172,9 @@ def run(cfg, args):
         client = ReadOnlyClient(2, max_retries=0, max_download_bytes=allowance)
         print('EM1 midpoint diagnostic: experimental, not confirmatory; live settlement is not implemented.', flush=True)
         start = time.time(); deadline = time.monotonic() + args.minutes*60
-        markets, coverage = discover(client, start, args.max_markets, args.minutes*60)
+        markets, coverage = discover_keyset(client, engine, start, max_pages=1, page_size=min(args.max_markets, 100))
         with engine.db:
             engine.db.execute('INSERT INTO discovery_runs VALUES (?)', (dumps(coverage),))
-        for market in markets:
-            engine.admit(market, time.time())
         _check_settlements(engine, client, time.time())
         next_resolution_check = time.time() + 60
         next_discovery = time.monotonic() + 300
@@ -195,7 +193,7 @@ def run(cfg, args):
         while time.monotonic() < deadline:
             now=time.time()
             if time.monotonic() >= next_discovery:
-                fresh_markets, coverage = discover(client, now, args.max_markets, max(0, deadline-time.monotonic()))
+                fresh_markets, coverage = discover_keyset(client, engine, now, max_pages=1, page_size=min(args.max_markets, 100))
                 with engine.db:
                     engine.db.execute('INSERT INTO discovery_runs VALUES (?)', (dumps(coverage),))
                 known = {m['id'] for m in markets}

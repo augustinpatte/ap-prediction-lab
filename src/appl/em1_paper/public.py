@@ -251,6 +251,7 @@ def discover_keyset(client, engine, now, max_pages=4, page_size=50):
         cursor = next_cursor
         if not cursor:
             break
-    return admitted, {**counts, 'unique_conditions':len(seen_conditions), 'unique_tokens':len(seen_tokens),
+    return admitted, {**counts, 'pages_requested':counts['requests'], 'markets_returned':counts['market_rows'],
+                      'unique_conditions':len(seen_conditions), 'unique_tokens':len(seen_tokens),
                       'unique_events':len(seen_events), 'cursor_progression':progression,
                       'protocol':'Gamma markets keyset; diagnostic only'}
