@@ -44,7 +44,7 @@ def test_missing_fill_timestamp_is_no_price():
 
 def test_first_price_respects_max_wait_but_legacy_behaviour_is_preserved_when_none():
     hourly = {"m": None, "h": Series(np.array([0, 3600, 7200]), np.array([0.4, 0.5, 0.6])), "d": None}
-    legacy = D.first_price_at_or_after(hourly, 100, 7200)
+    legacy = D.first_price_at_or_after(hourly, 100, 7200, max_wait_s=None)
     assert legacy == (0.5, 3600, "h")                    # V3 accepted a value 3,500 s after the intended entry
     assert D.first_price_at_or_after(hourly, 100, 7200, max_wait_s=300) is None
     assert D.first_price_at_or_after(hourly, 3500, 7200, max_wait_s=300) == (0.5, 3600, "h")
@@ -56,7 +56,7 @@ def test_decide_with_rules_rejects_a_slow_grid_fill_and_without_rules_reproduces
     st = FakeStore({"c1": {"d": None, "m": None, "h": Series(np.array([1000, 4600, 8200]), np.array([0.50, 0.50, 0.50]))}})
     # the covering rule for "h" needs t_exec >= E - COVER["h"]; use a scheduled end close enough
     row = obs_row("c1", 0.50, t=1000, E=5000)
-    legacy = D.decide(pl.DataFrame([row]), b, st, COSTS, 60.0)
+    legacy = D.decide(pl.DataFrame([row]), b, st, COSTS, 60.0, legacy_v3=True)
     assert legacy["accepted"][0] and legacy["exec_verification"][0] == "not_checked"
     strict = D.decide(pl.DataFrame([row]), b, st, COSTS, 60.0, exec_rules=X.ExecRules(), closed_ts={"c1": 10 ** 6})
     assert not strict["accepted"][0] and strict["reason"][0].startswith("fill_contradicted:fill_waited")

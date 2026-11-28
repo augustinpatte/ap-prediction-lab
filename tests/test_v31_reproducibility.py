@@ -73,3 +73,19 @@ def test_evaluator_parameters_come_from_the_frozen_manifest_and_drift_is_refused
         R.frozen_params({**body, "k": 2.0})                                     # the module constant says 1.0, the freeze says 2.0
     with pytest.raises(R.ConfigDrift, match="latency_s"):
         R.frozen_params({**body, "latency_s": 5.0})
+
+
+def test_fingerprint_refuses_to_freeze_a_missing_material_input(tmp_cfg):
+    root = _project(tmp_cfg)
+    with pytest.raises(FileNotFoundError, match='missing'):
+        F.fingerprint(root, [root / 'data/missing.parquet'], [])
+
+
+def test_fingerprint_covers_new_runtime_modules(tmp_cfg):
+    root = _project(tmp_cfg)
+    extra = root / 'src/appl/validation/new_check.py'
+    extra.parent.mkdir(parents=True, exist_ok=True)
+    extra.write_text('x = 1\n')
+    frozen = F.fingerprint(root, [], [])
+    extra.write_text('x = 2\n')
+    assert 'code:all_runtime' in F.verify(root, frozen)

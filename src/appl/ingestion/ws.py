@@ -1,0 +1,144 @@
+"""Foreground public market recorder. Only the fixed public market channel is permitted.
+
+REST comparisons are non-atomic: differences can reflect market changes while the GET was in flight.
+The stream has no documented sequence number, so reconnects and silent gaps remain unrecoverable.
+"""
+from __future__ import annotations
+
+import asyncio
+import json
+import time
+from pathlib import Path
+
+from .http import ReadOnlyClient, AccessRefused
+from .storage import DownloadLedger, check_budget, write_json_atomic
+from ..v31.stream import StreamProcessor
+
+ENDPOINT = 'wss://ws-subscriptions-clob.polymarket.com/ws/market'
+
+
+def subscription(assets):
+    if not assets or any(not isinstance(a, str) or not a.isdecimal() for a in assets):
+        raise ValueError('public token IDs must be nonempty decimal strings')
+    return json.dumps({'assets_ids': assets, 'type': 'market'})
+
+
+def process_frame(processor, raw, wall_ms, mono_ns):
+    """Return records for one frame without dropping the original payload."""
+    if raw == 'PONG':
+        processor.last_message_mono_ns = mono_ns
+        return [{'raw': raw, 'recv_wall_ms': wall_ms, 'recv_mono_ns': mono_ns, 'classification': 'pong'}]
+    value = json.loads(raw)
+    records = []
+    for msg in value if isinstance(value, list) else [value]:
+        if not isinstance(msg, dict):
+            raise ValueError('unexpected public market payload')
+        records.append({'raw': msg, **processor.feed(msg, wall_ms, mono_ns)})
+    return records
+
+
+async def collect(cfg, assets, minutes, max_bytes=10_000_000, connect=None):
+    """Record frames and REST comparisons, with a hard elapsed time and cumulative budget.
+
+    Requires the optional websockets package. No transport URL or arbitrary outbound message is accepted.
+    """
+    sub = subscription(assets)
+    if not 0 < minutes <= 10 or not 0 < max_bytes <= 40_000_000:
+        raise ValueError('bounded run requires 0 < minutes <= 10 and 0 < bytes <= 40 MB')
+    if connect is None:
+        try:
+            from websockets.asyncio.client import connect
+        except ImportError:
+            raise RuntimeError('websockets package is required for the public recorder') from None
+    ledger = DownloadLedger(cfg.path('data', 'download_ledger.json'))
+    allowance = min(max_bytes, ledger.remaining(cfg.budgets.max_download_gb))
+    if allowance <= 0:
+        raise RuntimeError('project download budget exhausted')
+    check_budget(cfg.path('data'), cfg.budgets.max_storage_gb, extra_bytes=allowance)
+    outdir = cfg.path('data', 'market_ws')
+    outdir.mkdir(parents=True, exist_ok=True)
+    output = outdir / ('market_' + str(time.time_ns()) + '.jsonl')
+    checkpoint = output.with_suffix('.checkpoint.json')
+    processor = StreamProcessor()
+    rest = ReadOnlyClient(max_retries=0, max_download_bytes=allowance)
+    downloaded = 0
+    stats = {'frames': 0, 'events': 0, 'reconnects': 0, 'rest_comparisons': 0, 'rest_disagreements': 0, 'stopped': 'deadline', 'rest_comparison_atomic': False}
+    deadline = time.monotonic() + minutes * 60
+    try:
+        with output.open('a', encoding='utf-8') as sink:
+            while time.monotonic() < deadline:
+                try:
+                    async with connect(ENDPOINT, open_timeout=10, max_size=min(1_000_000, allowance), ping_interval=None) as socket:
+                        await socket.send(sub)
+                        processor.last_message_mono_ns = time.monotonic_ns()
+                        ping_at, reconcile_at = 0.0, time.monotonic() + 15
+                        while time.monotonic() < deadline:
+                            now = time.monotonic()
+                            if now >= ping_at:
+                                await socket.send('PING')
+                                ping_at = now + 10
+                            try:
+                                raw = await asyncio.wait_for(socket.recv(), timeout=min(1, max(0.001, deadline-now)))
+                            except asyncio.TimeoutError:
+                                if processor.heartbeat_stale(time.monotonic_ns()):
+                                    raise ConnectionError('heartbeat silence')
+                            else:
+                                wall, mono = time.time_ns() // 1_000_000, time.monotonic_ns()
+                                if not isinstance(raw, str):
+                                    raise ValueError('unexpected binary frame')
+                                downloaded += len(raw.encode())
+                                if downloaded + rest.bytes_downloaded > allowance:
+                                    stats['stopped'] = 'download budget'
+                                    return stats
+                                for record in process_frame(processor, raw, wall, mono):
+                                    sink.write(json.dumps(record, separators=(',', ':')) + '\n')
+                                    stats['events'] += record['classification'] != 'pong'
+                                sink.flush()
+                                stats['frames'] += 1
+                                write_json_atomic(checkpoint, {'output': output.name, 'offset': sink.tell(),
+                                                               'frames': stats['frames'], 'assets': assets,
+                                                               'last_receipt_wall_ms': wall,
+                                                               'last_receipt_mono_ns': mono})
+                            if time.monotonic() >= reconcile_at:
+                                for asset in assets:
+                                    rest.max_download_bytes = max(0, allowance - downloaded)
+                                    book = rest.get_json('https://clob.polymarket.com/book', params={'token_id': asset})
+                                    bids = [(float(x['price']), float(x['size'])) for x in book.get('bids', [])]
+                                    asks = [(float(x['price']), float(x['size'])) for x in book.get('asks', [])]
+                                    result = processor.reconcile(asset, bids, asks)
+                                    # Messages can arrive during a synchronous REST request. Without a source
+                                    # sequence number, replacing state cannot prove that no older buffered
+                                    # stream change will subsequently be applied.
+                                    processor.assets[asset].needs_reconcile = True
+                                    result['state_verified'] = False
+                                    stats['rest_comparisons'] += 1
+                                    stats['rest_disagreements'] += not result['agrees']
+                                    sink.write(json.dumps({'rest_reconciliation': result, 'recv_wall_ms': time.time_ns() // 1_000_000, 'recv_mono_ns': time.monotonic_ns(), 'non_atomic': True}) + '\n')
+                                    sink.flush()
+                                reconcile_at = time.monotonic() + 60
+                except AccessRefused:
+                    stats['stopped'] = 'REST access refused'
+                    break
+                except (OSError, ConnectionError, asyncio.TimeoutError):
+                    if time.monotonic() >= deadline:
+                        break
+                    processor.on_reconnect()
+                    stats['reconnects'] += 1
+                    await asyncio.sleep(min(3, max(0, deadline-time.monotonic())))
+                except Exception as exc:
+                    # Retry a closed stream, but never a rejected handshake or an unknown error.
+                    if not (type(exc).__module__.startswith('websockets.') and
+                            type(exc).__name__.startswith('ConnectionClosed')):
+                        raise
+                    processor.on_reconnect()
+                    stats['reconnects'] += 1
+                    await asyncio.sleep(min(3, max(0, deadline-time.monotonic())))
+    finally:
+        stats['websocket_bytes'] = downloaded
+        stats['rest_bytes'] = rest.bytes_downloaded
+        stats['processor_counters'] = dict(processor.counters)
+        stats['output_file'] = str(output)
+        stats['checkpoint_file'] = str(checkpoint)
+        ledger.add('public websocket market observation', downloaded + rest.bytes_downloaded, 'decoded payload bytes')
+        rest.close()
+    return stats

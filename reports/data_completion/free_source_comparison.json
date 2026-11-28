@@ -1,0 +1,64 @@
+{
+  "bigquery": {
+    "documentation": "https://docs.cloud.google.com/blockchain-analytics/docs/schema",
+    "availability": "documented, query not tested",
+    "dataset": "bigquery-public-data.goog_blockchain_polygon_mainnet_us",
+    "tables": [
+      "blocks",
+      "decoded_events",
+      "logs",
+      "receipts",
+      "transactions"
+    ],
+    "fields": "table-level schemas and partitioning require account inspection",
+    "free_access": "sandbox: 1 TiB query processing per month; 10 GiB lifetime storage",
+    "credentials": "Google account and project",
+    "license": "verify public dataset terms",
+    "bytes": "unknown, dry run required",
+    "blocker_addressed": "potentially historical receipts, logs and transfers; archive coverage and costs unverified",
+    "partitioning": "Google documents monthly partitioning by block_timestamp; a short date filter can still scan a monthly partition.",
+    "freshness": "Google documents approximately 24 hours behind chain tip; not probed."
+  },
+  "pmxt": {
+    "documentation": "https://archive.pmxt.dev/docs/v2-data-overview",
+    "availability": "public hourly Parquet, metadata documentation inspected via search",
+    "coverage": "v2 starts 2026-04-13; gaps and historical completeness need independent checks",
+    "fields": "book, price changes, trade and tick events",
+    "free_access": "public HTTPS",
+    "credentials": "none documented",
+    "license": "CC BY 4.0 per Hugging Face derivative attribution",
+    "bytes": "individual examples 22.9 to 484 MB, range projection unmeasured",
+    "blocker_addressed": "potential historical books, execution quality unverified"
+  },
+  "huggingface": {
+    "documentation": "https://huggingface.co/datasets/Joseph3222/polymarket-orderbook",
+    "availability": "public dataset card inspected",
+    "coverage": "2026-02-22 through 2026-08-10, missing June 12-17, partial Aug 10; 5-15% hourly source gaps reported",
+    "fields": "token, condition, event times, book snapshots, changes and trades; receipt time not listed",
+    "free_access": "public, optional token raises request limit",
+    "credentials": "none documented",
+    "license": "CC BY 4.0",
+    "bytes": "raw typical 8 GB/day; derived minute books 1.2 GB/day; selective bytes unmeasured",
+    "quality": "provider reports 10-15% crossed books in naive replay; source v1 incomplete",
+    "blocker_addressed": "potential historical books, not yet execution-quality verified"
+  },
+  "rocklabs": {
+    "documentation": "https://github.com/rocklabs-io/polymarket-dataset",
+    "availability": "provider documentation inspected; access not tested",
+    "coverage": "provider claims order books from Jan 2026, on-chain events since 2020",
+    "fields": "exchange and receive timestamps, order books, trades, on-chain fills and positions",
+    "free_access": "students and academic researchers; application with affiliation and research use",
+    "credentials": "provider access required",
+    "license": "academic and research use, provider license conditions apply",
+    "bytes": "provider says approximately 2-3 GB/hour CLOB and 70-100 MB/hour chain",
+    "blocker_addressed": "potential lifecycle accounting and order books; eligibility unverified"
+  },
+  "marketlens": {
+    "availability": "not re-downloaded",
+    "documentation": "docs/v3_international_vs_us.md",
+    "credentials": "unverified for new execution-quality subset",
+    "bytes": "not estimated",
+    "license": "unverified",
+    "blocker_addressed": "no new evidence assessed"
+  }
+}

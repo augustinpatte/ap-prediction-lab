@@ -1,0 +1,9 @@
+{
+  "status": "IN PROGRESS",
+  "validation": "manual synthetic fixture, no real performance evaluation",
+  "limitations": [
+    "provided marks are not verified executable liquidation values",
+    "period returns are first-to-last available marks, not full period returns unless boundary marks exist",
+    "not integrated into future report pipeline"
+  ]
+}

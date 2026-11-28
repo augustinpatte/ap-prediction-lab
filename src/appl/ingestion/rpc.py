@@ -16,6 +16,7 @@ size requested. Providers differ; free tiers often cap the range. Range errors a
 from __future__ import annotations
 
 import os
+import logging
 import threading
 import time
 from urllib.parse import urlsplit
@@ -37,6 +38,20 @@ class RpcRefused(RuntimeError):
     pass
 
 
+class _RpcLogFilter(logging.Filter):
+    """Hide an endpoint in httpx request logs, which otherwise include the full URL at INFO."""
+    def __init__(self, url, label):
+        super().__init__()
+        self.url, self.label = url, label
+
+    def filter(self, record):
+        if isinstance(record.msg, str):
+            record.msg = record.msg.replace(self.url, self.label)
+        if isinstance(record.args, tuple):
+            record.args = tuple(str(a).replace(self.url, self.label) if self.url in str(a) else a for a in record.args)
+        return True
+
+
 def redact(url: str) -> str:
     p = urlsplit(url)
     return f"{p.scheme}://{p.hostname}/<redacted>" if p.path not in ("", "/") else f"{p.scheme}://{p.hostname}"
@@ -44,6 +59,15 @@ def redact(url: str) -> str:
 
 def endpoint_from_env() -> str:
     url = os.environ.get("POLYGON_RPC_URL", "").strip()
+    if not url:
+        from pathlib import Path
+        path = Path(".env")
+        if path.is_file():
+            for line in path.read_text().splitlines():
+                key, sep, value = line.partition("=")
+                if sep and key.strip() == "POLYGON_RPC_URL":
+                    url = value.strip().strip("\"'")
+                    break
     if not url:
         raise RpcNotConfigured("POLYGON_RPC_URL is not set. The blockchain channel is optional; see .env.example.")
     return url
@@ -60,6 +84,8 @@ class RpcClient:
             raise ValueError("credentials in the RPC URL are forbidden")
         self._url = url
         self.label = redact(url)
+        self._log_filter = _RpcLogFilter(url, self.label)
+        logging.getLogger("httpx").addFilter(self._log_filter)
         self._client = httpx.Client(transport=transport, timeout=httpx.Timeout(30.0, connect=10.0),
                                     follow_redirects=False, headers={"User-Agent": "appl-research/0.1 (read-only)"})
         self._min_interval = 1.0 / requests_per_second
@@ -82,7 +108,10 @@ class RpcClient:
         if slot > now:
             time.sleep(slot - now)
         body = {"jsonrpc": "2.0", "id": rid, "method": method, "params": params or []}
-        r = self._client.post(self._url, json=body)
+        try:
+            r = self._client.post(self._url, json=body)
+        except httpx.HTTPError:
+            raise RuntimeError(f"RPC transport error from {self.label}") from None
         with self._lock:
             self.requests_made += 1
             self.bytes_downloaded += len(r.content)
@@ -91,14 +120,19 @@ class RpcClient:
             raise RuntimeError("RPC download budget exceeded")
         if r.status_code in (401, 403, 410, 429, 451):
             raise RpcRefused(f"HTTP {r.status_code} from {self.label}. Not retried, not bypassed.")
-        r.raise_for_status()
-        doc = r.json()
+        if r.is_error or r.is_redirect:
+            raise RuntimeError(f"RPC HTTP {r.status_code} from {self.label}")
+        try:
+            doc = r.json()
+        except ValueError:
+            raise RuntimeError(f"Invalid RPC response from {self.label}") from None
         if "error" in doc:
-            raise RuntimeError(f"RPC error from {self.label}: {doc['error']}")
+            raise RuntimeError(f"RPC returned an error from {self.label}")
         return doc["result"]
 
     def close(self) -> None:
         self._client.close()
+        logging.getLogger("httpx").removeFilter(self._log_filter)
 
 
 # ---- decoding helpers (pure functions; no network) ---------------------------------------------------------
@@ -195,18 +229,18 @@ def topic0(signature: str) -> str:
 # DOCUMENTED (docs.polymarket.com/resources/contracts, read 2026-11-27): CTF Exchange 0xE111180000d2663C0091e4f400237545B87B996B,
 # Neg Risk CTF Exchange 0xe2222d279d744050d28e00520010520000310F59, "ExchangeV3 Poly v2" 0xe3333700cA9d93003F00f0F71f8515005F6c00Aa
 # (the exchange of the second position system, PositionManager). The docs list CURRENT addresses only.
-# RECALLED, NOT VERIFIED (written from memory of the public repositories, to be checked on a block explorer before any claim):
-# the earlier CTF Exchange 0x4bFb41d5B3570DeFd03C39a9A4D8dE6Bd8B8982E and Neg Risk CTF Exchange 0xC5d563A36AE78145C45a50134d48A1215220f80a,
-# whose events use the 8-field layout below. Deployment and retirement dates are UNKNOWN to this project: an archive-capable endpoint
+# The earlier CTF Exchange address and v1 event layouts are documented in the archived official repository:
+# https://github.com/Polymarket/ctf-exchange and src/exchange/interfaces/ITrading.sol. The earlier Neg Risk address remains
+# recalled, not verified here. Deployment and retirement dates remain UNKNOWN to this project: an archive-capable endpoint
 # and the contract creation transactions are needed to establish them (BLOCKED without such an endpoint).
 EXCHANGES = {
     "0xe111180000d2663c0091e4f400237545b87b996b": {"name": "CTF Exchange (current)", "status": "documented", "layout": "v2"},
     "0xe2222d279d744050d28e00520010520000310f59": {"name": "Neg Risk CTF Exchange (current)", "status": "documented", "layout": "v2_assumed"},
     "0xe3333700ca9d93003f00f0f71f8515005f6c00aa": {"name": "ExchangeV3 Poly v2 (PositionManager system)", "status": "documented", "layout": "unknown"},
-    "0x4bfb41d5b3570defd03c39a9a4d8de6bd8b8982e": {"name": "CTF Exchange (earlier)", "status": "recalled_not_verified", "layout": "v1"},
+    "0x4bfb41d5b3570defd03c39a9a4d8de6bd8b8982e": {"name": "CTF Exchange (earlier)", "status": "documented", "layout": "v1"},
     "0xc5d563a36ae78145c45a50134d48a1215220f80a": {"name": "Neg Risk CTF Exchange (earlier)", "status": "recalled_not_verified", "layout": "v1"},
 }
-ORDERS_MATCHED_V1_SIG = "OrdersMatched(bytes32,address,uint256,uint256,uint256,uint256)"   # RECALLED layout, verified only if a live log matches
+ORDERS_MATCHED_V1_SIG = "OrdersMatched(bytes32,address,uint256,uint256,uint256,uint256)"   # documented v1 interface; live receipt not checked
 
 
 def decode_order_filled_v1(log: dict) -> dict:

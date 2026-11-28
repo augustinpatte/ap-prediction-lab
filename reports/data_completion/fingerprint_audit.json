@@ -1,0 +1,9 @@
+{
+  "status": "IN PROGRESS",
+  "existing": "V3.1 recomputes named inputs, but a complete inventory and enforcement on all future evaluation paths remain unverified",
+  "new_synthetic_checks": [
+    "fingerprint creation refuses a missing explicitly listed file",
+    "all Python runtime modules contribute to the fingerprint"
+  ],
+  "remaining": "Complete inventories, model state, sampling rules and every evaluator are not yet enforced."
+}

@@ -1,0 +1,22 @@
+{
+  "full_suite": {
+    "command": ".venv/bin/python -m pytest -q",
+    "passed": 335,
+    "skipped": 5,
+    "failed": 0,
+    "note": "Final documented-address correction also verified by targeted chain and RPC tests."
+  },
+  "targeted_websocket_and_processor": {
+    "passed": 17,
+    "failed": 0
+  },
+  "targeted_fingerprint": {
+    "passed": 13,
+    "failed": 0
+  },
+  "protected_real_outcomes_opened": false,
+  "targeted_chain_and_rpc": {
+    "passed": 26,
+    "failed": 0
+  }
+}

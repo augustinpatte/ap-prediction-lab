@@ -1,13 +1,7 @@
 """Transport-independent processing of a public market-data stream (V3.1). It contains NO network code and NO socket.
 
-WHY THIS EXISTS WITHOUT A CLIENT: the official public market WebSocket (wss://ws-subscriptions-clob.polymarket.com/ws/market, no
-authentication, documented at docs.polymarket.com/api-reference/wss/market, read 2026-11-27) would give event-level book and
-price changes with millisecond exchange timestamps, which a 30 second REST poll cannot. CLAUDE.md, however, records an owner
-decision that live market data is REST polling only and that ingestion/rpc.py is the only additional network module. Adding a
-WebSocket client is therefore BLOCKED until the owner amends that rule (docs/v31_websocket_assessment.md has the exact words
-to approve). This module is the part that does not need that approval: given any sequence of already-received messages it
-tracks heartbeats, duplicates, out-of-order messages, per-asset state and the need to reconcile against a REST book. It is
-tested with synthetic messages only; nothing here is evidence that the live stream behaves as modelled.
+TRANSPORT: the separately scoped ingestion/ws.py public market recorder uses this processor. Synthetic tests alone do not
+establish live stream coverage or the correctness of reconstructions. Reconnects and suspected gaps require REST reconciliation.
 
 DOCUMENTED (docs, not verified live): messages carry `event_type` (book, price_change, last_trade_price, tick_size_change,
 best_bid_ask, new_market, market_resolved), `asset_id`, `timestamp` in milliseconds and `hash`; the client must send PING about
@@ -107,11 +101,13 @@ class StreamProcessor:
             st = self.assets[asset]
             ts = _ts(msg)
             if et == "book":
-                st.bids = {float(x["price"]): float(x["size"]) for x in msg.get("bids", [])}
-                st.asks = {float(x["price"]): float(x["size"]) for x in msg.get("asks", [])}
                 if st.last_ts_ms is not None and ts is not None and ts < st.last_ts_ms:
                     self._note("out_of_order_snapshot", asset=asset, ts=ts, last=st.last_ts_ms)
-                    rec["classification"] = "applied_out_of_order"
+                    st.needs_reconcile = True
+                    rec["classification"] = "out_of_order_not_applied"
+                    continue
+                st.bids = {float(x["price"]): float(x["size"]) for x in msg.get("bids", [])}
+                st.asks = {float(x["price"]): float(x["size"]) for x in msg.get("asks", [])}
                 st.last_ts_ms, st.last_hash, st.n_applied = ts if ts is not None else st.last_ts_ms, msg.get("hash"), st.n_applied + 1
                 # a snapshot is the exchange's own statement of the book, but only agreement with REST makes it verified
             elif et == "price_change" and ch is not None:

@@ -73,7 +73,7 @@ def walk_forward(cfg, costs: dict, bands: list, latency_s: float, k: float = 1.0
         # rows have market_id in the journal; updates need market_id naming
         bundle_obs = blk.select(obs_cols)
         # only horizons with a fitted model get decisions; the rest are journaled as rejected (no model)
-        J = D.decide(bundle_obs, bundle, store, costs, latency_s, k, fee_mult, spread_mult, bands)
+        J = D.decide(bundle_obs, bundle, store, costs, latency_s, k, fee_mult, spread_mult, bands, legacy_v3=True)
         if J.height:
             ups = []
             for r in J.iter_rows(named=True):

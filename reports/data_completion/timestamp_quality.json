@@ -1,0 +1,10 @@
+{
+  "status": "IN PROGRESS",
+  "new_live_observations": 0,
+  "collector": "records wall clock, monotonic clock and exchange timestamp separately",
+  "limitations": [
+    "clock offset not measured in new run",
+    "on-chain block timestamp is settlement time, not proof of exchange matching time",
+    "live observation and receipt delays not measured"
+  ]
+}

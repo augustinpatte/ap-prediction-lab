@@ -1,0 +1,18 @@
+{
+  "status": "IN PROGRESS",
+  "new_pilot_wallets": 0,
+  "complete_histories": null,
+  "new_accounting_error": null,
+  "prior_report": "reports/v3_1_quality/executive_report.md",
+  "reason": "No live acquisition in this run. DNS resolution failed; no conclusion about provider coverage.",
+  "synthetic_pagination": "repeated cursor and missing continuation are marked incomplete",
+  "known_missing_or_unverified_fields": [
+    "opening inventory and historical cost basis, including token transfers",
+    "complete participant role and fill log indexes",
+    "effective fees and rebates for each execution",
+    "complete splits, merges, redemptions and settlement of losing tokens",
+    "proof that pagination reaches the wallet's first event"
+  ],
+  "prior_investigation": "V3.1 found many starting-inventory gaps and split/merge activity; 94.6% median absolute relative error was measured on truncated histories. These are candidate causes, not a quantified causal decomposition.",
+  "resource_estimate": "No new full-wallet bytes measured; 34.4 GB prior extrapolation remains unverified for complete histories."
+}

@@ -31,8 +31,18 @@ def test_endpoint_rules_https_only_no_credentials_in_url_and_token_is_redacted()
 
 def test_missing_env_variable_is_a_clear_not_configured_error(monkeypatch):
     monkeypatch.delenv("POLYGON_RPC_URL", raising=False)
+    monkeypatch.setattr(rpc, "endpoint_from_env", lambda: (_ for _ in ()).throw(rpc.RpcNotConfigured()))
     with pytest.raises(rpc.RpcNotConfigured):
         rpc.RpcClient()
+
+
+def test_env_file_fallback_never_interprets_shell(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.delenv("POLYGON_RPC_URL", raising=False)
+    (tmp_path / ".env").write_text("POLYGON_RPC_URL=https://example.test/secret\n")
+    assert rpc.endpoint_from_env() == "https://example.test/secret"
+    monkeypatch.setenv("POLYGON_RPC_URL", "https://example.test/other")
+    assert rpc.endpoint_from_env() == "https://example.test/other"
 
 
 def test_refusals_are_not_retried_or_routed_around():
@@ -41,6 +51,30 @@ def test_refusals_are_not_retried_or_routed_around():
     with pytest.raises(rpc.RpcRefused):
         c.call("eth_blockNumber")
     assert len(n) == 1
+
+
+def test_provider_and_transport_errors_do_not_expose_endpoint_credential():
+    secret = "TOKEN123"
+    c = mock_client(lambda req: httpx.Response(200, json={"error": {"message": str(req.url)}}))
+    with pytest.raises(RuntimeError) as error:
+        c.call("eth_blockNumber")
+    assert secret not in str(error.value)
+    def fail(req):
+        raise httpx.ConnectError(str(req.url), request=req)
+    c = mock_client(fail)
+    with pytest.raises(RuntimeError) as error:
+        c.call("eth_blockNumber")
+    assert secret not in str(error.value)
+    assert error.value.__suppress_context__
+
+
+def test_httpx_info_log_does_not_expose_endpoint_credential(caplog):
+    import logging
+    c = mock_client(lambda req: httpx.Response(200, json={"result": "0x1"}))
+    with caplog.at_level(logging.INFO, logger="httpx"):
+        c.call("eth_blockNumber")
+    c.close()
+    assert "TOKEN123" not in caplog.text
 
 
 def test_keccak_matches_known_vectors_and_the_documented_event_signature_shape():

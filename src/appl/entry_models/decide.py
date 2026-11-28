@@ -35,7 +35,7 @@ class SeriesStore:
         return out
 
 
-def first_price_at_or_after(series: dict, t_exec: float, E: float, max_wait_s: float | None = None):
+def first_price_at_or_after(series: dict, t_exec: float, E: float, max_wait_s: float | None = 300.0):
     """(price, grid_ts, kind) of the first grid value at or after t_exec from the finest series covering t_exec.
 
     V3 had NO maximum waiting time: an hourly or daily grid value up to a day after t_exec was accepted as "the first
@@ -86,7 +86,7 @@ def half_spread_at(price: float, bands: list) -> float:
 
 def decide(obs: pl.DataFrame, bundle, store: SeriesStore, costs: dict, latency_s: float, k: float = 1.0,
            fee_mult: float = 1.0, spread_mult: float = 1.0, bands: list | None = None, exec_rules=None,
-           closed_ts: dict | None = None) -> pl.DataFrame:
+           closed_ts: dict | None = None, *, legacy_v3: bool = False) -> pl.DataFrame:
     """One journal row per observation. `obs` must carry the V2 observation columns and NO outcome.
 
     exec_rules (v31.execution_checks.ExecRules or None): None reproduces the V3 behaviour exactly (no maximum wait, no
@@ -94,6 +94,8 @@ def decide(obs: pl.DataFrame, bundle, store: SeriesStore, costs: dict, latency_s
     or at/after the market close time is rejected as `fill_contradicted:<reason>`, and a fill that passes is journaled as
     `unverified_but_consistent` (an L2 grid price is never an executable quote). closed_ts: {condition_id: unix seconds}."""
     from ..v31 import execution_checks as XC
+    if not legacy_v3 and exec_rules is None:
+        exec_rules = XC.ExecRules()
     bands = bands or [(0.0, 1.0, costs["base_half_spread"])]
     rows = []
     in_range = {h: m.in_range(obs.filter(pl.col("horizon") == h)) for h, m in bundle.models.items()}
@@ -122,7 +124,8 @@ def decide(obs: pl.DataFrame, bundle, store: SeriesStore, costs: dict, latency_s
         if not ok[i]:
             rows.append({**base, "accepted": False, "reason": "input_outside_valid_range"})
             continue
-        got = first_price_at_or_after(store.get(r["cid"]), r["t"] + latency_s, r["E"])
+        # Find the first candidate even when late so the journal records why it was rejected.
+        got = first_price_at_or_after(store.get(r["cid"]), r["t"] + latency_s, r["E"], max_wait_s=None)
         if got is None:
             rows.append({**base, "accepted": False, "reason": "no_price_after_latency"})
             continue

@@ -62,9 +62,12 @@ def leakage_audit(obs: pl.DataFrame) -> dict:
     return out
 
 
-def known_before(pool: pl.DataFrame, cutoff_ts: int, embargo_days: int) -> pl.DataFrame:
-    """Rows whose outcome was already knowable strictly before `cutoff_ts`: closed_ts + embargo < cutoff."""
-    return pool.filter((pl.col("closed_ts") + embargo_days * 86400) < cutoff_ts)
+def known_before(pool: pl.DataFrame, cutoff_ts: int, embargo_days: int, *, legacy_v3: bool = False) -> pl.DataFrame:
+    """Require recorded outcome availability; closure alone is permitted only for labelled V3 replay."""
+    column = "closed_ts" if legacy_v3 else "outcome_known_ts"
+    if column not in pool.columns:
+        raise ValueError(f"{column} is required for chronological training")
+    return pool.filter((pl.col(column) + embargo_days * 86400) < cutoff_ts)
 
 
 def _fit_predict(name: str, train: pl.DataFrame, test: pl.DataFrame) -> np.ndarray:
@@ -73,7 +76,7 @@ def _fit_predict(name: str, train: pl.DataFrame, test: pl.DataFrame) -> np.ndarr
 
 
 def evaluate(cfg, embargo_days: int, B: int = 2000, models=("logistic", "isotonic", "hierarchical", "regime"),
-             min_train: int = 50) -> dict:
+             min_train: int = 50, *, legacy_v3: bool = False) -> dict:
     obs = load(cfg)
     res = {}
     for h in HORIZONS:
@@ -91,7 +94,7 @@ def evaluate(cfg, embargo_days: int, B: int = 2000, models=("logistic", "isotoni
             blk = (vt >= a) & (vt < b)
             if not blk.any():
                 continue
-            train = known_before(pool, int(a), embargo_days)
+            train = known_before(pool, int(a), embargo_days, legacy_v3=legacy_v3)
             if train.height < min_train:
                 continue
             test = val.filter(pl.Series(blk))
@@ -121,7 +124,7 @@ def run(cfg, B: int = 2000) -> dict:
                     "so this removes a leakage defect but is not new independent evidence."),
            "leakage_audit_v2_design": leakage_audit(obs), "by_embargo_days": {}}
     for e in EMBARGO_DAYS:
-        out["by_embargo_days"][str(e)] = evaluate(cfg, e, B)
+        out["by_embargo_days"][str(e)] = evaluate(cfg, e, B, legacy_v3=True)
     out["runtime_seconds"] = round(time.time() - t0, 1)
     from ..validation.runner import clean
     p = cfg.path("experiments", "results") / "v3_walkforward.json"

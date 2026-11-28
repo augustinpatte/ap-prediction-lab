@@ -141,7 +141,10 @@ def test_source_code_contains_no_way_to_send_writes_or_sign():
         for node in ast.walk(tree):
             if isinstance(node, (ast.Import, ast.ImportFrom)):
                 names = [a.name for a in node.names] if isinstance(node, ast.Import) else [node.module or ""]
-                assert not {n.split(".")[0] for n in names} & banned_modules, f"{path}: {names}"
+                forbidden = {n.split(".")[0] for n in names} & banned_modules
+                if path == REPO / "src/appl/ingestion/ws.py":
+                    forbidden -= {"websockets"}  # owner-authorized public market transport only
+                assert not forbidden, f"{path}: {names}"
                 if any(n.split(".")[0] == "httpx" for n in names):
                     # owner decision 2026-11-27: http.py (GET) and the read-only JSON-RPC client rpc.py only
                     assert path.name in ("http.py", "rpc.py"), f"only ingestion/http.py and rpc.py may import httpx: {path}"

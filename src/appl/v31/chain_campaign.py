@@ -16,8 +16,8 @@ WHAT IT DOES
         UNEXPLAINED           a comparable transaction whose fields differ beyond precision
   4. report   coverage by age bucket (archive depth of the endpoint), calls and bytes used, per-class counts, discrepancy rate.
 
-HONESTY RULES: a mocked endpoint proves the logic only. The numbers in the report come from live receipts or are absent. Layouts for
-the earlier exchange versions are RECALLED (see ingestion/rpc.py EXCHANGES) and are marked as such in every result that depends on them."""
+HONESTY RULES: a mocked endpoint proves the logic only. The numbers in the report come from live receipts or are absent. The
+earlier CTF Exchange v1 layout is documented by its official source; other historical deployments remain incompletely verified."""
 from __future__ import annotations
 
 import gzip
@@ -32,7 +32,49 @@ from ..config import Config
 from ..ingestion import rpc
 from ..wallet_accounting import ledger as L
 
-CLASSES = ("EXACT", "WITHIN_PRECISION", "AMBIGUOUS", "MISSING_ON_CHAIN", "MISSING_IN_API", "RECEIPT_FAILED", "UNEXPLAINED")
+CLASSES = ("EXACT", "WITHIN_PRECISION", "AMBIGUOUS", "MISSING_ON_CHAIN", "MISSING_IN_API", "RECEIPT_FAILED", "UNEXPLAINED",
+           "RPC_ERROR", "UNSUPPORTED_LAYOUT", "NO_EXCHANGE_LOG", "RECEIPT_MISMATCH")
+
+
+def reconcile_makers(api_rows: list[dict], fills: list[dict], tx: str) -> dict:
+    """Compare direct collateral/token maker fills as a multiset, without inventing row-to-log IDs.
+
+    Complementary-token and unfamiliar layouts are left unverified, as are fees and the full transaction.
+    A duplicate match is valid as a multiset but individual row-to-log mapping is inherently ambiguous.
+    """
+    makers = [r for r in api_rows if r.get("role") == "maker"]
+    if not makers or not fills:
+        return {"maker_class": "NOT_COMPARABLE", "execution_mapping": "NO_MAKER_EVIDENCE"}
+    indexes = [f.get("log_index") for f in fills]
+    if None in indexes or len(set(indexes)) != len(indexes):
+        return {"maker_class": "NOT_COMPARABLE", "execution_mapping": "INVALID_LOG_INDEX"}
+    remaining = list(makers)
+    ambiguous = False
+    for f in fills:
+        if str(f.get("tx_hash", "")).lower() != str(tx).lower():
+            return {"maker_class": "DISCREPANCY", "execution_mapping": "TX_HASH_MISMATCH"}
+        if f.get("layout") == "v1":
+            ma, ta = f.get("maker_asset_id"), f.get("taker_asset_id")
+            if (ma == 0) == (ta == 0):
+                return {"maker_class": "UNSUPPORTED", "execution_mapping": "COMPLEMENTARY_OR_UNKNOWN"}
+            side, token = (0, ta) if ma == 0 else (1, ma)
+        elif f.get("layout") == "v2" and f.get("side") in (0, 1):
+            side, token = f["side"], f["token_id"]
+        else:
+            return {"maker_class": "UNSUPPORTED", "execution_mapping": "UNKNOWN_LAYOUT"}
+        shares = (f["taker_amount"] if side == 0 else f["maker_amount"]) / 1e6
+        collateral = (f["maker_amount"] if side == 0 else f["taker_amount"]) / 1e6
+        hits = [r for r in remaining if r.get("proxy_wallet", "").lower() == f["maker"].lower()
+                and str(r.get("token_id")) == str(token) and r.get("side") == ("BUY" if side == 0 else "SELL")
+                and abs(float(r["size"]) - shares) <= max(1e-6, shares * 1e-4)
+                and abs(float(r["price"]) * float(r["size"]) - collateral) <= max(1e-6, collateral * 1e-4)]
+        if not hits:
+            return {"maker_class": "DISCREPANCY", "execution_mapping": "UNMATCHED_FILL"}
+        ambiguous |= len(hits) > 1
+        remaining.remove(hits[0])
+    if remaining:
+        return {"maker_class": "DISCREPANCY", "execution_mapping": "UNMATCHED_API_ROW"}
+    return {"maker_class": "MATCHED_MULTISET", "execution_mapping": "AMBIGUOUS_DUPLICATES" if ambiguous else "MATCHED"}
 
 
 def _topic0s() -> dict:
@@ -77,6 +119,8 @@ def classify_tx(api_rows: list[dict], receipt: dict | None, block_ts: int | None
     base = {"tx": api_rows[0]["transaction_hash"] if api_rows else None, "n_api_rows": len(api_rows)}
     if receipt is None:
         return {**base, "class": "MISSING_ON_CHAIN", "why": "no_receipt_returned"}
+    if api_rows and receipt.get("transactionHash", "").lower() != str(base["tx"]).lower():
+        return {**base, "class": "RECEIPT_MISMATCH", "why": "receipt_transaction_hash_differs"}
     if receipt.get("status") != "0x1":
         return {**base, "class": "RECEIPT_FAILED", "why": f"status={receipt.get('status')}"}
     d = decode_logs(receipt)
@@ -85,7 +129,8 @@ def classify_tx(api_rows: list[dict], receipt: dict | None, block_ts: int | None
                 timestamp_equal=(block_ts is not None and all(int(r["timestamp"]) == block_ts for r in api_rows)) if api_rows else None,
                 timestamp_diff_s=None if block_ts is None or not api_rows else int(max(abs(int(r["timestamp"]) - block_ts) for r in api_rows)))
     if not d["matched"] and not d["filled"]:
-        return {**base, "class": "MISSING_ON_CHAIN", "why": "no_decodable_exchange_log"}
+        return {**base, "class": "UNSUPPORTED_LAYOUT" if d["unknown_layout_from_known_exchange"] else "NO_EXCHANGE_LOG",
+                "why": "no_decodable_exchange_log"}
     if not api_rows:
         return {**base, "class": "MISSING_IN_API", "why": "chain_has_fills_api_has_no_rows"}
     takers = [r for r in api_rows if r.get("role") == "taker"]
@@ -108,7 +153,10 @@ def classify_tx(api_rows: list[dict], receipt: dict | None, block_ts: int | None
         cls = "WITHIN_PRECISION"
     else:
         cls = "UNEXPLAINED"
-    return {**base, "class": cls, **cmp_, "maker_logs": len(mk_chain), "api_maker_rows": len(api_rows) - 1}
+    participant = reconcile_makers(api_rows, mk_chain, base["tx"])
+    return {**base, "class": cls, "taker_class": cls, "participant_reconciliation": "NOT_VERIFIED",
+            **participant, "fees_class": "NOT_VERIFIED", "transaction_accounting": "NOT_VERIFIED",
+            **cmp_, "maker_logs": len(mk_chain), "api_maker_rows": len(api_rows) - 1}
 
 
 # ---- sample ------------------------------------------------------------------------------------------------------------
@@ -186,14 +234,17 @@ def run_campaign(cfg: Config, client, sample: list[dict], max_calls: int = 900, 
             if rc is not None:
                 bn = rc["blockNumber"]
                 if bn not in blocks:
+                    if client.requests_made - t_start >= max_calls:
+                        stopped = "call cap reached"
+                        break
                     blk = client.call("eth_getBlockByNumber", [bn, False])
                     blocks[bn] = int(blk["timestamp"], 16) if blk else None
                 bts = blocks[bn]
-        except rpc.RpcRefused as e:
-            stopped = f"refused: {str(e)[:80]}"
+        except rpc.RpcRefused:
+            stopped = "refused: provider refused the request"
             break
-        except Exception as e:                                                  # noqa: BLE001 - a failed call is a result, not a skip
-            results.append({"tx": t["tx"], "class": "MISSING_ON_CHAIN", "why": f"call_error:{str(e)[:60]}", "age_days": age_days, "month": t["month"], "category": t["category"], "size_bin": t["size_bin"]})
+        except Exception:                                                  # noqa: BLE001 - never log provider exception text
+            results.append({"tx": t["tx"], "class": "RPC_ERROR", "why": "call_error", "age_days": age_days, "month": t["month"], "category": t["category"], "size_bin": t["size_bin"]})
             continue
         r = classify_tx(t["rows"], rc, bts)
         r.update(age_days=age_days, month=t["month"], category=t["category"], size_bin=t["size_bin"])
@@ -211,11 +262,11 @@ def summarize(results: list[dict], client, t_start: int, stopped: str | None, n_
     for r in results:
         b = "0-7d" if r["age_days"] < 7 else "7-30d" if r["age_days"] < 30 else "30-90d" if r["age_days"] < 90 else "90-180d" if r["age_days"] < 180 else "180d+"
         by_age[b]["tested"] += 1
-        by_age[b]["have_receipt"] += r["class"] != "MISSING_ON_CHAIN"
+        by_age[b]["have_receipt"] += r["class"] not in ("MISSING_ON_CHAIN", "RPC_ERROR")
     return {"endpoint": client.label, "sample_size_planned": n_sample, "transactions_tested": n, "calls": client.requests_made - t_start, "bytes": client.bytes_downloaded,
             "stopped_by": stopped, "class_counts": dict(cls), "class_shares": {k: v / n for k, v in cls.items()} if n else {},
             "discrepancy_rate_unexplained_or_missing_in_api": (cls["UNEXPLAINED"] + cls["MISSING_IN_API"]) / n if n else None,
-            "not_comparable_rate": (cls["AMBIGUOUS"] + cls["MISSING_ON_CHAIN"] + cls["RECEIPT_FAILED"]) / n if n else None,
+            "not_comparable_rate": sum(cls[k] for k in ("AMBIGUOUS", "MISSING_ON_CHAIN", "RECEIPT_FAILED", "RPC_ERROR", "UNSUPPORTED_LAYOUT", "NO_EXCHANGE_LOG", "RECEIPT_MISMATCH")) / n if n else None,
             "archive_coverage_by_age": {k: {"tested": v["tested"], "receipt_available": v["have_receipt"]} for k, v in sorted(by_age.items())},
             "timestamp_equal_share": float(np.mean([r["timestamp_equal"] for r in results if r.get("timestamp_equal") is not None])) if any(r.get("timestamp_equal") is not None for r in results) else None,
             "timestamp_diff_s_max": max((r["timestamp_diff_s"] for r in results if r.get("timestamp_diff_s") is not None), default=None),

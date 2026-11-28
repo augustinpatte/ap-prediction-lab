@@ -11,6 +11,8 @@ import subprocess
 from pathlib import Path
 
 CODE_GROUPS = {
+    # Include the entire Python package so new evaluation, collection and reporting modules are not invisible.
+    "all_runtime": ["src/appl"],
     "features": ["src/appl/features", "src/appl/calibration/observations.py", "src/appl/wallets"],
     "models": ["src/appl/calibration/models.py", "src/appl/v3"],
     "sampling": ["src/appl/ingestion", "src/appl/priceset"],
@@ -51,11 +53,14 @@ def git_state(root: Path) -> dict:
 
 
 def fingerprint(root: Path, datasets: list[Path], configs: list[Path], model_states: dict | None = None,
-                sampling_rules: dict | None = None) -> dict:
+                sampling_rules: dict | None = None, *, allow_missing: bool = False) -> dict:
     import numpy
     import polars
     import scipy
     import sklearn
+    missing = [p for p in datasets + configs if not p.is_file()]
+    if missing and not allow_missing:
+        raise FileNotFoundError("material input missing: " + ", ".join(str(p.relative_to(root)) for p in missing))
     return {
         "git": git_state(root),
         "datasets": {str(p.relative_to(root)): sha256_file(p) for p in datasets if p.exists()},
@@ -90,7 +95,7 @@ class FingerprintMismatch(RuntimeError):
 def recompute_like(root: Path, stored: dict, model_states: dict | None = None, sampling_rules: dict | None = None) -> dict:
     """Recompute a fingerprint over EXACTLY the files the stored one names (datasets, configs), so the two are comparable."""
     return fingerprint(root, [root / k for k in stored.get("datasets", {})], [root / k for k in stored.get("configs", {})],
-                       model_states, sampling_rules)
+                       model_states, sampling_rules, allow_missing=True)
 
 
 def verify(root: Path, stored: dict, model_states: dict | None = None, sampling_rules: dict | None = None,

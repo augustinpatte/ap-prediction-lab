@@ -477,6 +477,14 @@ def cmd_v31_chain(cfg, args) -> int:
     return 0
 
 
+def cmd_market_ws(cfg, args) -> int:
+    import asyncio
+    from .ingestion.ws import collect
+    result = asyncio.run(collect(cfg, args.tokens, args.minutes, int(args.max_mb * 1e6)))
+    print(json.dumps(result, indent=2))
+    return 0
+
+
 def cmd_v31_report(cfg, args) -> int:
     """Rebuild reports/v3_1_quality/ from stored results (offline)."""
     from .v31 import reports
@@ -529,6 +537,10 @@ def main(argv=None) -> int:
     p.add_argument("--max-calls", type=int, default=900)
     p.add_argument("--max-mb", type=float, default=40)
     p.add_argument("--rps", type=float, default=3)
+    p = add("market-ws", cmd_market_ws)
+    p.add_argument("--tokens", nargs="+", required=True)
+    p.add_argument("--minutes", type=float, default=10)
+    p.add_argument("--max-mb", type=float, default=10)
     add("v31-report", cmd_v31_report)
     add("validate-data", cmd_validate_data, True)
     add("build-features", cmd_build_features, True)

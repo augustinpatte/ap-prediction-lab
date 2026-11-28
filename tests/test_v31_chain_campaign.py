@@ -37,6 +37,25 @@ GOOD = receipt([matched(0, TOKEN, 40_000_000, 100_000_000), filled(MAKER, 1, TOK
 def test_exact_match():
     r = C.classify_tx(api_rows(), GOOD, 1000)
     assert r["class"] == "EXACT" and r["timestamp_equal"] and r["maker_logs_equal_api_maker_rows"]
+    assert r["taker_class"] == "EXACT" and r["participant_reconciliation"] == "NOT_VERIFIED"
+
+
+def test_maker_count_does_not_claim_participant_verification():
+    rows = api_rows()
+    rows[1]["proxy_wallet"] = "0x" + "99" * 20
+    result = C.classify_tx(rows, GOOD, 1000)
+    assert result["maker_logs_equal_api_maker_rows"]
+    assert result["participant_reconciliation"] == "NOT_VERIFIED"
+    assert result["maker_class"] == "DISCREPANCY"
+
+
+def test_maker_amount_is_checked_and_duplicate_rows_not_given_fabricated_log_ids():
+    rows = api_rows()
+    rows[1]["size"] = 99
+    assert C.classify_tx(rows, GOOD, 1000)["maker_class"] == "DISCREPANCY"
+    f = C.decode_logs(GOOD)["filled"][0]
+    rows = api_rows()[1:] * 2
+    assert C.reconcile_makers(rows, [f, dict(f, log_index=3)], "0xtx")["execution_mapping"] == "AMBIGUOUS_DUPLICATES"
 
 
 def test_within_documented_precision_is_a_separate_class_from_exact():
@@ -58,8 +77,14 @@ def test_a_size_difference_beyond_precision_is_unexplained():
 def test_missing_receipt_failed_status_and_no_exchange_log_are_distinct_classes():
     assert C.classify_tx(api_rows(), None, None)["class"] == "MISSING_ON_CHAIN"
     assert C.classify_tx(api_rows(), receipt(GOOD["logs"], status="0x0"), 1000)["class"] == "RECEIPT_FAILED"
-    assert C.classify_tx(api_rows(), receipt([]), 1000)["class"] == "MISSING_ON_CHAIN"
+    assert C.classify_tx(api_rows(), receipt([]), 1000)["class"] == "NO_EXCHANGE_LOG"
     assert C.classify_tx([], GOOD, 1000)["class"] == "MISSING_IN_API"
+
+
+def test_unrecognized_exchange_layout_and_wrong_receipt_are_not_missing_receipts():
+    unknown = dict(matched(0, TOKEN, 1, 1), topics=["0x" + "ee" * 32])
+    assert C.classify_tx(api_rows(), receipt([unknown]), 1000)["class"] == "UNSUPPORTED_LAYOUT"
+    assert C.classify_tx(api_rows(), dict(GOOD, transactionHash="0xwrong"), 1000)["class"] == "RECEIPT_MISMATCH"
 
 
 def test_two_orders_matched_in_one_transaction_is_ambiguous_not_guessed():
@@ -87,7 +112,7 @@ def test_v1_layout_decoders_map_buy_and_sell_like_v2():
     assert d["side"] == 0 and d["token_id"] == TOKEN                       # maker asset 0 = collateral: the taker BUYS the token
     sell = dict(bl, data=W(TOKEN, 0, 100_000_000, 40_000_000))
     assert rpc.decode_orders_matched_v1(sell)["side"] == 1
-    assert "0x4bfb41d5b3570defd03c39a9a4d8de6bd8b8982e" in rpc.EXCHANGES and rpc.EXCHANGES["0x4bfb41d5b3570defd03c39a9a4d8de6bd8b8982e"]["status"] == "recalled_not_verified"
+    assert rpc.EXCHANGES["0x4bfb41d5b3570defd03c39a9a4d8de6bd8b8982e"]["status"] == "documented"
 
 
 def test_campaign_stops_at_the_first_refusal_and_keeps_what_it_has(tmp_cfg):
@@ -102,3 +127,9 @@ def test_campaign_stops_at_the_first_refusal_and_keeps_what_it_has(tmp_cfg):
     out = C.run_campaign(tmp_cfg, Fake(), sample)
     # calls: receipt+block for tx 0, receipt only for tx 1 (block cached), the 4th call is refused
     assert out["transactions_tested"] == 2 and out["stopped_by"].startswith("refused") and out["class_counts"] == {"EXACT": 2}
+
+
+def test_absent_maker_evidence_and_repeated_log_indexes_are_not_verified():
+    assert C.reconcile_makers([], [], '0xtx')['maker_class'] == 'NOT_COMPARABLE'
+    f = C.decode_logs(GOOD)['filled'][0]
+    assert C.reconcile_makers(api_rows()[1:] * 2, [f, f], '0xtx')['execution_mapping'] == 'INVALID_LOG_INDEX'

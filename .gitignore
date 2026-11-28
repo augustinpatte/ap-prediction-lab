@@ -11,6 +11,7 @@ experiments/results/*.parquet
 experiments/results/*.npz
 reports/dashboard.html
 .env
+.envt
 *.key
 *.pem
 .pytest_cache/

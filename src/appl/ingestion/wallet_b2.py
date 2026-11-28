@@ -34,7 +34,7 @@ def b2_dir(cfg: Config) -> Path:
 
 
 def paged(client: ReadOnlyClient, path: str, params: dict, max_pages: int, keep: tuple, key_ok=None) -> tuple[list[dict], bool]:
-    rows, cursor, pages = [], None, 0
+    rows, cursor, pages, seen = [], None, 0, set()
     while True:
         p = dict(params, limit=1000)
         if cursor:
@@ -45,8 +45,14 @@ def paged(client: ReadOnlyClient, path: str, params: dict, max_pages: int, keep:
         pages += 1
         pg = (page.get("pagination") or {}) if isinstance(page, dict) else {}
         cursor = pg.get("next_cursor")
-        if not cursor or pg.get("has_more") is False or not data:
+        if pg.get("has_more") is False:
             return rows, False
+        if not cursor:
+            # A claimed continuation or a full unpaginated page cannot establish completeness.
+            return rows, bool(pg.get("has_more") is True or len(data) >= 1000)
+        if cursor in seen or not data:
+            return rows, True
+        seen.add(cursor)
         if pages >= max_pages:
             return rows, True
 

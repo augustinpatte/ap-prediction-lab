@@ -1,0 +1,16 @@
+{
+  "status": "IN PROGRESS",
+  "new_measurement": null,
+  "synthetic": "direct maker collateral/token multiset checks only",
+  "limits": [
+    "complementary-token and complete fee reconciliation not implemented",
+    "historical coverage not tested",
+    "individual API rows have no log index; duplicates cannot be uniquely mapped",
+    "do not run 300 transaction campaign until repaired and pilot verified"
+  ],
+  "documentation": [
+    "https://github.com/Polymarket/ctf-exchange/blob/main/README.md",
+    "https://github.com/Polymarket/ctf-exchange/blob/main/src/exchange/interfaces/ITrading.sol",
+    "https://github.com/Polymarket/ctf-exchange-v2/blob/main/src/exchange/interfaces/ITrading.sol"
+  ]
+}

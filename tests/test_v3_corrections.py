@@ -74,10 +74,18 @@ def test_predictive_candidate_from_any_family_is_found_but_not_called_profitable
 
 def test_training_rows_must_have_known_outcomes_before_the_decision_block():
     pool = pl.DataFrame({"closed_ts": [100, 200, 300, 400]})
-    assert W.known_before(pool, 300, 0)["closed_ts"].to_list() == [100, 200]       # 300 itself is not yet known
+    assert W.known_before(pool, 300, 0, legacy_v3=True)["closed_ts"].to_list() == [100, 200]       # 300 itself is not yet known
     day = 86400
     pool = pl.DataFrame({"closed_ts": [0, 1 * day, 3 * day]})
-    assert W.known_before(pool, 3 * day, 2)["closed_ts"].to_list() == [0]            # embargo pushes row 1 out
+    assert W.known_before(pool, 3 * day, 2, legacy_v3=True)["closed_ts"].to_list() == [0]            # embargo pushes row 1 out
+
+
+def test_future_walkforward_requires_actual_outcome_availability():
+    import pytest
+    with pytest.raises(ValueError, match="outcome_known_ts"):
+        W.known_before(pl.DataFrame({"closed_ts": [10]}), 100, 0)
+    rows = pl.DataFrame({"closed_ts": [10, 10, 10], "outcome_known_ts": [99, 100, None]})
+    assert W.known_before(rows, 100, 0).height == 1
 
 
 def test_event_weights_are_aligned_with_rows_whatever_the_row_order():

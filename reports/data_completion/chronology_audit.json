@@ -1,0 +1,6 @@
+{
+  "status": "IN PROGRESS",
+  "future_walkforward": "strict path requires outcome_known_ts and excludes unknown or simultaneous availability",
+  "legacy_v3": "explicit closed_ts legacy replay",
+  "remaining": "source loader does not yet populate outcome_known_ts, so strict path fails closed; end-to-end verification incomplete"
+}

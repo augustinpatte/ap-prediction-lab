@@ -241,7 +241,7 @@ def a2_evaluate(cfg: Config, B: int = 1000) -> dict:
     for name, over in {"primary": {}, **SENSITIVITY}.items():
         prm = {**frozen, **over}
         bnd = [(0.0, 1.0, over["flat_half_spread"])] if "flat_half_spread" in over else bands
-        J = D.decide(obs, bundle, store, costs, prm["latency_s"], prm["k"], prm["fee_mult"], prm["spread_mult"], bnd)
+        J = D.decide(obs, bundle, store, costs, prm["latency_s"], prm["k"], prm["fee_mult"], prm["spread_mult"], bnd, legacy_v3=True)
         ups = []
         by_cid = {}
         for r in obs.iter_rows(named=True):

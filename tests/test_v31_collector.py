@@ -158,3 +158,13 @@ def test_heartbeat_silence_flags_every_asset_and_reconcile_records_disagreement_
     out = sp.reconcile("a", [(0.4, 10), (0.39, 3)], [(0.6, 10)])
     assert not out["agrees"] and out["bid_levels_differ"] == 1 and not sp.assets["a"].needs_reconcile
     assert sp.counters["reconcile_disagreement"] == 1                      # preserved, not silently overwritten
+
+
+def test_out_of_order_snapshot_does_not_replace_newer_book():
+    from appl.v31.stream import StreamProcessor
+    p = StreamProcessor()
+    p.feed({'event_type': 'book', 'asset_id': 'a', 'timestamp': '200', 'bids': [{'price': '0.4', 'size': '5'}], 'asks': []}, 200, 1)
+    result = p.feed({'event_type': 'book', 'asset_id': 'a', 'timestamp': '100', 'bids': [{'price': '0.2', 'size': '1'}], 'asks': []}, 201, 2)
+    assert result['classification'] == 'out_of_order_not_applied'
+    assert p.assets['a'].bids == {0.4: 5.0}
+    assert p.assets['a'].needs_reconcile

@@ -1,0 +1,11 @@
+{
+  "status": "IN PROGRESS",
+  "synthetic_test": "fake transport and processor tests only",
+  "live_verified": false,
+  "live_messages": null,
+  "reconnects": null,
+  "rest_accuracy": null,
+  "gaps": null,
+  "live_bytes": 0,
+  "probe": "CLI stopped before connect because websockets package unavailable; offline installation unavailable and DNS resolution failed for WebSocket host and PyPI. Ten-minute test not run."
+}
