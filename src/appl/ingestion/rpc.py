@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import os
 import logging
+import json
 import threading
 import time
 from urllib.parse import urlsplit
@@ -75,7 +76,8 @@ def endpoint_from_env() -> str:
 
 class RpcClient:
     def __init__(self, url: str | None = None, requests_per_second: float = 5.0,
-                 transport: httpx.BaseTransport | None = None, max_download_bytes: int = 200_000_000):
+                 transport: httpx.BaseTransport | None = None, max_download_bytes: int = 200_000_000,
+                 max_response_bytes: int = 16_000_000):
         url = url or endpoint_from_env()
         p = urlsplit(url)
         if p.scheme != "https":
@@ -91,10 +93,13 @@ class RpcClient:
         self._min_interval = 1.0 / requests_per_second
         self._next = 0.0
         self._lock = threading.Lock()
+        self._body_lock = threading.Lock()
         self._id = 0
         self.bytes_downloaded = 0
         self.requests_made = 0
         self.max_download_bytes = max_download_bytes
+        self.max_response_bytes = max_response_bytes
+        self.interrupted_reserve_bytes = 0
 
     def call(self, method: str, params: list | None = None):
         if method not in ALLOWED_METHODS:                 # refusal happens before any I/O
@@ -109,20 +114,36 @@ class RpcClient:
             time.sleep(slot - now)
         body = {"jsonrpc": "2.0", "id": rid, "method": method, "params": params or []}
         try:
-            r = self._client.post(self._url, json=body)
+            with self._body_lock:
+                with self._lock:
+                    if self.bytes_downloaded >= self.max_download_bytes:
+                        raise RuntimeError('RPC download budget exceeded')
+                with self._client.stream('POST', self._url, json=body) as r:
+                    with self._lock: self.requests_made += 1
+                    data=bytearray()
+                    for chunk in r.iter_bytes(chunk_size=16384):
+                        with self._lock:
+                            self.bytes_downloaded += len(chunk)
+                            over=self.bytes_downloaded > self.max_download_bytes
+                        if over: raise RuntimeError('RPC download budget exceeded')
+                        if len(data)+len(chunk)>self.max_response_bytes:
+                            raise RuntimeError('RPC response body limit exceeded')
+                        data.extend(chunk)
         except httpx.HTTPError:
+            with self._lock:
+                self.bytes_downloaded += 16384
+                self.interrupted_reserve_bytes += 16384
             raise RuntimeError(f"RPC transport error from {self.label}") from None
-        with self._lock:
-            self.requests_made += 1
-            self.bytes_downloaded += len(r.content)
-            over = self.bytes_downloaded > self.max_download_bytes
-        if over:
-            raise RuntimeError("RPC download budget exceeded")
+        except KeyboardInterrupt:
+            with self._lock:
+                self.bytes_downloaded += 16384
+                self.interrupted_reserve_bytes += 16384
+            raise
         if r.status_code in (401, 403, 410, 429, 451):
             raise RpcRefused(f"HTTP {r.status_code} from {self.label}. Not retried, not bypassed.")
         if r.is_error or r.is_redirect:
             try:
-                detail = r.json().get('error', {})
+                detail = json.loads(data).get('error', {})
                 message = str(detail.get('message', '')) if isinstance(detail, dict) else ''
             except (ValueError, AttributeError):
                 message = ''
@@ -135,7 +156,7 @@ class RpcClient:
             message = message[:300]
             raise RuntimeError(f"RPC HTTP {r.status_code} from {self.label}: {message}")
         try:
-            doc = r.json()
+            doc = json.loads(data)
         except ValueError:
             raise RuntimeError(f"Invalid RPC response from {self.label}") from None
         if "error" in doc:

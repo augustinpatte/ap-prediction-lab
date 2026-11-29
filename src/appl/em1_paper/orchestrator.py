@@ -368,7 +368,7 @@ def run(cfg, args):
         check_budget(cfg.path('data').parent, cfg.budgets.max_storage_gb, extra_bytes=allowance*2)
         reservation = ledger.reserve('EM1 paper diagnostic reservation',allowance,cfg.budgets.max_download_gb)
         rpc_allowance = min(1_000_000, allowance//4) if getattr(args,'ctf_settlement',False) else 0
-        if getattr(args,'ctf_settlement',False) and rpc_allowance < 10_000:
+        if getattr(args,'ctf_settlement',False) and rpc_allowance <= 16384:
             raise ValueError('run budget too small for CTF observation')
         # Keep room inside the run reservation for two decoded chunks that may
         # already be in flight when parallel HTTP requests reach their cap.
@@ -377,7 +377,7 @@ def run(cfg, args):
             raise ValueError('run budget too small for bounded concurrent HTTP')
         client = ReadOnlyClient(2, max_retries=0, max_download_bytes=http_allowance,max_concurrent_bodies=2)
         if rpc_allowance:
-            rpc = RpcClient(requests_per_second=2, max_download_bytes=rpc_allowance)
+            rpc = RpcClient(requests_per_second=2, max_download_bytes=rpc_allowance-16384)
             initialize_ctf_scan(engine, rpc)
         print('EM1 midpoint diagnostic: experimental, not confirmatory; CTF settlement '+('enabled for supported binary markets.' if rpc else 'disabled.'), flush=True)
         start = time.time(); deadline = time.monotonic() + args.minutes*60

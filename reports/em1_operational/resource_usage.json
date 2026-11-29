@@ -1,7 +1,7 @@
 {
-  "ledger_bytes": 3483237333,
+  "ledger_bytes": 3483237378,
   "download_ceiling_bytes": 5000000000,
-  "remaining_bytes": 1516762667,
+  "remaining_bytes": 1516762622,
   "data_directory_bytes": 274298207,
   "storage_ceiling_bytes": 5000000000,
   "financial_expenditure_usd": 0,
@@ -15,7 +15,7 @@
     "30_days": 3088851840,
     "365_days": 37581030720
   },
-  "additional_bytes_for_30_days_listing_only": 1572089173,
+  "additional_bytes_for_30_days_listing_only": 1572089218,
   "limitations": [
     "A single page cannot establish sustained usage or eligible events per byte.",
     "No statistically relevant observation duration can be estimated from zero eligible independent events.",
@@ -27,5 +27,6 @@
   "local_storage_method": "logical lstat sizes in repository, excluding external filesystem; can differ from physical allocation",
   "reservation_control": "EM1 diagnostics and the separate public WebSocket recorder reserve configured allowance before requests and reconcile on clean exit; a crash leaves the reservation counted. Other ingestion paths do not yet all reserve.",
   "web_review_conservative_estimate_bytes": 50000000,
-  "concurrent_http": "At most two response bodies; the diagnostic run reserves 32768 bytes within its allowance for two in-flight decoded chunks. Physical transport overhead remains unmetered; RPC response-size limitations remain."
+  "concurrent_http": "At most two REST response bodies; the diagnostic run reserves 32768 bytes within its allowance for two in-flight decoded chunks. RPC responses are streamed one at a time with a separate 16384-byte in-flight margin. Physical transport overhead remains unmetered.",
+  "rpc_streaming": "Synthetic oversize, response cap and interruption tests pass; one live read-only eth_blockNumber call succeeded with 45 accounted bytes. This is not a repeat live settlement verification."
 }

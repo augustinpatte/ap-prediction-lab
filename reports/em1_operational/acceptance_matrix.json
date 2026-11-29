@@ -89,7 +89,7 @@
   },
   "AC23": {
     "status": "PARTIAL",
-    "evidence": "Atomic run reservation, concurrent reservation and crash retention tested; physical transport and non-reserving clients remain limitations."
+    "evidence": "Atomic run reservations, concurrent HTTP cap, streamed RPC cap, crash retention and bounded excess are tested; physical transport overhead and non-reserving legacy clients remain limitations."
   },
   "AC24": {
     "status": "PARTIAL",

@@ -117,3 +117,30 @@ def test_v2_order_filled_and_orders_matched_decode():
     assert d["maker_amount"] / 1e6 == 3.0 and d["taker_amount"] / 1e6 == 5.0 and d["fee"] == 60_000
     m = rpc.decode_orders_matched(_log([t0, "0x" + "bb" * 32, pad("22" * 20)], [0, 12345, 2_000_000, 5_000_000]))
     assert m["taker"] == "0x" + "22" * 20 and m["taker_amount"] == 5_000_000
+
+
+def test_rpc_stream_counts_and_stops_oversized_response():
+    c=rpc.RpcClient('https://rpc.example.org/TOKEN123',requests_per_second=100000,
+        transport=httpx.MockTransport(lambda request:httpx.Response(200,content=b'x'*40000)),
+        max_download_bytes=20000)
+    with pytest.raises(RuntimeError,match='RPC download budget exceeded'):
+        c.call('eth_blockNumber')
+    assert 20000 < c.bytes_downloaded <= 20000+16384
+    c.close()
+
+
+def test_rpc_stream_response_cap_and_interruption_are_accounted_without_credentials():
+    c=rpc.RpcClient('https://rpc.example.org/TOKEN123',requests_per_second=100000,
+        transport=httpx.MockTransport(lambda request:httpx.Response(200,content=b'x'*40000)),
+        max_download_bytes=100000,max_response_bytes=20000)
+    with pytest.raises(RuntimeError,match='RPC response body limit exceeded'):
+        c.call('eth_blockNumber')
+    assert c.bytes_downloaded==32768
+    c.close()
+    def fail(request): raise httpx.ReadTimeout('TOKEN123',request=request)
+    c=rpc.RpcClient('https://rpc.example.org/TOKEN123',requests_per_second=100000,
+        transport=httpx.MockTransport(fail),max_download_bytes=100000)
+    with pytest.raises(RuntimeError) as error: c.call('eth_blockNumber')
+    assert 'TOKEN123' not in str(error.value)
+    assert c.bytes_downloaded==16384 and c.interrupted_reserve_bytes==16384
+    c.close()

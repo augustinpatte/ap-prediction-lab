@@ -136,6 +136,7 @@ def test_source_code_contains_no_way_to_send_writes_or_sign():
     banned_modules = {"web3", "eth_account", "py_clob_client", "ccxt", "requests", "aiohttp", "websockets",
                       "socket", "smtplib"}
     banned_calls = {"post", "put", "patch", "delete"}
+    rpc_post_streams = 0
     for path in (REPO / "src" / "appl").rglob("*.py"):
         tree = ast.parse(path.read_text())
         for node in ast.walk(tree):
@@ -149,11 +150,16 @@ def test_source_code_contains_no_way_to_send_writes_or_sign():
                     # owner decision 2026-11-27: http.py (GET) and the read-only JSON-RPC client rpc.py only
                     assert path.name in ("http.py", "rpc.py"), f"only ingestion/http.py and rpc.py may import httpx: {path}"
             if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
-                if path.name == "rpc.py" and node.func.attr == "post":
-                    continue          # JSON-RPC reads are POSTs; the method allowlist is tested in test_rpc_client.py
                 assert node.func.attr not in banned_calls, f"{path}:{node.lineno} calls .{node.func.attr}()"
-    rpc_src = (REPO / "src" / "appl" / "ingestion" / "rpc.py").read_text()
-    assert rpc_src.count(".post(") == 1, "rpc.py must contain exactly one POST call"
+                if node.func.attr == 'stream':
+                    assert node.args and isinstance(node.args[0],ast.Constant), f'{path}: stream method must be literal'
+                    method=node.args[0].value
+                    if method == 'GET':
+                        assert path == REPO / 'src/appl/ingestion/http.py'
+                    else:
+                        assert path == REPO / 'src/appl/ingestion/rpc.py' and method == 'POST'
+                        rpc_post_streams += 1
+    assert rpc_post_streams == 1, "rpc.py must contain exactly one read-only JSON-RPC POST stream"
     from appl.ingestion.rpc import ALLOWED_METHODS
     assert ALLOWED_METHODS == {"eth_blockNumber", "eth_getLogs", "eth_getBlockByNumber", "eth_getTransactionReceipt"}
     for forbidden in ("eth_sendRawTransaction", "eth_sendTransaction", "eth_sign", "eth_call", "personal_"):
