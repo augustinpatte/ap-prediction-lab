@@ -79,6 +79,13 @@ def test_actual_orchestrator_midpoint_execution_and_restart(tmp_path, monkeypatc
         fcntl.flock(lock,fcntl.LOCK_EX | fcntl.LOCK_NB)
         with pytest.raises(RuntimeError, match='another engine'):
             orchestrator.run(Config(), args)
+    import sqlite3
+    with sqlite3.connect(args.state) as db:
+        db.execute("UPDATE cash SET amount=amount+1 WHERE arm='P0-T300'")
+    ledger_before=(tmp_path/'data/download_ledger.json').read_bytes()
+    with pytest.raises(ValueError,match='persisted accounting audit failed: cash_mismatch'):
+        orchestrator.run(Config(), args)
+    assert (tmp_path/'data/download_ledger.json').read_bytes()==ledger_before
 
 
 def test_restriction_classifications_do_not_conflate_unknown_and_conflicts():

@@ -307,7 +307,7 @@ def run(cfg, args):
         source_root = Path(__file__).resolve().parents[1]
         code_paths = ('em1_paper/engine.py', 'em1_paper/orchestrator.py', 'em1_paper/public.py',
                       'v4_em1/execution.py', 'entry_models/em1.py', 'entry_models/pricing.py',
-                      'ingestion/http.py', 'ingestion/rpc.py', 'ingestion/storage.py', 'em1_paper/settlement.py', 'em1_paper/valuation.py', 'em1_paper/clock_quality.py', 'em1_paper/independence.py', 'em1_paper/market_metadata.py', 'em1_paper/observation_service.py', 'em1_paper/quality.py', 'ingestion/ws.py', 'v31/stream.py', 'reporting/financial.py')
+                      'ingestion/http.py', 'ingestion/rpc.py', 'ingestion/storage.py', 'em1_paper/settlement.py', 'em1_paper/valuation.py', 'em1_paper/clock_quality.py', 'em1_paper/independence.py', 'em1_paper/market_metadata.py', 'em1_paper/observation_service.py', 'em1_paper/quality.py', 'em1_paper/accounting_audit.py', 'ingestion/ws.py', 'v31/stream.py', 'reporting/financial.py')
         code_hashes = {name: hashlib.sha256((source_root/name).read_bytes()).hexdigest() for name in code_paths}
         import sys, polars
         runtime_versions = {'python':sys.version.split()[0], 'polars':polars.__version__}
@@ -333,6 +333,10 @@ def run(cfg, args):
                 readonly.close()
             if not saved or saved[0] != fingerprint:
                 raise ValueError('incompatible database fingerprint')
+            from appl.em1_paper.accounting_audit import inspect_accounting
+            audit=inspect_accounting(path)
+            if not audit['passed']:
+                raise ValueError('persisted accounting audit failed: '+', '.join(sorted(audit['errors'])))
         engine = Engine(path, Bundle.from_state(state), strict_observations=True)
     except BaseException:
         fcntl.flock(lock,fcntl.LOCK_UN); lock.close()

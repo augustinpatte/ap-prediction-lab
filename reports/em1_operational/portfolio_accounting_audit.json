@@ -17,5 +17,6 @@
     "synthetic_tests": "manual open and settled cash reconciliation, tampered cash, token mismatch, orphan settlement, P1 and P2 violations",
     "scope": "accounting consistency only, not execution or profitability evidence"
   },
-  "cash_finiteness": "SQLite triggers reject positive infinity as well as negative balances; SQLite NOT NULL rejects NaN converted to NULL."
+  "cash_finiteness": "SQLite triggers reject positive infinity as well as negative balances; SQLite NOT NULL rejects NaN converted to NULL.",
+  "resume_guard": "A compatible resumed database must pass the read-only accounting audit before opening the engine or reserving download budget. Synthetic tests tamper with cash and verify the resume fails before network activity."
 }
