@@ -6,7 +6,8 @@
     "pre-cutoff observations survive synthetic restart",
     "conservative budget reservation survives process death",
     "injected SQLite cash-update failure rolls back actual Engine.attempt writes, survives reopen and allows exactly one subsequent acquisition",
-    "injected SQLite cash-update failure rolls back actual Engine.settle writes, survives reopen and allows exactly one subsequent payout"
+    "injected SQLite cash-update failure rolls back actual Engine.settle writes, survives reopen and allows exactly one subsequent payout",
+    "WebSocket recorder reserves the shared ledger before connection and reconciles measured bytes after clean exit using a synthetic socket"
   ],
   "limitations": [
     "not the complete requested fault-injection matrix",

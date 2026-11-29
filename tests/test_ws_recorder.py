@@ -36,6 +36,9 @@ def test_bounded_fake_transport_persists_and_accounts(tmp_cfg):
     sock = Socket()
     endpoints = []
     def connect(endpoint, **kwargs):
+        ledger=json.loads(tmp_cfg.path('data','download_ledger.json').read_text())
+        assert sum(entry['bytes'] for entry in ledger['entries'])==100000
+        assert any(entry.get('reservation_id') for entry in ledger['entries'])
         endpoints.append(endpoint)
         return sock
     result = asyncio.run(ws.collect(tmp_cfg, ['123'], 0.002, 100000, connect=connect))
@@ -45,6 +48,9 @@ def test_bounded_fake_transport_persists_and_accounts(tmp_cfg):
     assert '"raw"' in open(result['output_file']).read()
     checkpoint = json.load(open(result['checkpoint_file']))
     assert checkpoint['frames'] == 1 and checkpoint['offset'] > 0
+    ledger=json.loads(tmp_cfg.path('data','download_ledger.json').read_text())
+    assert sum(entry['bytes'] for entry in ledger['entries'])==result['websocket_bytes']+result['rest_bytes']
+    assert any(entry.get('finalizes') for entry in ledger['entries'])
 
 
 def test_restart_replays_prior_frames_and_flags_gap(tmp_cfg):

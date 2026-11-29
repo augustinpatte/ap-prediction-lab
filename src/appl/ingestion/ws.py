@@ -61,7 +61,7 @@ async def collect(cfg, assets, minutes, max_bytes=10_000_000, connect=None, resu
         raise RuntimeError('project download budget exhausted')
     # JSON envelopes can be larger than downloaded payloads. Reserve a bounded amount for them.
     output_allowance = allowance * 4
-    check_budget(cfg.path('data'), cfg.budgets.max_storage_gb, extra_bytes=output_allowance)
+    check_budget(cfg.path('data').parent, cfg.budgets.max_storage_gb, extra_bytes=output_allowance)
     outdir = cfg.path('data', 'market_ws')
     outdir.mkdir(parents=True, exist_ok=True)
     output = outdir / ('market_' + str(time.time_ns()) + '.jsonl') if resume is None else Path(resume).resolve()
@@ -88,6 +88,11 @@ async def collect(cfg, assets, minutes, max_bytes=10_000_000, connect=None, resu
                     processor.on_reconnect()
         processor.on_reconnect()
     rest = ReadOnlyClient(max_retries=0, max_download_bytes=allowance)
+    try:
+        reservation = ledger.reserve('public websocket market observation reservation',allowance,cfg.budgets.max_download_gb)
+    except BaseException:
+        rest.close()
+        raise
     downloaded = 0
     stats = {'frames': 0, 'events': 0, 'reconnects': 0, 'rest_comparisons': 0, 'rest_disagreements': 0, 'stopped': 'deadline', 'rest_comparison_atomic': False, 'resumed': resume is not None}
     delays = []
@@ -191,6 +196,12 @@ async def collect(cfg, assets, minutes, max_bytes=10_000_000, connect=None, resu
             stats['timestamp_delay_ms'] = None
         stats['output_file'] = str(output)
         stats['checkpoint_file'] = str(checkpoint)
-        ledger.add('public websocket market observation', downloaded + rest.bytes_downloaded, 'decoded payload bytes')
-        rest.close()
+        # An abrupt process death leaves the entire reservation counted. A
+        # completed frame can overshoot the remaining allowance by at most the
+        # configured frame size; transport and protocol overhead remain unmetered.
+        stats['max_frame_bytes'] = min(1_000_000,allowance)
+        try:
+            ledger.finalize_reservation(reservation,downloaded + rest.bytes_downloaded)
+        finally:
+            rest.close()
     return stats
