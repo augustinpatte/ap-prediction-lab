@@ -11,6 +11,9 @@ def test_bid_depth_shared_and_missing_costs_are_not_zero():
     assert a['status']=='fully_observed' and a['gross_proceeds']==4
     assert a['net_proceeds']==pytest.approx(3.9)
     assert b['status']=='partially_observed' and b['observed_quantity']==7 and b['gross_proceeds']==3
+    assert a['theoretical_midpoint_value']==pytest.approx(8*.55)
+    assert b['theoretical_midpoint_value']==pytest.approx(10*.55)
     assert not result['complete_net_valuation']
     assert liquidation_estimate(positions,{'t':book},100)['positions'][0]['net_proceeds'] is None
     assert liquidation_estimate(positions,{'t':book},200)['positions'][0]['status']=='unavailable'
+    assert liquidation_estimate(positions,{'t':book},200)['positions'][0]['theoretical_midpoint_value'] is None

@@ -459,3 +459,20 @@ def test_existing_nonfinite_cash_is_rejected_on_reopen(tmp_path,bundle):
     db.commit();db.close()
     with pytest.raises(ValueError,match='invalid existing cash balance'):
         Engine(path,bundle)
+
+
+def test_report_separates_theoretical_midpoint_from_bid_depth_value(tmp_path,bundle):
+    engine=Engine(tmp_path/'marks.db',bundle);engine.admit(market(),0);evaluate(engine)
+    fill=engine.attempt('P0-T300:m:1h','execution',book(6700),6700,True)
+    observed=book(6800) | {'token_id':fill['token_id'],'condition_id':'m'}
+    with engine.db:
+        engine.db.execute('CREATE TABLE observations (market TEXT,side TEXT,started REAL,received REAL,payload TEXT)')
+        engine.db.execute('INSERT INTO observations VALUES (?,?,?,?,?)',('m',fill['side'],6800,6800,json.dumps({'book':observed})))
+    report=engine.report('P0-T300',6800)
+    assert report['theoretical_midpoint_coverage']==1
+    assert report['theoretical_midpoint_equity']==pytest.approx(report['cash']+fill['shares']*.095)
+    assert report['observed_gross_liquidation_proceeds']==pytest.approx(fill['shares']*.09)
+    assert report['liquidation_value'] is None  # liquidation fees remain unknown
+    stale=engine.report('P0-T300',6900)
+    assert stale['theoretical_midpoint_equity'] is None and stale['theoretical_midpoint_coverage']==0
+    engine.close()

@@ -21,7 +21,7 @@ def liquidation_estimate(positions, books, now, *, max_age=60, fee_rates=None):
         book=books.get(token)
         parsed=_book(book,now,max_age)
         if not parsed or book.get('token_id') != token or book.get('condition_id') != position.get('market'):
-            results.append({'id':position['id'],'status':'unavailable','quantity':qty,'observed_quantity':0.,'gross_proceeds':None,'net_proceeds':None})
+            results.append({'id':position['id'],'status':'unavailable','quantity':qty,'observed_quantity':0.,'gross_proceeds':None,'net_proceeds':None,'theoretical_midpoint_value':None})
             continue
         if token not in remaining:
             remaining[token]=[[p,q] for p,q in parsed[0]]
@@ -39,7 +39,9 @@ def liquidation_estimate(positions, books, now, *, max_age=60, fee_rates=None):
         status='fully_observed' if left<=1e-12 else ('partially_observed' if observed>0 else 'unavailable')
         results.append({'id':position['id'],'status':status,'quantity':qty,'observed_quantity':observed,
                         'gross_proceeds':gross if observed else None,
-                        'net_proceeds':gross-fee if observed and rate is not None else None})
+                        'net_proceeds':gross-fee if observed and rate is not None else None,
+                        'theoretical_midpoint_value':qty*(parsed[0][0][0]+parsed[1][0][0])/2})
     return {'positions':results,'fully_observed':sum(x['status']=='fully_observed' for x in results),
             'position_count':len(results), 'complete_net_valuation':all(x['status']=='fully_observed' and x['net_proceeds'] is not None for x in results),
-            'basis':'recorded bid depth; displayed liquidity does not guarantee execution'}
+            'basis':'recorded bid depth; displayed liquidity does not guarantee execution',
+            'midpoint_basis':'theoretical midpoint before liquidation fees; not an executable value'}

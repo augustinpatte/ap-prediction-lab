@@ -416,6 +416,8 @@ class Engine:
         # Missing or unverified current fees make net liquidation proceeds unknown.
         gross_values = [x['gross_proceeds'] for x in liquidation['positions'] if x['gross_proceeds'] is not None]
         gross = sum(gross_values) if gross_values else None
+        midpoint_values = [x['theoretical_midpoint_value'] for x in liquidation['positions'] if x['theoretical_midpoint_value'] is not None]
+        midpoint_complete = bool(positions) and len(midpoint_values)==len(positions)
         return {'arm':arm, 'initial_equity':1000., 'cost_basis_equity':cash+committed,
                 'cash':cash, 'committed':committed, 'pending_positions':len(positions),
                 'settled_positions':len(settled), 'realized_pnl':realized, 'settled_proceeds':proceeds,
@@ -433,6 +435,9 @@ class Engine:
                 'history':[{'timestamp':r['ts'],'cash':r['cash'],'committed':r['committed'],
                             'equity':r['cash']+r['committed'],'realized_pnl':r['realized']} for r in marks],
                 'liquidation_value':None, 'observed_gross_liquidation_proceeds':gross,
+                'theoretical_midpoint_equity':cash+sum(midpoint_values) if midpoint_complete else None,
+                'theoretical_midpoint_coverage':len(midpoint_values)/len(positions) if positions else None,
+                'theoretical_midpoint_note':'before liquidation fees; not an executable value',
                 'liquidation_valuation_coverage':liquidation['fully_observed']/len(positions) if positions else None,
                 'liquidation_valuation':liquidation,
                 'financial':financial}

@@ -4,5 +4,7 @@
   "live_valuation_coverage": null,
   "net_liquidation_value": "unavailable when fee parameters unverified",
   "market_risk_drawdown": "unavailable until complete consistently observed valuation history",
-  "integration": "engine report allocates latest recorded bid depth once per portfolio; no net estimate without verified fees"
+  "integration": "engine report allocates latest recorded bid depth once per portfolio; no net estimate without verified fees",
+  "theoretical_midpoint": "Fresh valid books provide a separately labelled pre-liquidation-fee midpoint mark and coverage; it is not executable and a complete marked-equity history is not available.",
+  "synthetic_validation": "Manual position test distinguishes midpoint equity from observed bid proceeds and verifies stale-book missingness."
 }
