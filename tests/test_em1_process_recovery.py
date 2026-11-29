@@ -110,3 +110,69 @@ _snapshot(e,Client(),{'id':'m','tokens':['1','2']})
     assert engine.db.execute('SELECT count(*) FROM positions').fetchone()[0]==0
     assert engine.db.execute("SELECT amount FROM cash WHERE arm='P0-T300'").fetchone()[0]==1000
     engine.close()
+
+
+def test_actual_cli_recovers_after_request_process_death_and_keeps_reservation(tmp_path):
+    from appl.ingestion.storage import DownloadLedger
+    state=tmp_path/'cli-crash.db'
+    code='''import os,sys
+from pathlib import Path
+from types import SimpleNamespace
+from appl import __main__ as cli
+from appl.em1_paper import orchestrator
+root=Path.cwd();work=Path(sys.argv[1]);phase=sys.argv[2]
+class Config:
+ budgets=SimpleNamespace(max_download_gb=5,max_storage_gb=5,max_workers=2)
+ def path(self,*parts): return root.joinpath(*parts) if parts[0]=='experiments' else work.joinpath(*parts)
+class Clock:
+ t=2000. if phase=='repeat' else 1000.
+ def time(self): return self.t
+ def monotonic(self): return self.t
+ def sleep(self,seconds): self.t+=seconds
+clock=Clock()
+class Client:
+ bytes_downloaded=0
+ def __init__(self,*args,**kwargs): pass
+ def get_json(self,url,params):
+  if phase=='crash': os._exit(42)
+  return {'asset_id':params['token_id'],'market':'condition','tick_size':'.01','min_order_size':'1',
+          'timestamp':str(int(clock.time()*1000)),'hash':'stable',
+          'bids':[{'price':'.49','size':'1000'}],'asks':[{'price':'.51','size':'1000'}]}
+ def stats(self): return {'requests':0,'bytes_downloaded':0}
+ def close(self): pass
+market={'id':'condition','event_id':'event','tokens':['111','222'],'outcomes':['A','B'],
+        'end':10000.,'category':'tech','accepting':True}
+def discovery(client,engine,now,**kwargs):
+ engine.admit(market,now)
+ return [market],{'admitted':1}
+cli.load=lambda:Config()
+orchestrator.require_diagnostic_access=lambda cfg:'synthetic-access-scope'
+orchestrator.time=clock
+orchestrator.ReadOnlyClient=Client
+orchestrator.discover_keyset=discovery
+orchestrator._refresh=lambda client,market:market
+orchestrator._check_settlements=lambda *args:None
+command=['em1-paper','--mode','diagnostic','--state',str(work/'cli-crash.db'),'--minutes','10.2',
+         '--max-markets','1','--max-mb','1','--immediate-diagnostic']
+if phase!='crash': command.append('--resume')
+sys.exit(cli.main(command))
+'''
+    def invoke(phase):
+        return subprocess.run([sys.executable,'-c',code,str(tmp_path),phase],timeout=30,check=False,capture_output=True,text=True)
+    crashed=invoke('crash')
+    assert crashed.returncode==42
+    ledger=DownloadLedger(tmp_path/'data/download_ledger.json')
+    assert ledger.total()==1_000_000  # the interrupted run's reservation is retained
+    assert inspect_accounting(state)['passed']
+    resumed=invoke('resume')
+    assert resumed.returncode==0, resumed.stderr
+    report=json.loads((tmp_path/'reports/em1_operational/portfolio_status.json').read_text())
+    assert report['model_invocations']==1 and report['entries']==6
+    assert all(p['pending_positions']==1 for p in report['portfolios'])
+    assert inspect_accounting(state)['passed']
+    repeated=invoke('repeat')
+    assert repeated.returncode==0, repeated.stderr
+    report=json.loads((tmp_path/'reports/em1_operational/portfolio_status.json').read_text())
+    assert report['entries']==6 and all(p['pending_positions']==1 for p in report['portfolios'])
+    assert DownloadLedger(tmp_path/'data/download_ledger.json').total()==1_000_000
+    assert inspect_accounting(state)['passed']

@@ -14,7 +14,8 @@
     "process death during actual Engine.settle cash update rolls back settlement, position status and cash; retry succeeds once",
     "process death during second discovery page preserves first-page cursor and admission",
     "process death inside synthetic observation request leaves the ledger intact",
-    "repeated CLI resume preserves six synthetic positions without duplicates"
+    "repeated CLI resume preserves six synthetic positions without duplicates",
+    "actual CLI process exits during a synthetic book request: full download reservation remains counted, subsequent resume opens six synthetic positions, and repeated resume creates no duplicates"
   ],
   "limitations": [
     "not the complete requested fault-injection matrix",

@@ -11,7 +11,8 @@
     "a missed T300 window stays expired after reopen while the independent T600 window can still acquire",
     "a resumed compatible ledger with tampered cash is rejected before any new download reservation",
     "actual CLI launch and resume with deterministic adapters preserves six synthetic positions without duplicates",
-    "actual process death in discovery, observation, acquisition and settlement paths, followed by reopen and invariant checks"
+    "actual process death in discovery, observation, acquisition and settlement paths, followed by reopen and invariant checks",
+    "actual CLI and orchestrator recover after process death during a synthetic request with the crash reservation retained and six positions surviving repeated resume"
   ],
   "live": "new diagnostic interrupted after terms ambiguity; live restart not attempted",
   "limitations": [

@@ -8,7 +8,7 @@ Completed local work includes rolling market and category event keysets, a versi
 
 Remaining work that can proceed offline:
 
-1. Complete realistic fault injection through the actual orchestrator for interruptions during requests, acquisition and settlement, including repeated resume and checkpoint corruption. The CLI lifecycle and selected transaction rollback cases already pass with synthetic adapters; they are not a complete crash matrix.
+1. Complete realistic fault injection through the actual orchestrator for interruptions during requests, acquisition and settlement, including checkpoint corruption and process death during discovery, acquisition and settlement through the whole orchestrator. Actual CLI process death during a synthetic request, repeated resume and engine-level transaction rollback already pass; they are not a complete crash matrix.
 2. Add sustained load tests for simultaneous horizons, metadata refreshes and execution windows. Two outcome books are concurrent, but discovery, market groups and valuation refreshes are still serial and can delay decisions. Never reconstruct missed windows with future observations.
 3. Complete event and related-event independence coverage from authorized identity-only manifests. Do not read protected outcomes or treat the 72-condition diagnostic manifest as complete prior coverage.
 4. Complete market-risk history and drawdown only when consistently fresh, sufficiently deep bid observations and verified liquidation fees exist. The current midpoint is theoretical, and observed bid proceeds can be partial. Complete calendar, concentration and missingness tests without treating cost-basis equity as market value.
