@@ -4,7 +4,13 @@
   "live_valuation_coverage": null,
   "net_liquidation_value": "unavailable when fee parameters unverified",
   "market_risk_drawdown": "unavailable until complete consistently observed valuation history",
-  "integration": "engine report allocates latest recorded bid depth once per portfolio; no net estimate without verified fees",
+  "integration": "One open market is selected in persistent least-recent-attempt order at most every 15 seconds; its REST books are shared across portfolios. Refresh is deferred near scheduled decisions or executions. The dashboard and read-only status use the same valuation calculation.",
   "theoretical_midpoint": "Fresh valid books provide a separately labelled pre-liquidation-fee midpoint mark and coverage; it is not executable and a complete marked-equity history is not available.",
-  "synthetic_validation": "Manual position test distinguishes midpoint equity from observed bid proceeds and verifies stale-book missingness."
+  "synthetic_validation": "Manual position test distinguishes midpoint equity from observed bid proceeds and verifies stale-book missingness.",
+  "limitations": [
+    "Live valuation coverage remains unavailable with zero positions.",
+    "One market per interval cannot guarantee fresh coverage for large portfolios; serial network requests can still delay scheduling.",
+    "Net liquidation requires independently verified fee parameters; theoretical midpoint excludes liquidation costs and is not executable.",
+    "Historical market-risk drawdown remains unavailable without complete valuation history."
+  ]
 }

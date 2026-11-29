@@ -2,7 +2,26 @@
 from __future__ import annotations
 
 import math
+import json
 from appl.v4_em1.execution import _book
+
+
+def latest_books(db, positions):
+    """Read recent recorded books for the specified tokens without requesting data."""
+    if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='observations'").fetchone():
+        return {}
+    books = {}
+    for position in positions:
+        token=position['token_id']
+        if token in books: continue
+        rows=db.execute('SELECT payload FROM observations WHERE market=? ORDER BY received DESC LIMIT 20',
+                        (position['market'],)).fetchall()
+        for row in rows:
+            book=json.loads(row['payload']).get('book')
+            if book and book.get('token_id')==token:
+                books[token]=book
+                break
+    return books
 
 
 def liquidation_estimate(positions, books, now, *, max_age=60, fee_rates=None):

@@ -5,13 +5,16 @@ from collections import Counter
 import json
 from pathlib import Path
 import sqlite3
+import time
 from urllib.parse import quote
 from appl.em1_paper.engine import ARMS
 from appl.em1_paper.quality import summarize_quality
 from appl.reporting.financial import realized_concentration
+from appl.em1_paper.valuation import latest_books, liquidation_estimate
 
 
-def inspect_state(path):
+def inspect_state(path, now=None):
+    now=time.time() if now is None else now
     uri='file:'+quote(str(Path(path).resolve()))+'?mode=ro'
     db=sqlite3.connect(uri,uri=True)
     db.row_factory=sqlite3.Row
@@ -20,11 +23,16 @@ def inspect_state(path):
         for arm in ARMS:
             row=db.execute('SELECT amount FROM cash WHERE arm=?',(arm,)).fetchone()
             if not row: raise ValueError('missing portfolio cash')
-            positions=[(json.loads(r['payload']),r['settled']) for r in db.execute('SELECT payload,settled FROM positions WHERE arm=?',(arm,))]
+            positions=[(dict(json.loads(r['payload']),id=r['id']),r['settled']) for r in db.execute('SELECT id,payload,settled FROM positions WHERE arm=?',(arm,))]
             settled=[(json.loads(r['settlement']),json.loads(r['position'])) for r in db.execute(
                 'SELECT s.payload AS settlement,p.payload AS position FROM settlements s JOIN positions p ON p.id=s.id WHERE p.arm=?',(arm,))]
             executions=[json.loads(r[0]) for r in db.execute('SELECT e.payload FROM executions e JOIN decisions d ON d.id=e.id WHERE d.arm=?',(arm,))]
             committed=sum(p['total_acquisition_cost'] for p,done in positions if not done)
+            open_positions=[p for p,done in positions if not done]
+            valuation_positions=[p for p in open_positions if p.get('token_id') and p.get('shares')]
+            valuation=liquidation_estimate(valuation_positions,latest_books(db,valuation_positions),now)
+            midpoint=[p['theoretical_midpoint_value'] for p in valuation['positions'] if p['theoretical_midpoint_value'] is not None]
+            gross=[p['gross_proceeds'] for p in valuation['positions'] if p['gross_proceeds'] is not None]
             portfolios.append({'arm':arm,'initial_equity':1000.,'cash':row[0],'committed':committed,
                 'cost_basis_equity':row[0]+committed,'pending_positions':sum(not done for _,done in positions),
                 'settled_positions':len(settled),'realized_pnl':sum(s['realized_pnl'] for s,_ in settled),
@@ -32,6 +40,11 @@ def inspect_state(path):
                     {'event_id':p.get('event_id'),'received_at':s['received_at'],'realized_pnl':s['realized_pnl']} for s,p in settled]),
                 'open_exposure_by_event':{event:sum(p['total_acquisition_cost'] for p,done in positions if not done and p.get('event_id')==event)
                                           for event in sorted({p.get('event_id') for p,done in positions if not done and p.get('event_id')})},
+                'theoretical_midpoint_equity':row[0]+sum(midpoint) if open_positions and len(midpoint)==len(open_positions) else None,
+                'theoretical_midpoint_coverage':len(midpoint)/len(open_positions) if open_positions else None,
+                'observed_gross_liquidation_proceeds':sum(gross) if gross else None,
+                'liquidation_valuation_coverage':valuation['fully_observed']/len(open_positions) if open_positions else None,
+                'liquidation_valuation':valuation,
                 'fees_assumed':sum(x.get('fees',0) for x in executions if x.get('executed')),
                 'current_capital_utilization':committed/1000.,'market_risk_drawdown':None,
                 'history':[{'timestamp':r['ts'],'cash':r['cash'],'committed':r['committed'],

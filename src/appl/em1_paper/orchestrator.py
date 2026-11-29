@@ -96,6 +96,26 @@ def _check_settlements(engine, client, now):
                               (row['market'],start,receipt,dumps({'source':'https://data-api.polymarket.com/v2/resolutions','response':raw,'decision':'pending: redeemability not established'})))
 
 
+def _sample_open_valuation(engine, client, clock_estimate, service):
+    """Refresh at most one open market, shared across portfolios, per call."""
+    engine.db.execute('CREATE TABLE IF NOT EXISTS valuation_schedule (market TEXT PRIMARY KEY, last_attempt REAL NOT NULL)')
+    engine.db.commit()
+    row=engine.db.execute('''SELECT p.market, max(m.metadata) AS metadata, coalesce(v.last_attempt,0) AS last_attempt
+        FROM positions p JOIN markets m ON m.id=p.market LEFT JOIN valuation_schedule v ON v.market=p.market
+        WHERE p.settled=0 GROUP BY p.market ORDER BY last_attempt,p.market LIMIT 1''').fetchone()
+    if not row:
+        return False
+    market=json.loads(row['metadata'])
+    fresh=_refresh(client,market)
+    if fresh and fresh['end']==market['end']:
+        _snapshot(engine,client,fresh,require_both=False,clock_estimate=clock_estimate,service=service)
+    with engine.db:
+        engine.db.execute('INSERT OR REPLACE INTO valuation_schedule VALUES (?,?)',(row['market'],time.time()))
+    for arm in [r['arm'] for r in engine.db.execute('SELECT DISTINCT arm FROM positions WHERE market=? AND settled=0',(row['market'],))]:
+        engine.report(arm,time.time())
+    return True
+
+
 def _report(engine, coverage, stats, path, service=None):
     portfolios = [engine.report(a, time.time()) for a in ARMS]
     decisions = [json.loads(x[0]) for x in engine.db.execute('SELECT payload FROM decisions WHERE arm=?', (ARMS[0],))]
@@ -131,6 +151,8 @@ def render_dashboard(result):
         return html.escape(str(value))
     def money(value):
         return 'Unavailable' if value is None else f'${value:,.2f}'
+    def percentage(value):
+        return 'Unavailable' if value is None else f'{100*value:.1f}%'
     def utc_time(value):
         if value is None: return 'Unavailable'
         from datetime import datetime,timezone
@@ -140,12 +162,13 @@ def render_dashboard(result):
         rows.append('<tr>' + ''.join(f'<td>{esc(v)}</td>' for v in (
             p['arm'], money(p['initial_equity']), money(p['cash']), money(p['committed']),
             p['pending_positions'], p['settled_positions'], money(p['realized_pnl']),
-            money(p['cost_basis_equity']), money(p['fees_assumed']),
+            money(p['cost_basis_equity']), money(p.get('theoretical_midpoint_equity')),
+            money(p.get('observed_gross_liquidation_proceeds')), percentage(p.get('liquidation_valuation_coverage')), money(p['fees_assumed']),
             f"{100*p['current_capital_utilization']:.1f}%")) + '</tr>')
     coverage = result.get('coverage', {})
     reasons = result.get('decision_reasons', {})
     reason_rows = ''.join(f'<li>{esc(k)}: {esc(v)}</li>' for k, v in sorted(reasons.items())) or '<li>No decisions recorded.</li>'
-    headings = ('Portfolio', 'Initial', 'Cash', 'Committed', 'Open', 'Settled', 'Realized P&L', 'Cost-basis equity', 'Assumed fees', 'Utilization')
+    headings = ('Portfolio', 'Initial', 'Cash', 'Committed', 'Open', 'Settled', 'Realized P&L', 'Cost-basis equity', 'Theoretical midpoint equity', 'Observed gross bid proceeds', 'Full bid-depth coverage', 'Assumed fees', 'Utilization')
     quality=result.get('quality') or {}
     concentration_rows=[]
     for portfolio in result['portfolios']:
@@ -217,7 +240,7 @@ def render_dashboard(result):
         '<title>EM1 research dashboard</title><style>body{font:16px system-ui;margin:2rem auto;max-width:1200px;padding:0 1rem;color:#18212b}'
         'svg{width:100%;max-width:760px;background:#f3f6fa}table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{padding:.6rem;border-bottom:1px solid #ddd;text-align:right}'
         'th:first-child,td:first-child{text-align:left}.notice{padding:1rem;background:#fff3cf}.scroll{overflow-x:auto}h2{margin-top:2rem}</style>'
-        '<h1>EM1 research dashboard</h1><p class="notice">Diagnostic only. Assumed fees. Cost-basis equity is not market value; liquidation value and market-risk drawdown are unavailable.</p>'
+        '<h1>EM1 research dashboard</h1><p class="notice">Diagnostic only. Assumed fees. Cost-basis equity is not market value; theoretical midpoint equity is not executable. Observed gross bid proceeds may cover only part of a position and exclude liquidation fees. Net liquidation value and market-risk drawdown are unavailable.</p>'
         f"<p>Mode: {esc(result['mode'])} · Model invocations: {esc(result['model_invocations'])} · "
         f"Execution attempts: {esc(result['execution_attempts'])} · Pending horizons: {esc(result['upcoming_decisions'])}</p>"
         f"<p>Configuration fingerprint: {esc(result.get('configuration_fingerprint') or 'Unavailable')} · Research start: {esc(utc_time(result.get('research_start_timestamp')))} · Next horizon: {esc(next_horizon)}</p>"
@@ -345,6 +368,7 @@ def run(cfg, args):
         next_resolution_check = time.time() + 60
         next_storage_check = time.monotonic() + 60
         next_ctf_check = time.monotonic() + 60
+        next_valuation = time.monotonic() + 15
         next_discovery = time.monotonic() + 300
         # An immediate invocation is explicitly engineering-only, never a genuine scheduled horizon.
         if args.immediate_diagnostic and markets:
@@ -456,6 +480,17 @@ def run(cfg, args):
                         result = engine.attempt(row['id'], b['book_id'], b, b['received_at'], True, min_shares=b['min_order_size'])
                         if result is not None:
                             engine.report(d['arm'], b['received_at'])
+            if time.monotonic() >= next_valuation:
+                now=time.time()
+                urgent_horizon=engine.db.execute("SELECT 1 FROM schedules WHERE status='pending' AND due<=? LIMIT 1",(now+30,)).fetchone()
+                pending_executions=(json.loads(row['payload']) for row in engine.db.execute(
+                    'SELECT d.payload FROM decisions d LEFT JOIN executions e ON e.id=d.id WHERE e.id IS NULL'))
+                urgent_execution=any(d.get('accepted') and d.get('earliest_exec_ts',float('inf'))<=now+30 for d in pending_executions)
+                if not urgent_horizon and not urgent_execution:
+                    _sample_open_valuation(engine,client,clock_estimate,service)
+                    next_valuation=time.monotonic()+15
+                else:
+                    next_valuation=time.monotonic()+5
             if acquisitions_this_cycle < 3:
                 time.sleep(min(1,max(0,deadline-time.monotonic())))
         result=_report(engine, coverage, client.stats(), cfg.path('reports','em1_operational'),service)

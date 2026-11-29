@@ -391,18 +391,9 @@ class Engine:
             financial['event_weighted_scope'] = 'settled positions only; unresolved positions excluded' if weighted else None
             financial['event_weighted_return_unavailable_reason'] = None if weighted else 'no settled positions or decision-time weights missing'
         from statistics import mean, median
-        from appl.em1_paper.valuation import liquidation_estimate
+        from appl.em1_paper.valuation import liquidation_estimate, latest_books
         valuation_positions = [dict(p, id=ident) for ident,p,done in all_positions if not done and p.get('token_id') and p.get('shares')]
-        books = {}
-        has_observations = self.db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='observations'").fetchone()
-        if has_observations and valuation_positions:
-            for position in valuation_positions:
-                candidates = self.db.execute('SELECT payload FROM observations WHERE market=? ORDER BY received DESC LIMIT 20', (position['market'],)).fetchall()
-                for candidate in candidates:
-                    book = json.loads(candidate['payload']).get('book')
-                    if book and book.get('token_id') == position['token_id']:
-                        books[position['token_id']] = book
-                        break
+        books = latest_books(self.db,valuation_positions)
         liquidation = liquidation_estimate(valuation_positions,books,now)
         groups = {}
         unknown_group_exposure = 0.

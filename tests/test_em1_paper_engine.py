@@ -473,6 +473,12 @@ def test_report_separates_theoretical_midpoint_from_bid_depth_value(tmp_path,bun
     assert report['theoretical_midpoint_equity']==pytest.approx(report['cash']+fill['shares']*.095)
     assert report['observed_gross_liquidation_proceeds']==pytest.approx(fill['shares']*.09)
     assert report['liquidation_value'] is None  # liquidation fees remain unknown
+    from appl.em1_paper.status import inspect_state
+    readonly=inspect_state(tmp_path/'marks.db',now=6800)['portfolios'][0]
+    assert readonly['theoretical_midpoint_equity']==pytest.approx(report['theoretical_midpoint_equity'])
+    assert readonly['theoretical_midpoint_coverage']==1
+    assert readonly['observed_gross_liquidation_proceeds']==pytest.approx(report['observed_gross_liquidation_proceeds'])
+    assert readonly['liquidation_valuation_coverage']==1
     stale=engine.report('P0-T300',6900)
     assert stale['theoretical_midpoint_equity'] is None and stale['theoretical_midpoint_coverage']==0
     engine.close()

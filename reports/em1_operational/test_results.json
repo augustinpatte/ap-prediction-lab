@@ -3,7 +3,7 @@
   "passed": 448,
   "skipped": 5,
   "failed": 0,
-  "duration_seconds": 65.75,
+  "duration_seconds": 66.98,
   "scope": "complete existing local test suite, including new synthetic tests",
   "limitation": "test count is not evidence of full requested matrix or independent financial performance"
 }

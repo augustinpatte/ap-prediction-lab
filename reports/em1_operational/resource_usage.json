@@ -20,7 +20,8 @@
     "A single page cannot establish sustained usage or eligible events per byte.",
     "No statistically relevant observation duration can be estimated from zero eligible independent events.",
     "Independent collectors not using reservations and transport overhead can exceed this accounting.",
-    "WebSocket recorder can receive one bounded complete frame beyond remaining allowance; transport overhead and interrupted partial frames are not fully measured."
+    "WebSocket recorder can receive one bounded complete frame beyond remaining allowance; transport overhead and interrupted partial frames are not fully measured.",
+    "Listing-only projections exclude the bounded periodic valuation requests for open markets."
   ],
   "project_logical_bytes": 892100737,
   "local_storage_method": "logical lstat sizes in repository, excluding external filesystem; can differ from physical allocation",

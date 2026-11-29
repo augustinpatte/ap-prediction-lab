@@ -58,6 +58,7 @@ def test_actual_orchestrator_midpoint_execution_and_restart(tmp_path, monkeypatc
     assert report['entries'] == 6
     assert all(p['pending_positions'] == 1 and p['cash'] < 1000 for p in report['portfolios'])
     assert all(p['cash'] == pytest.approx(989.755) for p in report['portfolios'])
+    assert all(p['theoretical_midpoint_coverage'] == 1 for p in report['portfolios'])
     args.resume=True
     args.minutes=.001
     monkeypatch.setattr(orchestrator,'discover_keyset',lambda *a, **kw: ([], {'admitted':0}))
