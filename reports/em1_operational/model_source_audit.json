@@ -7,7 +7,20 @@
   "model_parameter_sha256": "026af9814b9793f945f480476587aa9ba4e8abb9a78494144426848896502b1d",
   "sources": {
     "src/appl/entry_models/em1.py": "488138b2e49e6edd6ae273cce199ad088eb5d9299d005c70120c7669504f5e65",
-    "src/appl/entry_models/pricing.py": "8a7dd8eb70337133cd62faa12dedaaf66828ed0131d04fbee7b05c5f2e5a2c9b"
+    "src/appl/entry_models/pricing.py": "8a7dd8eb70337133cd62faa12dedaaf66828ed0131d04fbee7b05c5f2e5a2c9b",
+    "src/appl/statistics/core.py": "2b0eac88d5ac32688c7e21b66d191b11d2be2a2ba566613135380ab15dd411a1"
   },
-  "limitation": "The recorded freeze working tree was dirty; Git commit equality alone cannot establish any uncommitted source bytes at freeze time."
+  "limitation": "The recorded freeze working tree was dirty; Git commit equality alone cannot establish any uncommitted source bytes at freeze time.",
+  "runtime_fingerprint": "Python, platform, machine and installed versions of NumPy, SciPy, Polars, HTTPX, PyYAML and WebSockets are bound to new diagnostic state.",
+  "manual_math_validation": {
+    "horizons": 7,
+    "category_price_cases": 252,
+    "price_points": [
+      0.02,
+      0.25,
+      0.5,
+      0.98
+    ],
+    "checks": "direct logit, category coefficient, covariance-based uncertainty, both outcome ceilings and invalid input ranges; no outcomes used"
+  }
 }
