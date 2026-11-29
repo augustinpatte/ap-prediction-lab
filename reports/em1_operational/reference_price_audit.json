@@ -22,5 +22,6 @@
     "src/appl/ingestion/priceset.py",
     "src/appl/calibration/observations.py"
   ],
-  "live_midpoint": "EM1-MIDPOINT-DIAGNOSTIC only; not established equivalent"
+  "live_midpoint": "EM1-MIDPOINT-DIAGNOSTIC only; not established equivalent",
+  "input_validation": "Reference values and timestamps must be finite numeric values with observation time no later than receipt and receipt no later than cutoff; invalid inputs are journaled as unavailable. Strict mode blocks original-convention invocation until its adapter is verified. Both reference and predicted outcome probabilities are journaled."
 }

@@ -28,6 +28,27 @@ def dumps(x):
     return json.dumps(x, sort_keys=True, allow_nan=False)
 
 
+def _finite_number(value):
+    return not isinstance(value,bool) and isinstance(value,(int,float)) and math.isfinite(value)
+
+
+def _valid_reference(reference, convention, cutoff):
+    """Reject unavailable, non-finite or post-cutoff reference observations."""
+    if not isinstance(reference,dict) or reference.get('convention')!=convention:
+        return False
+    source=reference.get('source')
+    if not isinstance(source,str) or not source.strip():
+        return False
+    try:
+        value=reference['value'];timestamp=reference['timestamp'];received=reference['received_at']
+        if not all(_finite_number(x) for x in (value,timestamp,received,cutoff)):
+            return False
+        json.dumps(reference,allow_nan=False)
+        return 0<value<1 and timestamp<=received<=cutoff
+    except (KeyError,TypeError,ValueError,OverflowError):
+        return False
+
+
 class Engine:
     def __init__(self, path, bundle, *, strict_observations=False):
         self.db = sqlite3.connect(str(path))
@@ -110,6 +131,8 @@ class Engine:
         required = ('id', 'event_id', 'end', 'category', 'tokens', 'outcomes')
         if any(k not in market for k in required) or len(market['tokens']) != 2 or len(market['outcomes']) != 2 or len(set(market['tokens'])) != 2:
             raise ValueError('incomplete binary market metadata')
+        if not _finite_number(observed) or not _finite_number(market['end']) or market['category'] not in RATES:
+            raise ValueError('invalid market timing or category')
         # A condition and its economic token mapping are immutable. End-date and
         # acceptance changes are retained as versions rather than silently lost.
         old = self.db.execute('SELECT metadata FROM markets WHERE id=?', (market['id'],)).fetchone()
@@ -147,6 +170,8 @@ class Engine:
         The original arm requires the original convention. The separately labelled
         diagnostic arm accepts midpoint inputs. Decisions are immutable and idempotent.
         """
+        if not _finite_number(now):
+            raise ValueError('invalid model invocation time')
         s = self.db.execute('SELECT * FROM schedules WHERE market=? AND horizon=?', (market_id, horizon)).fetchone()
         if not s or s['status'] != 'pending':
             return []
@@ -154,10 +179,12 @@ class Engine:
         due = s['due']
         if now < due:
             return []
+        reference_valid=_valid_reference(reference,'midpoint_diagnostic' if diagnostic else 'original',due)
         reason = None
         if missed or now > due + (10 if diagnostic else 1): reason = 'missed_decision'
         elif not accepting: reason = 'market_not_accepting_orders'
-        elif not reference or reference.get('convention') != ('midpoint_diagnostic' if diagnostic else 'original') or not reference.get('source') or reference.get('timestamp', now+1) > due or reference.get('received_at', now+1) > due:
+        elif self.strict_observations and not diagnostic: reason = 'original_reference_adapter_unverified'
+        elif not reference_valid:
             reason = 'missing_valid_midpoint_reference' if diagnostic else 'missing_valid_original_reference'
         elif not all(_book(books.get(side), due, 60) for side in ('A', 'B')):
             reason = 'missing_or_invalid_decision_book'
@@ -165,8 +192,9 @@ class Engine:
             reason = 'unsupported_book_provenance'
         elif self.strict_observations and abs(books['A']['received_at'] - books['B']['received_at']) > 2:
             reason = 'decision_book_skew'
-        base = {'current_market_info':market.get('current_market_info', {'verified':False}), 'independence':market.get('independence', {'status':'UNKNOWN_INDEPENDENCE'}), 'decision_ts': due, 'invoked_at': now, 'configuration': 'EM1-MIDPOINT-DIAGNOSTIC' if diagnostic else 'EM1-R0', 'scheduled_end': s['end'], 'end_observed_at': s['observed'], 'reference': reference, 'accepted': False, 'reason': reason}
+        base = {'current_market_info':market.get('current_market_info', {'verified':False}), 'independence':market.get('independence', {'status':'UNKNOWN_INDEPENDENCE'}), 'decision_ts': due, 'invoked_at': now, 'configuration': 'EM1-MIDPOINT-DIAGNOSTIC' if diagnostic else 'EM1-R0', 'scheduled_end': s['end'], 'end_observed_at': s['observed'], 'reference': reference if reference_valid else None, 'reference_status':'valid' if reference_valid else 'invalid_or_missing', 'accepted': False, 'reason': reason}
         if reason is None:
+            base.update(reference_probability_A=reference['value'],reference_probability_B=1-reference['value'])
             model = self.bundle.models.get('1h' if horizon == 'diagnostic:1h' and diagnostic else horizon)
             d = pl.DataFrame({'p': [reference['value']], 'category': [market['category']]})
             if model is None or not model.in_range(d)[0]:
@@ -184,7 +212,8 @@ class Engine:
                 best = max(candidates, key=lambda x: (x['eligible'], x['ev']))
                 accepted = best['eligible'] and best['spread_eligible']
                 reason = 'awaiting_post_latency_book' if accepted else ('half_spread_exceeds_one_cent' if best['eligible'] else 'no_eligible_side')
-                base.update(p_hat=ph, se=se, candidates=candidates, side=best['side'], token_id=market['tokens'][0 if best['side']=='A' else 1], ceiling=best['ceiling'], rate=RATES[market['category']], fee_basis='assumed historical schedule', accepted=accepted, reason=reason)
+                base.update(p_hat=ph, se=se, predicted_probability_A=ph, predicted_probability_B=1-ph,
+                            uncertainty=se, candidates=candidates, side=best['side'], token_id=market['tokens'][0 if best['side']=='A' else 1], ceiling=best['ceiling'], rate=RATES[market['category']], fee_basis='assumed historical schedule', accepted=accepted, reason=reason)
         # Weight is determined at signal time, never from later outcomes. An
         # out-of-order earlier decision is left unweighted rather than rewriting
         # weights after future signals have been observed.
@@ -212,7 +241,7 @@ class Engine:
         """Journal a conservative execution rejection without inventing a book."""
         if reason not in ('execution_observation_gap_after_restart','scheduled_end_changed_before_execution'):
             raise ValueError('unsupported execution rejection')
-        if not math.isfinite(processed_at):
+        if not _finite_number(processed_at):
             raise ValueError('invalid execution processing time')
         with self.db:
             self.db.execute('BEGIN IMMEDIATE')
@@ -245,7 +274,7 @@ class Engine:
         if not record: raise KeyError(decision_id)
         d = json.loads(record[0]); arm = d['arm']
         processed_at=observed if processed_at is None else processed_at
-        if not math.isfinite(processed_at) or processed_at < observed:
+        if not _finite_number(observed) or not _finite_number(processed_at) or processed_at < observed:
             raise ValueError('invalid execution processing time')
         if observed < d['earliest_exec_ts']: return None
         # Invalid states are ignored within the window, allowing the first valid state.

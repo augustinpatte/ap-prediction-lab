@@ -512,3 +512,48 @@ def test_strict_observations_require_execution_processing_time(tmp_path,bundle):
     with pytest.raises(ValueError,match='require execution processing time'):
         engine.attempt('missing','book',None,6700,False)
     engine.close()
+
+
+@pytest.mark.parametrize('change',[
+    {'value':float('nan')},{'timestamp':float('nan')},{'received_at':float('inf')},
+    {'timestamp':6401,'received_at':6400},{'value':True},{'source':''},
+])
+def test_invalid_reference_values_are_rejected_without_fabricated_journal(tmp_path,bundle,change):
+    engine=Engine(tmp_path/'invalid-ref.db',bundle);engine.admit(market(),0)
+    ref={'value':.5,'source':'synthetic','convention':'original','timestamp':6400,'received_at':6400} | change
+    result=engine.evaluate('m','1h',6400,ref,{'A':book(6400),'B':book(6400)},True)[0]
+    assert result['reason']=='missing_valid_original_reference'
+    assert result['reference'] is None and result['reference_status']=='invalid_or_missing'
+    assert 'p_hat' not in result
+    assert json.loads(engine.db.execute("SELECT payload FROM decisions WHERE arm='P0-T300'").fetchone()[0])['reference'] is None
+    engine.close()
+
+
+def test_reference_and_prediction_probabilities_are_explicit_for_both_sides(tmp_path,bundle):
+    engine=Engine(tmp_path/'both-probabilities.db',bundle);engine.admit(market(),0)
+    result=evaluate(engine)[0]
+    assert result['reference_probability_A']==.5 and result['reference_probability_B']==.5
+    assert result['predicted_probability_A']==result['p_hat']
+    assert result['predicted_probability_B']==pytest.approx(1-result['p_hat'])
+    assert result['uncertainty']==result['se']
+    engine.close()
+
+
+def test_strict_original_reference_is_blocked_until_adapter_is_verified(tmp_path,bundle):
+    engine=Engine(tmp_path/'strict-original.db',bundle,strict_observations=True);engine.admit(market(),0)
+    ref={'value':.5,'source':'unverified','convention':'original','timestamp':6400,'received_at':6400}
+    result=engine.evaluate('m','1h',6400,ref,{'A':book(6400),'B':book(6400)},True)[0]
+    assert result['reason']=='original_reference_adapter_unverified' and not result['accepted']
+    assert 'p_hat' not in result
+    engine.close()
+
+
+def test_nonfinite_market_and_invocation_times_fail_before_decision(tmp_path,bundle):
+    engine=Engine(tmp_path/'invalid-time.db',bundle)
+    with pytest.raises(ValueError,match='invalid market timing'): engine.admit(market(end=float('nan')),0)
+    with pytest.raises(ValueError,match='invalid market timing'): engine.admit(market(),float('inf'))
+    engine.admit(market(),0)
+    with pytest.raises(ValueError,match='invalid model invocation time'):
+        engine.evaluate('m','1h',float('nan'),None,{},True)
+    assert engine.db.execute('SELECT count(*) FROM decisions').fetchone()[0]==0
+    engine.close()
