@@ -117,7 +117,10 @@ def verify_binary_evidence(log, latest_block, market, received_at, confirmations
     if prices is not None:
         try:
             prices = json.loads(prices) if isinstance(prices, str) else prices
-            if not isinstance(prices, list) or len(prices) != 2 or any(abs(float(p)-v)>1e-9 for p,v in zip(prices,result['payout_fractions'])):
+            if not isinstance(prices, list) or len(prices) != 2:
+                raise ValueError('conflicting API payout')
+            parsed_prices = [float(p) for p in prices]
+            if any(not math.isfinite(p) or abs(p-v)>1e-9 for p,v in zip(parsed_prices,result['payout_fractions'])):
                 raise ValueError('conflicting API payout')
         except (TypeError, ValueError):
             raise ValueError('conflicting API payout') from None

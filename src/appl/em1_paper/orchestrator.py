@@ -16,10 +16,12 @@ from appl.ingestion.rpc import RpcClient
 from appl.em1_paper.settlement import initialize_ctf_scan, poll_ctf_scans
 from appl.em1_paper.clock_quality import measure_server_time, check_observation, compare_clock_samples
 from appl.em1_paper.independence import from_market_metadata, screen
+from appl.em1_paper.observation_service import ObservationService
+from appl.em1_paper.quality import summarize_quality
 from appl.ingestion.storage import DownloadLedger, check_budget, write_json_atomic
 
 
-def _snapshot(engine, client, market, *, require_both=True, clock_estimate=None):
+def _snapshot(engine, client, market, *, require_both=True, clock_estimate=None, service=None):
     """Collect two separate books; persist attempts including failures."""
     books = {}
     for side, token in zip(('A', 'B'), market['tokens']):
@@ -29,7 +31,7 @@ def _snapshot(engine, client, market, *, require_both=True, clock_estimate=None)
             raw = client.get_json('https://clob.polymarket.com/book', {'token_id': token})
             receipt = time.time()
             mono_receipt = time.monotonic()
-            book, error = validate_book(raw, token, market['id'], start, receipt)
+            book, error = (service.rest_book(raw,token,market['id'],start,receipt) if service else validate_book(raw, token, market['id'], start, receipt))
             mono_normalized = time.monotonic()
             if book and clock_estimate is not None:
                 if abs((receipt-start)-(mono_receipt-mono_start)) > .5:
@@ -94,7 +96,7 @@ def _check_settlements(engine, client, now):
                               (row['market'],start,receipt,dumps({'source':'https://data-api.polymarket.com/v2/resolutions','response':raw,'decision':'pending: redeemability not established'})))
 
 
-def _report(engine, coverage, stats, path):
+def _report(engine, coverage, stats, path, service=None):
     portfolios = [engine.report(a, time.time()) for a in ARMS]
     decisions = [json.loads(x[0]) for x in engine.db.execute('SELECT payload FROM decisions WHERE arm=?', (ARMS[0],))]
     executions = [json.loads(x[0]) for x in engine.db.execute('SELECT payload FROM executions')]
@@ -107,6 +109,8 @@ def _report(engine, coverage, stats, path):
               'pending_execution_attempts':sum(1 for row in engine.db.execute('SELECT id,payload FROM decisions WHERE id NOT IN (SELECT id FROM executions)') if json.loads(row['payload']).get('accepted')),
               'market_risk_drawdown':'unavailable: executable liquidation marks absent',
               'fee_basis':'assumed historical schedule; actual fees unverified',
+              'observation_service':service.checkpoint() if service else None,
+              'quality':summarize_quality(engine.db,decisions,executions),
               'warning':'Diagnostic only. Not independent financial evidence.'}
     for d in decisions:
         reason = d.get('reason'); result['decision_reasons'][reason] = result['decision_reasons'].get(reason, 0)+1
@@ -133,9 +137,31 @@ def render_dashboard(result):
     reasons = result.get('decision_reasons', {})
     reason_rows = ''.join(f'<li>{esc(k)}: {esc(v)}</li>' for k, v in sorted(reasons.items())) or '<li>No decisions recorded.</li>'
     headings = ('Portfolio', 'Initial', 'Cash', 'Committed', 'Open', 'Settled', 'Realized P&L', 'Cost-basis equity', 'Assumed fees', 'Utilization')
+    quality=result.get('quality') or {}
+    def bars(counts):
+        if not counts or not sum(counts.values()): return '<p>No observations available.</p>'
+        peak=max(counts.values())
+        return '<ul>'+''.join(f'<li>{esc(k)}: {esc(v)} <span style="display:inline-block;background:#285f9e;height:.7em;width:{100*v/peak:.1f}px"></span></li>' for k,v in counts.items())+'</ul>'
+    side_counts=quality.get('side_eligibility',{})
+    spreads=quality.get('spreads',[])
+    spread_bins={'under 2 cents':sum(0<=x<.02 for x in spreads), '2 to 5 cents':sum(.02<=x<.05 for x in spreads),
+                 '5 to 10 cents':sum(.05<=x<.1 for x in spreads), '10 cents or more':sum(x>=.1 for x in spreads)} if spreads else {}
+    delays=quality.get('execution_delays_seconds',[])
+    delay_bins={'under 5 seconds':sum(0<=x<5 for x in delays),'5 to 15 seconds':sum(5<=x<15 for x in delays),
+                '15 to 30 seconds':sum(15<=x<30 for x in delays),'30 seconds or more':sum(x>=30 for x in delays),
+                'invalid negative delay':sum(x<0 for x in delays)} if delays else {}
     colors=('#285f9e','#d66a24','#329164','#994f98','#997221','#487b81')
     def chart(field, label):
         series=[(p.get('arm',''),p.get('history',[])) for p in result['portfolios'] if len(p.get('history',[]))>=2]
+        if field=='cost_basis_drawdown':
+            transformed=[]
+            for arm,history in series:
+                peak=0.;items=[]
+                for point in history:
+                    peak=max(peak,float(point['equity']))
+                    items.append({**point,'cost_basis_drawdown':1-float(point['equity'])/peak if peak>0 else 0})
+                transformed.append((arm,items))
+            series=transformed
         points=[point for _,history in series for point in history]
         if not points: return '<p>No time series available yet.</p>'
         lo=min(float(x[field]) for x in points); hi=max(float(x[field]) for x in points)
@@ -148,6 +174,26 @@ def render_dashboard(result):
             lines.append(f'<polyline fill="none" stroke="{colors[i%len(colors)]}" stroke-width="2" points="{coords}"/>')
             legend.append(f'<span style="color:{colors[i%len(colors)]}">{esc(arm)}</span>')
         return '<svg viewBox="0 0 760 190" role="img" aria-label="'+esc(label)+'">'+''.join(lines)+'</svg><p>'+ ' · '.join(legend) + f' · range {lo:.2f} to {hi:.2f}</p>'
+    def period_chart(kind,limit):
+        from appl.reporting.financial import calendar_returns
+        data=[]
+        for p in result['portfolios']:
+            history=p.get('history',[])
+            if len(history)<2: continue
+            _,periods=calendar_returns([float(x['timestamp']) for x in history],[float(x['equity']) for x in history])
+            data.append((p['arm'],periods[kind]))
+        keys=sorted({k for _,periods in data for k in periods})[-limit:]
+        if not keys: return '<p>No accounting periods available yet.</p>'
+        vals=[abs(periods[k]['net_pnl']) for _,periods in data for k in keys if k in periods]
+        scale=max(vals,default=0) or 1.
+        width=740/max(1,len(keys)); bar_width=max(1,width/max(1,len(data)))
+        rects=[]
+        for i,(_,periods) in enumerate(data):
+            for j,key in enumerate(keys):
+                if key not in periods: continue
+                val=periods[key]['net_pnl'];h=70*abs(val)/scale;y=90-h if val>=0 else 90
+                rects.append(f'<rect x="{10+j*width+i*bar_width:.2f}" y="{y:.2f}" width="{bar_width:.2f}" height="{h:.2f}" fill="{colors[i%len(colors)]}"><title>{esc(key)}: {val:.2f}</title></rect>')
+        return '<svg viewBox="0 0 760 180" role="img" aria-label="'+esc(kind)+' cost-basis P&amp;L">' + ''.join(rects) + '</svg><p>Cost-basis changes; first and last periods may be partial.</p>'
     return ('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         '<title>EM1 research dashboard</title><style>body{font:16px system-ui;margin:2rem auto;max-width:1200px;padding:0 1rem;color:#18212b}'
         'svg{width:100%;max-width:760px;background:#f3f6fa}table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{padding:.6rem;border-bottom:1px solid #ddd;text-align:right}'
@@ -159,11 +205,19 @@ def render_dashboard(result):
         '</tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div>'
         '<h2>Cost-basis equity</h2>' + chart('equity','Cost-basis equity by portfolio') +
         '<h2>Realized profit</h2>' + chart('realized_pnl','Realized profit by portfolio') +
+        '<h2>Daily cost-basis P&amp;L</h2>' + period_chart('daily',30) +
+        '<h2>Monthly cost-basis P&amp;L</h2>' + period_chart('monthly',12) +
+        '<h2>Cost-basis drawdown (not market-risk drawdown)</h2>' + chart('cost_basis_drawdown','Cost-basis drawdown by portfolio') +
         '<h2>Cash and committed capital</h2>' + chart('cash','Available cash by portfolio') + chart('committed','Committed capital by portfolio') +
         f"<h2>Data quality</h2><p>Pages requested: {esc(coverage.get('pages_requested', 'Unavailable'))} · "
         f"Market rows returned: {esc(coverage.get('markets_returned', 'Unavailable'))} · "
         f"Admitted markets: {esc(coverage.get('admitted', 'Unavailable'))}</p>"
-        '<h2>Decision reasons</h2><ul>' + reason_rows + '</ul>'
+        '<h2>Decision reasons</h2><ul>' + reason_rows + '</ul>' +
+        '<h2>A/B eligibility</h2>' + bars(side_counts) +
+        '<h2>Observed spreads</h2>' + bars(spread_bins) +
+        '<h2>Execution delays after configured latency</h2>' + bars(delay_bins) +
+        f"<h2>Observation quality</h2><p>Recorded observations: {esc(quality.get('observations','Unavailable'))} · Valid books: {esc(quality.get('valid_books','Unavailable'))} · Latest receipt (Unix seconds): {esc(quality.get('latest_observation','Unavailable'))}</p>" +
+        '<h3>Observation errors</h3>' + bars(quality.get('errors',{})) +
         '<h2>Evidence gaps</h2><p>Independent sampling, original reference equivalence, current fees, public settlement and executable liquidation marks remain unverified. No graph is shown when the necessary observations are absent.</p></html>')
 
 
@@ -190,7 +244,7 @@ def run(cfg, args):
         source_root = Path(__file__).resolve().parents[1]
         code_paths = ('em1_paper/engine.py', 'em1_paper/orchestrator.py', 'em1_paper/public.py',
                       'v4_em1/execution.py', 'entry_models/em1.py', 'entry_models/pricing.py',
-                      'ingestion/http.py', 'ingestion/rpc.py', 'ingestion/storage.py', 'em1_paper/settlement.py', 'em1_paper/valuation.py', 'em1_paper/clock_quality.py', 'em1_paper/independence.py', 'em1_paper/market_metadata.py', 'reporting/financial.py')
+                      'ingestion/http.py', 'ingestion/rpc.py', 'ingestion/storage.py', 'em1_paper/settlement.py', 'em1_paper/valuation.py', 'em1_paper/clock_quality.py', 'em1_paper/independence.py', 'em1_paper/market_metadata.py', 'em1_paper/observation_service.py', 'em1_paper/quality.py', 'ingestion/ws.py', 'v31/stream.py', 'reporting/financial.py')
         code_hashes = {name: hashlib.sha256((source_root/name).read_bytes()).hexdigest() for name in code_paths}
         import sys, polars
         runtime_versions = {'python':sys.version.split()[0], 'polars':polars.__version__}
@@ -225,6 +279,7 @@ def run(cfg, args):
     rpc = None
     reservation = None
     coverage = {}
+    service = ObservationService()
     try:
         ledger = DownloadLedger(cfg.path('data','download_ledger.json'))
         engine.db.executescript('CREATE TABLE IF NOT EXISTS run_config (fingerprint TEXT NOT NULL); CREATE TABLE IF NOT EXISTS observations (market TEXT, side TEXT, started REAL, received REAL, payload TEXT); CREATE TABLE IF NOT EXISTS discovery_runs (payload TEXT NOT NULL); CREATE TABLE IF NOT EXISTS resolution_checks (market TEXT, started REAL, received REAL, payload TEXT); CREATE TABLE IF NOT EXISTS decision_inputs (market TEXT NOT NULL, horizon TEXT NOT NULL, due REAL NOT NULL, payload TEXT NOT NULL, PRIMARY KEY(market,horizon,due)); CREATE TABLE IF NOT EXISTS run_faults (observed REAL NOT NULL, kind TEXT NOT NULL, detail TEXT NOT NULL);')
@@ -270,7 +325,7 @@ def run(cfg, args):
         if args.immediate_diagnostic and markets:
             market = _refresh(client, markets[0])
             if market:
-                books = _snapshot(engine, client, market, clock_estimate=clock_estimate)
+                books = _snapshot(engine, client, market, clock_estimate=clock_estimate, service=service)
                 if books:
                     due = time.time()
                     with engine.db:
@@ -331,7 +386,7 @@ def run(cfg, args):
                 if not fresh or fresh['end'] != schedule['end']:
                     if fresh: engine.admit(fresh,time.time())
                     continue
-                books=_snapshot(engine,client,fresh,clock_estimate=clock_estimate)
+                books=_snapshot(engine,client,fresh,clock_estimate=clock_estimate,service=service)
                 if books and max(b['received_at'] for b in books.values()) <= schedule['due']:
                     a=books['A']; mid=(max(p for p,_ in a['bids'])+min(p for p,_ in a['asks']))/2
                     reference={'value':mid,'source':'REST side A midpoint','convention':'midpoint_diagnostic',
@@ -364,7 +419,7 @@ def run(cfg, args):
                             (market_id,'META',now,time.time(),dumps({'error':'execution_metadata_unavailable_or_changed'})))
                     if fresh: engine.admit(fresh,time.time())
                     continue
-                books = _snapshot(engine, client, fresh, require_both=False, clock_estimate=clock_estimate)
+                books = _snapshot(engine, client, fresh, require_both=False, clock_estimate=clock_estimate, service=service)
                 if side in books:
                     b = books[side]
                     for row, d in group:
@@ -373,7 +428,7 @@ def run(cfg, args):
                             engine.report(d['arm'], b['received_at'])
             if acquisitions_this_cycle < 3:
                 time.sleep(min(1,max(0,deadline-time.monotonic())))
-        result=_report(engine, coverage, client.stats(), cfg.path('reports','em1_operational'))
+        result=_report(engine, coverage, client.stats(), cfg.path('reports','em1_operational'),service)
         print(json.dumps(result,sort_keys=True),flush=True)
         return 0
     except BaseException as exc:

@@ -25,11 +25,12 @@
     {
       "source": "https://huggingface.co/datasets/trentmkelly/polymarket_historical_data",
       "license": "CC BY 4.0 limited to rights licensor may grant; users responsible for applicable terms",
-      "coverage": "legacy sparse snapshots from July through November 2026; v2 hourly releases with receipt clocks and metadata versions, under validation",
+      "coverage": "legacy sparse to 2026-11-13; v2 book snapshots shown for 2026-11-13 through 2026-11-15, before model freeze",
       "depth": "both book snapshots and deltas, but no guarantee of complete upstream coverage; reference price adapter unavailable according to dataset card",
-      "size": "52.9 GB total, v2 book snapshots 3.62 GB; per-shard selection not established",
+      "size": "v2 snapshots total 3.62 GB; 2026-11-15 snapshots 1.37 GB; hourly partitions require separate review",
       "use": "promising diagnostic source, not automatic independent confirmation",
-      "downloaded": false
+      "downloaded": false,
+      "independence": "post-training cutoff but pre-model-freeze and pre-registration; not prospective confirmation"
     },
     {
       "source": "https://huggingface.co/datasets/ithiria894/polymarket-l2-orderbook",

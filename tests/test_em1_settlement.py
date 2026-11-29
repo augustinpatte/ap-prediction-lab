@@ -40,7 +40,8 @@ def test_ctf_mapping_and_conflicting_public_evidence():
     assert evidence['token_payouts'] == {tokens[0]:.5,tokens[1]:.5}
     assert evidence['token_mapping_verified'] and not evidence['accounting_eligible']
     for change in ({'negRisk':True}, {'conditionId':'0x'+'33'*32}, {'clobTokenIds':tokens[::-1]},
-                   {'umaResolutionStatus':'disputed'}, {'outcomePrices':['1','0']}):
+                   {'umaResolutionStatus':'disputed'}, {'outcomePrices':['1','0']},
+                   {'outcomePrices':['NaN','0.5']}, {'outcomePrices':['0.5','Infinity']}):
         with pytest.raises(ValueError): verify_binary_evidence(log,300,market | change,1000)
 
 

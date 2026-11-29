@@ -7,6 +7,7 @@ from pathlib import Path
 import sqlite3
 from urllib.parse import quote
 from appl.em1_paper.engine import ARMS
+from appl.em1_paper.quality import summarize_quality
 
 
 def inspect_state(path):
@@ -41,6 +42,7 @@ def inspect_state(path):
                 'model_invocations':sum('p_hat' in x for x in decisions),'execution_attempts':len(executions),
                 'entries':sum(bool(x.get('executed')) for x in executions),
                 'decision_reasons':dict(Counter(str(x.get('reason')) for x in decisions)),
+                'quality':summarize_quality(db,decisions,executions) if 'observations' in tables else {},
                 'warning':'Diagnostic only; cost-basis equity is not market-value equity.'}
     finally:
         db.close()

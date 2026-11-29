@@ -1,0 +1,18 @@
+import json,sqlite3
+from appl.em1_paper.quality import summarize_quality
+
+
+def test_observation_quality_aggregates_without_returning_raw_books():
+    db=sqlite3.connect(':memory:');db.row_factory=sqlite3.Row
+    db.execute('CREATE TABLE observations (received REAL,payload TEXT)')
+    book={'bids':[[.4,5]],'asks':[[.42,5]]}
+    db.execute('INSERT INTO observations VALUES (?,?)',(10,json.dumps({'book':book})))
+    db.execute('INSERT INTO observations VALUES (?,?)',(11,json.dumps({'error':'stale_quote'})))
+    d=[{'candidates':[{'side':'A','eligible':True,'spread_eligible':True},
+                      {'side':'B','eligible':False,'spread_eligible':True}]}]
+    e=[{'execution_observed_ts':310,'earliest_exec_ts':300}]
+    q=summarize_quality(db,d,e)
+    assert q['observations']==2 and q['valid_books']==1 and q['errors']=={'stale_quote':1}
+    assert q['side_eligibility']=={'A':1} and q['execution_delays_seconds']==[10]
+    assert abs(q['spreads'][0]-.02)<1e-12 and 'book' not in q
+    db.close()

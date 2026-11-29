@@ -256,6 +256,8 @@ def test_first_valid_unfavorable_execution_cannot_be_skipped(tmp_path,bundle):
     unfavorable={'verified':True,'received_at':6700,'bids':[[.95,100]],'asks':[[.99,100]]}
     first=e.attempt('P0-T300:m:1h','unfavorable',unfavorable,6700,True)
     assert not first['executed']
+    assert first['execution_observed_ts']==6700 and first['observed_ask']==.99
+    assert first['observation_id']=='unfavorable' and first['remaining_depth_under_ceiling']==0
     assert e.attempt('P0-T300:m:1h','later',book(6701),6701,True)==first
     assert e.db.execute('SELECT count(*) FROM positions').fetchone()[0]==0
     e.close()
@@ -291,4 +293,26 @@ def test_unchanged_metadata_keeps_pending_cutoff_and_changed_end_reopens_missed(
     assert e.db.execute("SELECT status FROM schedules WHERE market='other' AND horizon='1h'").fetchone()[0]=='missed'
     e2['end']=10000;e.admit(e2,100)
     assert e.db.execute("SELECT status FROM schedules WHERE market='other' AND horizon='1h'").fetchone()[0]=='pending'
+    e.close()
+
+
+def test_multilevel_execution_records_depth_slippage_and_cost(tmp_path,bundle):
+    import json
+    e=Engine(tmp_path/'depth.db',bundle)
+    decision={'accepted':True,'arm':'P0-T300','market':'m','event_id':'e','side':'A','token_id':'1',
+              'earliest_exec_ts':100,'ceiling':.6,'rate':.01,'candidates':[{'side':'A','ask':.35}]}
+    with e.db:
+        e.db.execute('INSERT INTO decisions VALUES (?,?,?,?,?)',('d','m','1h','P0-T300',json.dumps(decision)))
+    b={'verified':True,'received_at':100,'bids':[[.3,100]],'asks':[[.4,10],[.5,12],[.7,100]]}
+    result=e.attempt('d','b',b,100,True,min_shares=1)
+    assert result['executed'] and result['shares']==pytest.approx(22)
+    assert result['acquisition_notional']==pytest.approx(10)
+    assert result['fees']==pytest.approx(.054)
+    assert result['depth_slippage_per_share']==pytest.approx(10/22-.4)
+    assert result['decision_to_execution_ask_change']==pytest.approx(.05)
+    assert result['observed_depth_under_ceiling']==22
+    with e.db:
+        e.db.execute('INSERT INTO decisions VALUES (?,?,?,?,?)',('d2','m','6h','P0-T300',json.dumps(decision)))
+    repeat=e.attempt('d2','b',b,100,True,min_shares=1)
+    assert not repeat['executed'] and repeat['remaining_depth_under_ceiling']==0
     e.close()

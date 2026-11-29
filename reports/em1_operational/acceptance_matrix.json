@@ -29,11 +29,11 @@
   },
   "AC08": {
     "status": "PARTIAL",
-    "evidence": "Separate REST path exists; integrated WebSocket not verified"
+    "evidence": "Shared REST service and WS reconstruction adapter preserve distinct protocols; foreground WS collector integration and live verification remain absent."
   },
   "AC09": {
     "status": "PARTIAL",
-    "evidence": "Book freshness and skew checks exist; clock synchronization absent"
+    "evidence": "Book freshness, skew and optional bracketed public server clock checks implemented; live clock evidence missing."
   },
   "AC10": {
     "status": "PARTIAL",
@@ -41,7 +41,7 @@
   },
   "AC11": {
     "status": "PARTIAL",
-    "evidence": "Execution snapshots shared for matching groups; decision scheduling and full pairing not comprehensively tested"
+    "evidence": "Decision and execution snapshots are shared for matching market and execution windows, verified synthetically; full workload and live pairing remain unverified."
   },
   "AC12": {
     "status": "PARTIAL",
@@ -53,7 +53,7 @@
   },
   "AC14": {
     "status": "PARTIAL",
-    "evidence": "Cash and event controls tested in limited synthetic cases; concurrency and invariants incomplete"
+    "evidence": "Atomic accounting, nonnegative cash, P1 and P2 controls and concurrent duplicate prevention are tested; full fault and workload matrix remains."
   },
   "AC15": {
     "status": "PARTIAL",
@@ -65,7 +65,7 @@
   },
   "AC17": {
     "status": "PARTIAL",
-    "evidence": "A live finalized ordinary binary CTF payout and matching receipt verified; bounded service exists but foreground scanner not integrated."
+    "evidence": "One live finalized ordinary binary CTF payout and matching receipt verified; optional foreground scanner and synthetic end-to-end settlement integrated; live automatic position settlement remains unverified."
   },
   "AC18": {
     "status": "PARTIAL",
@@ -81,11 +81,11 @@
   },
   "AC21": {
     "status": "PARTIAL",
-    "evidence": "Market risk explicitly unavailable; no measured valuation coverage"
+    "evidence": "Observed bid-depth valuation allocates liquidity once per portfolio and distinguishes full, partial, stale and missing coverage; live coverage is zero."
   },
   "AC22": {
     "status": "PARTIAL",
-    "evidence": "State-driven portfolio dashboard includes observed cost-basis, cash, committed and realized-profit series when available; additional charts and freshness coverage remain."
+    "evidence": "State dashboard displays portfolio, cost-basis, quality, eligibility, spread and execution-delay summaries where recorded; live data and marked equity remain unavailable."
   },
   "AC23": {
     "status": "PARTIAL",
@@ -109,7 +109,7 @@
   },
   "AC28": {
     "status": "PARTIAL",
-    "evidence": "Confirmatory CLI mode disabled; full readiness gate absent"
+    "evidence": "Machine gate enumerates evidence requirements and blocks confirmatory operation, including an unimplemented confirmatory runner; readiness remains false."
   },
   "AC29": {
     "status": "PARTIAL",

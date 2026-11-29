@@ -161,7 +161,8 @@ class Engine:
                     bid, ask = bids[0][0], asks[0][0]
                     ceiling = price_ceiling(probability, se, 1., RATES[market['category']])
                     eligible = ceiling is not None and ask <= ceiling + 1e-12
-                    candidates.append({'side': side, 'probability': probability, 'ceiling': ceiling, 'bid': bid, 'ask': ask, 'eligible': eligible, 'spread_eligible': (ask-bid)/2 <= .010000000001, 'ev': ev_at(probability, ask, RATES[market['category']])})
+                    index=0 if side=='A' else 1
+                    candidates.append({'side': side, 'outcome_label':market['outcomes'][index], 'token_id':market['tokens'][index], 'probability': probability, 'ceiling': ceiling, 'bid': bid, 'ask': ask, 'eligible': eligible, 'spread_eligible': (ask-bid)/2 <= .010000000001, 'ev': ev_at(probability, ask, RATES[market['category']])})
                 best = max(candidates, key=lambda x: (x['eligible'], x['ev']))
                 accepted = best['eligible'] and best['spread_eligible']
                 reason = 'awaiting_post_latency_book' if accepted else ('half_spread_exceeds_one_cent' if best['eligible'] else 'no_eligible_side')
@@ -215,6 +216,7 @@ class Engine:
         elif arm.startswith('P1') and any(p['market']==d['market'] for p in open_positions): reason='single_open_market'
         elif arm.startswith('P2') and event_used >= 50-1e-9: reason='event_cap'
         elif cash <= 0: reason='cash_shortage'
+        available = None
         if reason:
             result = {'executed':False,'reason':reason}
         else:
@@ -234,6 +236,21 @@ class Engine:
             if result['executed'] and result['total_acquisition_cost'] > budget:
                 result.update(executed=False, reason='rounding_exceeds_available_budget')
             if not result['executed'] and cash < 10 and result['reason']=='insufficient_depth_or_budget': result['reason']='cash_shortage_or_insufficient_depth'
+        parsed = _book(book,observed,60) if book else None
+        result.setdefault('execution_observed_ts',observed)
+        result.setdefault('earliest_exec_ts',d['earliest_exec_ts'])
+        result['observation_id'] = book_id if parsed else None
+        result['price_ceiling'] = d.get('ceiling')
+        result['observed_ask'] = parsed[1][0][0] if parsed else None
+        result['observed_depth_under_ceiling'] = (sum(q for p,q in parsed[1] if d.get('ceiling') is not None and p<=d['ceiling']+1e-12) if parsed else None)
+        result['remaining_depth_under_ceiling'] = (sum(float(q) for p,q in available['asks'] if d.get('ceiling') is not None and float(p)<=d['ceiling']+1e-12) if available else None)
+        result['observation_protocol'] = book.get('protocol','unspecified') if parsed else None
+        result['market_accepting'] = bool(accepting)
+        selected = next((c for c in d.get('candidates',[]) if c.get('side')==d.get('side')),None)
+        result['decision_to_execution_ask_change'] = (result['observed_ask']-selected['ask'] if parsed and selected else None)
+        result['average_execution_price'] = (result['acquisition_notional']/result['shares'] if result.get('executed') and result.get('shares') else None)
+        result['depth_slippage_per_share'] = (result['average_execution_price']-result['observed_ask'] if result['average_execution_price'] is not None and parsed else None)
+        result['quantity_precision'] = 'unverified; fractional paper quantity'
         self.db.execute('INSERT INTO executions VALUES (?,?)', (decision_id,dumps(result)))
         if result['executed']:
             position = dict(result, market=d['market'], event_id=d['event_id'], arm=arm, token_id=d.get('token_id'), opened_at=observed)

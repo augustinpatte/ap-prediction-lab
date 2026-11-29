@@ -1,6 +1,6 @@
 {
   "status": "PARTIAL",
-  "implementation": "bounded keyset cursor persisted; event details cached for candidate unrestricted markets",
+  "implementation": "bounded keyset cursor persisted; event details cached for candidate unrestricted markets; persistent unique condition, token, event and group tracking with horizon and restriction counts; outcome labels and versioned metadata preserved.",
   "live_pilot": {
     "pages": 1,
     "market_rows": 50,

@@ -225,7 +225,7 @@ def test_keyset_records_restrictions_even_when_tags_missing(tmp_path):
     e=Engine(tmp_path/'flags.db',None)
     class Client:
         def get_json(self,url,params):
-            return {'markets':[{'conditionId':'c','restricted':True,'events':[{'id':'1','restricted':True}]}]}
+            return {'markets':[{'conditionId':'0x'+'ab'*32,'restricted':True,'events':[{'id':'1','restricted':True}]}]}
     admitted,audit=discover_keyset(Client(),e,1000,max_pages=1)
     assert not admitted and audit['missing_event_tags']==1
     assert audit['restriction:EXPLICITLY_RESTRICTED']==1

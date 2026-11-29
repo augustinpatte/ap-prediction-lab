@@ -187,6 +187,10 @@ def discover_keyset(client, engine, now, max_pages=4, page_size=50, independence
     db.execute('CREATE TABLE IF NOT EXISTS discovery_cursor (name TEXT PRIMARY KEY, cursor TEXT, cycle INTEGER NOT NULL)')
     db.execute('CREATE TABLE IF NOT EXISTS discovery_cursors_seen (cycle INTEGER NOT NULL, cursor TEXT NOT NULL, PRIMARY KEY(cycle,cursor))')
     db.execute('CREATE TABLE IF NOT EXISTS discovery_event_cache (id TEXT PRIMARY KEY, observed REAL NOT NULL, payload TEXT NOT NULL)')
+    db.execute('CREATE TABLE IF NOT EXISTS discovery_seen_conditions (id TEXT PRIMARY KEY)')
+    db.execute('CREATE TABLE IF NOT EXISTS discovery_seen_tokens (id TEXT PRIMARY KEY)')
+    db.execute('CREATE TABLE IF NOT EXISTS discovery_seen_events (id TEXT PRIMARY KEY)')
+    db.execute('CREATE TABLE IF NOT EXISTS discovery_seen_groups (id TEXT PRIMARY KEY)')
     db.execute("INSERT OR IGNORE INTO discovery_cursor VALUES ('markets',NULL,0)")
     db.commit()
     state = db.execute("SELECT cursor,cycle FROM discovery_cursor WHERE name='markets'").fetchone()
@@ -194,7 +198,7 @@ def discover_keyset(client, engine, now, max_pages=4, page_size=50, independence
         raise ValueError('invalid discovery checkpoint')
     cursor, cycle = state['cursor'], state['cycle']
     counts = Counter()
-    seen_conditions, seen_tokens, seen_events = set(), set(), set()
+    seen_conditions, seen_tokens, seen_events, seen_groups = set(), set(), set(), set()
     admitted = []
     progression = []
     event_fetches = 0
@@ -218,21 +222,28 @@ def discover_keyset(client, engine, now, max_pages=4, page_size=50, independence
             raise ValueError('keyset cursor repeated')
         for raw in response['markets']:
             counts['market_rows'] += 1
+            counts['active_markets'] += raw.get('active') is True
+            counts['accepting_markets'] += raw.get('acceptingOrders') is True
             cid = raw.get('conditionId')
-            if not cid or cid in seen_conditions:
-                counts['duplicate_or_missing_condition'] += 1
+            if not isinstance(cid,str) or not re.fullmatch(r'0x[0-9a-fA-F]{64}',cid):
+                counts['invalid_condition'] += 1
+                continue
+            cid=cid.lower()
+            if cid in seen_conditions:
+                counts['duplicate_condition'] += 1
                 continue
             seen_conditions.add(cid)
             tokens = _array(raw.get('clobTokenIds'))
             if isinstance(tokens, list):
-                seen_tokens.update(str(x) for x in tokens)
+                seen_tokens.update(str(int(x)) for x in tokens if str(x).isdecimal() and 0 < int(x) < 2**256)
             events = raw.get('events') or []
             if len(events) != 1:
                 counts['ambiguous_event'] += 1
                 continue
             event = events[0]
             event_id = str(event.get('id') or '')
-            seen_events.add(event_id)
+            if event_id: seen_events.add(event_id)
+            if event.get('seriesSlug'): seen_groups.add(str(event['seriesSlug']))
             # Retrieve authoritative event details only for potentially admissible
             # market records; a missing flag is never converted into false.
             if raw.get('restricted') is False and event_id.isdecimal() and (event.get('restricted') is None or not event.get('tags')):
@@ -254,6 +265,7 @@ def discover_keyset(client, engine, now, max_pages=4, page_size=50, independence
                             db.execute('INSERT OR REPLACE INTO discovery_event_cache VALUES (?,?,?)', (event_id, now, json.dumps(event, sort_keys=True)))
                     else:
                         counts['event_detail_identity_error'] += 1
+            if event.get('seriesSlug'): seen_groups.add(str(event['seriesSlug']))
             for flag in restriction_classifications(raw, event):
                 counts['restriction:'+flag] += 1
             tags = event.get('tags')
@@ -284,9 +296,14 @@ def discover_keyset(client, engine, now, max_pages=4, page_size=50, independence
             admitted.append(market)
             counts['admitted'] += 1
             counts['category:'+category] += 1
+            for horizon,seconds in HORIZONS.items():
+                if market['end']-seconds > now:
+                    counts['future_horizon:'+horizon] += 1
         # If interrupted before this point, replay is safe because admission is
         # idempotent and schedules/identity are keyed to the original market.
         with db:
+            for table,values in (('discovery_seen_conditions',seen_conditions),('discovery_seen_tokens',seen_tokens),('discovery_seen_events',seen_events),('discovery_seen_groups',seen_groups)):
+                db.executemany('INSERT OR IGNORE INTO '+table+' VALUES (?)',[(value,) for value in values])
             if next_cursor:
                 db.execute('INSERT INTO discovery_cursors_seen VALUES (?,?)', (cycle, next_cursor))
                 db.execute("UPDATE discovery_cursor SET cursor=? WHERE name='markets'", (next_cursor,))
@@ -299,5 +316,10 @@ def discover_keyset(client, engine, now, max_pages=4, page_size=50, independence
             break
     return admitted, {**counts, 'pages_requested':counts['requests'], 'markets_returned':counts['market_rows'],
                       'unique_conditions':len(seen_conditions), 'unique_tokens':len(seen_tokens),
-                      'unique_events':len(seen_events), 'cursor_progression':progression,
+                      'unique_events':len(seen_events), 'unique_related_groups':len(seen_groups),
+                      'cumulative_unique_conditions':db.execute('SELECT count(*) FROM discovery_seen_conditions').fetchone()[0],
+                      'cumulative_unique_tokens':db.execute('SELECT count(*) FROM discovery_seen_tokens').fetchone()[0],
+                      'cumulative_unique_events':db.execute('SELECT count(*) FROM discovery_seen_events').fetchone()[0],
+                      'cumulative_unique_groups':db.execute('SELECT count(*) FROM discovery_seen_groups').fetchone()[0],
+                      'cursor_progression':progression,
                       'protocol':'Gamma markets keyset; diagnostic only'}
