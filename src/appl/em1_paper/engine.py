@@ -6,6 +6,7 @@ provenance and integrity of every observation and resolution before passing it i
 from __future__ import annotations
 
 import json
+import math
 import sqlite3
 from pathlib import Path
 
@@ -53,6 +54,8 @@ class Engine:
         CREATE TABLE IF NOT EXISTS cash (arm TEXT PRIMARY KEY, amount REAL NOT NULL);
         CREATE TRIGGER IF NOT EXISTS cash_nonnegative_insert BEFORE INSERT ON cash WHEN NEW.amount < 0 BEGIN SELECT RAISE(ABORT, 'negative cash'); END;
         CREATE TRIGGER IF NOT EXISTS cash_nonnegative_update BEFORE UPDATE OF amount ON cash WHEN NEW.amount < 0 BEGIN SELECT RAISE(ABORT, 'negative cash'); END;
+        CREATE TRIGGER IF NOT EXISTS cash_finite_insert BEFORE INSERT ON cash WHEN NEW.amount > 1.7976931348623157e308 BEGIN SELECT RAISE(ABORT, 'non-finite cash'); END;
+        CREATE TRIGGER IF NOT EXISTS cash_finite_update BEFORE UPDATE OF amount ON cash WHEN NEW.amount > 1.7976931348623157e308 BEGIN SELECT RAISE(ABORT, 'non-finite cash'); END;
         CREATE TABLE IF NOT EXISTS marks (arm TEXT NOT NULL, ts REAL NOT NULL, cash REAL NOT NULL, committed REAL NOT NULL, realized REAL NOT NULL, PRIMARY KEY(arm,ts));
         CREATE TABLE IF NOT EXISTS liquidity (arm TEXT NOT NULL, book_id TEXT NOT NULL, price REAL NOT NULL, qty REAL NOT NULL, PRIMARY KEY(arm,book_id,price));
         ''')
@@ -74,6 +77,14 @@ class Engine:
                 raise ValueError('unexpected existing token registry entries')
         self.db.executemany('INSERT OR IGNORE INTO cash VALUES (?,1000)', [(a,) for a in ARMS])
         self.db.commit()
+        try:
+            invalid_cash = any(not math.isfinite(float(row['amount'])) or float(row['amount']) < 0
+                               for row in self.db.execute('SELECT amount FROM cash'))
+        except (TypeError,ValueError,OverflowError):
+            invalid_cash = True
+        if invalid_cash:
+            self.db.close()
+            raise ValueError('invalid existing cash balance')
 
     def close(self):
         self.db.close()

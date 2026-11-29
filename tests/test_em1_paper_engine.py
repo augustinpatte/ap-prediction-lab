@@ -420,3 +420,42 @@ def test_settlement_rolls_back_engine_writes_when_cash_update_fails(tmp_path,bun
     assert not engine.settle(ident,evidence)
     assert engine.db.execute("SELECT amount FROM cash WHERE arm='P0-T300'").fetchone()[0]==pytest.approx(balance+fill['shares'])
     engine.close()
+
+
+def test_offline_expired_short_latency_does_not_consume_long_latency(tmp_path,bundle):
+    path=tmp_path/'offline-window.db';engine=Engine(path,bundle)
+    engine.admit(market(),0);evaluate(engine);engine.close()
+    engine=Engine(path,bundle)
+    short='P0-T300:m:1h';long='P0-T600:m:1h'
+    # T300 opens at 6700 and expires after 6760; no later quote may fill it.
+    expired=engine.attempt(short,'expired',None,6761,False)
+    assert not expired['executed'] and expired['reason']=='no_valid_post_latency_book'
+    assert engine.attempt(short,'later',book(7000),7000,True)==expired
+    assert engine.db.execute("SELECT amount FROM cash WHERE arm='P0-T300'").fetchone()[0]==1000
+    # T600 opens at 7000 and remains an independent portfolio and window.
+    filled=engine.attempt(long,'long-book',book(7000),7000,True)
+    assert filled['executed'] and filled['execution_observed_ts']==7000
+    assert engine.db.execute("SELECT count(*) FROM positions WHERE arm='P0-T600'").fetchone()[0]==1
+    engine.close()
+
+
+def test_cash_invariant_rejects_infinite_balance(tmp_path,bundle):
+    import sqlite3
+    engine=Engine(tmp_path/'nonfinite.db',bundle)
+    with pytest.raises(sqlite3.IntegrityError,match='non-finite cash'):
+        with engine.db: engine.db.execute("UPDATE cash SET amount=? WHERE arm='P0-T300'",(float('inf'),))
+    with pytest.raises(sqlite3.IntegrityError):
+        with engine.db: engine.db.execute("UPDATE cash SET amount=? WHERE arm='P0-T300'",(float('nan'),))
+    assert engine.db.execute("SELECT amount FROM cash WHERE arm='P0-T300'").fetchone()[0]==1000
+    engine.close()
+
+
+def test_existing_nonfinite_cash_is_rejected_on_reopen(tmp_path,bundle):
+    import sqlite3
+    path=tmp_path/'legacy-invalid-cash.db';engine=Engine(path,bundle);engine.close()
+    db=sqlite3.connect(path)
+    db.execute('DROP TRIGGER cash_finite_update')
+    db.execute("UPDATE cash SET amount=? WHERE arm='P0-T300'",(float('inf'),))
+    db.commit();db.close()
+    with pytest.raises(ValueError,match='invalid existing cash balance'):
+        Engine(path,bundle)
