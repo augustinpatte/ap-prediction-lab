@@ -349,3 +349,38 @@ os._exit(42)
 '''
     assert subprocess.run([sys.executable,'-c',code,str(path)],check=False).returncode==42
     assert DownloadLedger(path).remaining(.0000001)==20
+
+
+def test_two_bounded_response_bodies_run_concurrently_and_share_budget():
+    import threading
+    from concurrent.futures import ThreadPoolExecutor
+    barrier=threading.Barrier(2)
+    def handler(request):
+        barrier.wait(timeout=3)
+        return httpx.Response(200,json={'ok':True})
+    client=ReadOnlyClient(100000,transport=httpx.MockTransport(handler),max_retries=0,
+                          max_download_bytes=1000,max_concurrent_bodies=2)
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        responses=list(pool.map(lambda _:client.get_json('https://clob.polymarket.com/time'),range(2)))
+    assert responses==[{'ok':True},{'ok':True}]
+    assert client.requests_made==2 and 0<client.bytes_downloaded<1000
+    client.close()
+
+
+def test_concurrent_body_budget_excess_is_bounded_by_inflight_chunks():
+    import threading
+    from concurrent.futures import ThreadPoolExecutor
+    barrier=threading.Barrier(2)
+    def handler(request):
+        barrier.wait(timeout=3)
+        return httpx.Response(200,content=b'x'*40000)
+    client=ReadOnlyClient(100000,transport=httpx.MockTransport(handler),max_retries=0,
+                          max_download_bytes=20000,max_concurrent_bodies=2)
+    def request(_):
+        try: client.get_json('https://clob.polymarket.com/time')
+        except RuntimeError as exc: return str(exc)
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        errors=list(pool.map(request,range(2)))
+    assert all('download budget exceeded' in error for error in errors)
+    assert 20000<client.bytes_downloaded<=20000+2*16384
+    client.close()

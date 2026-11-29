@@ -26,5 +26,6 @@
   "project_logical_bytes": 892100737,
   "local_storage_method": "logical lstat sizes in repository, excluding external filesystem; can differ from physical allocation",
   "reservation_control": "EM1 diagnostics and the separate public WebSocket recorder reserve configured allowance before requests and reconcile on clean exit; a crash leaves the reservation counted. Other ingestion paths do not yet all reserve.",
-  "web_review_conservative_estimate_bytes": 50000000
+  "web_review_conservative_estimate_bytes": 50000000,
+  "concurrent_http": "At most two response bodies; the diagnostic run reserves 32768 bytes within its allowance for two in-flight decoded chunks. Physical transport overhead remains unmetered; RPC response-size limitations remain."
 }

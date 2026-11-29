@@ -580,3 +580,25 @@ def test_market_end_without_timezone_is_rejected():
          'enableOrderBook':True,'clobTokenIds':['1','2'],'outcomes':['A','B'],
          'conditionId':'0x'+'a'*64,'question':'Test?','endDate':'2030-01-01T00:00:00'}
     assert normalize_market(raw,{'id':'1','restricted':False},'sports')[1]=='invalid_end'
+
+
+def test_parallel_snapshot_journals_both_started_requests_when_one_is_denied(tmp_path):
+    import threading
+    from appl.em1_paper.engine import Engine
+    from appl.ingestion.http import AccessRefused
+    barrier=threading.Barrier(2)
+    class Client:
+        def get_json(self,url,params):
+            barrier.wait(timeout=3)
+            if params['token_id']=='1': raise AccessRefused('HTTP 403')
+            return {'asset_id':'2','market':'m','tick_size':'.01','min_order_size':'1',
+                    'timestamp':str(int(__import__('time').time()*1000)),
+                    'bids':[{'price':'.4','size':'10'}],'asks':[{'price':'.5','size':'10'}]}
+    e=Engine(tmp_path/'parallel-denial.db',None)
+    e.db.execute('CREATE TABLE observations (market TEXT,side TEXT,started REAL,received REAL,payload TEXT)')
+    with pytest.raises(AccessRefused):
+        orchestrator._snapshot(e,Client(),{'id':'m','tokens':['1','2']})
+    records=[json.loads(r[0]) for r in e.db.execute('SELECT payload FROM observations ORDER BY side')]
+    assert len(records)==2 and 'AccessRefused' in records[0]['error']
+    assert records[1]['book']['token_id']=='2'
+    e.close()

@@ -41,7 +41,7 @@
   },
   "AC11": {
     "status": "PARTIAL",
-    "evidence": "Decision and execution snapshots are shared for matching market and execution windows, verified synthetically; full workload and live pairing remain unverified."
+    "evidence": "Decision and execution snapshots are shared for matching market and execution windows; A/B reads are bounded and concurrent, verified synthetically. Full workload and live pairing remain unverified."
   },
   "AC12": {
     "status": "PARTIAL",

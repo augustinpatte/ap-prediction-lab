@@ -22,15 +22,25 @@ from appl.ingestion.storage import DownloadLedger, check_budget, write_json_atom
 
 
 def _snapshot(engine, client, market, *, require_both=True, clock_estimate=None, service=None):
-    """Collect two separate books; persist attempts including failures."""
-    books = {}
-    for side, token in zip(('A', 'B'), market['tokens']):
-        start = time.time()
-        mono_start = time.monotonic()
+    """Collect two books with at most two requests in flight and journal both."""
+    from concurrent.futures import ThreadPoolExecutor
+    def fetch(token):
+        start=time.time(); mono_start=time.monotonic()
         try:
-            raw = client.get_json('https://clob.polymarket.com/book', {'token_id': token})
-            receipt = time.time()
-            mono_receipt = time.monotonic()
+            raw=client.get_json('https://clob.polymarket.com/book',{'token_id':token})
+            return start,mono_start,time.time(),time.monotonic(),raw,None
+        except Exception as exc:
+            return start,mono_start,time.time(),time.monotonic(),None,exc
+
+    books = {}
+    failures=[]
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        requests=[(side,token,pool.submit(fetch,token)) for side,token in zip(('A','B'),market['tokens'])]
+        responses=[(side,token,future.result()) for side,token,future in requests]
+    for side, token, (start,mono_start,receipt,mono_receipt,raw,failure) in responses:
+        try:
+            if failure is not None:
+                raise failure
             book, error = (service.rest_book(raw,token,market['id'],start,receipt) if service else validate_book(raw, token, market['id'], start, receipt))
             mono_normalized = time.monotonic()
             if book and clock_estimate is not None:
@@ -45,15 +55,18 @@ def _snapshot(engine, client, market, *, require_both=True, clock_estimate=None,
                     else:
                         book.update(received_monotonic=mono_receipt, normalized_monotonic=mono_normalized, request_monotonic_start=mono_start, clock_quality=quality)
         except Exception as exc:
-            # Record, then propagate provider/network failures. Never route around a refusal.
-            receipt, book, error = time.time(), None, f'{type(exc).__name__}: {exc}'
+            # Journal each already-started request, then propagate the failure.
+            book, error = None, f'{type(exc).__name__}: {exc}'
             with engine.db:
                 engine.db.execute('INSERT INTO observations VALUES (?,?,?,?,?)', (market['id'], side, start, receipt, dumps({'error':error})))
-            raise
+            failures.append(exc)
+            continue
         with engine.db:
             engine.db.execute('INSERT INTO observations VALUES (?,?,?,?,?)', (market['id'], side, start, receipt, dumps({'book':book, 'error':error, 'raw':raw})))
         if book:
             books[side] = book
+    if failures:
+        raise failures[0]
     if require_both and (len(books) != 2 or abs(books['A']['received_at'] - books['B']['received_at']) > 2):
         return None
     return books
@@ -348,7 +361,12 @@ def run(cfg, args):
         rpc_allowance = min(1_000_000, allowance//4) if getattr(args,'ctf_settlement',False) else 0
         if getattr(args,'ctf_settlement',False) and rpc_allowance < 10_000:
             raise ValueError('run budget too small for CTF observation')
-        client = ReadOnlyClient(2, max_retries=0, max_download_bytes=allowance-rpc_allowance)
+        # Keep room inside the run reservation for two decoded chunks that may
+        # already be in flight when parallel HTTP requests reach their cap.
+        http_allowance=allowance-rpc_allowance-2*16384
+        if http_allowance <= 0:
+            raise ValueError('run budget too small for bounded concurrent HTTP')
+        client = ReadOnlyClient(2, max_retries=0, max_download_bytes=http_allowance,max_concurrent_bodies=2)
         if rpc_allowance:
             rpc = RpcClient(requests_per_second=2, max_download_bytes=rpc_allowance)
             initialize_ctf_scan(engine, rpc)

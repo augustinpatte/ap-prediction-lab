@@ -60,7 +60,9 @@ def assert_allowed(url: str) -> None:
 class ReadOnlyClient:
     def __init__(self, requests_per_second: float = 5.0, transport: httpx.BaseTransport | None = None,
                  max_retries: int = 4, max_download_bytes: int = 5_000_000_000,
-                 max_response_bytes: int = 32_000_000):
+                 max_response_bytes: int = 32_000_000, max_concurrent_bodies: int = 1):
+        if max_concurrent_bodies not in (1,2):
+            raise ValueError('at most two concurrent response bodies are supported')
         # Explicit timeouts: a hung connection fails in seconds and is retried, never silent for minutes.
         self._client = httpx.Client(
             transport=transport, timeout=httpx.Timeout(30.0, connect=10.0), follow_redirects=False,
@@ -69,8 +71,10 @@ class ReadOnlyClient:
         self._min_interval = 1.0 / requests_per_second
         self._next_slot = 0.0           # global pacing across threads: one request slot every _min_interval
         self._lock = threading.Lock()
-        # Serialize response bodies so concurrent callers cannot each spend the same budget.
-        self._body_lock = threading.Lock()
+        # Shared counters are locked per chunk. At most two already in-flight
+        # decoded chunks can exceed the limit; transport overhead is unmetered.
+        self._body_lock = threading.BoundedSemaphore(max_concurrent_bodies)
+        self.max_concurrent_bodies = max_concurrent_bodies
         self.max_retries = max_retries
         self.max_download_bytes = max_download_bytes
         self.max_response_bytes = max_response_bytes
@@ -107,8 +111,8 @@ class ReadOnlyClient:
             if slot > now:
                 time.sleep(slot - now)
             try:
-                # A single in-flight body prevents parallel requests oversubscribing the
-                # shared budget. Decoded chunks, including error bodies, are metered.
+                # A bounded number of in-flight bodies share one locked budget.
+                # Decoded chunks, including error bodies, are metered.
                 with self._body_lock:
                     with self._lock:
                         if self.bytes_downloaded >= self.max_download_bytes:

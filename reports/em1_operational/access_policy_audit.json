@@ -10,7 +10,7 @@
   "findings": [
     "Terms distinguish informational Content Features and Technology Features; a restricted jurisdiction may use only Content Features.",
     "The geoblock endpoint describes order eligibility, not a blanket research-use authorization.",
-    "Terms restrict access to data by specified professional capital-market clients and distributors without written agreement. Applicability to this specific project is not established.",
+    "Terms restrict access to data by specified professional capital-market clients and distributors without written agreement. The owner confirms this project is independent personal research and not for such an entity; this does not resolve other terms.",
     "A market or event restricted flag is not a documented grant of public research rights. Missing and null fields remain unknown.",
     "No authorization to trade, submit orders or access restricted features is inferred.",
     "Polymarket Institute explicitly describes Gamma and CLOB data for students and researchers, including spread and depth, and gives a restricted=true market as an example. This is evidence for informational research access, but does not waive terms, capital-market client restrictions, trading restrictions, or establish the semantics of each restriction flag.",

@@ -1,9 +1,9 @@
 {
   "status": "PARTIAL",
-  "implementation": "recorded-depth limits; per-arm liquidity; shared snapshots by market, side and latency; pre-cutoff inputs persist; first valid unfavorable execution is final; metadata failure retains actual time; execution journal records book identifier, attempt time, ceiling, observed ask, depth before and after reuse, filled quantity, slippage and acceptance.",
+  "implementation": "recorded-depth limits; per-arm liquidity; shared snapshots by market, side and latency; pre-cutoff inputs persist; first valid unfavorable execution is final; metadata failure retains actual time; execution journal records book identifier, attempt time, ceiling, observed ask, depth before and after reuse, filled quantity, slippage and acceptance.; A/B book acquisition uses at most two concurrent HTTP requests with shared accounting.",
   "live_execution_count": 0,
   "limitations": [
-    "serial bounded acquisition can miss high-density windows",
+    "market and event metadata, market groups and valuation refreshes remain serial; dense windows can still be missed",
     "no live post-latency execution observation",
     "current fee rounding and quantity precision unverified"
   ],
