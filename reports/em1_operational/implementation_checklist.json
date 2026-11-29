@@ -17,7 +17,7 @@
     "M02": {
       "name": "Robust market discovery",
       "status": "IN PROGRESS",
-      "remaining": "Keyset cursor and rolling refresh implemented; permitted live full category coverage and restart remain unverified."
+      "remaining": "Keyset cursor, rolling refresh and conservative recognized-tag categorization implemented; broad category coverage and permitted live restart remain unverified."
     },
     "M03": {
       "name": "Market identity and independence",
@@ -32,7 +32,7 @@
     "M05": {
       "name": "REST and WebSocket observation integration",
       "status": "IN PROGRESS",
-      "remaining": "REST integrated; WebSocket remains separate and not confirmatory."
+      "remaining": "A shared service handles validated REST snapshots and diagnostic WebSocket reconstruction; foreground WebSocket transport integration and live verification remain."
     },
     "M06": {
       "name": "Scheduling and execution",

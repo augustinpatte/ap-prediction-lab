@@ -316,3 +316,37 @@ def test_multilevel_execution_records_depth_slippage_and_cost(tmp_path,bundle):
     repeat=e.attempt('d2','b',b,100,True,min_shares=1)
     assert not repeat['executed'] and repeat['remaining_depth_under_ceiling']==0
     e.close()
+
+
+@pytest.mark.parametrize('predicted,uncertainty,ask_a,ask_b,expected_side,accepted', [
+    (.8, .02, .20, .35, 'A', True),
+    (.2, .02, .35, .20, 'B', True),
+    (.5, .02, .10, .20, 'A', True),  # both qualify; greater EV wins
+    (.5, .02, .10, .10, 'A', True),  # exact EV tie preserves A-first order
+    (.5, .02, .90, .90, 'A', False),
+])
+def test_frozen_reference_and_persistent_engine_side_parity(tmp_path, predicted, uncertainty,
+                                                               ask_a, ask_b, expected_side, accepted):
+    from appl.v4_em1.execution import decide
+    class Model:
+        def in_range(self, frame): return [True]
+        def predict(self, frame): return [predicted], [uncertainty]
+    class BundleStub:
+        models = {'1h': Model()}
+    engine=Engine(tmp_path/'side-parity.db',BundleStub())
+    data=market() | {'outcomes':['Rain','Dry']}
+    engine.admit(data,0)
+    books={side:{'verified':True,'received_at':6400,'bids':[[ask-.01,100]],'asks':[[ask,100]]}
+           for side,ask in [('A',ask_a),('B',ask_b)]}
+    reference={'value':.5,'source':'synthetic','convention':'original','timestamp':6400,'received_at':6400}
+    result=engine.evaluate('m','1h',6400,reference,books,True)[0]
+    oracle=decide(Model(),.5,'politics','1h',6400,books,.01,latency_s=300)
+    assert result['side']==oracle['side']==expected_side
+    assert result['accepted']==oracle['accepted']==accepted
+    assert result['p_hat']==pytest.approx(oracle['p_hat'])
+    assert result['se']==pytest.approx(oracle['se'])
+    assert result['ceiling']==pytest.approx(oracle['ceiling'])
+    selected=next(c for c in result['candidates'] if c['side']==expected_side)
+    assert selected['token_id']==('111' if expected_side=='A' else '222')
+    assert selected['outcome_label']==('Rain' if expected_side=='A' else 'Dry')
+    engine.close()

@@ -273,7 +273,13 @@ def discover_keyset(client, engine, now, max_pages=4, page_size=50, independence
                 counts['missing_event_tags'] += 1
                 continue
             slugs = {x.get('slug') for x in tags if isinstance(x, dict)}
-            category = next((cat for tag, cat in categories if tag in slugs), 'other')
+            # Preserve the registered first-match precedence. The historical
+            # wildcard assigned every other slug to "other", but a generic or
+            # unrelated tag does not establish that mapping prospectively.
+            category = next((cat for tag, cat in categories if tag in slugs), None)
+            if category is None:
+                counts['unmapped_category'] += 1
+                continue
             market, reason = normalize_market(raw, event, category)
             if reason:
                 counts['rejected:'+reason] += 1

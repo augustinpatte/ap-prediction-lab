@@ -26,5 +26,6 @@
     "event_restricted_true": 2,
     "event_tags_available": true,
     "note": "bounded separate informational metadata inspection; no candidates admitted"
-  }
+  },
+  "category_rule": "Registered historical first-match ordering is retained for recognized tags; candidates with no recognized tag are rejected instead of assigning an arbitrary other category."
 }

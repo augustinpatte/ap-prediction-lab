@@ -232,6 +232,25 @@ def test_keyset_records_restrictions_even_when_tags_missing(tmp_path):
     e.close()
 
 
+def test_keyset_rejects_unmapped_category_and_preserves_registered_precedence(tmp_path):
+    from appl.em1_paper.public import discover_keyset
+    from appl.em1_paper.engine import Engine
+    e=Engine(tmp_path/'category.db',None)
+    def raw(cid, tokens, tags):
+        return {'restricted':False,'active':True,'closed':False,'acceptingOrders':True,
+                'enableOrderBook':True,'clobTokenIds':tokens,'outcomes':['A','B'],
+                'conditionId':'0x'+cid*64,'question':'Test?','endDate':'2030-01-01T00:00:00Z',
+                'events':[{'id':cid,'restricted':False,'tags':[{'slug':tag} for tag in tags]}]}
+    class Client:
+        def get_json(self,url,params):
+            return {'markets':[raw('a',['1','2'],['unrelated']),
+                               raw('b',['3','4'],['politics','sports'])]}
+    admitted,audit=discover_keyset(Client(),e,1000,max_pages=1)
+    assert audit['unmapped_category']==1
+    assert len(admitted)==1 and admitted[0]['category']=='sports'
+    e.close()
+
+
 def test_genuine_horizon_uses_persisted_pre_cutoff_books(tmp_path,monkeypatch):
     from appl.em1_paper.engine import Engine
     root=Path.cwd();clock=Clock()
