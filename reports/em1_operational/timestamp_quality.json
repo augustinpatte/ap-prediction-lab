@@ -3,5 +3,7 @@
   "implementation": "optional server-time request bracket, monotonic request and receipt timestamps, conservative timestamp uncertainty, wall-clock jump and stale/future rejection; schedule inputs must arrive by cutoff",
   "tests": "synthetic server timing, stale, future, cutoff, nonmonotonic processing and restart with cached pre-cutoff books",
   "live_server_time_verified": false,
-  "execution_processing": "Strict observation mode requires actual processing time; observed quote receipt and processing are distinct. Processing after the configured 60-second execution window is rejected."
+  "execution_processing": "Strict observation mode requires actual processing time; observed quote receipt and processing are distinct. Processing after the configured 60-second execution window is rejected.",
+  "predecision_schedule": "Diagnostic book collection begins at most 50 seconds before a cutoff, inside the existing 60-second book-age limit; data received after cutoff is rejected. The window is bound into the run fingerprint.",
+  "synthetic_load_test": "Eight simultaneous horizons with deterministic two-second delays per book reached the model with pre-cutoff inputs; this does not establish arbitrary-load or live coverage."
 }

@@ -758,3 +758,38 @@ def test_execution_never_assumes_market_acceptance(tmp_path,monkeypatch):
     assert engine.db.execute('SELECT count(*) FROM executions').fetchone()[0]==0
     assert engine.db.execute('SELECT count(*) FROM positions').fetchone()[0]==0
     engine.close()
+
+
+def test_eight_simultaneous_horizons_collect_before_cutoff_under_delay(tmp_path,monkeypatch):
+    root=Path.cwd();clock=Clock()
+    class Config:
+        budgets=SimpleNamespace(max_download_gb=5,max_storage_gb=5)
+        def path(self,*parts): return root.joinpath(*parts) if parts[0]=='experiments' else tmp_path.joinpath(*parts)
+    markets=[{'id':f'm{i}','event_id':f'e{i}','tokens':[str(2*i+1),str(2*i+2)],'outcomes':['A','B'],
+              'end':4650.,'category':'tech','accepting':True} for i in range(8)]
+    token_market={token:market['id'] for market in markets for token in market['tokens']}
+    class Client:
+        bytes_downloaded=0
+        def __init__(self,*args,**kwargs): pass
+        def get_json(self,url,params):
+            clock.sleep(2)
+            return {'asset_id':params['token_id'],'market':token_market[params['token_id']],
+                    'tick_size':'.01','min_order_size':'1','timestamp':str(int(clock.time()*1000)),
+                    'bids':[{'price':'.49','size':'1000'}],'asks':[{'price':'.51','size':'1000'}]}
+        def stats(self): return {'requests':0,'bytes_downloaded':0}
+        def close(self): pass
+    def discover(client,engine,now,**kw):
+        for market in markets: engine.admit(market,now)
+        return markets,{'admitted':len(markets)}
+    monkeypatch.setattr(orchestrator,'time',clock);monkeypatch.setattr(orchestrator,'ReadOnlyClient',Client)
+    monkeypatch.setattr(orchestrator,'discover_keyset',discover);monkeypatch.setattr(orchestrator,'_refresh',lambda c,m:m)
+    monkeypatch.setattr(orchestrator,'_check_settlements',lambda *args:None)
+    args=SimpleNamespace(state=str(tmp_path/'simultaneous.db'),resume=False,mode='diagnostic',minutes=1,
+                         max_markets=8,max_mb=1,immediate_diagnostic=False)
+    assert orchestrator.run(Config(),args)==0
+    import sqlite3
+    with sqlite3.connect(args.state) as db:
+        decisions=[json.loads(row[0]) for row in db.execute("SELECT payload FROM decisions WHERE arm='P0-T300' AND horizon='1h'")]
+    assert len(decisions)==8 and all('p_hat' in item for item in decisions)
+    assert all(item['reference']['received_at']<=1050 for item in decisions)
+    assert all(item['invoked_at']>=1050 for item in decisions)

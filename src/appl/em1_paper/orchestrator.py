@@ -22,6 +22,8 @@ from appl.em1_paper.access import require_diagnostic_access
 from appl.em1_paper.readiness import verify_frozen_model
 from appl.ingestion.storage import DownloadLedger, check_budget, write_json_atomic
 
+PREFETCH_SECONDS = 50
+
 
 def _cap_sqlite_growth(engine, root, max_storage_gb, reserve_bytes):
     """Limit database pages using remaining project storage, reserving journal space."""
@@ -453,7 +455,7 @@ def run(cfg, args):
             'protocol':'rest-midpoint-v1', 'immediate':args.immediate_diagnostic,
             'max_markets':args.max_markets, 'horizons':HORIZONS, 'rates':RATES,
             'arms':ARMS, 'allocation':'10 pre-fee; cash and recorded depth limited',
-            'event_cap':50, 'execution_wait_seconds':60, 'ctf_settlement':getattr(args,'ctf_settlement',False), 'clock_check':getattr(args,'clock_check',False), 'verify_market_info':getattr(args,'verify_market_info',False), 'prior_identity_sources':prior_sources, 'diagnostic_access_scope_hash':access_scope_hash, 'runtime_versions':runtime_versions, 'code_sha256':code_hashes}).encode()).hexdigest()
+            'event_cap':50, 'execution_wait_seconds':60, 'predecision_window_seconds':PREFETCH_SECONDS, 'ctf_settlement':getattr(args,'ctf_settlement',False), 'clock_check':getattr(args,'clock_check',False), 'verify_market_info':getattr(args,'verify_market_info',False), 'prior_identity_sources':prior_sources, 'diagnostic_access_scope_hash':access_scope_hash, 'runtime_versions':runtime_versions, 'code_sha256':code_hashes}).encode()).hexdigest()
         if args.resume:
             import sqlite3
             from urllib.parse import quote
@@ -595,7 +597,7 @@ def run(cfg, args):
                     else:
                         engine.evaluate(schedule['market'],schedule['horizon'],now,None,{},False,diagnostic=True,missed=True)
                     continue
-                if stored or schedule['due']-now > 30 or acquisitions_this_cycle >= 3:
+                if stored or schedule['due']-now > PREFETCH_SECONDS or acquisitions_this_cycle >= 3:
                     continue
                 acquisitions_this_cycle += 1
                 market=json.loads(engine.db.execute('SELECT metadata FROM markets WHERE id=?',(schedule['market'],)).fetchone()[0])
@@ -623,7 +625,7 @@ def run(cfg, args):
                 _execute_group(engine,client,market_id,side,earliest,group,clock_estimate,service)
             if time.monotonic() >= next_valuation:
                 now=time.time()
-                urgent_horizon=engine.db.execute("SELECT 1 FROM schedules WHERE status='pending' AND due<=? LIMIT 1",(now+30,)).fetchone()
+                urgent_horizon=engine.db.execute("SELECT 1 FROM schedules WHERE status='pending' AND due<=? LIMIT 1",(now+PREFETCH_SECONDS,)).fetchone()
                 pending_executions=(json.loads(row['payload']) for row in engine.db.execute(
                     'SELECT d.payload FROM decisions d LEFT JOIN executions e ON e.id=d.id WHERE e.id IS NULL'))
                 urgent_execution=any(d.get('accepted') and d.get('earliest_exec_ts',float('inf'))<=now+30 for d in pending_executions)

@@ -37,7 +37,7 @@
     "M06": {
       "name": "Scheduling and execution",
       "status": "IN PROGRESS",
-      "remaining": "Pre-cutoff inputs, first-quote execution checkpoints, gap rejection and bounded A/B concurrency are synthetically verified; dense-load and permitted live timing remain unverified."
+      "remaining": "Pre-cutoff inputs, first-quote checkpoints and bounded A/B concurrency pass synthetic tests including eight simultaneous horizons; broader load and permitted live timing remain unverified."
     },
     "M07": {
       "name": "Fee, tick, depth and acquisition accounting",
