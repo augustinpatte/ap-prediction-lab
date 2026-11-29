@@ -19,6 +19,7 @@ from appl.em1_paper.independence import from_market_metadata, from_token_manifes
 from appl.em1_paper.observation_service import ObservationService
 from appl.em1_paper.quality import summarize_quality
 from appl.em1_paper.access import require_diagnostic_access
+from appl.em1_paper.readiness import verify_frozen_model
 from appl.ingestion.storage import DownloadLedger, check_budget, write_json_atomic
 
 
@@ -312,6 +313,9 @@ def run(cfg, args):
     if args.minutes <= 0 or args.max_markets <= 0 or args.max_mb <= 0:
         raise ValueError('minutes, max-markets and max-mb must be positive')
     access_scope_hash=require_diagnostic_access(cfg)
+    model_check=verify_frozen_model(cfg.path('experiments').parent)
+    if not model_check['passed']:
+        raise ValueError('frozen model verification failed: '+', '.join(model_check['errors']))
     path = Path(args.state)
     if path.exists() and not args.resume:
         raise ValueError('state already exists; use --resume')
@@ -332,7 +336,7 @@ def run(cfg, args):
         source_root = Path(__file__).resolve().parents[1]
         code_paths = ('em1_paper/engine.py', 'em1_paper/orchestrator.py', 'em1_paper/public.py',
                       'v4_em1/execution.py', 'entry_models/em1.py', 'entry_models/pricing.py',
-                      'ingestion/http.py', 'ingestion/rpc.py', 'ingestion/storage.py', 'em1_paper/settlement.py', 'em1_paper/valuation.py', 'em1_paper/clock_quality.py', 'em1_paper/independence.py', 'em1_paper/market_metadata.py', 'em1_paper/observation_service.py', 'em1_paper/quality.py', 'em1_paper/accounting_audit.py', 'em1_paper/access.py', 'ingestion/ws.py', 'v31/stream.py', 'reporting/financial.py')
+                      'ingestion/http.py', 'ingestion/rpc.py', 'ingestion/storage.py', 'em1_paper/settlement.py', 'em1_paper/valuation.py', 'em1_paper/clock_quality.py', 'em1_paper/independence.py', 'em1_paper/market_metadata.py', 'em1_paper/observation_service.py', 'em1_paper/quality.py', 'em1_paper/accounting_audit.py', 'em1_paper/access.py', 'em1_paper/readiness.py', 'ingestion/ws.py', 'v31/stream.py', 'reporting/financial.py')
         code_hashes = {name: hashlib.sha256((source_root/name).read_bytes()).hexdigest() for name in code_paths}
         import sys, polars
         runtime_versions = {'python':sys.version.split()[0], 'polars':polars.__version__}

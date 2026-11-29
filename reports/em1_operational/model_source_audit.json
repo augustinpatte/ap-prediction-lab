@@ -1,0 +1,13 @@
+{
+  "status": "MATCHES_AUDITED_BASELINE_AND_RECORDED_COMMIT",
+  "baseline_commit": "34e04afa97c1c7232fd7f2048a99d82d1a378045",
+  "recorded_freeze_commit": "697ee32de3cb12eb4a8aab8e607e3d97693d748f",
+  "freeze_working_tree_dirty": true,
+  "manifest_sha256": "bfc51fbdc1ff072735aa168b8d4ab63e39c17d02ff9e2217dc2dd7382be9f8fc",
+  "model_parameter_sha256": "026af9814b9793f945f480476587aa9ba4e8abb9a78494144426848896502b1d",
+  "sources": {
+    "src/appl/entry_models/em1.py": "488138b2e49e6edd6ae273cce199ad088eb5d9299d005c70120c7669504f5e65",
+    "src/appl/entry_models/pricing.py": "8a7dd8eb70337133cd62faa12dedaaf66828ed0131d04fbee7b05c5f2e5a2c9b"
+  },
+  "limitation": "The recorded freeze working tree was dirty; Git commit equality alone cannot establish any uncommitted source bytes at freeze time."
+}

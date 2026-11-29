@@ -9,6 +9,35 @@ import hashlib
 import json
 from pathlib import Path
 
+FROZEN_MANIFEST_SHA256='bfc51fbdc1ff072735aa168b8d4ab63e39c17d02ff9e2217dc2dd7382be9f8fc'
+AUDITED_MODEL_SOURCE_SHA256={
+    'src/appl/entry_models/em1.py':'488138b2e49e6edd6ae273cce199ad088eb5d9299d005c70120c7669504f5e65',
+    'src/appl/entry_models/pricing.py':'8a7dd8eb70337133cd62faa12dedaaf66828ed0131d04fbee7b05c5f2e5a2c9b',
+}
+
+
+def verify_frozen_model(root):
+    """Check the audited manifest, parameter digest and baseline source bytes."""
+    root=Path(root);errors=[]
+    try:
+        raw=(root/'experiments/manifests/frozen_v3_candidates.json').read_bytes()
+        if hashlib.sha256(raw).hexdigest()!=FROZEN_MANIFEST_SHA256:
+            errors.append('manifest_hash')
+        body=json.loads(raw)['body']
+        expected=body['fingerprint']['model_parameters_sha256']
+        actual=hashlib.sha256(json.dumps(body['entry_model'],sort_keys=True).encode()).hexdigest()
+        if actual!=expected: errors.append('model_parameters')
+    except (OSError,ValueError,KeyError,TypeError):
+        errors.append('manifest_or_parameters_unavailable')
+    for name,expected in AUDITED_MODEL_SOURCE_SHA256.items():
+        try:
+            if hashlib.sha256((root/name).read_bytes()).hexdigest()!=expected:
+                errors.append('source:'+name)
+        except OSError:
+            errors.append('source_missing:'+name)
+    return {'passed':not errors,'errors':errors,
+            'source_basis':'matches audited baseline and recorded freeze commit; freeze working tree was marked dirty'}
+
 
 def check_readiness(root):
     root=Path(root)
@@ -19,14 +48,9 @@ def check_readiness(root):
     def load(name):
         try: return json.loads((base/name).read_text())
         except (OSError,ValueError): return {}
-    manifest_path=root/'experiments/manifests/frozen_v3_candidates.json'
-    try:
-        manifest=json.loads(manifest_path.read_text()); body=manifest['body']
-        expected=body['fingerprint']['model_parameters_sha256']
-        actual=hashlib.sha256(json.dumps(body['entry_model'],sort_keys=True).encode()).hexdigest()
-        check('frozen_model_hash',actual==expected,'serialized model parameters match frozen manifest')
-    except (OSError,ValueError,KeyError,TypeError):
-        check('frozen_model_hash',False,'model or frozen hash unavailable')
+    model_check=verify_frozen_model(root)
+    check('frozen_model_hash',model_check['passed'],
+          'audited manifest, parameter digest and baseline source hashes must match; errors: '+', '.join(model_check['errors']))
     access=load('access_policy_audit.json')
     check('access_and_data_use',access.get('confirmatory_scope_verified') is True and bool(access.get('confirmatory_scope_evidence')),
           'specific confirmatory data-use scope and supporting evidence required')

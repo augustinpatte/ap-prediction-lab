@@ -4,7 +4,7 @@
     {
       "requirement": "frozen_model_hash",
       "passed": true,
-      "detail": "serialized model parameters match frozen manifest"
+      "detail": "audited manifest, parameter digest and baseline source hashes must match; errors: "
     },
     {
       "requirement": "access_and_data_use",
