@@ -628,3 +628,21 @@ def test_execution_snapshot_requests_only_selected_token(tmp_path):
     assert client.tokens==['2'] and list(books)==['B']
     assert e.db.execute('SELECT count(*) FROM observations').fetchone()[0]==1
     e.close()
+
+
+def test_sqlite_growth_cap_stops_atomic_write_and_preserves_integrity(tmp_path):
+    import sqlite3
+    from appl.em1_paper.engine import Engine
+    from appl.ingestion.storage import dir_size_bytes
+    path=tmp_path/'capped.db';engine=Engine(path,None)
+    engine.db.execute('CREATE TABLE large_evidence (payload TEXT NOT NULL)');engine.db.commit()
+    page_size=engine.db.execute('PRAGMA page_size').fetchone()[0]
+    used=dir_size_bytes(tmp_path)
+    bounds=orchestrator._cap_sqlite_growth(engine,tmp_path,(used+2*page_size)/1e9,reserve_bytes=0)
+    assert bounds['max_page_count']<=bounds['page_count']+2
+    with pytest.raises(sqlite3.OperationalError,match='full'):
+        with engine.db: engine.db.execute('INSERT INTO large_evidence VALUES (?)',('x'*100000,))
+    assert engine.db.execute('SELECT count(*) FROM large_evidence').fetchone()[0]==0
+    assert engine.db.execute('PRAGMA quick_check').fetchone()[0]=='ok'
+    assert engine.db.execute("SELECT amount FROM cash WHERE arm='P0-T300'").fetchone()[0]==1000
+    engine.close()

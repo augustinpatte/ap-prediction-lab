@@ -8,7 +8,8 @@
     "injected SQLite cash-update failure rolls back actual Engine.attempt writes, survives reopen and allows exactly one subsequent acquisition",
     "injected SQLite cash-update failure rolls back actual Engine.settle writes, survives reopen and allows exactly one subsequent payout",
     "WebSocket recorder reserves the shared ledger before connection and reconciles measured bytes after clean exit using a synthetic socket",
-    "SQLite quick_check runs before engine initialization; a truncated database is rejected without reinitialization"
+    "SQLite quick_check runs before engine initialization; a truncated database is rejected without reinitialization",
+    "a forced SQLite page cap rejects an oversized transaction, rolls it back and leaves the ledger intact"
   ],
   "limitations": [
     "not the complete requested fault-injection matrix",

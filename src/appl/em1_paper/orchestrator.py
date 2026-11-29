@@ -21,6 +21,26 @@ from appl.em1_paper.quality import summarize_quality
 from appl.ingestion.storage import DownloadLedger, check_budget, write_json_atomic
 
 
+def _cap_sqlite_growth(engine, root, max_storage_gb, reserve_bytes):
+    """Limit database pages using remaining project storage, reserving journal space."""
+    root=Path(root).resolve()
+    used=check_budget(root,max_storage_gb,extra_bytes=reserve_bytes)
+    db_name=engine.db.execute('PRAGMA database_list').fetchone()[2]
+    if db_name:
+        db_path=Path(db_name).resolve()
+        if not db_path.is_relative_to(root):
+            used += sum(p.stat().st_size for p in (db_path,Path(str(db_path)+'-journal'),Path(str(db_path)+'-wal'),Path(str(db_path)+'-shm')) if p.exists())
+    remaining=int(max_storage_gb*1e9)-used-reserve_bytes
+    if remaining < 0:
+        raise RuntimeError('storage budget unavailable for database and reserve')
+    page_size=engine.db.execute('PRAGMA page_size').fetchone()[0]
+    page_count=engine.db.execute('PRAGMA page_count').fetchone()[0]
+    limit=page_count+remaining//page_size
+    actual=engine.db.execute(f'PRAGMA max_page_count={int(limit)}').fetchone()[0]
+    return {'page_size':page_size,'page_count':page_count,'max_page_count':actual,
+            'reserved_other_bytes':reserve_bytes,'project_bytes_at_check':used}
+
+
 def _snapshot(engine, client, market, *, require_both=True, clock_estimate=None, service=None, sides=None):
     """Collect two books with at most two requests in flight and journal both."""
     from concurrent.futures import ThreadPoolExecutor
@@ -147,6 +167,8 @@ def _report(engine, coverage, stats, path, service=None):
               'entries':sum(bool(e.get('executed')) for e in executions), 'data_consumption':stats,
               'pending_execution_attempts':sum(1 for row in engine.db.execute('SELECT id,payload FROM decisions WHERE id NOT IN (SELECT id FROM executions)') if json.loads(row['payload']).get('accepted')),
               'configuration_fingerprint':fingerprint[0] if fingerprint else None,
+              'sqlite_page_size':engine.db.execute('PRAGMA page_size').fetchone()[0],
+              'sqlite_max_page_count':engine.db.execute('PRAGMA max_page_count').fetchone()[0],
               'research_start_timestamp':engine.db.execute('SELECT min(ts) FROM marks').fetchone()[0],
               'next_scheduled_horizon':dict(next_schedule) if next_schedule else None,
               'market_risk_drawdown':'unavailable: executable liquidation marks absent',
@@ -365,7 +387,7 @@ def run(cfg, args):
         allowance = min(int(args.max_mb*1e6), ledger.remaining(cfg.budgets.max_download_gb))
         if allowance <= 0:
             raise RuntimeError('project download budget exhausted')
-        check_budget(cfg.path('data').parent, cfg.budgets.max_storage_gb, extra_bytes=allowance*2)
+        _cap_sqlite_growth(engine,cfg.path('data').parent,cfg.budgets.max_storage_gb,reserve_bytes=allowance*2)
         reservation = ledger.reserve('EM1 paper diagnostic reservation',allowance,cfg.budgets.max_download_gb)
         rpc_allowance = min(1_000_000, allowance//4) if getattr(args,'ctf_settlement',False) else 0
         if getattr(args,'ctf_settlement',False) and rpc_allowance <= 16384:
@@ -412,7 +434,7 @@ def run(cfg, args):
         while time.monotonic() < deadline:
             now=time.time()
             if time.monotonic() >= next_storage_check:
-                check_budget(cfg.path('data').parent, cfg.budgets.max_storage_gb)
+                _cap_sqlite_growth(engine,cfg.path('data').parent,cfg.budgets.max_storage_gb,reserve_bytes=allowance*2)
                 next_storage_check = time.monotonic()+60
             if clock_estimate is not None and time.monotonic() >= next_clock_check:
                 next_estimate = measure_server_time(client,time)
