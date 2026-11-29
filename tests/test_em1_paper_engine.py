@@ -611,3 +611,46 @@ def test_strict_diagnostic_reference_is_bound_to_recorded_rest_book(tmp_path,bun
     assert result['reason']==expected
     assert ('p_hat' in result)==(variant=='valid')
     engine.close()
+
+
+def test_allocation_arms_size_positions_from_initial_capital(tmp_path,bundle):
+    arms=('S1-P0-T300','S5-P0-T300','S10-P0-T300')
+    engine=Engine(tmp_path/'allocation.db',bundle,arms=arms);engine.admit(market(),0);evaluate(engine)
+    assert engine.db.execute('SELECT count(*) FROM decisions').fetchone()[0]==3
+    for arm,target in zip(arms,(10.,50.,100.)):
+        fill=engine.attempt(f'{arm}:m:1h','execution',book(6700),6700,True)
+        assert fill['executed']
+        assert fill['acquisition_notional']==pytest.approx(target,rel=.02)
+        assert f'${target:g}' in fill['allocation_basis']
+    engine.close()
+
+
+def test_larger_allocation_does_not_change_the_event_cap(tmp_path,bundle):
+    engine=Engine(tmp_path/'event-cap.db',bundle,arms=('S10-P2-T300',))
+    engine.admit(market(),0);evaluate(engine)
+    first=engine.attempt('S10-P2-T300:m:1h','one',book(6700),6700,True)
+    assert first['executed']
+    engine.db.execute("INSERT INTO decisions VALUES (?,?,?,?,?)",('S10-P2-T300:m:6h','m','6h','S10-P2-T300',engine.db.execute("SELECT payload FROM decisions WHERE id='S10-P2-T300:m:1h'").fetchone()[0]))
+    engine.db.commit()
+    second=engine.attempt('S10-P2-T300:m:6h','two',book(6700),6700,True)
+    assert second['reason']=='event_cap'
+    engine.close()
+
+
+def test_utilization_summary_is_time_weighted():
+    from appl.em1_paper.engine import time_weighted_utilization
+    marks=[{'timestamp':0,'committed':0.},{'timestamp':100,'committed':500.},{'timestamp':200,'committed':1000.}]
+    result=time_weighted_utilization(marks,300,1000.)
+    assert result['available']
+    assert result['mean_utilization']==pytest.approx(.5)
+    assert result['peak_utilization']==1.
+    assert result['fraction_of_time_above_50pct']==pytest.approx(2/3)
+    assert result['fraction_of_time_above_90pct']==pytest.approx(1/3)
+    assert result['capital_days_deployed']==pytest.approx(150/86400)
+
+
+def test_utilization_summary_refuses_nonmonotonic_history():
+    from appl.em1_paper.engine import time_weighted_utilization
+    marks=[{'timestamp':100,'committed':0.},{'timestamp':50,'committed':500.}]
+    result=time_weighted_utilization(marks,200,1000.)
+    assert not result['available']

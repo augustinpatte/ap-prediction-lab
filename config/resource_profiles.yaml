@@ -1,0 +1,32 @@
+# Resource profiles are maximum allowances, not targets. The baseline profile is
+# the original reproducibility profile. The research profile is opt-in and must
+# be activated explicitly; activation never resets the cumulative download ledger.
+version: 1
+default_profile: baseline
+profiles:
+  baseline:
+    status: reproducibility
+    max_download_gb: 5.0
+    max_storage_gb: 5.0
+    temporary_raw_retention_days: null
+    additional_usd: 0
+    description: >-
+      Original project budget. Cumulative downloads and active research storage
+      are each capped at 5 GB. Temporary raw data has no automatic expiry.
+  research:
+    status: proposed
+    max_download_gb: 50.0
+    max_storage_gb: 10.0
+    temporary_raw_retention_days: 30
+    additional_usd: 0
+    description: >-
+      Proposed dedicated-Mac-mini profile. Cumulative network consumption may
+      reach 50 GB and active research storage 10 GB. Temporary raw observations
+      older than 30 days become eligible for retention review, but protected
+      records are never removed by age alone.
+activation:
+  record: data/resource_profile.json
+  explicit_confirmation_required: true
+  note: >-
+    Activate with: appl em1-resources --activate research --confirm
+    Activation records the choice; it does not authorize a download or spend.

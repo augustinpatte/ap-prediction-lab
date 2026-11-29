@@ -4,6 +4,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+from datetime import datetime, timezone
 from functools import lru_cache
 from pathlib import Path
 
@@ -61,7 +62,12 @@ class Config:
         self.root = root or project_root()
         c = self.root / "config"
         self.research = yaml.safe_load((c / "research.yaml").read_text())
-        self.budgets = Budgets(**self.research["budgets"])
+        self.resource_profiles = yaml.safe_load((c / "resource_profiles.yaml").read_text())
+        self.resource_profile_name, self.resource_profile = self._select_resource_profile()
+        budget_values = dict(self.research["budgets"])
+        budget_values["max_download_gb"] = self.resource_profile["max_download_gb"]
+        budget_values["max_storage_gb"] = self.resource_profile["max_storage_gb"]
+        self.budgets = Budgets(**budget_values)
         self.execution = ExecutionConfig(**yaml.safe_load((c / "execution.yaml").read_text()))
         self.risk = yaml.safe_load((c / "risk.yaml").read_text())
         self.sources = yaml.safe_load((c / "data_sources.yaml").read_text())
@@ -73,6 +79,62 @@ class Config:
         self.prereg_v3 = yaml.safe_load(v3.read_text()) if v3.exists() else {}
         self.prereg_v3_hash = hashlib.sha256(v3.read_bytes()).hexdigest()[:16] if v3.exists() else None
         self.seed = int(self.research["seed"])
+
+    def _select_resource_profile(self):
+        """Default to the original budget; activate the research profile only on request."""
+        profiles = self.resource_profiles.get("profiles")
+        default = self.resource_profiles.get("default_profile")
+        if not isinstance(profiles, dict) or default not in profiles:
+            raise ValueError("invalid resource profile configuration")
+        name = os.environ.get("APPL_RESOURCE_PROFILE")
+        record_path = self.root / self.resource_profiles["activation"]["record"]
+        if name is None and record_path.exists():
+            try:
+                record = json.loads(record_path.read_text())
+                name = record["profile"]
+            except (OSError, ValueError, KeyError, TypeError) as exc:
+                raise ValueError("invalid resource profile activation record") from exc
+        name = name or default
+        if name not in profiles:
+            raise ValueError(f"unknown resource profile: {name}")
+        profile = dict(profiles[name])
+        for key in ("max_download_gb", "max_storage_gb"):
+            value = profile.get(key)
+            if not isinstance(value, (int, float)) or isinstance(value, bool) or value <= 0:
+                raise ValueError(f"invalid resource profile value: {key}")
+        retention = profile.get("temporary_raw_retention_days")
+        if retention is not None and (not isinstance(retention, int) or isinstance(retention, bool) or retention <= 0):
+            raise ValueError("invalid resource profile retention days")
+        if profile.get("additional_usd") != 0:
+            raise ValueError("additional monetary expenditure must remain zero")
+        profile["name"] = name
+        return name, profile
+
+    def activate_resource_profile(self, name: str, *, confirm: bool = False) -> dict:
+        """Record an explicit profile choice without touching the download ledger."""
+        if confirm is not True:
+            raise ValueError("resource profile activation requires explicit confirmation")
+        profiles = self.resource_profiles.get("profiles") or {}
+        if name not in profiles:
+            raise ValueError(f"unknown resource profile: {name}")
+        profile = dict(profiles[name])
+        record = {
+            "profile": name,
+            "activated_utc": datetime.now(timezone.utc).isoformat(),
+            "max_download_gb": profile["max_download_gb"],
+            "max_storage_gb": profile["max_storage_gb"],
+            "temporary_raw_retention_days": profile.get("temporary_raw_retention_days"),
+            "additional_usd": profile.get("additional_usd"),
+            "explicit_confirmation": True,
+            "note": "Activation records a maximum allowance. It does not authorize a download or spend.",
+        }
+        record["record_sha256"] = hashlib.sha256(json.dumps(record, sort_keys=True).encode()).hexdigest()
+        path = self.root / self.resource_profiles["activation"]["record"]
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_name(path.name + ".tmp")
+        tmp.write_text(json.dumps(record, indent=2, sort_keys=True) + "\n")
+        tmp.replace(path)
+        return record
 
     def path(self, *parts: str) -> Path:
         return self.root.joinpath(*parts)

@@ -8,15 +8,16 @@ from pathlib import Path
 import sqlite3
 from urllib.parse import quote
 
-from appl.em1_paper.engine import ARMS
+from appl.em1_paper.engine import ARMS, arm_policy
 
 
-def inspect_accounting(path):
+def inspect_accounting(path, arms=None, initial_capital=1000.):
     """Audit one consistent database snapshot without changing state.
 
     Checks derive expected cash from persisted acquisitions and settlements.
     A passing result checks accounting consistency, not execution or profitability.
     """
+    expected_arms=tuple(ARMS if arms is None else arms)
     db=sqlite3.connect('file:'+quote(str(Path(path).resolve()))+'?mode=ro',uri=True)
     db.row_factory=sqlite3.Row
     errors=Counter()
@@ -25,7 +26,7 @@ def inspect_accounting(path):
         if [r[0] for r in db.execute('PRAGMA quick_check')] != ['ok']:
             errors['database_integrity']+=1
         cash={r['arm']:r['amount'] for r in db.execute('SELECT arm,amount FROM cash')}
-        if set(cash)!=set(ARMS): errors['portfolio_set']+=1
+        if set(cash)!=set(expected_arms): errors['portfolio_set']+=1
         markets={r['id']:json.loads(r['metadata']) for r in db.execute('SELECT id,metadata FROM markets')}
         decisions={r['id']:json.loads(r['payload']) for r in db.execute('SELECT id,payload FROM decisions')}
         decision_windows=defaultdict(list)
@@ -37,7 +38,7 @@ def inspect_accounting(path):
         settlements={r['id']:json.loads(r['payload']) for r in db.execute('SELECT id,payload FROM settlements')}
         positions=db.execute('SELECT id,arm,market,event_id,payload,settled FROM positions').fetchall()
         summaries={arm:{'cash':cash.get(arm),'acquisition_cost':0.,'settlement_proceeds':0.,'committed':0.,
-                        'open_positions':0,'settled_positions':0} for arm in ARMS}
+                        'open_positions':0,'settled_positions':0} for arm in expected_arms}
         event_exposure=defaultdict(float); open_markets=Counter();position_ids=set()
         def number(value):
             try: out=float(value)
@@ -83,7 +84,7 @@ def inspect_accounting(path):
         errors['orphan_settlement']+=len(set(settlements)-position_ids)
         errors['orphan_filled_execution']+=sum(bool(v.get('executed')) and k not in position_ids for k,v in executions.items())
         errors['p1_multiple_open_market']+=sum(count>1 for (arm,_),count in open_markets.items() if arm.startswith('P1'))
-        errors['p2_event_cap']+=sum(value>50+1e-7 for (arm,_),value in event_exposure.items() if arm.startswith('P2'))
+        errors['p2_event_cap']+=sum(value>.05*float(initial_capital)+1e-7 for (arm,_),value in event_exposure.items() if arm_policy(arm)=='P2')
         tables={r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
         if 'execution_windows' in tables:
             from appl.em1_paper.public import validate_book

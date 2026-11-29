@@ -18,10 +18,66 @@ from appl.reporting.financial import summarize, realized_concentration, realized
 
 HORIZONS = {'30d': 2592000, '14d': 1209600, '7d': 604800, '72h': 259200,
             '24h': 86400, '6h': 21600, '1h': 3600}
-ARMS = tuple(f'{p}-T{t}' for p in ('P0', 'P1', 'P2') for t in (300, 600))
+POLICIES = ('P0', 'P1', 'P2')
+LATENCIES = (300, 600)
+ARMS = tuple(f'{p}-T{t}' for p in POLICIES for t in LATENCIES)
 RATES = {'sports': .05, 'crypto': .05, 'politics': .01, 'geopolitics': 0.,
          'economy': .01, 'finance': .05, 'tech': .05, 'weather': .01,
          'pop-culture': .01, 'other': .05}
+
+
+def arm_policy(arm):
+    """Extract the allocation policy from a live or replay arm name."""
+    parts = str(arm).split('-')
+    for part in parts:
+        if part in POLICIES:
+            return part
+    raise ValueError('invalid arm policy: ' + str(arm))
+
+
+def arm_latency(arm):
+    """Extract the preregistered latency in seconds from an arm name."""
+    parts = str(arm).split('-')
+    for part in parts:
+        if part.startswith('T') and part[1:].isdigit():
+            latency = int(part[1:])
+            if latency in LATENCIES:
+                return latency
+    raise ValueError('invalid arm latency: ' + str(arm))
+
+
+ALLOCATIONS = {'S1': .01, 'S2': .02, 'S5': .05, 'S10': .10}
+EVENT_CAP_FRACTION = .05
+
+
+def arm_allocation(arm, initial_capital=1000.):
+    """Return the per-position notional target in dollars.
+
+    S1, S2, S5 and S10 name a fraction of initial capital. Legacy live arms
+    carry no allocation prefix and keep the original one percent.
+    """
+    parts = str(arm).split('-')
+    if parts and parts[0] in ALLOCATIONS:
+        return ALLOCATIONS[parts[0]] * float(initial_capital)
+    if parts and parts[0].startswith('S') and parts[0][1:].isdigit():
+        raise ValueError('unsupported allocation configuration: ' + str(arm))
+    return .01 * float(initial_capital)
+
+
+def make_arms(allocations=('S1',), policies=POLICIES, latencies=LATENCIES):
+    """Build explicit replay arm names such as S5-P2-T600."""
+    allocations = tuple(str(x) for x in allocations)
+    policies = tuple(str(x) for x in policies)
+    latencies = tuple(int(x) for x in latencies)
+    if not allocations or not policies or not latencies:
+        raise ValueError('at least one allocation, policy and latency is required')
+    if any(x not in ALLOCATIONS for x in allocations):
+        raise ValueError('unsupported allocation configuration')
+    if any(x not in POLICIES for x in policies):
+        raise ValueError('unsupported portfolio policy')
+    if any(x not in LATENCIES for x in latencies):
+        raise ValueError('unsupported latency')
+    return tuple(f'{a}-{p}-T{t}' for a in allocations for p in policies for t in latencies)
 
 
 def dumps(x):
@@ -60,8 +116,59 @@ def _diagnostic_reference_matches(reference, book, cutoff):
             abs(reference['value']-midpoint)<=1e-12)
 
 
+def time_weighted_utilization(marks, now, initial_capital):
+    """Summarize committed capital over observed time, not over report calls.
+
+    Marks are cost-basis snapshots. A missing or nonmonotonic history yields
+    unavailable diagnostics rather than a misleading average.
+    """
+    if not marks or not _finite_number(now) or not _finite_number(initial_capital) or initial_capital <= 0:
+        return {'available': False, 'reason': 'no valuation history'}
+    ordered = list(marks)
+    if any(ordered[index + 1]['timestamp'] <= ordered[index]['timestamp'] for index in range(len(ordered) - 1)):
+        return {'available': False, 'reason': 'nonmonotonic valuation history'}
+    intervals = []
+    for index, mark in enumerate(ordered):
+        start = float(mark['timestamp'])
+        end = float(ordered[index + 1]['timestamp']) if index + 1 < len(ordered) else float(now)
+        if end < start:
+            return {'available': False, 'reason': 'nonmonotonic valuation history'}
+        if end == start:
+            continue
+        committed = float(mark['committed'])
+        if not _finite_number(committed) or committed < 0:
+            return {'available': False, 'reason': 'invalid committed capital'}
+        intervals.append((start, end, committed / initial_capital))
+    total = sum(end - start for start, end, _ in intervals)
+    if total <= 0:
+        return {'available': False, 'reason': 'zero observation duration'}
+    weighted = sum((end - start) * value for start, end, value in intervals) / total
+    ordered_values = sorted(intervals, key=lambda item: item[2])
+    median, cumulative = None, 0.
+    for start, end, value in ordered_values:
+        cumulative += end - start
+        if cumulative >= total / 2:
+            median = value
+            break
+    thresholds = {}
+    for level in (.5, .75, .9):
+        thresholds[f'fraction_of_time_above_{int(level * 100)}pct'] = (
+            sum(end - start for start, end, value in intervals if value >= level) / total)
+    return {
+        'available': True,
+        'mean_utilization': weighted,
+        'median_utilization': median,
+        'peak_utilization': max(value for _, _, value in intervals),
+        'fraction_of_time_above_50pct': thresholds['fraction_of_time_above_50pct'],
+        'fraction_of_time_above_75pct': thresholds['fraction_of_time_above_75pct'],
+        'fraction_of_time_above_90pct': thresholds['fraction_of_time_above_90pct'],
+        'capital_days_deployed': sum((end - start) * value for start, end, value in intervals) / 86400,
+        'observed_days': total / 86400,
+    }
+
+
 class Engine:
-    def __init__(self, path, bundle, *, strict_observations=False):
+    def __init__(self, path, bundle, *, strict_observations=False, arms=None, initial_capital=1000.):
         self.db = sqlite3.connect(str(path))
         self.db.row_factory = sqlite3.Row
         try:
@@ -73,6 +180,14 @@ class Engine:
             raise
         self.bundle = bundle
         self.strict_observations = strict_observations
+        self.arms = tuple(ARMS if arms is None else arms)
+        if not self.arms or len(set(self.arms)) != len(self.arms):
+            raise ValueError('invalid arm configuration')
+        for arm in self.arms:
+            arm_policy(arm); arm_latency(arm); arm_allocation(arm, initial_capital)
+        if not _finite_number(initial_capital) or initial_capital <= 0:
+            raise ValueError('invalid initial capital')
+        self.initial_capital = float(initial_capital)
         self.db.executescript('''
         PRAGMA foreign_keys=ON;
         CREATE TABLE IF NOT EXISTS markets (id TEXT PRIMARY KEY, event_id TEXT NOT NULL, metadata TEXT NOT NULL, observed REAL NOT NULL);
@@ -108,7 +223,7 @@ class Engine:
                     self.db.execute('INSERT OR IGNORE INTO market_tokens VALUES (?,?)',(token,record['id']))
             if self.db.execute('SELECT count(*) FROM market_tokens').fetchone()[0] != 2*len(records):
                 raise ValueError('unexpected existing token registry entries')
-        self.db.executemany('INSERT OR IGNORE INTO cash VALUES (?,1000)', [(a,) for a in ARMS])
+        self.db.executemany('INSERT OR IGNORE INTO cash VALUES (?,?)', [(a,self.initial_capital) for a in self.arms])
         self.db.commit()
         try:
             invalid_cash = any(not math.isfinite(float(row['amount'])) or float(row['amount']) < 0
@@ -234,7 +349,7 @@ class Engine:
         # weights after future signals have been observed.
         earlier = []
         immediate = horizon.startswith('diagnostic:')
-        for previous in self.db.execute('SELECT horizon,payload FROM decisions WHERE arm=?',(ARMS[0],)):
+        for previous in self.db.execute('SELECT horizon,payload FROM decisions WHERE arm=?',(self.arms[0],)):
             item=json.loads(previous['payload'])
             if item.get('event_id') != market['event_id'] or not item.get('accepted') or previous['horizon'].startswith('diagnostic:') != immediate:
                 continue
@@ -244,8 +359,8 @@ class Engine:
         else:
             base.update(decision_weight=10/(10+len(earlier)),earlier_event_signals=len(earlier),weight_status='known_at_decision')
         rows = []
-        for arm in ARMS:
-            row = dict(base, arm=arm, market=market_id, event_id=market['event_id'], horizon=horizon, earliest_exec_ts=due+int(arm.split('T')[1]))
+        for arm in self.arms:
+            row = dict(base, arm=arm, market=market_id, event_id=market['event_id'], horizon=horizon, earliest_exec_ts=due+arm_latency(arm))
             ident = f'{arm}:{market_id}:{horizon}'
             self.db.execute('INSERT OR IGNORE INTO decisions VALUES (?,?,?,?,?)', (ident, market_id, horizon, arm, dumps(row)))
             rows.append(row)
@@ -298,23 +413,26 @@ class Engine:
         cash = self.db.execute('SELECT amount FROM cash WHERE arm=?', (arm,)).fetchone()[0]
         open_positions = [json.loads(r[0]) for r in self.db.execute('SELECT payload FROM positions WHERE arm=? AND settled=0', (arm,))]
         event_used = sum(p['total_acquisition_cost'] for p in open_positions if p['event_id']==d['event_id'])
+        policy = arm_policy(arm)
+        allocation = arm_allocation(arm, self.initial_capital)
+        event_cap = EVENT_CAP_FRACTION * self.initial_capital
         reason = None
         if not d['accepted']: reason='decision_rejected'
         elif observed > d['earliest_exec_ts']+60: reason='no_valid_post_latency_book'
         elif processed_at > d['earliest_exec_ts']+60: reason='execution_processing_timeout'
-        elif arm.startswith('P1') and any(p['market']==d['market'] for p in open_positions): reason='single_open_market'
-        elif arm.startswith('P2') and event_used >= 50-1e-9: reason='event_cap'
+        elif policy=='P1' and any(p['market']==d['market'] for p in open_positions): reason='single_open_market'
+        elif policy=='P2' and event_used >= event_cap-1e-9: reason='event_cap'
         elif cash <= 0: reason='cash_shortage'
         available = None
         if reason:
             result = {'executed':False,'reason':reason}
         else:
-            budget = min(cash, max(0., 50-event_used) if arm.startswith('P2') else cash)
+            budget = min(cash, max(0., event_cap-event_used) if policy=='P2' else cash)
             available = dict(book)
             used = {r['price']:r['qty'] for r in self.db.execute('SELECT price,qty FROM liquidity WHERE arm=? AND book_id=?', (arm,book_id))}
             available['asks'] = [[p, max(0., q-used.get(float(p),0.))] for p,q in book['asks']]
-            result = execute(d, available, observed, accepting, budget, min_shares, notional_target=10.)
-            result['allocation_basis'] = 'up to $10 pre-fee notional; partial if depth or cash constrained'
+            result = execute(d, available, observed, accepting, budget, min_shares, notional_target=allocation)
+            result['allocation_basis'] = f'up to ${allocation:g} pre-fee notional; partial if depth or cash constrained'
             current_info=d.get('current_market_info') or {}
             if result['executed'] and current_info.get('verified'):
                 rate=current_info['fee_rate']
@@ -324,7 +442,7 @@ class Engine:
                 result['current_fee_estimate_unrounded'] = None
             if result['executed'] and result['total_acquisition_cost'] > budget:
                 result.update(executed=False, reason='rounding_exceeds_available_budget')
-            if not result['executed'] and cash < 10 and result['reason']=='insufficient_depth_or_budget': result['reason']='cash_shortage_or_insufficient_depth'
+            if not result['executed'] and cash < allocation and result['reason']=='insufficient_depth_or_budget': result['reason']='cash_shortage_or_insufficient_depth'
         parsed = _book(book,observed,60) if book else None
         result.setdefault('execution_observed_ts',observed)
         result['execution_processed_at'] = processed_at
@@ -494,7 +612,9 @@ class Engine:
                            'midpoint_coverage':r['midpoint_coverage'],'gross_bid_proceeds':r['gross_bid_proceeds'],
                            'bid_coverage':r['bid_coverage']} for r in self.db.execute(
                                'SELECT * FROM valuation_marks WHERE arm=? ORDER BY ts',(arm,))]
-        return {'arm':arm, 'initial_equity':1000., 'cost_basis_equity':cash+committed,
+        utilisation = time_weighted_utilization(
+            [{'timestamp':r['ts'],'committed':r['committed']} for r in marks], now, self.initial_capital)
+        return {'arm':arm, 'initial_equity':self.initial_capital, 'cost_basis_equity':cash+committed,
                 'cash':cash, 'committed':committed, 'pending_positions':len(positions),
                 'settled_positions':len(settled), 'realized_pnl':realized, 'settled_proceeds':proceeds,
                 'realized_gross_pnl':cost_breakdown['gross_pnl'], 'realized_fees_assumed':cost_breakdown['assumed_fees'],
@@ -509,7 +629,8 @@ class Engine:
                 'open_exposure_unknown_related_group':unknown_group_exposure,
                 'average_holding_seconds':mean(holdings) if holdings else None,
                 'median_holding_seconds':median(holdings) if holdings else None,
-                'current_capital_utilization':committed/1000., 'market_risk_drawdown':None,
+                'current_capital_utilization':committed/self.initial_capital, 'market_risk_drawdown':None,
+                'capital_utilization':utilisation,
                 'history':[{'timestamp':r['ts'],'cash':r['cash'],'committed':r['committed'],
                             'equity':r['cash']+r['committed'],'realized_pnl':r['realized']} for r in marks],
                 'liquidation_value':None, 'observed_gross_liquidation_proceeds':gross,

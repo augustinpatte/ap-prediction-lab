@@ -537,6 +537,35 @@ def cmd_em1_geoblock(cfg, args) -> int:
     return 0
 
 
+def cmd_em1_retention(cfg, args) -> int:
+    from .em1_paper.retention import apply_retention, plan_retention
+    days = args.days
+    if days is None:
+        days = cfg.resource_profile.get("temporary_raw_retention_days") or 30
+    plan = plan_retention(cfg.root, days=days)
+    if not args.apply:
+        say(json.dumps(plan, indent=2, sort_keys=True))
+        return 0
+    result = apply_retention(cfg.root, plan)
+    say(json.dumps(result, indent=2, sort_keys=True))
+    return 0 if result["status"] == "applied" else 2
+
+
+def cmd_em1_resources(cfg, args) -> int:
+    from .em1_paper.resources import estimate_acquisition, usage
+    if args.activate:
+        record = cfg.activate_resource_profile(args.activate, confirm=args.confirm)
+        say(json.dumps(record, indent=2, sort_keys=True))
+        return 0
+    if args.estimate_download_gb is not None or args.estimate_storage_gb is not None:
+        result = estimate_acquisition(cfg, args.estimate_download_gb or 0,
+                                      args.estimate_storage_gb or 0, purpose=args.purpose or "")
+        say(json.dumps(result, indent=2, sort_keys=True))
+        return 0 if result["allowed"] else 2
+    say(json.dumps(usage(cfg), indent=2, sort_keys=True))
+    return 0
+
+
 def cmd_em1_reproducibility(cfg, args) -> int:
     from .em1_paper.reproducibility import build_snapshot
     result=build_snapshot(cfg.root)
@@ -562,6 +591,15 @@ def main(argv=None) -> int:
     add("doctor", cmd_doctor)
     add("em1-readiness", cmd_em1_readiness)
     add("em1-geoblock", cmd_em1_geoblock)
+    p = add("em1-retention", cmd_em1_retention)
+    p.add_argument("--days", type=int, default=None)
+    p.add_argument("--apply", action="store_true", help="perform staged removal/compression after integrity checks")
+    p = add("em1-resources", cmd_em1_resources)
+    p.add_argument("--activate", choices=["baseline", "research"])
+    p.add_argument("--confirm", action="store_true", help="required for profile activation")
+    p.add_argument("--estimate-download-gb", type=float)
+    p.add_argument("--estimate-storage-gb", type=float)
+    p.add_argument("--purpose", default=None)
     p = add("em1-reproducibility", cmd_em1_reproducibility)
     p.add_argument("--output")
     p = add("em1-status", cmd_em1_status)

@@ -13,14 +13,15 @@ from appl.reporting.financial import realized_concentration, realized_cost_break
 from appl.em1_paper.valuation import latest_books, liquidation_estimate
 
 
-def inspect_state(path, now=None):
+def inspect_state(path, now=None, *, arms=None, initial_capital=1000.):
+    arms=tuple(ARMS if arms is None else arms)
     now=time.time() if now is None else now
     uri='file:'+quote(str(Path(path).resolve()))+'?mode=ro'
     db=sqlite3.connect(uri,uri=True)
     db.row_factory=sqlite3.Row
     try:
         portfolios=[]
-        for arm in ARMS:
+        for arm in arms:
             row=db.execute('SELECT amount FROM cash WHERE arm=?',(arm,)).fetchone()
             if not row: raise ValueError('missing portfolio cash')
             positions=[(dict(json.loads(r['payload']),id=r['id']),r['settled']) for r in db.execute('SELECT id,payload,settled FROM positions WHERE arm=?',(arm,))]
@@ -34,7 +35,7 @@ def inspect_state(path, now=None):
             valuation=liquidation_estimate(valuation_positions,latest_books(db,valuation_positions),now)
             midpoint=[p['theoretical_midpoint_value'] for p in valuation['positions'] if p['theoretical_midpoint_value'] is not None]
             gross=[p['gross_proceeds'] for p in valuation['positions'] if p['gross_proceeds'] is not None]
-            portfolios.append({'arm':arm,'initial_equity':1000.,'cash':row[0],'committed':committed,
+            portfolios.append({'arm':arm,'initial_equity':initial_capital,'cash':row[0],'committed':committed,
                 'cost_basis_equity':row[0]+committed,'pending_positions':sum(not done for _,done in positions),
                 'settled_positions':len(settled),'realized_pnl':sum(s['realized_pnl'] for s,_ in settled),
                 'realized_gross_pnl':cost_breakdown['gross_pnl'],'realized_fees_assumed':cost_breakdown['assumed_fees'],
@@ -49,11 +50,11 @@ def inspect_state(path, now=None):
                 'liquidation_valuation_coverage':valuation['fully_observed']/len(open_positions) if open_positions else None,
                 'liquidation_valuation':valuation,
                 'fees_assumed':sum(x.get('fees',0) for x in executions if x.get('executed')),
-                'current_capital_utilization':committed/1000.,'market_risk_drawdown':None,
+                'current_capital_utilization':committed/initial_capital,'market_risk_drawdown':None,
                 'history':[{'timestamp':r['ts'],'cash':r['cash'],'committed':r['committed'],
                             'equity':r['cash']+r['committed'],'realized_pnl':r['realized']}
                            for r in db.execute('SELECT * FROM marks WHERE arm=? ORDER BY ts',(arm,))]})
-        decisions=[json.loads(r[0]) for r in db.execute('SELECT payload FROM decisions WHERE arm=?',(ARMS[0],))]
+        decisions=[json.loads(r[0]) for r in db.execute('SELECT payload FROM decisions WHERE arm=?',(arms[0],))]
         executions=[json.loads(r[0]) for r in db.execute('SELECT payload FROM executions')]
         tables={r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
         run=db.execute('SELECT payload FROM discovery_runs ORDER BY rowid DESC LIMIT 1').fetchone() if 'discovery_runs' in tables else None
