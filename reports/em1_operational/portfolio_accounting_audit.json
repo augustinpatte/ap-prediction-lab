@@ -10,5 +10,11 @@
   "limitations": [
     "full fault matrix and long-duration risk validation not complete"
   ],
-  "related_event_exposure": "Open acquisition cost is grouped by recorded related-event identifier; costs without a known group are reported separately, never assumed independent."
+  "related_event_exposure": "Open acquisition cost is grouped by recorded related-event identifier; costs without a known group are reported separately, never assumed independent.",
+  "read_only_audit": {
+    "command": ".venv/bin/python -m appl em1-audit --state data/em1_paper/campaign_20261128.db",
+    "live_diagnostic_result": "pass with six empty portfolios; zero-position result cannot validate filled-position economics",
+    "synthetic_tests": "manual open and settled cash reconciliation, tampered cash, token mismatch, orphan settlement, P1 and P2 violations",
+    "scope": "accounting consistency only, not execution or profitability evidence"
+  }
 }

@@ -8,6 +8,7 @@ Tested without network collection:
 .venv/bin/python -m appl em1-paper --help
 .venv/bin/python -m appl doctor
 .venv/bin/python -m appl em1-status --state data/em1_paper/campaign_20261128.db
+.venv/bin/python -m appl em1-audit --state data/em1_paper/campaign_20261128.db
 .venv/bin/python -m appl em1-status --state data/em1_paper/campaign_20261128.db --dashboard reports/em1_operational/dashboard.html
 .venv/bin/python -m appl em1-readiness
 .venv/bin/python -m pytest -q
