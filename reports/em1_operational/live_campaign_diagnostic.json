@@ -1,0 +1,39 @@
+{
+  "status": "interrupted after terms ambiguity discovered",
+  "state": "separate diagnostic database",
+  "discovery_runs": [
+    {
+      "market_rows": 50,
+      "markets_returned": 50,
+      "missing_event_tags": 50,
+      "pages_requested": 1,
+      "protocol": "Gamma markets keyset; diagnostic only",
+      "requests": 1,
+      "unique_conditions": 50,
+      "unique_events": 2,
+      "unique_tokens": 100
+    }
+  ],
+  "model_invocations": 0,
+  "execution_attempts": 0,
+  "entries": 0,
+  "markets_admitted": 0,
+  "observations": 0,
+  "position_count": 0,
+  "continuation": "not resumed pending clarification of automated API gathering under terms",
+  "data_storage_bytes": 274297944,
+  "start_utc": "2026-11-28T20:56:04Z",
+  "stop_utc": "2026-11-28T21:00:21Z",
+  "duration_seconds_approx": 257,
+  "timing_basis": "SQLite file creation and ledger shutdown timestamps",
+  "decoded_http_response_bytes": 357506,
+  "decoded_rpc_response_bytes": 225,
+  "restriction_inspection": {
+    "market_explicit_true": 50,
+    "event_explicit_true": 50,
+    "sample_basis": "separate same-query aggregate inspection; not assumed identical in a mutable listing"
+  },
+  "live_restart": "not performed because the terms conflict was discovered before interruption",
+  "ledger_total_at_interruption_bytes": 3433237267,
+  "ledger_total_after_web_review_estimate_bytes": 3483237267
+}

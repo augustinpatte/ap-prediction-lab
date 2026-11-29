@@ -502,6 +502,24 @@ def cmd_em1_paper(cfg, args) -> int:
         return 130
 
 
+def cmd_em1_readiness(cfg, args) -> int:
+    from .em1_paper.readiness import check_readiness
+    result=check_readiness(cfg.root)
+    print(json.dumps(result,indent=2))
+    return 0 if result['ready'] else 2
+
+
+def cmd_em1_status(cfg, args) -> int:
+    from .em1_paper.status import inspect_state
+    from .em1_paper.orchestrator import render_dashboard
+    result=inspect_state(args.state)
+    if args.dashboard:
+        from pathlib import Path
+        Path(args.dashboard).write_text(render_dashboard(result))
+    print(json.dumps(result,indent=2))
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="appl", description="AP Prediction Lab (research and simulation only)")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -514,6 +532,10 @@ def main(argv=None) -> int:
         return p
 
     add("doctor", cmd_doctor)
+    add("em1-readiness", cmd_em1_readiness)
+    p = add("em1-status", cmd_em1_status)
+    p.add_argument("--state", required=True)
+    p.add_argument("--dashboard")
     p = add("em1-paper", cmd_em1_paper)
     p.add_argument("--mode", choices=["diagnostic"], required=True)
     p.add_argument("--minutes", type=float, default=1)
@@ -522,6 +544,9 @@ def main(argv=None) -> int:
     p.add_argument("--max-markets", type=int, default=10)
     p.add_argument("--max-mb", type=float, default=5)
     p.add_argument("--immediate-diagnostic", action="store_true", help="evaluate one current market using the 1h model; not a scheduled research decision")
+    p.add_argument("--ctf-settlement", action="store_true", help="enable bounded read-only Polygon CTF settlement observation")
+    p.add_argument("--clock-check", action="store_true", help="verify clock against the public server-time endpoint")
+    p.add_argument("--verify-market-info", action="store_true", help="cross-check CLOB token and fee metadata")
     add("audit-sources", cmd_audit_sources)
     p = add("ingest", cmd_ingest)
     p.add_argument("--profile", choices=["smoke", "research"], required=True)

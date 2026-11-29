@@ -301,3 +301,51 @@ def test_response_body_limit_is_independent_of_run_budget():
         c.get_json('https://clob.polymarket.com/time')
     assert c.bytes_downloaded == 32768
     c.close()
+
+
+def test_download_reservation_is_atomic_conservative_and_reconciled(tmp_cfg):
+    from appl.ingestion.storage import DownloadLedger, BudgetExceeded
+    path=tmp_cfg.path('data','reservations.json')
+    a,b=DownloadLedger(path),DownloadLedger(path)
+    token=a.reserve('first',80,.0000001)
+    with pytest.raises(BudgetExceeded): b.reserve('second',21,.0000001)
+    assert b.remaining(.0000001)==20
+    a.finalize_reservation(token,30)
+    a.finalize_reservation(token,30)
+    assert b.remaining(.0000001)==70
+    assert len(json.loads(path.read_text())['entries'])==2
+
+
+def test_concurrent_download_reservations_do_not_oversubscribe(tmp_cfg):
+    from concurrent.futures import ThreadPoolExecutor
+    from appl.ingestion.storage import DownloadLedger, BudgetExceeded
+    path=tmp_cfg.path('data','concurrent-reservations.json')
+    def reserve(_):
+        try: return DownloadLedger(path).reserve('run',80,.0000001)
+        except BudgetExceeded: return None
+    with ThreadPoolExecutor(max_workers=2) as pool: results=list(pool.map(reserve,range(2)))
+    assert sum(x is not None for x in results)==1
+    assert DownloadLedger(path).total()==80
+
+
+def test_interrupted_transport_has_conservative_byte_reserve():
+    def fail(request): raise httpx.ReadTimeout('interrupted')
+    c=ReadOnlyClient(100000,transport=httpx.MockTransport(fail),max_retries=0,max_download_bytes=100000)
+    with pytest.raises(RuntimeError): c.get_json('https://clob.polymarket.com/time')
+    assert c.stats()['interrupted_reserve_bytes']==16384
+    assert c.bytes_downloaded==16384
+    c.close()
+
+
+def test_process_death_leaves_download_reservation_counted(tmp_cfg):
+    import subprocess,sys
+    from appl.ingestion.storage import DownloadLedger
+    path=tmp_cfg.path('data','crashed-reservation.json')
+    code='''import os,sys
+from pathlib import Path
+from appl.ingestion.storage import DownloadLedger
+DownloadLedger(Path(sys.argv[1])).reserve('interrupted run',80,.0000001)
+os._exit(42)
+'''
+    assert subprocess.run([sys.executable,'-c',code,str(path)],check=False).returncode==42
+    assert DownloadLedger(path).remaining(.0000001)==20

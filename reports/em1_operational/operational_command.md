@@ -1,24 +1,26 @@
-# EM1 diagnostic command
+# EM1 operational commands
 
-Status: experimental and incomplete. Confirmatory mode is disabled. The public resolution adapter records evidence but does not prove redeemability or apply a live payout. The original live reference convention is unverified. Do not treat this command as a completed prospective research engine.
+Run from the repository root. Confirmation is not available. The owner confirmed this is independent personal research, but the provider's general automated-gathering terms and researcher API guide need clarification for the proposed collection. Do not start or resume automated Polymarket collection until that scope is resolved. A concrete unsent inquiry is in `provider_access_request.md`.
 
-Commands actually run from the repository root:
+Tested without network collection:
 
 ```sh
 .venv/bin/python -m appl em1-paper --help
-.venv/bin/python -m appl em1-paper --mode diagnostic --minutes 0.2 --state data/em1_paper/diagnostic.db --max-markets 3 --max-mb 2 --immediate-diagnostic
+.venv/bin/python -m appl doctor
+.venv/bin/python -m appl em1-status --state data/em1_paper/campaign_20261128.db
+.venv/bin/python -m appl em1-status --state data/em1_paper/campaign_20261128.db --dashboard reports/em1_operational/dashboard.html
+.venv/bin/python -m appl em1-readiness
+.venv/bin/python -m pytest -q
 ```
 
-The second command was interrupted with Ctrl-C during discovery. It was then restarted with:
+`em1-readiness` exits with status 2 when blockers exist. `em1-status` opens the database read-only. The interrupted live diagnostic used an earlier source fingerprint; the current program will refuse to resume it. Preserve that database. An audited migration has not been implemented.
+
+If and only if the provider confirms the intended automated API research use, a new foreground diagnostic can be started with the following configuration after verifying the current code and resource ledger. This exact revised command has not been live-tested:
 
 ```sh
-.venv/bin/python -m appl em1-paper --mode diagnostic --minutes 0.2 --state data/em1_paper/diagnostic.db --max-markets 3 --max-mb 2 --immediate-diagnostic --resume
+.venv/bin/python -m appl em1-paper --mode diagnostic --minutes 25 --state data/em1_paper/new_diagnostic.db --max-markets 50 --max-mb 10 --immediate-diagnostic --ctf-settlement --clock-check --verify-market-info
 ```
 
-The immediate option evaluates the existing 1h model only if a permitted market is discovered; it is an engineering invocation, not a genuine scheduled EM1 decision. The measured run found none. Use a new state path for a new run. The same mode, sampling configuration, model and immediate setting are required when resuming. The scheduler allows up to 10 seconds of invocation delay but requires all inputs by the scheduled cutoff. The maximum A/B receipt skew is 2 seconds. Post-latency execution uses validated REST books, not a claim about the first exchange-wide quote change. The fee schedule is assumed historical cost, not verified live fees; cash- or depth-constrained partial fills differ from the original allocation. Public redemption is not applied.
+The same command with `--resume` resumes a compatible database. It does not migrate an incompatible database. The immediate model invocation is an engineering diagnostic, not a genuine horizon or independent economic evidence. The bounded CTF scanner supports ordinary binary USDC.e positions only; other structures remain pending. Research data-use guidance does not authorize trading.
 
-The HTTP client now meters decoded response chunks, including error bodies, and serializes response reads within a client. A chunk may exceed the remaining cap, and compressed transport overhead, buffered interrupted data, and simultaneous independent clients are not fully metered. Cumulative usage is recorded in the project ledger. Inspect the implementation checklist before relying on the program.
-
-Public endpoint references: [Gamma market listing](https://docs.polymarket.com/api-reference/markets/list-markets), [CLOB order book](https://docs.polymarket.com/api-reference/market-data/get-order-book), and [resolution state](https://docs.polymarket.com/api-reference/markets/get-resolution-state). The documented resolution fields do not by themselves demonstrate redeemability.
-
-The commands above document the earlier implementation. Its database has the older fingerprint and cannot safely resume with the current code. Use a new diagnostic state after resolving data-use authorization; an audited migration has not been implemented.
+The download ledger reserves the configured run allowance before requests. A hard termination leaves the reservation counted; do not delete or reset the ledger to recover it. Transport overhead and independent clients that do not reserve are not fully accounted for. Confirmatory launch and resume commands do not exist while the gate is closed.

@@ -27,7 +27,7 @@ ALLOWED: dict[str, tuple[str, ...]] = {
     # used only to cross-check recorded books against other public quote sources: /midpoint, /spread, /price, /last-trade-price,
     # /tick-size. The POST batch variants (/books, /midpoints, ...) stay forbidden (GET only).
     "clob.polymarket.com": (r"/prices-history", r"/book", r"/time", r"/midpoint", r"/spread", r"/price", r"/last-trade-price",
-                            r"/tick-size"),
+                            r"/tick-size", r"/fee-rate", r"/clob-markets/0x[0-9a-fA-F]{64}"),
 }
 
 
@@ -73,13 +73,14 @@ class ReadOnlyClient:
         self.max_download_bytes = max_download_bytes
         self.max_response_bytes = max_response_bytes
         self.bytes_downloaded = 0
+        self.interrupted_reserve_bytes = 0
         self.requests_made = 0          # responses received (any status)
         self.retries = 0                # attempts repeated after a timeout, 429 or 5xx
         self.by_host: dict[str, int] = {}
 
     def stats(self) -> dict:
         return {"requests": self.requests_made, "retries": self.retries,
-                "bytes_downloaded": self.bytes_downloaded, "by_host": dict(self.by_host)}
+                "bytes_downloaded": self.bytes_downloaded, "interrupted_reserve_bytes": self.interrupted_reserve_bytes, "by_host": dict(self.by_host)}
 
     def _backoff(self, attempt: int, retry_after: str | None = None) -> None:
         with self._lock:
@@ -135,10 +136,22 @@ class ReadOnlyClient:
                             import json
                             return json.loads(body)
             except httpx.ProxyError as exc:
+                with self._lock:
+                    self.bytes_downloaded += 16384
+                    self.interrupted_reserve_bytes += 16384
                 raise AccessRefused(f"network policy refused {url}: {exc}") from exc
             except httpx.TransportError as exc:
+                # A decoded partial chunk may be buffered when a stream fails.
+                with self._lock:
+                    self.bytes_downloaded += 16384
+                    self.interrupted_reserve_bytes += 16384
                 error = exc
                 retry_after = None
+            except KeyboardInterrupt:
+                with self._lock:
+                    self.bytes_downloaded += 16384
+                    self.interrupted_reserve_bytes += 16384
+                raise
             if attempt + 1 < attempts:
                 self._backoff(attempt, retry_after)
         raise RuntimeError(f"GET {url} failed after {attempts} attempts: {error}")

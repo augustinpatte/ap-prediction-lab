@@ -1,0 +1,30 @@
+{
+  "status": "PARTIAL",
+  "implementation": "bounded keyset cursor persisted; event details cached for candidate unrestricted markets",
+  "live_pilot": {
+    "pages": 1,
+    "market_rows": 50,
+    "unique_conditions": 50,
+    "unique_events": 2,
+    "unique_tokens": 100,
+    "admitted": 0
+  },
+  "separate_same_query_flags": {
+    "market_restricted_true": 50,
+    "event_restricted_true": 50
+  },
+  "limitations": [
+    "no full category or horizon coverage",
+    "automated collection stopped when terms ambiguity was found",
+    "cursor resume not live-verified"
+  ],
+  "event_detail": "documented event detail and tag GET adapters, bounded per page with cache",
+  "independence": "outcome-blind metadata screening attached to diagnostic markets; incomplete coverage is unknown",
+  "event_detail_live_inspection": {
+    "distinct_events": 2,
+    "identity_matches": 2,
+    "event_restricted_true": 2,
+    "event_tags_available": true,
+    "note": "bounded separate informational metadata inspection; no candidates admitted"
+  }
+}

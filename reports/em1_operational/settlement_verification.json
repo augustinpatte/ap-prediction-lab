@@ -143,5 +143,6 @@
     }
   ],
   "sampled_range_bytes": 20208,
-  "sampled_ranges": 4
+  "sampled_ranges": 4,
+  "foreground_integration": "optional bounded scanner with persistent per-condition cursor; synthetic orchestrator lifecycle passed; live automatic settlement unverified"
 }

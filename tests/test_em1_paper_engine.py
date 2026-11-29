@@ -128,7 +128,7 @@ def test_report_uses_persisted_settlement_and_holding_period(tmp_path, bundle):
     assert report['settled_proceeds'] == pytest.approx(fill['shares'])
     assert report['realized_pnl'] == pytest.approx(fill['shares'] - fill['total_acquisition_cost'])
     assert report['average_holding_seconds'] == report['median_holding_seconds'] == 3300
-    assert report['financial']['event_weighted_return'] is None
+    assert report['financial']['event_weighted_return'] == pytest.approx(89.91/10.09)
     e.close()
 
 
@@ -144,4 +144,151 @@ def test_market_registry_rejects_token_reassignment_and_records_end_changes(tmp_
     with pytest.raises(ValueError, match='token already belongs'):
         e.admit(market(id='other'), 200)
     assert e.db.execute('SELECT count(*) FROM markets').fetchone()[0] == 1
+    e.close()
+
+
+def test_concurrent_duplicate_acquisition_and_settlement_are_atomic(tmp_path,bundle):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier
+    path=tmp_path/'concurrent.db';e=Engine(path,bundle);e.admit(market(),0);evaluate(e);e.close()
+    gate=Barrier(2)
+    def acquire(_):
+        engine=Engine(path,bundle)
+        try:
+            gate.wait()
+            return engine.attempt('P0-T300:m:1h','same',book(6700),6700,True)
+        finally: engine.close()
+    with ThreadPoolExecutor(max_workers=2) as pool: results=list(pool.map(acquire,range(2)))
+    assert results[0]==results[1] and results[0]['executed']
+    e=Engine(path,bundle)
+    assert e.db.execute('SELECT count(*) FROM positions').fetchone()[0]==1
+    cost=results[0]['total_acquisition_cost']
+    assert e.report('P0-T300',6701)['cash']==pytest.approx(1000-cost)
+    e.close()
+    gate=Barrier(2)
+    evidence={'final':True,'settlement_available':True,'source':'synthetic','received_at':10001,
+              'winning_token':results[0]['token_id']}
+    def settle(_):
+        engine=Engine(path,bundle)
+        try:
+            gate.wait()
+            return engine.settle('P0-T300:m:1h',evidence)
+        finally: engine.close()
+    with ThreadPoolExecutor(max_workers=2) as pool: settled=list(pool.map(settle,range(2)))
+    assert sorted(settled)==[False,True]
+    e=Engine(path,bundle)
+    assert e.db.execute('SELECT count(*) FROM settlements').fetchone()[0]==1
+    assert e.report('P0-T300',10001)['cash']==pytest.approx(1000-cost+results[0]['shares'])
+    e.close()
+
+
+def test_database_rejects_negative_cash_and_rolls_back(tmp_path,bundle):
+    import sqlite3
+    e=Engine(tmp_path/'invariant.db',bundle)
+    with pytest.raises(sqlite3.IntegrityError,match='negative cash'):
+        with e.db:
+            e.db.execute("UPDATE cash SET amount=-0.01 WHERE arm='P0-T300'")
+    assert e.db.execute("SELECT amount FROM cash WHERE arm='P0-T300'").fetchone()[0]==1000
+    e.close()
+
+
+def test_process_death_inside_cash_transaction_rolls_back(tmp_path,bundle):
+    import subprocess,sys
+    path=tmp_path/'crash.db';e=Engine(path,bundle);e.close()
+    code='''import os,sqlite3,sys
+con=sqlite3.connect(sys.argv[1])
+con.execute("BEGIN IMMEDIATE")
+con.execute("UPDATE cash SET amount=900 WHERE arm='P0-T300'")
+os._exit(42)
+'''
+    result=subprocess.run([sys.executable,'-c',code,str(path)],check=False)
+    assert result.returncode==42
+    e=Engine(path,bundle)
+    assert e.db.execute("SELECT amount FROM cash WHERE arm='P0-T300'").fetchone()[0]==1000
+    assert e.db.execute('PRAGMA integrity_check').fetchone()[0]=='ok'
+    e.close()
+
+
+@pytest.mark.parametrize('phase',['acquisition','settlement'])
+def test_process_death_rolls_back_position_and_cash_together(tmp_path,bundle,phase):
+    import json,subprocess,sys
+    path=tmp_path/(phase+'.db');e=Engine(path,bundle)
+    if phase=='settlement':
+        with e.db:
+            e.db.execute('INSERT INTO positions VALUES (?,?,?,?,?,0)',('p','P0-T300','m','e',json.dumps({'shares':20})))
+            e.db.execute("UPDATE cash SET amount=988 WHERE arm='P0-T300'")
+    e.close()
+    code='''import os,sqlite3,sys
+con=sqlite3.connect(sys.argv[1]);con.execute("BEGIN IMMEDIATE")
+if sys.argv[2]=='acquisition':
+ con.execute("INSERT INTO positions VALUES (?,?,?,?,?,0)",('p','P0-T300','m','e','{}'))
+ con.execute("UPDATE cash SET amount=988 WHERE arm='P0-T300'")
+else:
+ con.execute("INSERT INTO settlements VALUES (?,?)",('p','{}'))
+ con.execute("UPDATE positions SET settled=1 WHERE id='p'")
+ con.execute("UPDATE cash SET amount=1008 WHERE arm='P0-T300'")
+os._exit(42)
+'''
+    assert subprocess.run([sys.executable,'-c',code,str(path),phase],check=False).returncode==42
+    e=Engine(path,bundle);cash=e.db.execute("SELECT amount FROM cash WHERE arm='P0-T300'").fetchone()[0]
+    assert cash==(1000 if phase=='acquisition' else 988)
+    assert e.db.execute('SELECT count(*) FROM settlements').fetchone()[0]==0
+    assert e.db.execute('SELECT count(*) FROM positions WHERE settled=1').fetchone()[0]==0
+    assert e.db.execute('SELECT count(*) FROM positions').fetchone()[0]==(0 if phase=='acquisition' else 1)
+    e.close()
+
+
+def test_current_fee_estimate_is_separate_from_historical_cost(tmp_path,bundle):
+    e=Engine(tmp_path/'fees.db',bundle)
+    m=market();m['current_market_info']={'verified':True,'fee_rate':.05}
+    e.admit(m,0);evaluate(e)
+    result=e.attempt('P0-T300:m:1h','b',book(6700),6700,True)
+    assert result['executed']
+    expected=sum(q*.05*p*(1-p) for p,q in result['levels'])
+    assert result['current_fee_estimate_unrounded']==pytest.approx(expected)
+    assert result['fees'] != pytest.approx(expected)
+    assert 'rounding and timing not verified' in result['current_fee_estimate_note']
+    e.close()
+
+
+def test_first_valid_unfavorable_execution_cannot_be_skipped(tmp_path,bundle):
+    e=Engine(tmp_path/'first.db',bundle);e.admit(market(),0);evaluate(e)
+    unfavorable={'verified':True,'received_at':6700,'bids':[[.95,100]],'asks':[[.99,100]]}
+    first=e.attempt('P0-T300:m:1h','unfavorable',unfavorable,6700,True)
+    assert not first['executed']
+    assert e.attempt('P0-T300:m:1h','later',book(6701),6701,True)==first
+    assert e.db.execute('SELECT count(*) FROM positions').fetchone()[0]==0
+    e.close()
+
+
+def test_signal_weights_are_fixed_at_decision(tmp_path,bundle):
+    e=Engine(tmp_path/'weights.db',bundle);first=market();second=market(id='m2');second['tokens']=['333','444']
+    e.admit(first,0);e.admit(second,0)
+    one=evaluate(e)[0];two=evaluate(e,m='m2')[0]
+    assert one['accepted'] and two['accepted']
+    assert one['decision_weight']==1 and two['decision_weight']==pytest.approx(10/11)
+    persisted=json.loads(e.db.execute("SELECT payload FROM decisions WHERE id='P0-T300:m:1h'").fetchone()[0])
+    assert persisted['decision_weight']==1
+    e.close()
+
+
+def test_synthetic_settlement_rejects_missing_acquired_token(tmp_path,bundle):
+    import json
+    e=Engine(tmp_path/'missing-token.db',bundle);e.admit(market(),0)
+    with e.db:
+        e.db.execute('INSERT INTO positions VALUES (?,?,?,?,?,0)',('p','P0-T300','m','e',json.dumps({'shares':10,'side':'A','total_acquisition_cost':5})))
+    assert not e.settle('p',{'source':'synthetic','final':True,'settlement_available':True,'received_at':100,'winning_token':'111'})
+    assert e.db.execute('SELECT count(*) FROM settlements').fetchone()[0]==0
+    e.close()
+
+
+def test_unchanged_metadata_keeps_pending_cutoff_and_changed_end_reopens_missed(tmp_path,bundle):
+    e=Engine(tmp_path/'end.db',bundle);e.admit(market(end=10000),0)
+    e.admit(market(end=10000),6401)
+    assert e.db.execute("SELECT status FROM schedules WHERE horizon='1h'").fetchone()[0]=='pending'
+    e2=market(id='other',event='other',end=1000);e2['tokens']=['333','444']
+    e.admit(e2,0)
+    assert e.db.execute("SELECT status FROM schedules WHERE market='other' AND horizon='1h'").fetchone()[0]=='missed'
+    e2['end']=10000;e.admit(e2,100)
+    assert e.db.execute("SELECT status FROM schedules WHERE market='other' AND horizon='1h'").fetchone()[0]=='pending'
     e.close()

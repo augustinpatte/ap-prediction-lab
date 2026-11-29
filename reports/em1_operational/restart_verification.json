@@ -1,9 +1,15 @@
 {
-  "actual_cli": "Interrupted during discovery and resumed same local database successfully; zero live positions and executions.",
-  "limitations": [
-    "No live acquisition or public settlement was observed.",
-    "Offline missed execution windows and interrupted transactions need further end-to-end testing."
+  "status": "PARTIAL",
+  "synthetic": [
+    "positions persist after reopen",
+    "pre-cutoff books persist across interrupted run",
+    "settlement remains idempotent after reopen",
+    "crash during acquisition and settlement transaction rolls back",
+    "download reservation remains counted on process death"
   ],
-  "status": "partial",
-  "synthetic": "Same orchestrator restarted with six persisted synthetic positions and injected synthetic settlement; each portfolio settled once."
+  "live": "new diagnostic interrupted after terms ambiguity; live restart not attempted",
+  "limitations": [
+    "full crash matrix incomplete",
+    "no live position available"
+  ]
 }

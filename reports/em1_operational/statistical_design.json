@@ -1,0 +1,14 @@
+{
+  "status": "planning only, not registration",
+  "alpha_two_sided": 0.05,
+  "target_power": 0.8,
+  "event_sd": 0.9346269787073687,
+  "variance_source": "reports/v4_em1/statistical_validation.json: training-based standard-cost proxy; not an exact low-cost estimate",
+  "independent_event_targets": {
+    "0.01": 68563,
+    "0.02": 17141,
+    "0.03": 7619,
+    "0.045": 3386
+  },
+  "caveat": "Normal approximation with independent clusters. Related events, serial dependence, unequal weights and uncertain variance reduce effective sample size or increase requirements. Six portfolio arms are paired comparisons, not independent datasets. No significance-based stopping."
+}

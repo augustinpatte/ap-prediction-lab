@@ -12,18 +12,36 @@ from appl.em1_paper.engine import ARMS, HORIZONS, RATES, Engine, dumps
 from appl.em1_paper.public import discover_keyset, normalize_market, validate_book
 from appl.entry_models.em1 import Bundle
 from appl.ingestion.http import ReadOnlyClient
+from appl.ingestion.rpc import RpcClient
+from appl.em1_paper.settlement import initialize_ctf_scan, poll_ctf_scans
+from appl.em1_paper.clock_quality import measure_server_time, check_observation, compare_clock_samples
+from appl.em1_paper.independence import from_market_metadata, screen
 from appl.ingestion.storage import DownloadLedger, check_budget, write_json_atomic
 
 
-def _snapshot(engine, client, market, *, require_both=True):
+def _snapshot(engine, client, market, *, require_both=True, clock_estimate=None):
     """Collect two separate books; persist attempts including failures."""
     books = {}
     for side, token in zip(('A', 'B'), market['tokens']):
         start = time.time()
+        mono_start = time.monotonic()
         try:
             raw = client.get_json('https://clob.polymarket.com/book', {'token_id': token})
             receipt = time.time()
+            mono_receipt = time.monotonic()
             book, error = validate_book(raw, token, market['id'], start, receipt)
+            mono_normalized = time.monotonic()
+            if book and clock_estimate is not None:
+                if abs((receipt-start)-(mono_receipt-mono_start)) > .5:
+                    book, error = None, 'wall_clock_jump'
+                elif mono_receipt-clock_estimate['request_mono_end'] > 300:
+                    book, error = None, 'clock_estimate_stale'
+                else:
+                    quality = check_observation(float(book['exchange_timestamp'])/1000, receipt, mono_receipt, mono_normalized, receipt, clock_estimate['offset_seconds'], clock_estimate['uncertainty_seconds'])
+                    if not quality['valid']:
+                        book, error = None, quality['reason']
+                    else:
+                        book.update(received_monotonic=mono_receipt, normalized_monotonic=mono_normalized, request_monotonic_start=mono_start, clock_quality=quality)
         except Exception as exc:
             # Record, then propagate provider/network failures. Never route around a refusal.
             receipt, book, error = time.time(), None, f'{type(exc).__name__}: {exc}'
@@ -42,11 +60,17 @@ def _snapshot(engine, client, market, *, require_both=True):
 def _refresh(client, market):
     rows = client.get_json('https://gamma-api.polymarket.com/markets', {'condition_ids': market['id'], 'limit': 2})
     for row in rows:
-        if row.get('conditionId') == market['id']:
+        if str(row.get('conditionId','')).lower() == market['id'].lower():
             events = row.get('events') or []
             event = next((e for e in events if str(e.get('id')) == market['event_id']), {})
+            if event.get('restricted') is None and market['event_id'].isdecimal():
+                detail = client.get_json('https://gamma-api.polymarket.com/events/'+market['event_id'])
+                if isinstance(detail,dict) and str(detail.get('id')) == market['event_id']:
+                    event = detail
             fresh, _ = normalize_market(row, event, market['category'])
             if fresh and fresh['tokens'] == market['tokens'] and fresh['outcomes'] == market['outcomes']:
+                for field in ('independence','current_market_info'):
+                    if field in market: fresh[field] = market[field]
                 return fresh
     return None
 
@@ -109,15 +133,33 @@ def render_dashboard(result):
     reasons = result.get('decision_reasons', {})
     reason_rows = ''.join(f'<li>{esc(k)}: {esc(v)}</li>' for k, v in sorted(reasons.items())) or '<li>No decisions recorded.</li>'
     headings = ('Portfolio', 'Initial', 'Cash', 'Committed', 'Open', 'Settled', 'Realized P&L', 'Cost-basis equity', 'Assumed fees', 'Utilization')
+    colors=('#285f9e','#d66a24','#329164','#994f98','#997221','#487b81')
+    def chart(field, label):
+        series=[(p.get('arm',''),p.get('history',[])) for p in result['portfolios'] if len(p.get('history',[]))>=2]
+        points=[point for _,history in series for point in history]
+        if not points: return '<p>No time series available yet.</p>'
+        lo=min(float(x[field]) for x in points); hi=max(float(x[field]) for x in points)
+        t0=min(float(x['timestamp']) for x in points); t1=max(float(x['timestamp']) for x in points)
+        if t1<=t0: return '<p>More distinct timestamps are needed.</p>'
+        span=hi-lo or 1.
+        lines=[]; legend=[]
+        for i,(arm,history) in enumerate(series):
+            coords=' '.join(f"{10+740*(float(x['timestamp'])-t0)/(t1-t0):.2f},{180-160*(float(x[field])-lo)/span:.2f}" for x in history)
+            lines.append(f'<polyline fill="none" stroke="{colors[i%len(colors)]}" stroke-width="2" points="{coords}"/>')
+            legend.append(f'<span style="color:{colors[i%len(colors)]}">{esc(arm)}</span>')
+        return '<svg viewBox="0 0 760 190" role="img" aria-label="'+esc(label)+'">'+''.join(lines)+'</svg><p>'+ ' · '.join(legend) + f' · range {lo:.2f} to {hi:.2f}</p>'
     return ('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         '<title>EM1 research dashboard</title><style>body{font:16px system-ui;margin:2rem auto;max-width:1200px;padding:0 1rem;color:#18212b}'
-        'table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{padding:.6rem;border-bottom:1px solid #ddd;text-align:right}'
+        'svg{width:100%;max-width:760px;background:#f3f6fa}table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{padding:.6rem;border-bottom:1px solid #ddd;text-align:right}'
         'th:first-child,td:first-child{text-align:left}.notice{padding:1rem;background:#fff3cf}.scroll{overflow-x:auto}h2{margin-top:2rem}</style>'
         '<h1>EM1 research dashboard</h1><p class="notice">Diagnostic only. Assumed fees. Cost-basis equity is not market value; liquidation value and market-risk drawdown are unavailable.</p>'
         f"<p>Mode: {esc(result['mode'])} · Model invocations: {esc(result['model_invocations'])} · "
         f"Execution attempts: {esc(result['execution_attempts'])} · Pending horizons: {esc(result['upcoming_decisions'])}</p>"
         '<h2>Portfolio comparison</h2><div class="scroll"><table><thead><tr>' + ''.join(f'<th>{esc(x)}</th>' for x in headings) +
         '</tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div>'
+        '<h2>Cost-basis equity</h2>' + chart('equity','Cost-basis equity by portfolio') +
+        '<h2>Realized profit</h2>' + chart('realized_pnl','Realized profit by portfolio') +
+        '<h2>Cash and committed capital</h2>' + chart('cash','Available cash by portfolio') + chart('committed','Committed capital by portfolio') +
         f"<h2>Data quality</h2><p>Pages requested: {esc(coverage.get('pages_requested', 'Unavailable'))} · "
         f"Market rows returned: {esc(coverage.get('markets_returned', 'Unavailable'))} · "
         f"Admitted markets: {esc(coverage.get('admitted', 'Unavailable'))}</p>"
@@ -140,49 +182,95 @@ def run(cfg, args):
     except BlockingIOError:
         lock.close()
         raise RuntimeError('another engine instance holds this state') from None
-    manifest = json.loads(cfg.path('experiments', 'manifests', 'frozen_v3_candidates.json').read_text())
-    state = manifest['body']['entry_model']
-    # Bind persisted state to behavior, including uncommitted edits. Existing
-    # databases made with the older, narrower fingerprint must not resume silently.
-    source_root = Path(__file__).resolve().parents[1]
-    code_paths = ('em1_paper/engine.py', 'em1_paper/orchestrator.py', 'em1_paper/public.py',
-                  'v4_em1/execution.py', 'entry_models/em1.py', 'entry_models/pricing.py',
-                  'ingestion/http.py', 'reporting/financial.py')
-    code_hashes = {name: hashlib.sha256((source_root/name).read_bytes()).hexdigest() for name in code_paths}
-    fingerprint = hashlib.sha256(dumps({'version': 2, 'model':state, 'mode':args.mode,
-        'protocol':'rest-midpoint-v1', 'immediate':args.immediate_diagnostic,
-        'max_markets':args.max_markets, 'horizons':HORIZONS, 'rates':RATES,
-        'arms':ARMS, 'allocation':'10 pre-fee; cash and recorded depth limited',
-        'event_cap':50, 'execution_wait_seconds':60, 'code_sha256':code_hashes}).encode()).hexdigest()
-    engine = Engine(path, Bundle.from_state(state), strict_observations=True)
-    ledger = DownloadLedger(cfg.path('data','download_ledger.json'))
+    try:
+        manifest = json.loads(cfg.path('experiments', 'manifests', 'frozen_v3_candidates.json').read_text())
+        state = manifest['body']['entry_model']
+        # Bind persisted state to behavior, including uncommitted edits. Existing
+        # databases made with the older, narrower fingerprint must not resume silently.
+        source_root = Path(__file__).resolve().parents[1]
+        code_paths = ('em1_paper/engine.py', 'em1_paper/orchestrator.py', 'em1_paper/public.py',
+                      'v4_em1/execution.py', 'entry_models/em1.py', 'entry_models/pricing.py',
+                      'ingestion/http.py', 'ingestion/rpc.py', 'ingestion/storage.py', 'em1_paper/settlement.py', 'em1_paper/valuation.py', 'em1_paper/clock_quality.py', 'em1_paper/independence.py', 'em1_paper/market_metadata.py', 'reporting/financial.py')
+        code_hashes = {name: hashlib.sha256((source_root/name).read_bytes()).hexdigest() for name in code_paths}
+        import sys, polars
+        runtime_versions = {'python':sys.version.split()[0], 'polars':polars.__version__}
+        prior_paths = [cfg.path('data','processed',name,'markets.parquet') for name in ('priceset','priceset_a2')]
+        existing_prior_paths = [p for p in prior_paths if p.is_file()]
+        prior_manifest = from_market_metadata(existing_prior_paths, decision_cutoff=1790812800) if existing_prior_paths else None
+        prior_sources = [(Path(name).parent.name,digest) for name,digest in prior_manifest.sources] if prior_manifest else []
+        fingerprint = hashlib.sha256(dumps({'version': 2, 'model':state, 'mode':args.mode,
+            'protocol':'rest-midpoint-v1', 'immediate':args.immediate_diagnostic,
+            'max_markets':args.max_markets, 'horizons':HORIZONS, 'rates':RATES,
+            'arms':ARMS, 'allocation':'10 pre-fee; cash and recorded depth limited',
+            'event_cap':50, 'execution_wait_seconds':60, 'ctf_settlement':getattr(args,'ctf_settlement',False), 'clock_check':getattr(args,'clock_check',False), 'verify_market_info':getattr(args,'verify_market_info',False), 'prior_identity_sources':prior_sources, 'runtime_versions':runtime_versions, 'code_sha256':code_hashes}).encode()).hexdigest()
+        if args.resume:
+            import sqlite3
+            from urllib.parse import quote
+            uri='file:'+quote(str(path.resolve()))+'?mode=ro'
+            readonly=sqlite3.connect(uri,uri=True)
+            try:
+                saved=readonly.execute('SELECT fingerprint FROM run_config').fetchone()
+            except sqlite3.DatabaseError as exc:
+                raise ValueError('missing or invalid database fingerprint') from exc
+            finally:
+                readonly.close()
+            if not saved or saved[0] != fingerprint:
+                raise ValueError('incompatible database fingerprint')
+        engine = Engine(path, Bundle.from_state(state), strict_observations=True)
+    except BaseException:
+        fcntl.flock(lock,fcntl.LOCK_UN); lock.close()
+        raise
+    ledger = None
     client = None
+    rpc = None
+    reservation = None
     coverage = {}
     try:
-        engine.db.executescript('CREATE TABLE IF NOT EXISTS run_config (fingerprint TEXT NOT NULL); CREATE TABLE IF NOT EXISTS observations (market TEXT, side TEXT, started REAL, received REAL, payload TEXT); CREATE TABLE IF NOT EXISTS discovery_runs (payload TEXT NOT NULL); CREATE TABLE IF NOT EXISTS resolution_checks (market TEXT, started REAL, received REAL, payload TEXT);')
+        ledger = DownloadLedger(cfg.path('data','download_ledger.json'))
+        engine.db.executescript('CREATE TABLE IF NOT EXISTS run_config (fingerprint TEXT NOT NULL); CREATE TABLE IF NOT EXISTS observations (market TEXT, side TEXT, started REAL, received REAL, payload TEXT); CREATE TABLE IF NOT EXISTS discovery_runs (payload TEXT NOT NULL); CREATE TABLE IF NOT EXISTS resolution_checks (market TEXT, started REAL, received REAL, payload TEXT); CREATE TABLE IF NOT EXISTS decision_inputs (market TEXT NOT NULL, horizon TEXT NOT NULL, due REAL NOT NULL, payload TEXT NOT NULL, PRIMARY KEY(market,horizon,due)); CREATE TABLE IF NOT EXISTS run_faults (observed REAL NOT NULL, kind TEXT NOT NULL, detail TEXT NOT NULL);')
         old = engine.db.execute('SELECT fingerprint FROM run_config').fetchone()
         if old and old[0] != fingerprint:
             raise ValueError('incompatible database fingerprint')
         if not old:
             engine.db.execute('INSERT INTO run_config VALUES (?)', (fingerprint,)); engine.db.commit()
+        # Preserve an initial capital mark before discovery or any acquisition.
+        for arm in ARMS:
+            if not engine.db.execute('SELECT 1 FROM marks WHERE arm=? LIMIT 1', (arm,)).fetchone():
+                engine.report(arm, time.time())
         allowance = min(int(args.max_mb*1e6), ledger.remaining(cfg.budgets.max_download_gb))
         if allowance <= 0:
             raise RuntimeError('project download budget exhausted')
-        check_budget(cfg.path('data'), cfg.budgets.max_storage_gb, extra_bytes=allowance*2)
-        client = ReadOnlyClient(2, max_retries=0, max_download_bytes=allowance)
-        print('EM1 midpoint diagnostic: experimental, not confirmatory; live settlement is not implemented.', flush=True)
+        check_budget(cfg.path('data').parent, cfg.budgets.max_storage_gb, extra_bytes=allowance*2)
+        reservation = ledger.reserve('EM1 paper diagnostic reservation',allowance,cfg.budgets.max_download_gb)
+        rpc_allowance = min(1_000_000, allowance//4) if getattr(args,'ctf_settlement',False) else 0
+        if getattr(args,'ctf_settlement',False) and rpc_allowance < 10_000:
+            raise ValueError('run budget too small for CTF observation')
+        client = ReadOnlyClient(2, max_retries=0, max_download_bytes=allowance-rpc_allowance)
+        if rpc_allowance:
+            rpc = RpcClient(requests_per_second=2, max_download_bytes=rpc_allowance)
+            initialize_ctf_scan(engine, rpc)
+        print('EM1 midpoint diagnostic: experimental, not confirmatory; CTF settlement '+('enabled for supported binary markets.' if rpc else 'disabled.'), flush=True)
         start = time.time(); deadline = time.monotonic() + args.minutes*60
-        markets, coverage = discover_keyset(client, engine, start, max_pages=1, page_size=min(args.max_markets, 100))
+        clock_estimate = None
+        if getattr(args,'clock_check',False):
+            clock_estimate = measure_server_time(client,time)
+            engine.db.execute('CREATE TABLE IF NOT EXISTS clock_checks (payload TEXT NOT NULL)')
+            with engine.db: engine.db.execute('INSERT INTO clock_checks VALUES (?)',(dumps(clock_estimate),))
+        next_clock_check = time.monotonic()+240
+        independence = lambda market, ts: screen(market, ts, [prior_manifest] if prior_manifest else [])
+        markets, coverage = discover_keyset(client, engine, start, max_pages=1, page_size=min(args.max_markets, 100), independence=independence, verify_market_info=getattr(args,'verify_market_info',False))
         with engine.db:
             engine.db.execute('INSERT INTO discovery_runs VALUES (?)', (dumps(coverage),))
         _check_settlements(engine, client, time.time())
         next_resolution_check = time.time() + 60
+        next_storage_check = time.monotonic() + 60
+        next_ctf_check = time.monotonic() + 60
         next_discovery = time.monotonic() + 300
         # An immediate invocation is explicitly engineering-only, never a genuine scheduled horizon.
         if args.immediate_diagnostic and markets:
             market = _refresh(client, markets[0])
             if market:
-                books = _snapshot(engine, client, market)
+                books = _snapshot(engine, client, market, clock_estimate=clock_estimate)
                 if books:
                     due = time.time()
                     with engine.db:
@@ -192,8 +280,17 @@ def run(cfg, args):
                     engine.evaluate(market['id'],'diagnostic:1h',due,reference,books,True,diagnostic=True)
         while time.monotonic() < deadline:
             now=time.time()
+            if time.monotonic() >= next_storage_check:
+                check_budget(cfg.path('data').parent, cfg.budgets.max_storage_gb)
+                next_storage_check = time.monotonic()+60
+            if clock_estimate is not None and time.monotonic() >= next_clock_check:
+                next_estimate = measure_server_time(client,time)
+                next_estimate['continuity'] = compare_clock_samples(clock_estimate,next_estimate)
+                clock_estimate = next_estimate
+                with engine.db: engine.db.execute('INSERT INTO clock_checks VALUES (?)',(dumps(clock_estimate),))
+                next_clock_check = time.monotonic()+240
             if time.monotonic() >= next_discovery:
-                fresh_markets, coverage = discover_keyset(client, engine, now, max_pages=1, page_size=min(args.max_markets, 100))
+                fresh_markets, coverage = discover_keyset(client, engine, now, max_pages=1, page_size=min(args.max_markets, 100), independence=independence, verify_market_info=getattr(args,'verify_market_info',False))
                 with engine.db:
                     engine.db.execute('INSERT INTO discovery_runs VALUES (?)', (dumps(coverage),))
                 known = {m['id'] for m in markets}
@@ -205,25 +302,43 @@ def run(cfg, args):
                         markets.append(candidate)
                         known.add(candidate['id'])
                 next_discovery = time.monotonic() + 300
+            if rpc and time.monotonic() >= next_ctf_check:
+                ctf_result = poll_ctf_scans(engine, rpc, client, time.time, max_windows=4)
+                if ctf_result['positions_settled']:
+                    for arm in ARMS: engine.report(arm, time.time())
+                next_ctf_check = time.monotonic() + 60
             if now >= next_resolution_check:
                 _check_settlements(engine, client, now)
                 next_resolution_check = time.time() + 60
-            pending=engine.db.execute("SELECT * FROM schedules WHERE status='pending' ORDER BY due").fetchall()
-            for s in pending:
-                market=json.loads(engine.db.execute('SELECT metadata FROM markets WHERE id=?',(s['market'],)).fetchone()[0])
-                if now > s['due']+10:
-                    engine.evaluate(s['market'],s['horizon'],now,None,{},False,diagnostic=True)
-                elif 0 < s['due']-now <= 5:
-                    fresh=_refresh(client,market)
-                    if not fresh or fresh['end'] != s['end']:
-                        if fresh: engine.admit(fresh,time.time())
-                        continue
-                    books=_snapshot(engine,client,fresh)
-                    if books and max(b['received_at'] for b in books.values()) <= s['due']:
-                        a=books['A']; mid=(max(p for p,_ in a['bids'])+min(p for p,_ in a['asks']))/2
-                        delay=s['due']-time.time()
-                        if delay>0: time.sleep(delay)
-                        engine.evaluate(s['market'],s['horizon'],time.time(),{'value':mid,'source':'REST side A midpoint','convention':'midpoint_diagnostic','timestamp':a['received_at'],'received_at':a['received_at']},books,True,diagnostic=True)
+            pending=engine.db.execute("SELECT * FROM schedules WHERE status='pending' ORDER BY due,market,horizon").fetchall()
+            acquisitions_this_cycle = 0
+            for schedule in pending:
+                now = time.time()
+                stored = engine.db.execute('SELECT payload FROM decision_inputs WHERE market=? AND horizon=? AND due=?',
+                    (schedule['market'],schedule['horizon'],schedule['due'])).fetchone()
+                if now >= schedule['due']:
+                    if stored:
+                        data=json.loads(stored['payload'])
+                        engine.evaluate(schedule['market'],schedule['horizon'],now,data['reference'],data['books'],True,diagnostic=True)
+                    else:
+                        engine.evaluate(schedule['market'],schedule['horizon'],now,None,{},False,diagnostic=True,missed=True)
+                    continue
+                if stored or schedule['due']-now > 30 or acquisitions_this_cycle >= 3:
+                    continue
+                acquisitions_this_cycle += 1
+                market=json.loads(engine.db.execute('SELECT metadata FROM markets WHERE id=?',(schedule['market'],)).fetchone()[0])
+                fresh=_refresh(client,market)
+                if not fresh or fresh['end'] != schedule['end']:
+                    if fresh: engine.admit(fresh,time.time())
+                    continue
+                books=_snapshot(engine,client,fresh,clock_estimate=clock_estimate)
+                if books and max(b['received_at'] for b in books.values()) <= schedule['due']:
+                    a=books['A']; mid=(max(p for p,_ in a['bids'])+min(p for p,_ in a['asks']))/2
+                    reference={'value':mid,'source':'REST side A midpoint','convention':'midpoint_diagnostic',
+                               'timestamp':a['received_at'],'received_at':a['received_at']}
+                    with engine.db:
+                        engine.db.execute('INSERT OR IGNORE INTO decision_inputs VALUES (?,?,?,?)',
+                            (schedule['market'],schedule['horizon'],schedule['due'],dumps({'reference':reference,'books':books})))
             rows=engine.db.execute('SELECT id,payload FROM decisions WHERE id NOT IN (SELECT id FROM executions)').fetchall()
             # A single observation is shared among the counterfactual portfolios
             # in the same market, side and latency window. Liquidity remains per arm.
@@ -242,24 +357,41 @@ def run(cfg, args):
                 market = json.loads(engine.db.execute('SELECT metadata FROM markets WHERE id=?', (market_id,)).fetchone()[0])
                 fresh = _refresh(client, market)
                 if not fresh or fresh['end'] != market['end']:
-                    for row, d in group:
-                        engine.attempt(row['id'], 'metadata-invalid', None, earliest + 61, False)
-                        engine.report(d['arm'], now)
+                    # The actual attempt time is recorded; an invalid metadata
+                    # response is not an execution observation from the future.
+                    with engine.db:
+                        engine.db.execute('INSERT INTO observations VALUES (?,?,?,?,?)',
+                            (market_id,'META',now,time.time(),dumps({'error':'execution_metadata_unavailable_or_changed'})))
+                    if fresh: engine.admit(fresh,time.time())
                     continue
-                books = _snapshot(engine, client, fresh, require_both=False)
+                books = _snapshot(engine, client, fresh, require_both=False, clock_estimate=clock_estimate)
                 if side in books:
                     b = books[side]
                     for row, d in group:
                         result = engine.attempt(row['id'], b['book_id'], b, b['received_at'], True, min_shares=b['min_order_size'])
                         if result is not None:
                             engine.report(d['arm'], b['received_at'])
-            time.sleep(min(1,max(0,deadline-time.monotonic())))
+            if acquisitions_this_cycle < 3:
+                time.sleep(min(1,max(0,deadline-time.monotonic())))
         result=_report(engine, coverage, client.stats(), cfg.path('reports','em1_operational'))
         print(json.dumps(result,sort_keys=True),flush=True)
         return 0
+    except BaseException as exc:
+        # Record the interruption/failure without pretending the operation succeeded.
+        try:
+            with engine.db:
+                engine.db.execute('INSERT INTO run_faults VALUES (?,?,?)',
+                    (time.time(),type(exc).__name__,str(exc)[:500]))
+        except Exception:
+            pass
+        raise
     finally:
-        if client:
-            ledger.add('EM1 paper REST diagnostic',client.bytes_downloaded,'decoded HTTP response bodies')
-            client.close()
-        engine.close()
-        fcntl.flock(lock,fcntl.LOCK_UN); lock.close()
+        actual_bytes = (rpc.bytes_downloaded if rpc else 0) + (client.bytes_downloaded if client else 0)
+        try:
+            if reservation:
+                ledger.finalize_reservation(reservation,actual_bytes)
+        finally:
+            if rpc: rpc.close()
+            if client: client.close()
+            engine.close()
+            fcntl.flock(lock,fcntl.LOCK_UN); lock.close()

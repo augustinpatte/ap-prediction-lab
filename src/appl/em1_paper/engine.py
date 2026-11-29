@@ -37,15 +37,34 @@ class Engine:
         PRAGMA foreign_keys=ON;
         CREATE TABLE IF NOT EXISTS markets (id TEXT PRIMARY KEY, event_id TEXT NOT NULL, metadata TEXT NOT NULL, observed REAL NOT NULL);
         CREATE TABLE IF NOT EXISTS identity_history (market TEXT NOT NULL, observed REAL NOT NULL, metadata TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS market_tokens (token TEXT PRIMARY KEY, market TEXT NOT NULL REFERENCES markets(id));
         CREATE TABLE IF NOT EXISTS schedules (market TEXT NOT NULL, horizon TEXT NOT NULL, due REAL NOT NULL, end REAL NOT NULL, observed REAL NOT NULL, status TEXT NOT NULL, PRIMARY KEY(market,horizon));
         CREATE TABLE IF NOT EXISTS decisions (id TEXT PRIMARY KEY, market TEXT NOT NULL, horizon TEXT NOT NULL, arm TEXT NOT NULL, payload TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS executions (id TEXT PRIMARY KEY, payload TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS positions (id TEXT PRIMARY KEY, arm TEXT NOT NULL, market TEXT NOT NULL, event_id TEXT NOT NULL, payload TEXT NOT NULL, settled INTEGER NOT NULL DEFAULT 0);
         CREATE TABLE IF NOT EXISTS settlements (id TEXT PRIMARY KEY, payload TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS cash (arm TEXT PRIMARY KEY, amount REAL NOT NULL);
+        CREATE TRIGGER IF NOT EXISTS cash_nonnegative_insert BEFORE INSERT ON cash WHEN NEW.amount < 0 BEGIN SELECT RAISE(ABORT, 'negative cash'); END;
+        CREATE TRIGGER IF NOT EXISTS cash_nonnegative_update BEFORE UPDATE OF amount ON cash WHEN NEW.amount < 0 BEGIN SELECT RAISE(ABORT, 'negative cash'); END;
         CREATE TABLE IF NOT EXISTS marks (arm TEXT NOT NULL, ts REAL NOT NULL, cash REAL NOT NULL, committed REAL NOT NULL, realized REAL NOT NULL, PRIMARY KEY(arm,ts));
         CREATE TABLE IF NOT EXISTS liquidity (arm TEXT NOT NULL, book_id TEXT NOT NULL, price REAL NOT NULL, qty REAL NOT NULL, PRIMARY KEY(arm,book_id,price));
         ''')
+        # Backfill old diagnostic databases conservatively; conflicting mappings
+        # fail rather than being silently overwritten.
+        with self.db:
+            records=self.db.execute('SELECT id,metadata FROM markets').fetchall()
+            for record in records:
+                tokens=json.loads(record['metadata'])['tokens']
+                if len(tokens)!=2 or len(set(map(str,tokens)))!=2:
+                    raise ValueError('invalid existing token registry')
+                for token in tokens:
+                    token = str(token)
+                    old = self.db.execute('SELECT market FROM market_tokens WHERE token=?',(token,)).fetchone()
+                    if old and old[0] != record['id']:
+                        raise ValueError('conflicting existing token registry')
+                    self.db.execute('INSERT OR IGNORE INTO market_tokens VALUES (?,?)',(token,record['id']))
+            if self.db.execute('SELECT count(*) FROM market_tokens').fetchone()[0] != 2*len(records):
+                raise ValueError('unexpected existing token registry entries')
         self.db.executemany('INSERT OR IGNORE INTO cash VALUES (?,1000)', [(a,) for a in ARMS])
         self.db.commit()
 
@@ -62,6 +81,11 @@ class Engine:
         return any(json.loads(r[0]).get('book') == book and not json.loads(r[0]).get('error') for r in rows)
 
     def admit(self, market, observed):
+        with self.db:
+            self.db.execute('BEGIN IMMEDIATE')
+            return self._admit_locked(market, observed)
+
+    def _admit_locked(self, market, observed):
         """Schedule only future horizons. A changed end cancels old pending schedules;
         new future horizons are scheduled only if no decision already exists for it.
         """
@@ -75,23 +99,31 @@ class Engine:
             previous = json.loads(old['metadata'])
             if any(previous.get(k) != market.get(k) for k in ('event_id', 'tokens', 'outcomes', 'category')):
                 raise ValueError('conflicting market identity')
-        for row in self.db.execute('SELECT id,metadata FROM markets WHERE id<>?', (market['id'],)):
-            other = json.loads(row['metadata'])
-            if set(map(str, other['tokens'])) & set(map(str, market['tokens'])):
+        for token in market['tokens']:
+            match=self.db.execute('SELECT market FROM market_tokens WHERE token=?',(str(token),)).fetchone()
+            if match and match['market'] != market['id']:
                 raise ValueError('token already belongs to another condition')
-        with self.db:
-            if not old or json.loads(old['metadata']) != market:
-                self.db.execute('INSERT INTO identity_history VALUES (?,?,?)', (market['id'], observed, dumps(market)))
-            self.db.execute('INSERT INTO markets VALUES (?,?,?,?) ON CONFLICT(id) DO UPDATE SET event_id=excluded.event_id,metadata=excluded.metadata,observed=excluded.observed', (market['id'], market['event_id'], dumps(market), observed))
-            for h, seconds in HORIZONS.items():
-                existing = self.db.execute('SELECT status FROM schedules WHERE market=? AND horizon=?', (market['id'], h)).fetchone()
-                if existing and existing['status'] != 'pending':
-                    continue
-                due = float(market['end']) - seconds
-                status = 'pending' if due > observed else 'missed'
-                self.db.execute('INSERT INTO schedules VALUES (?,?,?,?,?,?) ON CONFLICT(market,horizon) DO UPDATE SET due=excluded.due,end=excluded.end,observed=excluded.observed,status=excluded.status', (market['id'], h, due, market['end'], observed, status))
+        if not old or json.loads(old['metadata']) != market:
+            self.db.execute('INSERT INTO identity_history VALUES (?,?,?)', (market['id'], observed, dumps(market)))
+        self.db.execute('INSERT INTO markets VALUES (?,?,?,?) ON CONFLICT(id) DO UPDATE SET event_id=excluded.event_id,metadata=excluded.metadata,observed=excluded.observed', (market['id'], market['event_id'], dumps(market), observed))
+        for token in market['tokens']:
+            self.db.execute('INSERT OR IGNORE INTO market_tokens VALUES (?,?)',(str(token),market['id']))
+        for h, seconds in HORIZONS.items():
+            existing = self.db.execute('SELECT status FROM schedules WHERE market=? AND horizon=?', (market['id'], h)).fetchone()
+            if existing and existing['status'] == 'evaluated':
+                continue
+            if existing and old and json.loads(old['metadata']).get('end') == market['end']:
+                continue
+            due = float(market['end']) - seconds
+            status = 'pending' if due > observed else 'missed'
+            self.db.execute('INSERT INTO schedules VALUES (?,?,?,?,?,?) ON CONFLICT(market,horizon) DO UPDATE SET due=excluded.due,end=excluded.end,observed=excluded.observed,status=excluded.status', (market['id'], h, due, market['end'], observed, status))
 
-    def evaluate(self, market_id, horizon, now, reference, books, accepting, *, diagnostic=False):
+    def evaluate(self, market_id, horizon, now, reference, books, accepting, *, diagnostic=False, missed=False):
+        with self.db:
+            self.db.execute('BEGIN IMMEDIATE')
+            return self._evaluate_locked(market_id,horizon,now,reference,books,accepting,diagnostic=diagnostic,missed=missed)
+
+    def _evaluate_locked(self, market_id, horizon, now, reference, books, accepting, *, diagnostic=False, missed=False):
         """Evaluate at due time using a reference received by then; missed decisions are rejected.
 
         The original arm requires the original convention. The separately labelled
@@ -105,7 +137,7 @@ class Engine:
         if now < due:
             return []
         reason = None
-        if now > due + (10 if diagnostic else 1): reason = 'missed_decision'
+        if missed or now > due + (10 if diagnostic else 1): reason = 'missed_decision'
         elif not accepting: reason = 'market_not_accepting_orders'
         elif not reference or reference.get('convention') != ('midpoint_diagnostic' if diagnostic else 'original') or not reference.get('source') or reference.get('timestamp', now+1) > due or reference.get('received_at', now+1) > due:
             reason = 'missing_valid_midpoint_reference' if diagnostic else 'missing_valid_original_reference'
@@ -115,7 +147,7 @@ class Engine:
             reason = 'unsupported_book_provenance'
         elif self.strict_observations and abs(books['A']['received_at'] - books['B']['received_at']) > 2:
             reason = 'decision_book_skew'
-        base = {'decision_ts': due, 'invoked_at': now, 'configuration': 'EM1-MIDPOINT-DIAGNOSTIC' if diagnostic else 'EM1-R0', 'scheduled_end': s['end'], 'end_observed_at': s['observed'], 'reference': reference, 'accepted': False, 'reason': reason}
+        base = {'current_market_info':market.get('current_market_info', {'verified':False}), 'independence':market.get('independence', {'status':'UNKNOWN_INDEPENDENCE'}), 'decision_ts': due, 'invoked_at': now, 'configuration': 'EM1-MIDPOINT-DIAGNOSTIC' if diagnostic else 'EM1-R0', 'scheduled_end': s['end'], 'end_observed_at': s['observed'], 'reference': reference, 'accepted': False, 'reason': reason}
         if reason is None:
             model = self.bundle.models.get('1h' if horizon == 'diagnostic:1h' and diagnostic else horizon)
             d = pl.DataFrame({'p': [reference['value']], 'category': [market['category']]})
@@ -134,17 +166,37 @@ class Engine:
                 accepted = best['eligible'] and best['spread_eligible']
                 reason = 'awaiting_post_latency_book' if accepted else ('half_spread_exceeds_one_cent' if best['eligible'] else 'no_eligible_side')
                 base.update(p_hat=ph, se=se, candidates=candidates, side=best['side'], token_id=market['tokens'][0 if best['side']=='A' else 1], ceiling=best['ceiling'], rate=RATES[market['category']], fee_basis='assumed historical schedule', accepted=accepted, reason=reason)
+        # Weight is determined at signal time, never from later outcomes. An
+        # out-of-order earlier decision is left unweighted rather than rewriting
+        # weights after future signals have been observed.
+        earlier = []
+        immediate = horizon.startswith('diagnostic:')
+        for previous in self.db.execute('SELECT horizon,payload FROM decisions WHERE arm=?',(ARMS[0],)):
+            item=json.loads(previous['payload'])
+            if item.get('event_id') != market['event_id'] or not item.get('accepted') or previous['horizon'].startswith('diagnostic:') != immediate:
+                continue
+            earlier.append(item['decision_ts'])
+        if any(ts > due for ts in earlier):
+            base.update(decision_weight=None,weight_status='out_of_order_unknown')
+        else:
+            base.update(decision_weight=10/(10+len(earlier)),earlier_event_signals=len(earlier),weight_status='known_at_decision')
         rows = []
-        with self.db:
-            for arm in ARMS:
-                row = dict(base, arm=arm, market=market_id, event_id=market['event_id'], horizon=horizon, earliest_exec_ts=due+int(arm.split('T')[1]))
-                ident = f'{arm}:{market_id}:{horizon}'
-                self.db.execute('INSERT OR IGNORE INTO decisions VALUES (?,?,?,?,?)', (ident, market_id, horizon, arm, dumps(row)))
-                rows.append(row)
-            self.db.execute("UPDATE schedules SET status='evaluated' WHERE market=? AND horizon=?", (market_id,horizon))
+        for arm in ARMS:
+            row = dict(base, arm=arm, market=market_id, event_id=market['event_id'], horizon=horizon, earliest_exec_ts=due+int(arm.split('T')[1]))
+            ident = f'{arm}:{market_id}:{horizon}'
+            self.db.execute('INSERT OR IGNORE INTO decisions VALUES (?,?,?,?,?)', (ident, market_id, horizon, arm, dumps(row)))
+            rows.append(row)
+        self.db.execute("UPDATE schedules SET status='evaluated' WHERE market=? AND horizon=?", (market_id,horizon))
         return rows
 
     def attempt(self, decision_id, book_id, book, observed, accepting, min_shares=5):
+        # Lock before reading cash, exposure or settlement state. All writes and
+        # decisions in this operation commit or roll back as one transaction.
+        with self.db:
+            self.db.execute('BEGIN IMMEDIATE')
+            return self._attempt_locked(decision_id, book_id, book, observed, accepting, min_shares)
+
+    def _attempt_locked(self, decision_id, book_id, book, observed, accepting, min_shares=5):
         prior = self.db.execute('SELECT payload FROM executions WHERE id=?', (decision_id,)).fetchone()
         if prior: return json.loads(prior[0])
         record = self.db.execute('SELECT payload FROM decisions WHERE id=?', (decision_id,)).fetchone()
@@ -172,18 +224,35 @@ class Engine:
             available['asks'] = [[p, max(0., q-used.get(float(p),0.))] for p,q in book['asks']]
             result = execute(d, available, observed, accepting, budget, min_shares, notional_target=10.)
             result['allocation_basis'] = 'up to $10 pre-fee notional; partial if depth or cash constrained'
+            current_info=d.get('current_market_info') or {}
+            if result['executed'] and current_info.get('verified'):
+                rate=current_info['fee_rate']
+                result['current_fee_estimate_unrounded'] = sum(q*rate*p*(1-p) for p,q in result['levels'])
+                result['current_fee_estimate_note'] = 'cross-checked curve; rounding and timing not verified'
+            else:
+                result['current_fee_estimate_unrounded'] = None
+            if result['executed'] and result['total_acquisition_cost'] > budget:
+                result.update(executed=False, reason='rounding_exceeds_available_budget')
             if not result['executed'] and cash < 10 and result['reason']=='insufficient_depth_or_budget': result['reason']='cash_shortage_or_insufficient_depth'
-        with self.db:
-            self.db.execute('INSERT INTO executions VALUES (?,?)', (decision_id,dumps(result)))
-            if result['executed']:
-                position = dict(result, market=d['market'], event_id=d['event_id'], arm=arm, token_id=d.get('token_id'), opened_at=observed)
-                self.db.execute('INSERT INTO positions VALUES (?,?,?,?,?,0)', (decision_id,arm,d['market'],d['event_id'],dumps(position)))
-                self.db.execute('UPDATE cash SET amount=amount-? WHERE arm=?', (result['total_acquisition_cost'],arm))
-                for p,q in result['levels']:
-                    self.db.execute('INSERT INTO liquidity VALUES (?,?,?,?) ON CONFLICT(arm,book_id,price) DO UPDATE SET qty=qty+excluded.qty', (arm,book_id,p,q))
+        self.db.execute('INSERT INTO executions VALUES (?,?)', (decision_id,dumps(result)))
+        if result['executed']:
+            position = dict(result, market=d['market'], event_id=d['event_id'], arm=arm, token_id=d.get('token_id'), opened_at=observed)
+            self.db.execute('INSERT INTO positions VALUES (?,?,?,?,?,0)', (decision_id,arm,d['market'],d['event_id'],dumps(position)))
+            updated = self.db.execute('UPDATE cash SET amount=amount-? WHERE arm=? AND amount>=?', (result['total_acquisition_cost'],arm,result['total_acquisition_cost']))
+            if updated.rowcount != 1:
+                raise RuntimeError('cash invariant violation')
+            for p,q in result['levels']:
+                self.db.execute('INSERT INTO liquidity VALUES (?,?,?,?) ON CONFLICT(arm,book_id,price) DO UPDATE SET qty=qty+excluded.qty', (arm,book_id,p,q))
         return result
 
     def settle(self, position_id, evidence):
+        # Lock before reading cash, exposure or settlement state. All writes and
+        # decisions in this operation commit or roll back as one transaction.
+        with self.db:
+            self.db.execute('BEGIN IMMEDIATE')
+            return self._settle_locked(position_id, evidence)
+
+    def _settle_locked(self, position_id, evidence):
         """Apply synthetic test settlement only. Live redemption evidence is not yet implemented."""
         row = self.db.execute('SELECT * FROM positions WHERE id=?', (position_id,)).fetchone()
         if not row: raise KeyError(position_id)
@@ -191,16 +260,24 @@ class Engine:
         market = json.loads(self.db.execute('SELECT metadata FROM markets WHERE id=?',(row['market'],)).fetchone()[0])
         if not (evidence.get('source') == 'synthetic' and evidence.get('final') is True and evidence.get('settlement_available') is True and evidence.get('received_at') and evidence.get('winning_token') in market['tokens']):
             return False
-        p = json.loads(row['payload']); token = p.get('token_id') or market['tokens'][0 if p['side']=='A' else 1]
+        p = json.loads(row['payload']); token = p.get('token_id')
+        if token not in market['tokens']:
+            return False
         payout = p['shares'] if token == evidence['winning_token'] else 0.
         settlement = dict(evidence, payout=payout, realized_pnl=payout-p['total_acquisition_cost'])
-        with self.db:
-            self.db.execute('INSERT INTO settlements VALUES (?,?)',(position_id,dumps(settlement)))
-            self.db.execute('UPDATE positions SET settled=1 WHERE id=?',(position_id,))
-            self.db.execute('UPDATE cash SET amount=amount+? WHERE arm=?',(payout,row['arm']))
+        self.db.execute('INSERT INTO settlements VALUES (?,?)',(position_id,dumps(settlement)))
+        self.db.execute('UPDATE positions SET settled=1 WHERE id=?',(position_id,))
+        self.db.execute('UPDATE cash SET amount=amount+? WHERE arm=?',(payout,row['arm']))
         return True
 
     def settle_ctf(self, position_id, proof):
+        # Lock before reading cash, exposure or settlement state. All writes and
+        # decisions in this operation commit or roll back as one transaction.
+        with self.db:
+            self.db.execute('BEGIN IMMEDIATE')
+            return self._settle_ctf_locked(position_id, proof)
+
+    def _settle_ctf_locked(self, position_id, proof):
         """Settle a controlled CTF position after complete recorded proof validation.
 
         In strict mode proof must be present in resolution_checks, written by the
@@ -233,10 +310,9 @@ class Engine:
                       'proof_sha256':hashlib.sha256(dumps(proof).encode()).hexdigest(),
                       'payout':payout, 'payout_fraction':verified['token_payouts'][p['token_id']],
                       'realized_pnl':payout-p['total_acquisition_cost']}
-        with self.db:
-            self.db.execute('INSERT INTO settlements VALUES (?,?)', (position_id,dumps(settlement)))
-            self.db.execute('UPDATE positions SET settled=1 WHERE id=? AND settled=0', (position_id,))
-            self.db.execute('UPDATE cash SET amount=amount+? WHERE arm=?', (payout,row['arm']))
+        self.db.execute('INSERT INTO settlements VALUES (?,?)', (position_id,dumps(settlement)))
+        self.db.execute('UPDATE positions SET settled=1 WHERE id=? AND settled=0', (position_id,))
+        self.db.execute('UPDATE cash SET amount=amount+? WHERE arm=?', (payout,row['arm']))
         return True
 
     def report(self, arm, now):
@@ -264,19 +340,46 @@ class Engine:
             points = [{'timestamp':r['ts'], 'cash':r['cash'], 'marked_value':r['committed'],
                        'deployed_capital':r['committed'], 'realized_pnl':r['realized'], 'unrealized_pnl':0} for r in marks]
             transactions = [{'notional':x['acquisition_notional'], 'costs':x['fees']} for x in fills]
-            financial = summarize(points, transactions, [], rejected=sum(not x.get('executed') for x in executions))
+            weighted=[]
+            if settled and all(p.get('decision_weight') is not None and p.get('total_acquisition_cost',0)>0 for _,p in settled):
+                weighted=[{'return_per_dollar':s['realized_pnl']/p['total_acquisition_cost'],
+                           'weight':p['decision_weight']*p['total_acquisition_cost']} for s,p in settled]
+            financial = summarize(points, transactions, weighted, rejected=sum(not x.get('executed') for x in executions))
             financial['max_drawdown_marked'] = None
             financial['valuation_basis'] = 'cost basis; market-risk drawdown unavailable'
-            financial['event_weighted_return_unavailable_reason'] = 'prospective decision weights were not persisted'
+            financial['event_weighted_scope'] = 'settled positions only; unresolved positions excluded' if weighted else None
+            financial['event_weighted_return_unavailable_reason'] = None if weighted else 'no settled positions or decision-time weights missing'
         from statistics import mean, median
+        from appl.em1_paper.valuation import liquidation_estimate
+        valuation_positions = [dict(p, id=ident) for ident,p,done in all_positions if not done and p.get('token_id') and p.get('shares')]
+        books = {}
+        has_observations = self.db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='observations'").fetchone()
+        if has_observations and valuation_positions:
+            for position in valuation_positions:
+                candidates = self.db.execute('SELECT payload FROM observations WHERE market=? ORDER BY received DESC LIMIT 20', (position['market'],)).fetchall()
+                for candidate in candidates:
+                    book = json.loads(candidate['payload']).get('book')
+                    if book and book.get('token_id') == position['token_id']:
+                        books[position['token_id']] = book
+                        break
+        liquidation = liquidation_estimate(valuation_positions,books,now)
+        # Missing or unverified current fees make net liquidation proceeds unknown.
+        gross_values = [x['gross_proceeds'] for x in liquidation['positions'] if x['gross_proceeds'] is not None]
+        gross = sum(gross_values) if gross_values else None
         return {'arm':arm, 'initial_equity':1000., 'cost_basis_equity':cash+committed,
                 'cash':cash, 'committed':committed, 'pending_positions':len(positions),
                 'settled_positions':len(settled), 'realized_pnl':realized, 'settled_proceeds':proceeds,
                 'acquisition_notional':sum(x['acquisition_notional'] for x in fills),
                 'acquisition_cost':sum(x['total_acquisition_cost'] for x in fills),
                 'fees_assumed':sum(x['fees'] for x in fills),
+                'open_exposure_by_event':{event:sum(p['total_acquisition_cost'] for p in positions if p['event_id']==event) for event in sorted({p['event_id'] for p in positions})},
+                'open_exposure_by_market':{market_id:sum(p['total_acquisition_cost'] for p in positions if p['market']==market_id) for market_id in sorted({p['market'] for p in positions})},
                 'average_holding_seconds':mean(holdings) if holdings else None,
                 'median_holding_seconds':median(holdings) if holdings else None,
                 'current_capital_utilization':committed/1000., 'market_risk_drawdown':None,
-                'liquidation_value':None, 'liquidation_valuation_coverage':0 if positions else None,
+                'history':[{'timestamp':r['ts'],'cash':r['cash'],'committed':r['committed'],
+                            'equity':r['cash']+r['committed'],'realized_pnl':r['realized']} for r in marks],
+                'liquidation_value':None, 'observed_gross_liquidation_proceeds':gross,
+                'liquidation_valuation_coverage':liquidation['fully_observed']/len(positions) if positions else None,
+                'liquidation_valuation':liquidation,
                 'financial':financial}

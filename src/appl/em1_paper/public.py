@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 import hashlib
 import json
 import math
+import re
 import time
 
 from appl.em1_paper.engine import HORIZONS, RATES
@@ -50,8 +51,12 @@ def normalize_market(raw, event, category):
             raw.get('acceptingOrders') is True and raw.get('enableOrderBook') is True):
         return None, 'not_accepting'
     tokens, outcomes = _array(raw.get('clobTokenIds')), _array(raw.get('outcomes'))
-    if not isinstance(tokens, list) or len(tokens) != 2 or not all(str(x).isdecimal() for x in tokens) or len(set(tokens)) != 2:
+    if not isinstance(tokens, list) or len(tokens) != 2 or not all(str(x).isdecimal() for x in tokens):
         return None, 'invalid_tokens'
+    numeric_tokens = [int(x) for x in tokens]
+    if any(x <= 0 or x >= 2**256 for x in numeric_tokens) or len(set(numeric_tokens)) != 2:
+        return None, 'invalid_tokens'
+    tokens = [str(x) for x in numeric_tokens]
     if not isinstance(outcomes, list) or len(outcomes) != 2 or not all(isinstance(x, str) and x for x in outcomes):
         return None, 'invalid_outcomes'
     condition, event_id = raw.get('conditionId'), event.get('id')
@@ -59,11 +64,18 @@ def normalize_market(raw, event, category):
         end = datetime.fromisoformat(raw['endDate'].replace('Z', '+00:00')).timestamp()
     except (KeyError, TypeError, ValueError):
         return None, 'invalid_end'
-    if not condition or not event_id or category not in RATES:
+    if not isinstance(condition,str) or not re.fullmatch(r'0x[0-9a-fA-F]{64}',condition) or not event_id or category not in RATES:
         return None, 'invalid_identity_or_category'
-    return {'id': condition, 'event_id': str(event_id), 'related_event': event.get('seriesSlug'),
-            'tokens': list(map(str, tokens)), 'outcomes': outcomes, 'end': end,
-            'category': category, 'accepting': True}, None
+    question = raw.get('question')
+    if not isinstance(question,str) or not question.strip():
+        return None, 'missing_market_question'
+    market = {'venue':'polymarket-international', 'id': condition.lower(), 'event_id': str(event_id),
+              'related_event': event.get('seriesSlug'), 'question':question,
+              'tokens': list(map(str, tokens)), 'outcomes': outcomes, 'end': end,
+              'category': category, 'accepting': True,
+              'restriction_flags':{'market':raw.get('restricted'),'event':event.get('restricted')}}
+    market['metadata_version'] = hashlib.sha256(json.dumps(market,sort_keys=True).encode()).hexdigest()
+    return market, None
 
 
 def discover(client, now, max_markets, duration):
@@ -162,7 +174,7 @@ def validate_book(raw, token, condition, start, receipt):
         return None, str(exc)
 
 
-def discover_keyset(client, engine, now, max_pages=4, page_size=50):
+def discover_keyset(client, engine, now, max_pages=4, page_size=50, independence=None, verify_market_info=False):
     """Checkpoint each completed keyset page; failed pages are replayed safely.
 
     This is a diagnostic listing only. Embedded event tags and both explicit
@@ -178,6 +190,8 @@ def discover_keyset(client, engine, now, max_pages=4, page_size=50):
     db.execute("INSERT OR IGNORE INTO discovery_cursor VALUES ('markets',NULL,0)")
     db.commit()
     state = db.execute("SELECT cursor,cycle FROM discovery_cursor WHERE name='markets'").fetchone()
+    if state is None or not isinstance(state['cycle'], int) or state['cycle'] < 0 or (state['cursor'] is not None and (not isinstance(state['cursor'],str) or not state['cursor'])):
+        raise ValueError('invalid discovery checkpoint')
     cursor, cycle = state['cursor'], state['cycle']
     counts = Counter()
     seen_conditions, seen_tokens, seen_events = set(), set(), set()
@@ -240,18 +254,26 @@ def discover_keyset(client, engine, now, max_pages=4, page_size=50):
                             db.execute('INSERT OR REPLACE INTO discovery_event_cache VALUES (?,?,?)', (event_id, now, json.dumps(event, sort_keys=True)))
                     else:
                         counts['event_detail_identity_error'] += 1
+            for flag in restriction_classifications(raw, event):
+                counts['restriction:'+flag] += 1
             tags = event.get('tags')
             if not isinstance(tags, list) or not tags:
                 counts['missing_event_tags'] += 1
                 continue
             slugs = {x.get('slug') for x in tags if isinstance(x, dict)}
             category = next((cat for tag, cat in categories if tag in slugs), 'other')
-            for flag in restriction_classifications(raw, event):
-                counts['restriction:'+flag] += 1
             market, reason = normalize_market(raw, event, category)
             if reason:
                 counts['rejected:'+reason] += 1
                 continue
+            market['independence'] = independence(market, now) if independence else {'status':'UNKNOWN_INDEPENDENCE','reasons':['screening not configured']}
+            if verify_market_info:
+                from appl.em1_paper.market_metadata import observe_market_info
+                try:
+                    market['current_market_info'] = observe_market_info(client,market['id'],raw)
+                    counts['requests'] += 1
+                except ValueError as exc:
+                    market['current_market_info'] = {'verified':False,'reason':str(exc)}
             try:
                 prior = db.execute('SELECT metadata FROM markets WHERE id=?', (market['id'],)).fetchone()
                 if not prior or json.loads(prior['metadata']) != market:

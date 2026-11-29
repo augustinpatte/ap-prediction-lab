@@ -154,6 +154,7 @@ def observe_ctf_window(engine, rpc, client, condition_id, first_block, last_bloc
     markets = [m for m in response.get('markets',[]) if str(m.get('conditionId','')).lower()==condition_id.lower()]
     if len(markets) != 1:
         return {'status':'pending', 'reason':'market_identity_unavailable'}
+    received_at = received_at() if callable(received_at) else received_at
     proof = {'log':log, 'receipt':receipt, 'latest_block':latest,
              'market':markets[0], 'received_at':received_at}
     try:
@@ -169,3 +170,46 @@ def observe_ctf_window(engine, rpc, client, condition_id, first_block, last_bloc
     positions = engine.db.execute('SELECT id FROM positions WHERE market=? AND settled=0',(condition_id,)).fetchall()
     applied = sum(bool(engine.settle_ctf(row['id'],proof)) for row in positions)
     return {'status':'verified', 'positions_settled':applied, 'confirmations':verified['confirmations']}
+
+
+def initialize_ctf_scan(engine, rpc):
+    """Persist a pre-acquisition finalized anchor once for this database."""
+    db=engine.db
+    db.execute('CREATE TABLE IF NOT EXISTS ctf_anchor (id INTEGER PRIMARY KEY CHECK(id=1), block INTEGER NOT NULL)')
+    db.execute('CREATE TABLE IF NOT EXISTS ctf_scan (condition TEXT PRIMARY KEY, next_block INTEGER NOT NULL, status TEXT NOT NULL, reason TEXT)')
+    if not db.execute('SELECT 1 FROM ctf_anchor WHERE id=1').fetchone():
+        if db.execute('SELECT 1 FROM positions WHERE settled=0 LIMIT 1').fetchone():
+            raise ValueError('cannot infer safe CTF starting block for existing positions')
+        latest=int(rpc.call('eth_blockNumber'),16)
+        db.execute('INSERT INTO ctf_anchor VALUES (1,?)',(max(0,latest-128),))
+    db.commit()
+
+
+def poll_ctf_scans(engine, rpc, client, clock, max_windows=4):
+    """Advance bounded per-condition cursors; an inconclusive payout stays pending."""
+    if not 1 <= max_windows <= 20:
+        raise ValueError('invalid scan bound')
+    db=engine.db
+    anchor=db.execute('SELECT block FROM ctf_anchor WHERE id=1').fetchone()[0]
+    latest=int(rpc.call('eth_blockNumber'),16)
+    finalized=latest-128
+    with db:
+        for row in db.execute('SELECT DISTINCT market FROM positions WHERE settled=0').fetchall():
+            db.execute("INSERT OR IGNORE INTO ctf_scan VALUES (?,?,'pending',NULL)",(row['market'],anchor))
+    scanned=settled=0
+    for _ in range(max_windows):
+        row=db.execute("SELECT s.condition,s.next_block FROM ctf_scan s WHERE s.status='pending' AND s.next_block<=? AND EXISTS (SELECT 1 FROM positions p WHERE p.market=s.condition AND p.settled=0) ORDER BY s.next_block,s.condition LIMIT 1",(finalized,)).fetchone()
+        if not row: break
+        end=min(finalized,row['next_block']+9)
+        result=observe_ctf_window(engine,rpc,client,row['condition'],row['next_block'],end,clock)
+        scanned+=1;settled+=result.get('positions_settled',0)
+        with db:
+            if result['status']=='verified' or result.get('reason')=='no_resolution_in_window':
+                db.execute('UPDATE ctf_scan SET next_block=? WHERE condition=?',(end+1,row['condition']))
+            else:
+                db.execute("UPDATE ctf_scan SET status='blocked',reason=? WHERE condition=?",(result.get('reason','unverified'),row['condition']))
+    with db:
+        # This anchor is used only for positions opened after this poll. Existing
+        # positions retain their own cursor even when the process is offline.
+        db.execute('UPDATE ctf_anchor SET block=? WHERE id=1',(max(0,finalized),))
+    return {'windows_scanned':scanned,'positions_settled':settled,'finalized_block':finalized}

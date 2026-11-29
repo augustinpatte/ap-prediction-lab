@@ -1,0 +1,13 @@
+{
+  "status": "PARTIAL",
+  "tests": [
+    "separate SQLite process death before commit rolls back cash and position changes",
+    "duplicate acquisition and settlement across concurrent connections",
+    "pre-cutoff observations survive synthetic restart",
+    "conservative budget reservation survives process death"
+  ],
+  "limitations": [
+    "not the complete requested fault-injection matrix",
+    "no live restart with a position"
+  ]
+}

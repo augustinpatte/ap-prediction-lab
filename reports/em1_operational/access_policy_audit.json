@@ -1,5 +1,5 @@
 {
-  "status": "PUBLIC_RESEARCH_GUIDANCE_FOUND_SCOPE_AND_TERMS_REQUIRE_REVIEW",
+  "status": "AUTOMATED_GATHERING_TERMS_CONFLICT_UNRESOLVED",
   "checked_on": "2026-11-28",
   "sources": [
     "https://polymarket.com/tos",
@@ -13,8 +13,10 @@
     "Terms restrict access to data by specified professional capital-market clients and distributors without written agreement. Applicability to this specific project is not established.",
     "A market or event restricted flag is not a documented grant of public research rights. Missing and null fields remain unknown.",
     "No authorization to trade, submit orders or access restricted features is inferred.",
-    "Polymarket Institute explicitly describes Gamma and CLOB data for students and researchers, including spread and depth, and gives a restricted=true market as an example. This is evidence for informational research access, but does not waive terms, capital-market client restrictions, trading restrictions, or establish the semantics of each restriction flag."
+    "Polymarket Institute explicitly describes Gamma and CLOB data for students and researchers, including spread and depth, and gives a restricted=true market as an example. This is evidence for informational research access, but does not waive terms, capital-market client restrictions, trading restrictions, or establish the semantics of each restriction flag.",
+    "Terms prohibit use of data-mining tools, robots, crawlers or similar data-gathering tools to scrape or otherwise remove data from the Site, Interfaces or Features. The research guide encourages API use, but does not explicitly resolve whether continuous automated API collection is exempt. The live run was stopped when this conflict was identified."
   ],
   "admission_rule": "Existing explicit false market and event flags remain required; this is a conservative metadata filter, not proof of research permission.",
-  "remaining": "Determine applicable provider permissions, endpoint classification and jurisdiction before relying on live data. No geographic circumvention."
+  "remaining": "Clarify whether the terms prohibition on automated data-gathering tools applies to documented research API use; no trading or restriction circumvention.",
+  "owner_context": "Owner confirmed the project is independent personal research and is not conducted by or for a professional capital-market entity or market-data distributor."
 }

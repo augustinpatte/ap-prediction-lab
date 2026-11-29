@@ -4,8 +4,8 @@
     "evidence": "CLI help works"
   },
   "AC02": {
-    "status": "FAIL",
-    "evidence": "Checkpointed keyset listing is in foreground loop; full metadata, categories and live cursor behavior need verification."
+    "status": "PARTIAL",
+    "evidence": "Resumable keyset and periodic refresh implemented and synthetic tests pass; live restart and broad category coverage unverified."
   },
   "AC03": {
     "status": "PARTIAL",
@@ -16,8 +16,8 @@
     "evidence": "Metadata version history and conflicting or duplicate tokens tested; cross-source identity verification incomplete"
   },
   "AC05": {
-    "status": "FAIL",
-    "evidence": "Independence screening incomplete"
+    "status": "PARTIAL",
+    "evidence": "Condition and event overlap screening is attached to diagnostic decisions; token and related-group coverage remains unknown."
   },
   "AC06": {
     "status": "PASS",
@@ -44,8 +44,8 @@
     "evidence": "Execution snapshots shared for matching groups; decision scheduling and full pairing not comprehensively tested"
   },
   "AC12": {
-    "status": "FAIL",
-    "evidence": "Applicable current fee not verified"
+    "status": "PARTIAL",
+    "evidence": "Optional Gamma/CLOB fee and identity comparison and separate unrounded estimate implemented; live market-specific fees not verified."
   },
   "AC13": {
     "status": "PARTIAL",
@@ -60,8 +60,8 @@
     "evidence": "Synthetic positions survive reopen; live positions unavailable"
   },
   "AC16": {
-    "status": "PARTIAL",
-    "evidence": "SQLite identifiers prevent repeated inserts; crash matrix incomplete"
+    "status": "PASS",
+    "evidence": "Unique acquisition identifier and transaction lock tested with concurrent attempts and transaction rollback."
   },
   "AC17": {
     "status": "PARTIAL",
@@ -72,12 +72,12 @@
     "evidence": "A live ordinary binary token mapping matched derived USDC.e CTF positions; negative-risk and other structures unsupported."
   },
   "AC19": {
-    "status": "PARTIAL",
-    "evidence": "Live evidence applied to an in-memory synthetic position exactly once; crash and concurrent settlement matrix incomplete."
+    "status": "PASS",
+    "evidence": "Duplicate synthetic and CTF settlements rejected; concurrent duplicate settlement tested."
   },
   "AC20": {
     "status": "PARTIAL",
-    "evidence": "Settlement proceeds and holding durations integrated; event weights and full calendar accounting remain incomplete"
+    "evidence": "Persisted proceeds, holding times, causal decision weights and UTC return summaries integrated; full concentration and market-value reporting remain."
   },
   "AC21": {
     "status": "PARTIAL",
@@ -85,15 +85,15 @@
   },
   "AC22": {
     "status": "PARTIAL",
-    "evidence": "State-driven portfolio table and evidence gaps replace raw JSON; required charts and freshness indicators remain incomplete"
+    "evidence": "State-driven portfolio dashboard includes observed cost-basis, cash, committed and realized-profit series when available; additional charts and freshness coverage remain."
   },
   "AC23": {
     "status": "PARTIAL",
-    "evidence": "Streamed body cap and error-body counting tested; interruptions, concurrent processes and wire overhead remain"
+    "evidence": "Atomic run reservation, concurrent reservation and crash retention tested; physical transport and non-reserving clients remain limitations."
   },
   "AC24": {
     "status": "PARTIAL",
-    "evidence": "Basic reopen tested; crash matrix incomplete"
+    "evidence": "Process-death transaction rollback and synthetic restart covered; requested full crash matrix and live position restart remain."
   },
   "AC25": {
     "status": "FAIL",
@@ -101,7 +101,7 @@
   },
   "AC26": {
     "status": "FAIL",
-    "evidence": "Prior diagnostic too short and no new measured live run"
+    "evidence": "Approximately 257-second live run stopped on provider terms conflict, with no admitted market or model invocation."
   },
   "AC27": {
     "status": "FAIL",
@@ -117,6 +117,6 @@
   },
   "AC30": {
     "status": "PARTIAL",
-    "evidence": "Prior safe commit was pushed; current changes pending publication"
+    "evidence": "Earlier safe commits pushed; current changes await publication."
   }
 }

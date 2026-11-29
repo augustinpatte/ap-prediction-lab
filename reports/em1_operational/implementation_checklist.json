@@ -12,67 +12,77 @@
     "M01": {
       "name": "Source and access verification",
       "status": "IN PROGRESS",
-      "remaining": "Determine applicability of provider terms to this specific research and environment; no admission policy inferred from a successful GET."
+      "remaining": "Provider research guide and automated-gathering terms conflict; clarification needed before collection."
     },
     "M02": {
       "name": "Robust market discovery",
-      "status": "IN PROGRESS"
+      "status": "IN PROGRESS",
+      "remaining": "Keyset cursor and rolling refresh implemented; permitted live full category coverage and restart remain unverified."
     },
     "M03": {
       "name": "Market identity and independence",
-      "status": "IN PROGRESS"
+      "status": "IN PROGRESS",
+      "remaining": "Condition/event overlap screening and identity versioning exist; token and related-group prior manifests remain incomplete."
     },
     "M04": {
       "name": "Point-in-time reference prices",
       "status": "IN PROGRESS",
-      "remaining": "Verify the provider price-history convention and live equivalence; midpoint remains diagnostic."
+      "remaining": "Original historical price grid identified; live equivalence unverified."
     },
     "M05": {
       "name": "REST and WebSocket observation integration",
-      "status": "IN PROGRESS"
+      "status": "IN PROGRESS",
+      "remaining": "REST integrated; WebSocket remains separate and not confirmatory."
     },
     "M06": {
       "name": "Scheduling and execution",
-      "status": "IN PROGRESS"
+      "status": "IN PROGRESS",
+      "remaining": "Persisted pre-cutoff inputs, late rejection and latency tests implemented; higher-load scheduling needs verification."
     },
     "M07": {
       "name": "Fee, tick, depth and acquisition accounting",
-      "status": "IN PROGRESS"
+      "status": "IN PROGRESS",
+      "remaining": "Historical cost preserved; optional cross-source fee checks and separate estimate added; live current fees unverified."
     },
     "M08": {
       "name": "Persistent portfolios and risk controls",
-      "status": "IN PROGRESS"
+      "status": "IN PROGRESS",
+      "remaining": "Six ledgers, transaction locks, triggers and crash tests; full invariants and failure matrix remain."
     },
     "M09": {
       "name": "Evidence-backed settlement",
       "status": "IN PROGRESS",
-      "remaining": "Verify public final payout mapping and settlement availability; do not settle unresolved evidence."
+      "remaining": "Live ordinary binary CTF example verified and applied to synthetic position; foreground scanner synthetic lifecycle passes; live settlement unverified."
     },
     "M10": {
       "name": "Financial and risk reporting",
-      "status": "IN PROGRESS"
+      "status": "IN PROGRESS",
+      "remaining": "Persisted reporting and bid-depth valuation partially implemented; complete valuation, concentration and calendar tests remain."
     },
     "M11": {
       "name": "Resource efficiency and fault recovery",
-      "status": "IN PROGRESS"
+      "status": "IN PROGRESS",
+      "remaining": "Atomic budget reservation and interruption tests; physical wire overhead and non-reserving clients remain limitations."
     },
     "M12": {
       "name": "Comprehensive verification",
-      "status": "IN PROGRESS"
+      "status": "IN PROGRESS",
+      "remaining": "Broader synthetic matrix added; full requested matrix remains."
     },
     "M13": {
       "name": "Live end-to-end diagnostics",
       "status": "IN PROGRESS",
-      "remaining": "A new long live diagnostic has not been run; prior run did not reach the model."
+      "remaining": "Approximately 257-second pilot stopped on terms ambiguity; no live model invocation."
     },
     "M14": {
       "name": "Confirmatory preregistration and launch readiness",
       "status": "IN PROGRESS",
-      "remaining": "Machine-enforced comprehensive readiness gate and prospective registration remain incomplete; confirmatory mode disabled."
+      "remaining": "Readiness command fails closed; confirmation runner and frozen registration absent."
     },
     "M15": {
       "name": "Publication and reproducibility",
-      "status": "IN PROGRESS"
+      "status": "IN PROGRESS",
+      "remaining": "Incremental publication active; finish audit, resource and reproducibility artifacts."
     }
   }
 }

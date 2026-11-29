@@ -152,7 +152,7 @@ def test_keyset_discovery_resumes_and_rejects_repeated_cursor(tmp_path):
     engine = Engine(tmp_path/'keyset.db', Bundle.from_state(manifest['body']['entry_model']))
     raw = {'restricted':False, 'active':True, 'closed':False, 'acceptingOrders':True,
            'enableOrderBook':True, 'clobTokenIds':'["1","2"]', 'outcomes':'["A","B"]',
-           'conditionId':'c', 'endDate':'2030-01-01T00:00:00Z',
+           'conditionId':'0x'+'ab'*32, 'question':'Test market?', 'endDate':'2030-01-01T00:00:00Z',
            'events':[{'id':'e', 'restricted':False, 'tags':[{'slug':'sports'}]}]}
     class Client:
         def __init__(self): self.calls=[]
@@ -184,7 +184,7 @@ def test_keyset_fetches_missing_event_metadata_without_assuming_flags(tmp_path):
     engine = Engine(tmp_path/'details.db', Bundle.from_state(manifest['body']['entry_model']))
     raw = {'restricted':False, 'active':True, 'closed':False, 'acceptingOrders':True,
            'enableOrderBook':True, 'clobTokenIds':'["1","2"]', 'outcomes':'["A","B"]',
-           'conditionId':'c', 'endDate':'2030-01-01T00:00:00Z', 'events':[{'id':'42'}]}
+           'conditionId':'0x'+'ab'*32, 'question':'Test market?', 'endDate':'2030-01-01T00:00:00Z', 'events':[{'id':'42'}]}
     class Client:
         def __init__(self): self.paths=[]
         def get_json(self, url, params=None):
@@ -199,3 +199,298 @@ def test_keyset_fetches_missing_event_metadata_without_assuming_flags(tmp_path):
     discover_keyset(client, engine, 1001, max_pages=1)
     assert len(client.paths) == 4
     engine.close()
+
+
+def test_snapshot_rejects_future_exchange_time_with_clock_check(tmp_path, monkeypatch):
+    from appl.em1_paper.engine import Engine
+    clock=Clock()
+    monkeypatch.setattr(orchestrator,'time',clock)
+    class Client:
+        def get_json(self,url,params):
+            return {'asset_id':params['token_id'],'market':'c','tick_size':'0.01','min_order_size':'1',
+                    'timestamp':str(int((clock.time()+5)*1000)),'bids':[{'price':'.4','size':'10'}],
+                    'asks':[{'price':'.5','size':'10'}]}
+    e=Engine(tmp_path/'clock.db',None)
+    e.db.execute('CREATE TABLE observations (market TEXT, side TEXT, started REAL, received REAL, payload TEXT)')
+    result=orchestrator._snapshot(e,Client(),{'id':'c','tokens':['1','2']},
+        clock_estimate={'request_mono_end':clock.monotonic(),'offset_seconds':0,'uncertainty_seconds':1})
+    assert result is None
+    assert e.db.execute('SELECT count(*) FROM observations').fetchone()[0]==2
+    e.close()
+
+
+def test_keyset_records_restrictions_even_when_tags_missing(tmp_path):
+    from appl.em1_paper.public import discover_keyset
+    from appl.em1_paper.engine import Engine
+    e=Engine(tmp_path/'flags.db',None)
+    class Client:
+        def get_json(self,url,params):
+            return {'markets':[{'conditionId':'c','restricted':True,'events':[{'id':'1','restricted':True}]}]}
+    admitted,audit=discover_keyset(Client(),e,1000,max_pages=1)
+    assert not admitted and audit['missing_event_tags']==1
+    assert audit['restriction:EXPLICITLY_RESTRICTED']==1
+    e.close()
+
+
+def test_genuine_horizon_uses_persisted_pre_cutoff_books(tmp_path,monkeypatch):
+    from appl.em1_paper.engine import Engine
+    root=Path.cwd();clock=Clock()
+    class Config:
+        budgets=SimpleNamespace(max_download_gb=5,max_storage_gb=5)
+        def path(self,*parts): return root.joinpath(*parts) if parts[0]=='experiments' else tmp_path.joinpath(*parts)
+    class Client:
+        bytes_downloaded=0
+        def __init__(self,*args,**kwargs): pass
+        def get_json(self,url,params):
+            return {'asset_id':params['token_id'],'market':'c','tick_size':'.01','min_order_size':'1',
+                    'timestamp':str(int(clock.time()*1000)),'hash':'one',
+                    'bids':[{'price':'.49','size':'1000'}],'asks':[{'price':'.51','size':'1000'}]}
+        def stats(self): return {'requests':0,'bytes_downloaded':0}
+        def close(self): pass
+    market={'id':'c','event_id':'e','tokens':['11','22'],'outcomes':['A','B'],
+            'end':4610.,'category':'tech','accepting':True}
+    def discover(client,engine,now,**kwargs):
+        engine.admit(market,now)
+        return [market],{'admitted':1}
+    monkeypatch.setattr(orchestrator,'time',clock)
+    monkeypatch.setattr(orchestrator,'ReadOnlyClient',Client)
+    monkeypatch.setattr(orchestrator,'discover_keyset',discover)
+    monkeypatch.setattr(orchestrator,'_refresh',lambda c,m:m)
+    args=SimpleNamespace(state=str(tmp_path/'horizon.db'),resume=False,mode='diagnostic',minutes=.3,
+                         max_markets=1,max_mb=1,immediate_diagnostic=False)
+    assert orchestrator.run(Config(),args)==0
+    import sqlite3
+    db=sqlite3.connect(args.state)
+    stored=json.loads(db.execute("SELECT payload FROM decision_inputs WHERE horizon='1h'").fetchone()[0])
+    decision=json.loads(db.execute("SELECT payload FROM decisions WHERE arm='P0-T300' AND horizon='1h'").fetchone()[0])
+    assert stored['reference']['received_at']<=1010
+    assert decision['decision_ts']==1010 and decision['invoked_at']>=1010
+    assert 'p_hat' in decision and decision['configuration']=='EM1-MIDPOINT-DIAGNOSTIC'
+    db.close()
+
+
+def test_restart_uses_cached_cutoff_data_not_later_quotes(tmp_path,monkeypatch):
+    root=Path.cwd();clock=Clock()
+    class Config:
+        budgets=SimpleNamespace(max_download_gb=5,max_storage_gb=5)
+        def path(self,*parts): return root.joinpath(*parts) if parts[0]=='experiments' else tmp_path.joinpath(*parts)
+    class Client:
+        bytes_downloaded=0
+        def __init__(self,*a,**kw): pass
+        def get_json(self,url,params):
+            return {'asset_id':params['token_id'],'market':'c','tick_size':'.01','min_order_size':'1',
+                    'timestamp':str(int(clock.time()*1000)),'hash':'one',
+                    'bids':[{'price':'.49','size':'1000'}],'asks':[{'price':'.51','size':'1000'}]}
+        def stats(self): return {'requests':0,'bytes_downloaded':0}
+        def close(self): pass
+    market={'id':'c','event_id':'e','tokens':['11','22'],'outcomes':['A','B'],'end':4610.,'category':'tech','accepting':True}
+    def discover(client,engine,now,**kw):
+        if not engine.db.execute('SELECT 1 FROM markets WHERE id=?',('c',)).fetchone(): engine.admit(market,now)
+        return [market],{'admitted':1}
+    monkeypatch.setattr(orchestrator,'time',clock);monkeypatch.setattr(orchestrator,'ReadOnlyClient',Client)
+    monkeypatch.setattr(orchestrator,'discover_keyset',discover);monkeypatch.setattr(orchestrator,'_refresh',lambda c,m:m)
+    args=SimpleNamespace(state=str(tmp_path/'resume.db'),resume=False,mode='diagnostic',minutes=.1,
+                         max_markets=1,max_mb=1,immediate_diagnostic=False)
+    assert orchestrator.run(Config(),args)==0
+    clock.t=1012;args.resume=True;args.minutes=.02
+    assert orchestrator.run(Config(),args)==0
+    import sqlite3
+    db=sqlite3.connect(args.state)
+    decision=json.loads(db.execute("SELECT payload FROM decisions WHERE arm='P0-T300' AND horizon='1h'").fetchone()[0])
+    assert decision['invoked_at']==1012 and decision['reference']['received_at']==1000
+    assert 'p_hat' in decision
+    db.close()
+
+
+def test_provider_denial_is_journaled_and_reservation_reconciled(tmp_path,monkeypatch):
+    import sqlite3
+    from appl.ingestion.http import AccessRefused
+    from appl.ingestion.storage import DownloadLedger
+    root=Path.cwd()
+    class Config:
+        budgets=SimpleNamespace(max_download_gb=5,max_storage_gb=5)
+        def path(self,*parts): return root.joinpath(*parts) if parts[0]=='experiments' else tmp_path.joinpath(*parts)
+    class Client:
+        bytes_downloaded=123
+        def __init__(self,*a,**kw): pass
+        def get_json(self,*a,**kw): raise AccessRefused('HTTP 403; not retried')
+        def close(self): pass
+    monkeypatch.setattr(orchestrator,'ReadOnlyClient',Client)
+    args=SimpleNamespace(state=str(tmp_path/'denied.db'),resume=False,mode='diagnostic',minutes=1,
+                         max_markets=1,max_mb=1,immediate_diagnostic=False)
+    with pytest.raises(AccessRefused): orchestrator.run(Config(),args)
+    db=sqlite3.connect(args.state)
+    assert db.execute('SELECT kind FROM run_faults').fetchone()[0]=='AccessRefused'
+    db.close()
+    assert DownloadLedger(tmp_path/'data/download_ledger.json').total()==123
+
+
+def test_actual_orchestrator_scans_and_settles_supported_ctf_positions(tmp_path,monkeypatch):
+    from appl.em1_paper.settlement import USDC_E, binary_position_id
+    from test_em1_settlement import resolution
+    root=Path.cwd();clock=Clock();log=resolution(0,1);cid=log['topics'][1]
+    log['blockNumber']=hex(460)
+    tokens=[binary_position_id(cid,i,USDC_E) for i in (1,2)]
+    market={'id':cid,'event_id':'e','tokens':tokens,'outcomes':['A','B'],'end':4602.,'category':'tech','accepting':True}
+    gamma={'conditionId':cid,'questionID':log['topics'][3],'negRisk':False,'closed':True,
+           'umaResolutionStatus':'resolved','clobTokenIds':tokens,'outcomePrices':['0','1']}
+    class Config:
+        budgets=SimpleNamespace(max_download_gb=5,max_storage_gb=5)
+        def path(self,*parts): return root.joinpath(*parts) if parts[0]=='experiments' else tmp_path.joinpath(*parts)
+    class Client:
+        bytes_downloaded=0
+        def __init__(self,*a,**kw): pass
+        def get_json(self,url,params):
+            if url.endswith('/markets/keyset'): return {'markets':[gamma]}
+            return {'asset_id':params['token_id'],'market':cid,'tick_size':'.01','min_order_size':'1',
+                    'timestamp':str(int(clock.time()*1000)),'hash':'one',
+                    'bids':[{'price':'.49','size':'1000'}],'asks':[{'price':'.51','size':'1000'}]}
+        def stats(self): return {'requests':0,'bytes_downloaded':0}
+        def close(self): pass
+    class RPC:
+        bytes_downloaded=0
+        def __init__(self,*a,**kw): pass
+        def call(self,method,params=None):
+            if method=='eth_blockNumber': return hex(300+int((clock.t-1000)/2))
+            if method=='eth_getLogs':
+                spec=params[0];return [log] if int(spec['fromBlock'],16)<=460<=int(spec['toBlock'],16) else []
+            if method=='eth_getTransactionReceipt': return {'status':'0x1','logs':[log]}
+            raise AssertionError(method)
+        def close(self): pass
+    def discover(client,engine,now,**kw):
+        if not engine.db.execute('SELECT 1 FROM markets WHERE id=?',(cid,)).fetchone(): engine.admit(market,now)
+        return [market],{'admitted':1}
+    monkeypatch.setattr(orchestrator,'time',clock);monkeypatch.setattr(orchestrator,'ReadOnlyClient',Client)
+    monkeypatch.setattr(orchestrator,'RpcClient',RPC);monkeypatch.setattr(orchestrator,'discover_keyset',discover)
+    monkeypatch.setattr(orchestrator,'_refresh',lambda client,m:m)
+    args=SimpleNamespace(state=str(tmp_path/'ctf.db'),resume=False,mode='diagnostic',minutes=11.2,
+                         max_markets=1,max_mb=1,immediate_diagnostic=False,ctf_settlement=True)
+    assert orchestrator.run(Config(),args)==0
+    import sqlite3
+    db=sqlite3.connect(args.state)
+    assert db.execute('SELECT count(*) FROM settlements').fetchone()[0]==3
+    assert db.execute("SELECT count(*) FROM positions WHERE settled=1 AND arm LIKE '%T300'").fetchone()[0]==3
+    assert db.execute("SELECT count(*) FROM positions WHERE settled=0 AND arm LIKE '%T600'").fetchone()[0]==3
+    db.close()
+    args.resume=True;args.minutes=.02
+    assert orchestrator.run(Config(),args)==0
+    db=sqlite3.connect(args.state)
+    assert db.execute('SELECT count(*) FROM settlements').fetchone()[0]==3
+    db.close()
+
+
+def test_dashboard_draws_only_observed_history():
+    p={'arm':'P0-T300','initial_equity':1000,'cash':990,'committed':10,'pending_positions':1,
+       'settled_positions':0,'realized_pnl':0,'cost_basis_equity':1000,'fees_assumed':0,
+       'current_capital_utilization':.01,
+       'history':[{'timestamp':1,'equity':1000,'cash':1000,'committed':0,'realized_pnl':0},
+                  {'timestamp':2,'equity':1000,'cash':990,'committed':10,'realized_pnl':0}]}
+    result={'portfolios':[p],'mode':'diagnostic','model_invocations':1,'execution_attempts':1,
+            'upcoming_decisions':0,'coverage':{},'decision_reasons':{}}
+    page=orchestrator.render_dashboard(result)
+    assert '<polyline' in page and 'Cost-basis equity by portfolio' in page
+    p['history']=[]
+    assert '<polyline' not in orchestrator.render_dashboard(result)
+
+
+def test_simultaneous_horizons_collect_before_cutoff_without_blocking_sleep(tmp_path,monkeypatch):
+    root=Path.cwd();clock=Clock()
+    class Config:
+        budgets=SimpleNamespace(max_download_gb=5,max_storage_gb=5)
+        def path(self,*parts): return root.joinpath(*parts) if parts[0]=='experiments' else tmp_path.joinpath(*parts)
+    markets=[{'id':'a','event_id':'e1','tokens':['11','12'],'outcomes':['A','B'],'end':4610.,'category':'tech','accepting':True},
+             {'id':'b','event_id':'e2','tokens':['21','22'],'outcomes':['A','B'],'end':4610.,'category':'tech','accepting':True}]
+    mapping={t:m['id'] for m in markets for t in m['tokens']}
+    class Client:
+        bytes_downloaded=0
+        def __init__(self,*a,**kw): pass
+        def get_json(self,url,params):
+            clock.sleep(2)
+            token=params['token_id']
+            return {'asset_id':token,'market':mapping[token],'tick_size':'.01','min_order_size':'1',
+                    'timestamp':str(int(clock.time()*1000)),'hash':'x',
+                    'bids':[{'price':'.49','size':'1000'}],'asks':[{'price':'.51','size':'1000'}]}
+        def stats(self): return {'requests':0,'bytes_downloaded':0}
+        def close(self): pass
+    def discover(client,engine,now,**kw):
+        for m in markets: engine.admit(m,now)
+        return markets,{'admitted':2}
+    monkeypatch.setattr(orchestrator,'time',clock);monkeypatch.setattr(orchestrator,'ReadOnlyClient',Client)
+    monkeypatch.setattr(orchestrator,'discover_keyset',discover);monkeypatch.setattr(orchestrator,'_refresh',lambda c,m:m)
+    args=SimpleNamespace(state=str(tmp_path/'simultaneous.db'),resume=False,mode='diagnostic',minutes=.3,
+                         max_markets=2,max_mb=1,immediate_diagnostic=False)
+    assert orchestrator.run(Config(),args)==0
+    import sqlite3
+    db=sqlite3.connect(args.state)
+    ds=[json.loads(x[0]) for x in db.execute("SELECT payload FROM decisions WHERE arm='P0-T300' AND horizon='1h'")]
+    assert len(ds)==2 and all('p_hat' in d for d in ds)
+    assert all(d['reference']['received_at']<=1010 for d in ds)
+    db.close()
+
+
+def test_metadata_failure_does_not_fabricate_future_execution_time(tmp_path,monkeypatch):
+    root=Path.cwd();clock=Clock()
+    class Config:
+        budgets=SimpleNamespace(max_download_gb=5,max_storage_gb=5)
+        def path(self,*parts): return root.joinpath(*parts) if parts[0]=='experiments' else tmp_path.joinpath(*parts)
+    class Client:
+        bytes_downloaded=0
+        def __init__(self,*a,**kw): pass
+        def get_json(self,url,params):
+            return {'asset_id':params['token_id'],'market':'c','tick_size':'.01','min_order_size':'1',
+                    'timestamp':str(int(clock.time()*1000)),'hash':'one',
+                    'bids':[{'price':'.49','size':'1000'}],'asks':[{'price':'.51','size':'1000'}]}
+        def stats(self): return {'requests':0,'bytes_downloaded':0}
+        def close(self): pass
+    market={'id':'c','event_id':'e','tokens':['11','22'],'outcomes':['A','B'],'end':10000.,'category':'tech','accepting':True}
+    def discover(client,engine,now,**kw):
+        if not engine.db.execute('SELECT 1 FROM markets').fetchone(): engine.admit(market,now)
+        return [market],{'admitted':1}
+    failed=[]
+    def refresh(client,m):
+        if clock.t>=1300 and not failed:
+            failed.append(clock.t);return None
+        return m
+    monkeypatch.setattr(orchestrator,'time',clock);monkeypatch.setattr(orchestrator,'ReadOnlyClient',Client)
+    monkeypatch.setattr(orchestrator,'discover_keyset',discover);monkeypatch.setattr(orchestrator,'_refresh',refresh)
+    args=SimpleNamespace(state=str(tmp_path/'metadata.db'),resume=False,mode='diagnostic',minutes=5.1,
+                         max_markets=1,max_mb=1,immediate_diagnostic=True)
+    assert orchestrator.run(Config(),args)==0
+    import sqlite3
+    db=sqlite3.connect(args.state)
+    records=[json.loads(x[0]) for x in db.execute('SELECT payload FROM executions')]
+    assert failed==[1300] and len(records)==3
+    assert all(x['execution_observed_ts']==1301 for x in records)
+    assert db.execute("SELECT count(*) FROM observations WHERE side='META'").fetchone()[0]==1
+    db.close()
+
+
+def test_invalid_discovery_checkpoint_is_rejected_before_network(tmp_path):
+    from appl.em1_paper.public import discover_keyset
+    from appl.em1_paper.engine import Engine
+    e=Engine(tmp_path/'corrupt.db',None)
+    e.db.execute('CREATE TABLE discovery_cursor (name TEXT PRIMARY KEY,cursor TEXT,cycle INTEGER NOT NULL)')
+    e.db.execute("INSERT INTO discovery_cursor VALUES ('markets','',-1)");e.db.commit()
+    class Client:
+        def get_json(self,*args): raise AssertionError('network must not be used')
+    with pytest.raises(ValueError,match='invalid discovery checkpoint'): discover_keyset(Client(),e,1000)
+    e.close()
+
+
+def test_normalization_rejects_duplicate_numeric_and_invalid_condition():
+    raw={'restricted':False,'active':True,'closed':False,'acceptingOrders':True,'enableOrderBook':True,
+         'clobTokenIds':['01','1'],'outcomes':['A','B'],'conditionId':'0x'+'ab'*32,'endDate':'2030-01-01T00:00:00Z'}
+    assert normalize_market(raw,{'id':'1','restricted':False},'sports')[1]=='invalid_tokens'
+    raw['clobTokenIds']=['1','2'];raw['conditionId']='not-a-condition'
+    assert normalize_market(raw,{'id':'1','restricted':False},'sports')[1]=='invalid_identity_or_category'
+
+
+def test_normalized_market_records_question_outcomes_and_metadata_version():
+    raw={'restricted':False,'active':True,'closed':False,'acceptingOrders':True,'enableOrderBook':True,
+         'clobTokenIds':['1','2'],'outcomes':['Red','Blue'],'conditionId':'0x'+'ab'*32,
+         'endDate':'2030-01-01T00:00:00Z','question':'Which color?'}
+    market,error=normalize_market(raw,{'id':'1','restricted':False},'sports')
+    assert error is None and market['question']=='Which color?' and market['outcomes']==['Red','Blue']
+    assert market['venue']=='polymarket-international' and len(market['metadata_version'])==64
+    assert market['restriction_flags']=={'market':False,'event':False}
+    assert normalize_market(raw | {'question':''},{'id':'1','restricted':False},'sports')[1]=='missing_market_question'

@@ -4,6 +4,8 @@ Daily equity points are marks, not executable liquidation values. This module ne
 """
 from datetime import datetime, timezone
 from collections import defaultdict
+from statistics import mean, median
+import math
 
 
 def summarize(points, executions, events, rejected=0):
@@ -35,7 +37,25 @@ def summarize(points, executions, events, rejected=0):
         raise ValueError('event weights must be positive')
     event_return = sum(float(e['return_per_dollar']) * float(e['weight']) for e in events) / weight if events else None
     holdings = sorted(float(e['holding_seconds']) for e in executions if e.get('holding_seconds') is not None)
-    return {'start_timestamp': times[0], 'end_timestamp': times[-1], 'calendar_days': seconds / 86400,
+    monthly = list(returns['monthly'].values())
+    daily = list(returns['daily'].values())
+    monthly_detail = list(periods['monthly'].values())
+    rolling = {}
+    for window in (7,30,90):
+        rolling[str(window)+'d'] = {list(returns['daily'])[i]: math.prod(1+r for r in daily[i-window+1:i+1])-1
+                                    for i in range(window-1,len(daily))}
+    regularity = {'average_daily_return':mean(daily) if daily else None,
+                  'daily_return_dispersion':math.sqrt(mean((x-mean(daily))**2 for x in daily)) if daily else None,
+                  'daily_downside_deviation':math.sqrt(mean(min(x,0)**2 for x in daily)) if daily else None,
+                  'median_monthly_return':median(monthly) if monthly else None,
+                  'positive_months':sum(p['net_pnl']>0 for p in monthly_detail),
+                  'negative_months':sum(p['net_pnl']<0 for p in monthly_detail),
+                  'flat_months':sum(p['net_pnl']==0 for p in monthly_detail),
+                  'flat_months_note':'zero P&L does not establish no activity',
+                  'worst_week':min(returns['weekly'].values()) if returns['weekly'] else None,
+                  'worst_month':min(monthly) if monthly else None,
+                  'rolling_returns':rolling}
+    return {'return_regularity':regularity,'start_timestamp': times[0], 'end_timestamp': times[-1], 'calendar_days': seconds / 86400,
             'total_net_return': equity[-1] / equity[0] - 1, 'capital_weighted_return': equity[-1] / equity[0] - 1,
             'capital_weighted_denominator': 'initial equity; no external cash flows', 'event_weighted_return': event_return,
             'event_weighted_denominator': weight, 'daily_marked_equity': [{'timestamp': t, 'equity': e} for t, e in zip(times, equity)],

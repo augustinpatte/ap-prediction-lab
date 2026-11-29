@@ -1,0 +1,45 @@
+{
+  "status": "bounded metadata-only review",
+  "sources": [
+    {
+      "source": "https://huggingface.co/datasets/DineshKumar8399/polymarket-orderbook-dataset",
+      "license": "CC BY 4.0 per NOTICE",
+      "coverage": "2026-07-10 through 2026-09-13, before frozen model training cutoff",
+      "fields": "best bid and ask; no order-book depth quantities in quote schema",
+      "file_size": "dataset page reports 223 MB total; metadata file 3.78 MB",
+      "use": "possible separate engineering diagnostics, not independent confirmation or depth-limited acquisition evidence",
+      "downloaded": false
+    },
+    {
+      "source": "https://archive.pmxt.dev/dashboard",
+      "license": "provider search listing says CC BY 4.0; direct page timed out",
+      "use": "potential archived depth; exact recent eligible market coverage, sizes and access not verified",
+      "downloaded": false
+    },
+    {
+      "source": "https://vike.io/data/polymarket",
+      "license": "not established in this review",
+      "use": "historical depth offered; previous project audit found 25.89 GB daily partition beyond remaining project budget",
+      "downloaded": false
+    },
+    {
+      "source": "https://huggingface.co/datasets/trentmkelly/polymarket_historical_data",
+      "license": "CC BY 4.0 limited to rights licensor may grant; users responsible for applicable terms",
+      "coverage": "legacy sparse snapshots from July through November 2026; v2 hourly releases with receipt clocks and metadata versions, under validation",
+      "depth": "both book snapshots and deltas, but no guarantee of complete upstream coverage; reference price adapter unavailable according to dataset card",
+      "size": "52.9 GB total, v2 book snapshots 3.62 GB; per-shard selection not established",
+      "use": "promising diagnostic source, not automatic independent confirmation",
+      "downloaded": false
+    },
+    {
+      "source": "https://huggingface.co/datasets/ithiria894/polymarket-l2-orderbook",
+      "license": "CC BY 4.0 per dataset card",
+      "coverage": "crypto_all on 2026-11-16 and 2026-11-17; includes more than five-minute markets",
+      "depth": "raw snapshots and deltas, collector reports snapshot-reconstruction mismatch and gaps",
+      "size": "2026-11-17 hourly book snapshots roughly 3 to 16 MB; accompanying deltas and market metadata not yet sized",
+      "use": "potential bounded diagnostic once relevant market IDs, horizon times and permitted data-use scope are established",
+      "downloaded": false
+    }
+  ],
+  "reason_no_substantial_download": "Pre-cutoff sample lacks depth; newer archives require outcome-blind market identifiers, original reference-price compatibility, complete size accounting, and review of upstream data-use terms before selection."
+}

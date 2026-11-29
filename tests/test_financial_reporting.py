@@ -29,3 +29,17 @@ def test_calendar_periods_include_boundary_change_and_partial_flags():
     assert report['monthly_returns']['2026-01'] == 0
     assert report['calendar_periods']['monthly']['2026-01']['partial']
     assert report['calendar_periods']['monthly']['2026-02']['partial']
+
+
+def test_return_regularity_tracks_flat_and_negative_periods():
+    from datetime import datetime, timezone
+    def mark(day,value):
+        t=datetime.fromisoformat(day).replace(tzinfo=timezone.utc).timestamp()
+        return dict(timestamp=t,cash=value,marked_value=0,deployed_capital=0,realized_pnl=value-100,unrealized_pnl=0)
+    points=[mark('2026-01-01T00:00:00',100),mark('2026-02-01T00:00:00',90),mark('2026-04-01T00:00:00',99)]
+    r=summarize(points,[],[])['return_regularity']
+    assert r['negative_months']==1 and r['positive_months']==1
+    assert r['flat_months']==2
+    assert r['worst_month']==pytest.approx(-.1)
+    assert r['daily_downside_deviation']>0
+    assert len(r['rolling_returns']['7d'])>0

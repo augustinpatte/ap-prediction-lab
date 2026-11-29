@@ -1,22 +1,17 @@
 {
-  "command": ".venv/bin/python -m pytest -q tests/test_em1_orchestrator.py tests/test_em1_paper_engine.py tests/test_v4_em1_execution.py",
-  "full_suite": {
-    "command": ".venv/bin/python -m pytest -q",
-    "result": "360 passed, 5 skipped"
-  },
-  "limitations": [
-    "Synthetic settlement adapter uses synthetic evidence and is not public redemption verification.",
-    "Several requested failure and restart scenarios have not yet been tested through the orchestrator."
+  "status": "PARTIAL",
+  "synthetic_orchestrator": [
+    "genuine scheduled horizon and pre-cutoff data",
+    "T300 and T600 paper acquisitions",
+    "ordinary CTF payout observed and applied to T300 positions",
+    "T600 positions remain independent",
+    "resume after settlement preserves ledger",
+    "simultaneous horizons and first valid unfavorable execution",
+    "provider denial journal and resource reconciliation"
   ],
-  "per_portfolio_cash_flow": {
-    "assumed_fee": 0.245,
-    "final_cash": "989.755 + 10 / 0.51",
-    "initial": 1000,
-    "post_acquisition_cash": 989.755,
-    "pre_fee_notional": 10,
-    "winning_shares": "10 / 0.51"
-  },
-  "result": "10 passed",
-  "status": "partial",
-  "synthetic_orchestrator": "Midpoint input 0.50; coherent 0.49/0.51 books; frozen 1h tech model; six simulated acquisitions across T300/T600; restart; injected synthetic settlement; six payouts."
+  "live": "no permitted market reached live model; no prospective acquisition",
+  "limitations": [
+    "not all requested test families covered",
+    "automatic CTF settlement has no live position verification"
+  ]
 }

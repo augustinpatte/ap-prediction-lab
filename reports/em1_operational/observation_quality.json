@@ -1,0 +1,18 @@
+{
+  "status": "PARTIAL",
+  "protocol": "REST midpoint diagnostic; optional clock verification",
+  "controls": [
+    "condition and token identity",
+    "timestamp bounds",
+    "non-crossed book",
+    "positive quantities",
+    "tick and minimum size",
+    "duplicate levels",
+    "A/B receipt skew"
+  ],
+  "limitations": [
+    "no admitted live market reached books",
+    "websocket cannot establish complete gap detection"
+  ],
+  "websocket": "recorder and processor exist separately; invalid price changes now invalidate reconstruction; not integrated into decisions"
+}

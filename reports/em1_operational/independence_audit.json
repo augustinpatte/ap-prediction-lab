@@ -1,0 +1,24 @@
+{
+  "status": "PARTIAL",
+  "sources": [
+    {
+      "path": "data/processed/priceset/markets.parquet",
+      "sha256": "0c84e209b945dcf6931c1c41ad3664a29ceab4c55377d7317f1e9bbab964e47e"
+    },
+    {
+      "path": "data/processed/priceset_a2/markets.parquet",
+      "sha256": "10e2d01e86d033f3b49e53a7de8757fa85d9cded98f49f4c3d6b373e0f2f9a66"
+    }
+  ],
+  "projected_columns": [
+    "cid",
+    "event_id"
+  ],
+  "unique_conditions": 24894,
+  "unique_events": 3489,
+  "token_ids": "not present in projected metadata",
+  "related_groups": "not present in projected metadata",
+  "complete_prior_coverage": false,
+  "policy": "Any overlap rejects confirmatory independence; missing dimensions produce UNKNOWN_INDEPENDENCE. No outcome files or outcome columns read.",
+  "integration": "Screening is attached to diagnostic discovery and journaled in decisions. Unknown identity dimensions cannot become confirmed independence."
+}

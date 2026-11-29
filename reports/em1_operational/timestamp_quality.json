@@ -1,0 +1,6 @@
+{
+  "status": "PARTIAL",
+  "implementation": "optional server-time request bracket, monotonic request and receipt timestamps, conservative timestamp uncertainty, wall-clock jump and stale/future rejection; schedule inputs must arrive by cutoff",
+  "tests": "synthetic server timing, stale, future, cutoff, nonmonotonic processing and restart with cached pre-cutoff books",
+  "live_server_time_verified": false
+}

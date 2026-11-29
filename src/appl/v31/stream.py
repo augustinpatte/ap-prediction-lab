@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from collections import OrderedDict, defaultdict
 from dataclasses import dataclass, field
+import math
 
 HEARTBEAT_INTERVAL_S = 10.0
 SILENCE_FACTOR = 3.0          # silence longer than 3 heartbeat intervals marks the connection stale
@@ -121,9 +122,18 @@ class StreamProcessor:
                     rec["classification"] = "change_before_snapshot"
                     self._note("change_before_snapshot", asset=asset)
                     continue
-                side = st.bids if str(ch.get("side", "")).upper() == "BUY" else st.asks
-                px, sz = float(ch["price"]), float(ch["size"])
-                if sz <= 0:
+                try:
+                    direction = str(ch.get("side", "")).upper()
+                    px, sz = float(ch["price"]), float(ch["size"])
+                    if direction not in ('BUY','SELL') or not (math.isfinite(px) and 0 < px < 1 and math.isfinite(sz) and sz >= 0):
+                        raise ValueError('invalid price change')
+                except (KeyError,TypeError,ValueError,OverflowError):
+                    st.needs_reconcile = True
+                    self._note('invalid_price_change',asset=asset)
+                    rec['classification'] = 'invalid_change_not_applied'
+                    continue
+                side = st.bids if direction == 'BUY' else st.asks
+                if sz == 0:
                     side.pop(px, None)
                 else:
                     side[px] = sz

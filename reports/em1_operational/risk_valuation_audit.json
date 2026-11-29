@@ -1,0 +1,8 @@
+{
+  "status": "PARTIAL",
+  "implementation": "recorded bid depth allocated once across same-token positions per arm; stale/missing books rejected; partial observations separated",
+  "live_valuation_coverage": null,
+  "net_liquidation_value": "unavailable when fee parameters unverified",
+  "market_risk_drawdown": "unavailable until complete consistently observed valuation history",
+  "integration": "engine report allocates latest recorded bid depth once per portfolio; no net estimate without verified fees"
+}

@@ -1,0 +1,9 @@
+{
+  "status": "PARTIAL",
+  "implementation": "questions, venue, semantic outcome labels, restriction flags, metadata hashes and token index are persisted; conflicting conditions or token reuse rejected; end changes versioned",
+  "ctf_example": "ordinary resolved example matched both Gamma IDs to derived CTF positions",
+  "limitations": [
+    "CLOB identity check optional and not live verified",
+    "related-event groups are incomplete"
+  ]
+}

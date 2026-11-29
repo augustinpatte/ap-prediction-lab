@@ -1,0 +1,13 @@
+{
+  "status": "PARTIAL",
+  "implementation": "six isolated cash ledgers; write lock before acquisition and settlement state reads; unique identifiers; negative cash trigger; event cap",
+  "tests": [
+    "concurrent duplicate acquisition",
+    "concurrent duplicate settlement",
+    "process death during acquisition and settlement transactions",
+    "cash invariant"
+  ],
+  "limitations": [
+    "full fault matrix and long-duration risk validation not complete"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "status": "PARTIAL",
+  "tests": [
+    "synthetic settlement proceeds and holding time",
+    "calendar boundary P&L",
+    "flat and negative months",
+    "rolling returns"
+  ],
+  "limitations": [
+    "unresolved positions excluded from settled-weighted return",
+    "cost-basis marks are not market-value marks",
+    "full calendar and concentration reporting needs further verification"
+  ],
+  "implementation": "decision-time causal event weights journaled; settled weighted ratio uses persisted costs and weights"
+}

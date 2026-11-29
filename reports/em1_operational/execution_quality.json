@@ -1,0 +1,10 @@
+{
+  "status": "PARTIAL",
+  "implementation": "recorded-depth limits; per-arm liquidity; shared snapshots by market, side and latency; pre-cutoff inputs persist; first valid unfavorable execution is final; metadata failure retains actual time",
+  "live_execution_count": 0,
+  "limitations": [
+    "serial bounded acquisition can miss high-density windows",
+    "no live post-latency execution observation",
+    "current fee rounding and quantity precision unverified"
+  ]
+}
