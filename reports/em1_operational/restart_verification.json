@@ -10,7 +10,8 @@
     "engine startup rejects a truncated database before schema initialization",
     "a missed T300 window stays expired after reopen while the independent T600 window can still acquire",
     "a resumed compatible ledger with tampered cash is rejected before any new download reservation",
-    "actual CLI launch and resume with deterministic adapters preserves six synthetic positions without duplicates"
+    "actual CLI launch and resume with deterministic adapters preserves six synthetic positions without duplicates",
+    "actual process death in discovery, observation, acquisition and settlement paths, followed by reopen and invariant checks"
   ],
   "live": "new diagnostic interrupted after terms ambiguity; live restart not attempted",
   "limitations": [

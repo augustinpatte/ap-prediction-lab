@@ -51,6 +51,9 @@ def test_cli_diagnostic_and_resume_with_synthetic_adapters(tmp_path,monkeypatch,
     assert cli.main(resume)==0
     report=json.loads((tmp_path/'reports/em1_operational/portfolio_status.json').read_text())
     assert report['entries']==6 and all(p['pending_positions']==1 for p in report['portfolios'])
+    assert cli.main(resume)==0
+    report=json.loads((tmp_path/'reports/em1_operational/portfolio_status.json').read_text())
+    assert report['entries']==6 and all(p['pending_positions']==1 for p in report['portfolios'])
     records=[json.loads(line) for line in (tmp_path/'logs/commands.jsonl').read_text().splitlines()]
-    assert [row['exit_code'] for row in records]==[0,0]
+    assert [row['exit_code'] for row in records]==[0,0,0]
     capsys.readouterr()

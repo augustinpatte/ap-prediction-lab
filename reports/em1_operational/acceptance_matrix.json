@@ -93,7 +93,7 @@
   },
   "AC24": {
     "status": "PARTIAL",
-    "evidence": "Process-death transaction rollback and synthetic restart covered; requested full crash matrix and live position restart remain."
+    "evidence": "Process-death tests cover discovery, observation request, actual acquisition and settlement transaction paths, plus repeated synthetic CLI resume; live position restart remains unavailable."
   },
   "AC25": {
     "status": "FAIL",
