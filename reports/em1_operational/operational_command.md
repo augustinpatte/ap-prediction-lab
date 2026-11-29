@@ -11,6 +11,7 @@ Tested without network collection:
 .venv/bin/python -m appl em1-audit --state data/em1_paper/campaign_20261128.db
 .venv/bin/python -m appl em1-status --state data/em1_paper/campaign_20261128.db --dashboard reports/em1_operational/dashboard.html
 .venv/bin/python -m appl em1-readiness
+.venv/bin/python -m appl em1-reproducibility --output /tmp/em1-reproducibility.json
 .venv/bin/python -m pytest -q
 ```
 
@@ -27,3 +28,5 @@ The same command with `--resume` resumes a compatible database. It does not migr
 The download ledger reserves the configured run allowance before requests. A hard termination leaves the reservation counted; do not delete or reset the ledger to recover it. Transport overhead and independent clients that do not reserve are not fully accounted for. Confirmatory launch and resume commands do not exist while the gate is closed.
 
 The bounded public order-eligibility check can be repeated with `.venv/bin/python -m appl em1-geoblock`. Its command logic was tested with synthetic responses; the equivalent one-off live request returned `blocked: true`. It retains neither IP nor location and does not establish research permission.
+
+The reproducibility command hashes runtime source and selected protocol files, reports the local tracking reference and ledger total, and excludes raw market payloads, credentials and outcome files. Its local tracking reference is not a live remote query.
