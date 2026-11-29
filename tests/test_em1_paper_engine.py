@@ -368,3 +368,44 @@ def test_related_event_exposure_reports_known_and_unknown_separately(tmp_path,bu
     assert report['open_exposure_by_related_group']=={}
     assert report['open_exposure_unknown_related_group']==pytest.approx(fill['total_acquisition_cost'])
     engine.close()
+
+
+def test_acquisition_rolls_back_engine_writes_when_cash_update_fails(tmp_path,bundle):
+    import sqlite3
+    path=tmp_path/'engine-acquisition-fault.db'
+    engine=Engine(path,bundle);engine.admit(market(),0);evaluate(engine)
+    with engine.db:
+        engine.db.execute("CREATE TRIGGER injected_cash_failure BEFORE UPDATE ON cash BEGIN SELECT RAISE(ABORT,'injected failure'); END")
+    ident='P0-T300:m:1h'
+    with pytest.raises(sqlite3.IntegrityError,match='injected failure'):
+        engine.attempt(ident,'snapshot',book(6700),6700,True)
+    engine.close();engine=Engine(path,bundle)
+    assert engine.db.execute('SELECT count(*) FROM executions WHERE id=?',(ident,)).fetchone()[0]==0
+    assert engine.db.execute('SELECT count(*) FROM positions WHERE id=?',(ident,)).fetchone()[0]==0
+    assert engine.db.execute('SELECT count(*) FROM liquidity').fetchone()[0]==0
+    assert engine.db.execute("SELECT amount FROM cash WHERE arm='P0-T300'").fetchone()[0]==1000
+    with engine.db: engine.db.execute('DROP TRIGGER injected_cash_failure')
+    assert engine.attempt(ident,'snapshot',book(6700),6700,True)['executed']
+    engine.close()
+
+
+def test_settlement_rolls_back_engine_writes_when_cash_update_fails(tmp_path,bundle):
+    import sqlite3
+    path=tmp_path/'engine-settlement-fault.db'
+    engine=Engine(path,bundle);engine.admit(market(),0);evaluate(engine)
+    ident='P0-T300:m:1h';fill=engine.attempt(ident,'snapshot',book(6700),6700,True)
+    balance=1000-fill['total_acquisition_cost']
+    with engine.db:
+        engine.db.execute("CREATE TRIGGER injected_cash_failure BEFORE UPDATE ON cash BEGIN SELECT RAISE(ABORT,'injected failure'); END")
+    evidence={'final':True,'settlement_available':True,'source':'synthetic','received_at':10001,'winning_token':fill['token_id']}
+    with pytest.raises(sqlite3.IntegrityError,match='injected failure'):
+        engine.settle(ident,evidence)
+    engine.close();engine=Engine(path,bundle)
+    assert engine.db.execute('SELECT count(*) FROM settlements').fetchone()[0]==0
+    assert engine.db.execute('SELECT settled FROM positions WHERE id=?',(ident,)).fetchone()[0]==0
+    assert engine.db.execute("SELECT amount FROM cash WHERE arm='P0-T300'").fetchone()[0]==pytest.approx(balance)
+    with engine.db: engine.db.execute('DROP TRIGGER injected_cash_failure')
+    assert engine.settle(ident,evidence)
+    assert not engine.settle(ident,evidence)
+    assert engine.db.execute("SELECT amount FROM cash WHERE arm='P0-T300'").fetchone()[0]==pytest.approx(balance+fill['shares'])
+    engine.close()

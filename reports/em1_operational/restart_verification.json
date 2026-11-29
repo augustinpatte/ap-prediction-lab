@@ -5,7 +5,8 @@
     "pre-cutoff books persist across interrupted run",
     "settlement remains idempotent after reopen",
     "crash during acquisition and settlement transaction rolls back",
-    "download reservation remains counted on process death"
+    "download reservation remains counted on process death",
+    "actual engine acquisition and settlement methods roll back on injected cash-update failure, reopen cleanly, and succeed once on retry"
   ],
   "live": "new diagnostic interrupted after terms ambiguity; live restart not attempted",
   "limitations": [

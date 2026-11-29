@@ -4,7 +4,9 @@
     "separate SQLite process death before commit rolls back cash and position changes",
     "duplicate acquisition and settlement across concurrent connections",
     "pre-cutoff observations survive synthetic restart",
-    "conservative budget reservation survives process death"
+    "conservative budget reservation survives process death",
+    "injected SQLite cash-update failure rolls back actual Engine.attempt writes, survives reopen and allows exactly one subsequent acquisition",
+    "injected SQLite cash-update failure rolls back actual Engine.settle writes, survives reopen and allows exactly one subsequent payout"
   ],
   "limitations": [
     "not the complete requested fault-injection matrix",
