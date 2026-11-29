@@ -1,9 +1,9 @@
 {
   "command": ".venv/bin/python -m pytest -q",
-  "passed": 484,
+  "passed": 487,
   "skipped": 5,
   "failed": 0,
-  "duration_seconds": 76.69,
+  "duration_seconds": 76.94,
   "scope": "complete existing local test suite, including new synthetic tests",
   "limitation": "test count is not evidence of full requested matrix or independent financial performance",
   "resolved_prior_regression": "An intermediate run had one failure because the static safety test required .post() syntax. The test now requires exactly one literal POST stream in the read-only RPC module, requires GET streams in the public client, and retains the four-method allowlist checks."

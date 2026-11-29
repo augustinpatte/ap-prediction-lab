@@ -106,6 +106,7 @@ def inspect_accounting(path):
                                 book.get('condition_id')!=window['market'] or book.get('token_id')!=market['tokens'][index] or
                                 not book.get('book_id') or received is None or request_start is None or
                                 received<earliest or metadata_at>request_start or 'observations' not in tables or
+                                number(payload.get('observation_received_at'))!=received or payload.get('observation_error') is not None or
                                 not any(d.get('scheduled_end')==payload.get('scheduled_end') for d in matching)):
                             raise ValueError('invalid observation')
                         raw={'asset_id':book['token_id'],'market':book['condition_id'],'timestamp':book['exchange_timestamp'],
@@ -119,8 +120,15 @@ def inspect_accounting(path):
                                         (window['market'],side,received)).fetchall()
                         if not any((lambda item:item.get('book')==book and not item.get('error'))(json.loads(row[0])) for row in rows):
                             raise ValueError('missing recorded observation')
-                    elif status=='invalid' and payload.get('book') is not None:
-                        raise ValueError('invalid rejected observation')
+                    elif status=='invalid':
+                        received=number(payload.get('observation_received_at'));error=payload.get('observation_error')
+                        if (payload.get('book') is not None or received is None or received<metadata_at or
+                                not isinstance(error,str) or not error or 'observations' not in tables):
+                            raise ValueError('invalid rejected observation')
+                        rows=db.execute('SELECT payload FROM observations WHERE market=? AND side=? AND received=?',
+                                        (window['market'],side,received)).fetchall()
+                        if not any((lambda item:item.get('book') is None and item.get('error')==error)(json.loads(row[0])) for row in rows):
+                            raise ValueError('missing rejected observation')
                 except (KeyError,TypeError,ValueError,IndexError,json.JSONDecodeError):
                     errors['execution_window_integrity']+=1
         for arm,summary in summaries.items():

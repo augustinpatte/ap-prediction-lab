@@ -697,3 +697,64 @@ def test_changed_end_rejects_existing_execution_without_new_quote(tmp_path,monke
     assert engine.db.execute('SELECT count(*) FROM positions').fetchone()[0]==0
     assert json.loads(engine.db.execute("SELECT metadata FROM markets WHERE id='m'").fetchone()[0])['end']==11000
     engine.close()
+
+
+def test_invalid_execution_book_is_journaled_before_first_valid_retry(tmp_path,monkeypatch):
+    root=Path.cwd();clock=Clock();invalid=[]
+    class Config:
+        budgets=SimpleNamespace(max_download_gb=5,max_storage_gb=5)
+        def path(self,*parts): return root.joinpath(*parts) if parts[0]=='experiments' else tmp_path.joinpath(*parts)
+    class Client:
+        bytes_downloaded=0
+        def __init__(self,*a,**kw): pass
+        def get_json(self,url,params):
+            crossed=clock.t>=1300 and not invalid
+            if crossed: invalid.append(clock.t)
+            bid='.52' if crossed else '.49'
+            return {'asset_id':params['token_id'],'market':'c','tick_size':'.01','min_order_size':'1',
+                    'timestamp':str(int(clock.time()*1000)),'hash':'one',
+                    'bids':[{'price':bid,'size':'1000'}],'asks':[{'price':'.51','size':'1000'}]}
+        def stats(self): return {'requests':0,'bytes_downloaded':0}
+        def close(self): pass
+    market={'id':'c','event_id':'e','tokens':['11','22'],'outcomes':['A','B'],'end':10000.,'category':'tech','accepting':True}
+    def discover(client,engine,now,**kw):
+        engine.admit(market,now);return [market],{'admitted':1}
+    monkeypatch.setattr(orchestrator,'time',clock);monkeypatch.setattr(orchestrator,'ReadOnlyClient',Client)
+    monkeypatch.setattr(orchestrator,'discover_keyset',discover);monkeypatch.setattr(orchestrator,'_refresh',lambda c,m:m)
+    args=SimpleNamespace(state=str(tmp_path/'invalid-first.db'),resume=False,mode='diagnostic',minutes=5.1,
+                         max_markets=1,max_mb=1,immediate_diagnostic=True)
+    assert orchestrator.run(Config(),args)==0
+    import sqlite3
+    with sqlite3.connect(args.state) as db:
+        results=[json.loads(row[0]) for row in db.execute('SELECT payload FROM executions')]
+        failures=[json.loads(row[0]) for row in db.execute('SELECT payload FROM observations') if json.loads(row[0]).get('error')=='empty_or_crossed']
+        checkpoint=db.execute('SELECT status FROM execution_windows').fetchone()[0]
+    assert invalid==[1300] and len(failures)==1 and checkpoint=='observed'
+    assert len(results)==3 and all(item['executed'] and item['execution_observed_ts']==1301 for item in results)
+
+
+def test_execution_never_assumes_market_acceptance(tmp_path,monkeypatch):
+    from appl.em1_paper.engine import Engine
+    from appl.entry_models.em1 import Bundle
+    manifest=json.loads(Path('experiments/manifests/frozen_v3_candidates.json').read_text())
+    engine=Engine(tmp_path/'not-accepting.db',Bundle.from_state(manifest['body']['entry_model']))
+    market={'id':'m','event_id':'e','end':10000.,'category':'politics','tokens':['1','2'],'outcomes':['A','B'],'accepting':True}
+    engine.admit(market,0)
+    book={'verified':True,'received_at':6400,'bids':[[.09,100]],'asks':[[.1,100]]}
+    ref={'value':.5,'source':'synthetic','convention':'original','timestamp':6400,'received_at':6400}
+    engine.evaluate('m','1h',6400,ref,{'A':book,'B':book},True)
+    engine.db.execute('CREATE TABLE observations (market TEXT,side TEXT,started REAL,received REAL,payload TEXT)')
+    engine.db.execute('CREATE TABLE execution_windows (market TEXT,side TEXT,earliest REAL,status TEXT,payload TEXT,PRIMARY KEY(market,side,earliest))')
+    engine.db.commit()
+    rows=engine.db.execute("SELECT id,payload FROM decisions WHERE arm LIKE '%T300'").fetchall()
+    group=[(row,json.loads(row['payload'])) for row in rows]
+    clock=Clock();clock.t=6700
+    monkeypatch.setattr(orchestrator,'time',clock)
+    monkeypatch.setattr(orchestrator,'_refresh',lambda client,old:market | {'accepting':False})
+    class Client:
+        def get_json(self,*args,**kwargs): raise AssertionError('no quote when acceptance is false')
+    orchestrator._execute_group(engine,Client(),'m',group[0][1]['side'],6700,group,None,None)
+    assert engine.db.execute('SELECT count(*) FROM execution_windows').fetchone()[0]==0
+    assert engine.db.execute('SELECT count(*) FROM executions').fetchone()[0]==0
+    assert engine.db.execute('SELECT count(*) FROM positions').fetchone()[0]==0
+    engine.close()

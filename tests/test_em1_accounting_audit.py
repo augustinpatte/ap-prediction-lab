@@ -96,7 +96,8 @@ def test_audit_rejects_unrecorded_or_wrong_token_execution_checkpoint(tmp_path):
     raw={'asset_id':'1','market':'m','timestamp':'100000','tick_size':'.01','min_order_size':'1',
          'bids':[{'price':'.4','size':'10'}],'asks':[{'price':'.5','size':'10'}]}
     book,error=validate_book(raw,'1','m',100,100);assert error is None
-    payload={'book':book,'metadata_received_at':100,'scheduled_end':10000,'accepting':True}
+    payload={'book':book,'metadata_received_at':100,'observation_received_at':100,'observation_error':None,
+             'scheduled_end':10000,'accepting':True}
     decision={'market':'m','arm':'P0-T300','event_id':'e','side':'A','token_id':'1',
               'accepted':True,'earliest_exec_ts':100,'scheduled_end':10000}
     with e.db:
@@ -112,3 +113,22 @@ def test_audit_rejects_unrecorded_or_wrong_token_execution_checkpoint(tmp_path):
     payload['book']['token_id']='2'
     with e.db: e.db.execute('UPDATE execution_windows SET payload=?',(json.dumps(payload),))
     e.close();assert inspect_accounting(path)['errors']['execution_window_integrity']==1
+
+
+def test_invalid_execution_checkpoint_requires_matching_failed_observation(tmp_path):
+    path=tmp_path/'invalid-window.db';e=Engine(path,None)
+    e.admit({'id':'m','event_id':'e','end':10000,'category':'sports','tokens':['1','2'],'outcomes':['A','B']},0)
+    e.db.execute('CREATE TABLE observations (market TEXT,side TEXT,started REAL,received REAL,payload TEXT)')
+    e.db.execute('CREATE TABLE execution_windows (market TEXT,side TEXT,earliest REAL,status TEXT,payload TEXT,PRIMARY KEY(market,side,earliest))')
+    decision={'market':'m','arm':'P0-T300','event_id':'e','side':'A','token_id':'1',
+              'accepted':True,'earliest_exec_ts':100,'scheduled_end':10000}
+    payload={'book':None,'metadata_received_at':100,'observation_received_at':101,
+             'observation_error':'empty_or_crossed','scheduled_end':10000,'accepting':True}
+    with e.db:
+        e.db.execute('INSERT INTO decisions VALUES (?,?,?,?,?)',('d','m','1h','P0-T300',json.dumps(decision)))
+        e.db.execute('INSERT INTO execution_windows VALUES (?,?,?,?,?)',('m','A',100,'invalid',json.dumps(payload)))
+    e.close();assert inspect_accounting(path)['errors']['execution_window_integrity']==1
+    e=Engine(path,None)
+    with e.db:
+        e.db.execute('INSERT INTO observations VALUES (?,?,?,?,?)',('m','A',100,101,json.dumps({'book':None,'error':'empty_or_crossed'})))
+    e.close();assert inspect_accounting(path)['passed']

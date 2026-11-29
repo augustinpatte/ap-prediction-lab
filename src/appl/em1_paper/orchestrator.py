@@ -93,9 +93,10 @@ def _snapshot(engine, client, market, *, require_both=True, clock_estimate=None,
             engine.db.execute('INSERT INTO observations VALUES (?,?,?,?,?)', (market['id'], side, start, receipt, dumps({'book':book, 'error':error, 'raw':raw})))
             if execution_window is not None:
                 earliest=execution_window['earliest']
-                if book and (receipt < earliest or execution_window['metadata_received_at'] > receipt):
+                if receipt < earliest or execution_window['metadata_received_at'] > start or start > receipt:
                     raise ValueError('nonmonotonic execution observation')
                 payload={'book':book,'metadata_received_at':execution_window['metadata_received_at'],
+                         'observation_received_at':receipt,'observation_error':error,
                          'scheduled_end':market['end'],'accepting':True}
                 updated=engine.db.execute("UPDATE execution_windows SET status=?,payload=? WHERE market=? AND side=? AND earliest=? AND status='in_flight'",
                     ('observed' if book else 'invalid',dumps(payload),market['id'],side,earliest))
@@ -189,7 +190,7 @@ def _execute_group(engine, client, market_id, side, earliest, group, clock_estim
         if now<=earliest+60:
             market=json.loads(engine.db.execute('SELECT metadata FROM markets WHERE id=?',(market_id,)).fetchone()[0])
             fresh=_refresh(client,market)
-            if not fresh:
+            if not fresh or fresh.get('accepting') is not True:
                 return
             if fresh['end']!=market['end']:
                 engine.admit(fresh,time.time())
@@ -215,7 +216,7 @@ def _execute_group(engine, client, market_id, side, earliest, group, clock_estim
     market=json.loads(engine.db.execute('SELECT metadata FROM markets WHERE id=?',(market_id,)).fetchone()[0])
     fresh=_refresh(client,market)
     metadata_received=time.time()
-    if not fresh:
+    if not fresh or fresh.get('accepting') is not True:
         with engine.db:
             engine.db.execute('INSERT INTO observations VALUES (?,?,?,?,?)',
                 (market_id,'META',now,metadata_received,dumps({'error':'execution_metadata_unavailable'})))
