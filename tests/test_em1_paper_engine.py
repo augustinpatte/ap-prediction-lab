@@ -486,6 +486,32 @@ def test_report_separates_theoretical_midpoint_from_bid_depth_value(tmp_path,bun
     engine.close()
 
 
+def test_report_persists_complete_midpoint_history_and_sampled_drawdown(tmp_path,bundle):
+    engine=Engine(tmp_path/'midpoint-history.db',bundle);engine.admit(market(),0);evaluate(engine)
+    fill=engine.attempt('P0-T300:m:1h','execution',book(6700),6700,True)
+    with engine.db:
+        engine.db.execute('CREATE TABLE observations (market TEXT,side TEXT,started REAL,received REAL,payload TEXT)')
+        observed={'verified':True,'received_at':6700,'token_id':fill['token_id'],'condition_id':'m',
+                  'bids':[[.09,1000]],'asks':[[.10,1000]]}
+        engine.db.execute('INSERT INTO observations VALUES (?,?,?,?,?)',
+            ('m',fill['side'],6700,6700,json.dumps({'book':observed})))
+    first=engine.report('P0-T300',6700)
+    assert first['theoretical_midpoint_coverage']==1
+    assert first['sampled_theoretical_drawdown']['max_drawdown'] is None
+    with engine.db:
+        observed={'verified':True,'received_at':6750,'token_id':fill['token_id'],'condition_id':'m',
+                  'bids':[[.05,1000]],'asks':[[.06,1000]]}
+        engine.db.execute('INSERT INTO observations VALUES (?,?,?,?,?)',
+            ('m',fill['side'],6750,6750,json.dumps({'book':observed})))
+    second=engine.report('P0-T300',6750)
+    assert second['theoretical_midpoint_coverage']==1
+    assert len(second['theoretical_midpoint_history'])==2
+    history=second['theoretical_midpoint_history']
+    expected=1-history[1]['equity']/history[0]['equity']
+    assert second['sampled_theoretical_drawdown']['max_drawdown']==pytest.approx(expected)
+    engine.close()
+
+
 def test_execution_processing_after_window_cannot_backdate_fill(tmp_path,bundle):
     engine=Engine(tmp_path/'processing-timeout.db',bundle);engine.admit(market(),0);evaluate(engine)
     ident='P0-T300:m:1h'

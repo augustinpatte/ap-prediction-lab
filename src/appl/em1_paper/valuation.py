@@ -6,6 +6,27 @@ import json
 from appl.v4_em1.execution import _book
 
 
+def summarize_midpoint_history(points, *, max_open_gap=60):
+    """Summarize sampled midpoint marks only with complete bounded coverage."""
+    if len(points)<2 or not any(p['open_positions'] for p in points):
+        return {'max_drawdown':None,'coverage':'insufficient observations'}
+    if any(p['equity'] is None for p in points):
+        return {'max_drawdown':None,'coverage':'missing midpoint marks'}
+    for before,after in zip(points,points[1:]):
+        if after['timestamp']<=before['timestamp']:
+            raise ValueError('nonmonotonic valuation history')
+        if before['open_positions'] and after['timestamp']-before['timestamp']>max_open_gap:
+            return {'max_drawdown':None,'coverage':'gap while positions were open'}
+    peak=0.;drawdown=0.
+    for point in points:
+        value=float(point['equity'])
+        if not math.isfinite(value) or value<=0:
+            raise ValueError('invalid valuation equity')
+        peak=max(peak,value);drawdown=max(drawdown,1-value/peak)
+    return {'max_drawdown':drawdown,'coverage':'complete at recorded points with bounded open-position gaps',
+            'basis':'sampled theoretical midpoint before liquidation fees; not executable market-risk drawdown'}
+
+
 def latest_books(db, positions):
     """Read recent recorded books for the specified tokens without requesting data."""
     if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='observations'").fetchone():

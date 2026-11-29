@@ -89,6 +89,7 @@ class Engine:
         CREATE TRIGGER IF NOT EXISTS cash_finite_insert BEFORE INSERT ON cash WHEN NEW.amount > 1.7976931348623157e308 BEGIN SELECT RAISE(ABORT, 'non-finite cash'); END;
         CREATE TRIGGER IF NOT EXISTS cash_finite_update BEFORE UPDATE OF amount ON cash WHEN NEW.amount > 1.7976931348623157e308 BEGIN SELECT RAISE(ABORT, 'non-finite cash'); END;
         CREATE TABLE IF NOT EXISTS marks (arm TEXT NOT NULL, ts REAL NOT NULL, cash REAL NOT NULL, committed REAL NOT NULL, realized REAL NOT NULL, PRIMARY KEY(arm,ts));
+        CREATE TABLE IF NOT EXISTS valuation_marks (arm TEXT NOT NULL, ts REAL NOT NULL, equity REAL, open_positions INTEGER NOT NULL, midpoint_coverage REAL, gross_bid_proceeds REAL, bid_coverage REAL, PRIMARY KEY(arm,ts));
         CREATE TABLE IF NOT EXISTS liquidity (arm TEXT NOT NULL, book_id TEXT NOT NULL, price REAL NOT NULL, qty REAL NOT NULL, PRIMARY KEY(arm,book_id,price));
         ''')
         # Backfill old diagnostic databases conservatively; conflicting mappings
@@ -465,7 +466,7 @@ class Engine:
             financial['event_weighted_scope'] = 'settled positions only; unresolved positions excluded' if weighted else None
             financial['event_weighted_return_unavailable_reason'] = None if weighted else 'no settled positions or decision-time weights missing'
         from statistics import mean, median
-        from appl.em1_paper.valuation import liquidation_estimate, latest_books
+        from appl.em1_paper.valuation import liquidation_estimate, latest_books, summarize_midpoint_history
         valuation_positions = [dict(p, id=ident) for ident,p,done in all_positions if not done and p.get('token_id') and p.get('shares')]
         books = latest_books(self.db,valuation_positions)
         liquidation = liquidation_estimate(valuation_positions,books,now)
@@ -483,6 +484,16 @@ class Engine:
         gross = sum(gross_values) if gross_values else None
         midpoint_values = [x['theoretical_midpoint_value'] for x in liquidation['positions'] if x['theoretical_midpoint_value'] is not None]
         midpoint_complete = bool(positions) and len(midpoint_values)==len(positions)
+        midpoint_equity = cash+sum(midpoint_values) if midpoint_complete else None
+        midpoint_coverage = len(midpoint_values)/len(positions) if positions else None
+        bid_coverage = liquidation['fully_observed']/len(positions) if positions else None
+        with self.db:
+            self.db.execute('INSERT OR REPLACE INTO valuation_marks VALUES (?,?,?,?,?,?,?)',
+                (arm,now,midpoint_equity if positions else cash,len(positions),midpoint_coverage,gross,bid_coverage))
+        midpoint_history=[{'timestamp':r['ts'],'equity':r['equity'],'open_positions':r['open_positions'],
+                           'midpoint_coverage':r['midpoint_coverage'],'gross_bid_proceeds':r['gross_bid_proceeds'],
+                           'bid_coverage':r['bid_coverage']} for r in self.db.execute(
+                               'SELECT * FROM valuation_marks WHERE arm=? ORDER BY ts',(arm,))]
         return {'arm':arm, 'initial_equity':1000., 'cost_basis_equity':cash+committed,
                 'cash':cash, 'committed':committed, 'pending_positions':len(positions),
                 'settled_positions':len(settled), 'realized_pnl':realized, 'settled_proceeds':proceeds,
@@ -502,9 +513,11 @@ class Engine:
                 'history':[{'timestamp':r['ts'],'cash':r['cash'],'committed':r['committed'],
                             'equity':r['cash']+r['committed'],'realized_pnl':r['realized']} for r in marks],
                 'liquidation_value':None, 'observed_gross_liquidation_proceeds':gross,
-                'theoretical_midpoint_equity':cash+sum(midpoint_values) if midpoint_complete else None,
-                'theoretical_midpoint_coverage':len(midpoint_values)/len(positions) if positions else None,
+                'theoretical_midpoint_equity':midpoint_equity,
+                'theoretical_midpoint_coverage':midpoint_coverage,
                 'theoretical_midpoint_note':'before liquidation fees; not an executable value',
-                'liquidation_valuation_coverage':liquidation['fully_observed']/len(positions) if positions else None,
+                'theoretical_midpoint_history':midpoint_history,
+                'sampled_theoretical_drawdown':summarize_midpoint_history(midpoint_history),
+                'liquidation_valuation_coverage':bid_coverage,
                 'liquidation_valuation':liquidation,
                 'financial':financial}

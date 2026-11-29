@@ -1,5 +1,41 @@
 import pytest
-from appl.em1_paper.valuation import liquidation_estimate
+from appl.em1_paper.valuation import liquidation_estimate, summarize_midpoint_history
+
+
+def test_sampled_midpoint_drawdown_requires_complete_bounded_history():
+    points = [
+        {'timestamp': 100, 'equity': 1000., 'open_positions': 0},
+        {'timestamp': 110, 'equity': 1100., 'open_positions': 1},
+        {'timestamp': 120, 'equity': 990., 'open_positions': 1},
+        {'timestamp': 130, 'equity': 1050., 'open_positions': 0},
+    ]
+    result = summarize_midpoint_history(points)
+    assert result['max_drawdown'] == pytest.approx(0.1)
+    assert 'not executable' in result['basis']
+
+
+def test_sampled_midpoint_drawdown_is_unavailable_with_a_gap_while_open():
+    points = [
+        {'timestamp': 100, 'equity': 1000., 'open_positions': 1},
+        {'timestamp': 200, 'equity': 900., 'open_positions': 1},
+    ]
+    assert summarize_midpoint_history(points)['max_drawdown'] is None
+
+
+def test_sampled_midpoint_drawdown_is_unavailable_with_missing_marks():
+    points = [
+        {'timestamp': 100, 'equity': 1000., 'open_positions': 1},
+        {'timestamp': 110, 'equity': None, 'open_positions': 1},
+    ]
+    assert summarize_midpoint_history(points)['max_drawdown'] is None
+
+
+def test_sampled_midpoint_history_rejects_nonmonotonic_time():
+    with pytest.raises(ValueError, match='nonmonotonic'):
+        summarize_midpoint_history([
+            {'timestamp': 100, 'equity': 1000., 'open_positions': 1},
+            {'timestamp': 100, 'equity': 900., 'open_positions': 1},
+        ])
 
 
 def test_bid_depth_shared_and_missing_costs_are_not_zero():
