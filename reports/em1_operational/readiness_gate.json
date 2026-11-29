@@ -59,7 +59,7 @@
     {
       "requirement": "registration",
       "passed": false,
-      "detail": "future-dated immutable registration required"
+      "detail": "future-dated immutable registration with matching hash required"
     },
     {
       "requirement": "confirmatory_runner",

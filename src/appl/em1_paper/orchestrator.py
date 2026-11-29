@@ -138,6 +138,14 @@ def render_dashboard(result):
     reason_rows = ''.join(f'<li>{esc(k)}: {esc(v)}</li>' for k, v in sorted(reasons.items())) or '<li>No decisions recorded.</li>'
     headings = ('Portfolio', 'Initial', 'Cash', 'Committed', 'Open', 'Settled', 'Realized P&L', 'Cost-basis equity', 'Assumed fees', 'Utilization')
     quality=result.get('quality') or {}
+    concentration_rows=[]
+    for portfolio in result['portfolios']:
+        concentration=portfolio.get('realized_profit_concentration') or {}
+        event_share=(concentration.get('event') or {}).get('largest_positive_share')
+        month_share=(concentration.get('month') or {}).get('largest_positive_share')
+        def share(value): return 'Unavailable' if value is None else f'{100*value:.1f}%'
+        concentration_rows.append('<tr>'+''.join(f'<td>{esc(value)}</td>' for value in
+            (portfolio['arm'],share(event_share),share(month_share),len(portfolio.get('open_exposure_by_event',{}))))+'</tr>')
     def bars(counts):
         if not counts or not sum(counts.values()): return '<p>No observations available.</p>'
         peak=max(counts.values())
@@ -209,6 +217,8 @@ def render_dashboard(result):
         '<h2>Monthly cost-basis P&amp;L</h2>' + period_chart('monthly',12) +
         '<h2>Cost-basis drawdown (not market-risk drawdown)</h2>' + chart('cost_basis_drawdown','Cost-basis drawdown by portfolio') +
         '<h2>Cash and committed capital</h2>' + chart('cash','Available cash by portfolio') + chart('committed','Committed capital by portfolio') +
+        '<h2>Concentration and exposure</h2><p>Largest share of positive net group P&amp;L among settled positions; losses and pending positions are not counted as profit.</p>' +
+        '<div class="table"><table><thead><tr><th>Portfolio</th><th>Largest event share</th><th>Largest month share</th><th>Open events</th></tr></thead><tbody>' + ''.join(concentration_rows) + '</tbody></table></div>' +
         f"<h2>Data quality</h2><p>Pages requested: {esc(coverage.get('pages_requested', 'Unavailable'))} · "
         f"Market rows returned: {esc(coverage.get('markets_returned', 'Unavailable'))} · "
         f"Admitted markets: {esc(coverage.get('admitted', 'Unavailable'))}</p>"

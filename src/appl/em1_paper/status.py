@@ -8,6 +8,7 @@ import sqlite3
 from urllib.parse import quote
 from appl.em1_paper.engine import ARMS
 from appl.em1_paper.quality import summarize_quality
+from appl.reporting.financial import realized_concentration
 
 
 def inspect_state(path):
@@ -20,12 +21,17 @@ def inspect_state(path):
             row=db.execute('SELECT amount FROM cash WHERE arm=?',(arm,)).fetchone()
             if not row: raise ValueError('missing portfolio cash')
             positions=[(json.loads(r['payload']),r['settled']) for r in db.execute('SELECT payload,settled FROM positions WHERE arm=?',(arm,))]
-            settled=[json.loads(r[0]) for r in db.execute('SELECT s.payload FROM settlements s JOIN positions p ON p.id=s.id WHERE p.arm=?',(arm,))]
+            settled=[(json.loads(r['settlement']),json.loads(r['position'])) for r in db.execute(
+                'SELECT s.payload AS settlement,p.payload AS position FROM settlements s JOIN positions p ON p.id=s.id WHERE p.arm=?',(arm,))]
             executions=[json.loads(r[0]) for r in db.execute('SELECT e.payload FROM executions e JOIN decisions d ON d.id=e.id WHERE d.arm=?',(arm,))]
             committed=sum(p['total_acquisition_cost'] for p,done in positions if not done)
             portfolios.append({'arm':arm,'initial_equity':1000.,'cash':row[0],'committed':committed,
                 'cost_basis_equity':row[0]+committed,'pending_positions':sum(not done for _,done in positions),
-                'settled_positions':len(settled),'realized_pnl':sum(x['realized_pnl'] for x in settled),
+                'settled_positions':len(settled),'realized_pnl':sum(s['realized_pnl'] for s,_ in settled),
+                'realized_profit_concentration':realized_concentration([
+                    {'event_id':p.get('event_id'),'received_at':s['received_at'],'realized_pnl':s['realized_pnl']} for s,p in settled]),
+                'open_exposure_by_event':{event:sum(p['total_acquisition_cost'] for p,done in positions if not done and p.get('event_id')==event)
+                                          for event in sorted({p.get('event_id') for p,done in positions if not done and p.get('event_id')})},
                 'fees_assumed':sum(x.get('fees',0) for x in executions if x.get('executed')),
                 'current_capital_utilization':committed/1000.,'market_risk_drawdown':None,
                 'history':[{'timestamp':r['ts'],'cash':r['cash'],'committed':r['committed'],
