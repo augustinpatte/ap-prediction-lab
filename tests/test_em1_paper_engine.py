@@ -370,6 +370,17 @@ def test_related_event_exposure_reports_known_and_unknown_separately(tmp_path,bu
     engine.close()
 
 
+def test_engine_rejects_damaged_database_without_reinitializing_it(tmp_path,bundle):
+    import sqlite3
+    path=tmp_path/'damaged.db'
+    engine=Engine(path,bundle);engine.admit(market(),0);engine.close()
+    original=path.read_bytes()
+    path.write_bytes(original[:200])
+    damaged=path.read_bytes()
+    with pytest.raises(sqlite3.DatabaseError): Engine(path,bundle)
+    assert path.read_bytes()==damaged
+
+
 def test_acquisition_rolls_back_engine_writes_when_cash_update_fails(tmp_path,bundle):
     import sqlite3
     path=tmp_path/'engine-acquisition-fault.db'

@@ -31,6 +31,13 @@ class Engine:
     def __init__(self, path, bundle, *, strict_observations=False):
         self.db = sqlite3.connect(str(path))
         self.db.row_factory = sqlite3.Row
+        try:
+            check = [row[0] for row in self.db.execute('PRAGMA quick_check')]
+            if check != ['ok']:
+                raise sqlite3.DatabaseError('SQLite integrity check failed: ' + '; '.join(map(str,check[:3])))
+        except BaseException:
+            self.db.close()
+            raise
         self.bundle = bundle
         self.strict_observations = strict_observations
         self.db.executescript('''

@@ -6,7 +6,8 @@
     "settlement remains idempotent after reopen",
     "crash during acquisition and settlement transaction rolls back",
     "download reservation remains counted on process death",
-    "actual engine acquisition and settlement methods roll back on injected cash-update failure, reopen cleanly, and succeed once on retry"
+    "actual engine acquisition and settlement methods roll back on injected cash-update failure, reopen cleanly, and succeed once on retry",
+    "engine startup rejects a truncated database before schema initialization"
   ],
   "live": "new diagnostic interrupted after terms ambiguity; live restart not attempted",
   "limitations": [
