@@ -43,8 +43,13 @@ def inspect_state(path):
         run=db.execute('SELECT payload FROM discovery_runs ORDER BY rowid DESC LIMIT 1').fetchone() if 'discovery_runs' in tables else None
         coverage = json.loads(run[0]) if run else {}
         coverage.pop('cursor_progression', None)
+        next_schedule=db.execute("SELECT horizon,due FROM schedules WHERE status='pending' ORDER BY due LIMIT 1").fetchone()
+        fingerprint=db.execute('SELECT fingerprint FROM run_config LIMIT 1').fetchone() if 'run_config' in tables else None
         return {'mode':'EM1-MIDPOINT-DIAGNOSTIC','coverage':coverage,
                 'portfolios':portfolios,'upcoming_decisions':db.execute("SELECT count(*) FROM schedules WHERE status='pending'").fetchone()[0],
+                'configuration_fingerprint':fingerprint[0] if fingerprint else None,
+                'research_start_timestamp':db.execute('SELECT min(ts) FROM marks').fetchone()[0],
+                'next_scheduled_horizon':dict(next_schedule) if next_schedule else None,
                 'model_invocations':sum('p_hat' in x for x in decisions),'execution_attempts':len(executions),
                 'entries':sum(bool(x.get('executed')) for x in executions),
                 'decision_reasons':dict(Counter(str(x.get('reason')) for x in decisions)),

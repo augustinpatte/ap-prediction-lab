@@ -7,7 +7,7 @@ The current diagnostic engine supports rolling keyset discovery, persistent meta
 Continue with these concrete tasks:
 
 1. Obtain authoritative clarification of the specific automated API research scope. The provider research guide documents research API use; general terms also restrict automated gathering tools. The owner confirmed independent personal research. `provider_access_request.md` is a draft, not a sent message. Do not circumvent restrictions or begin venue collection until the scope is resolved.
-2. Complete and verify category-aware rolling discovery and broad live coverage; validate archived token and related-event manifests without accessing protected outcomes.
+2. Verify the category-aware rolling discovery against permitted live responses and achieve broad live coverage; validate archived token and related-event manifests without accessing protected outcomes.
 3. Resolve original reference-price equivalence, verify fee rounding and clock thresholds, and complete observation scheduling under load. Keep midpoint diagnostic decisions distinct.
 4. Complete fault-recovery and accounting scenario coverage, live restart, bid-depth valuation coverage, market-risk reporting, and resource reservations for any remaining independent clients. Unsupported or unverified payouts remain pending.
 5. Run the complete test suite and a sufficiently long permitted live diagnostic in a separate state database when access and resources allow. Use the current read-only status and dashboard commands in `operational_command.md`. The previous live database uses an older fingerprint and cannot safely be resumed by the present code; do not edit its fingerprint.

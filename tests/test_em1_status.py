@@ -28,3 +28,17 @@ def test_read_only_status_uses_persisted_event_concentration(tmp_path):
     assert portfolio['realized_profit_concentration']['event']['net_pnl']=={'e':5}
     assert portfolio['realized_profit_concentration']['event']['largest_positive_share']==1
     assert path.read_bytes()==before
+
+
+def test_read_only_status_reports_next_horizon_and_fingerprint(tmp_path):
+    path=tmp_path/'schedule.db';e=Engine(path,None)
+    e.admit({'id':'m','event_id':'e','end':10000,'category':'sports',
+             'tokens':['1','2'],'outcomes':['A','B']},0)
+    with e.db:
+        e.db.execute('CREATE TABLE run_config (fingerprint TEXT NOT NULL)')
+        e.db.execute("INSERT INTO run_config VALUES ('abc')")
+    e.report('P0-T300',10);e.close()
+    result=inspect_state(path)
+    assert result['configuration_fingerprint']=='abc'
+    assert result['research_start_timestamp']==10
+    assert result['next_scheduled_horizon']=={'horizon':'1h','due':6400}

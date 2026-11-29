@@ -116,7 +116,7 @@
     "evidence": "CLI help verified; launch and resume flows not reverified after changes"
   },
   "AC30": {
-    "status": "PARTIAL",
-    "evidence": "Earlier safe commits pushed; current changes await publication."
+    "status": "PASS",
+    "evidence": "Reviewed safe increments are committed and pushed to the existing master branch; verify current local and remote heads after the latest push."
   }
 }

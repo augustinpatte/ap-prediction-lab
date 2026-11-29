@@ -100,6 +100,8 @@ def _report(engine, coverage, stats, path, service=None):
     portfolios = [engine.report(a, time.time()) for a in ARMS]
     decisions = [json.loads(x[0]) for x in engine.db.execute('SELECT payload FROM decisions WHERE arm=?', (ARMS[0],))]
     executions = [json.loads(x[0]) for x in engine.db.execute('SELECT payload FROM executions')]
+    next_schedule=engine.db.execute("SELECT horizon,due FROM schedules WHERE status='pending' ORDER BY due LIMIT 1").fetchone()
+    fingerprint=engine.db.execute('SELECT fingerprint FROM run_config LIMIT 1').fetchone()
     result = {'mode':'EM1-MIDPOINT-DIAGNOSTIC', 'coverage':coverage, 'portfolios':portfolios,
               'upcoming_decisions':engine.db.execute("SELECT count(*) FROM schedules WHERE status='pending'").fetchone()[0],
               'evaluated_decisions':len(decisions), 'model_invocations':sum('p_hat' in d for d in decisions),
@@ -107,6 +109,9 @@ def _report(engine, coverage, stats, path, service=None):
               'decision_reasons':{}, 'execution_attempts':len(executions),
               'entries':sum(bool(e.get('executed')) for e in executions), 'data_consumption':stats,
               'pending_execution_attempts':sum(1 for row in engine.db.execute('SELECT id,payload FROM decisions WHERE id NOT IN (SELECT id FROM executions)') if json.loads(row['payload']).get('accepted')),
+              'configuration_fingerprint':fingerprint[0] if fingerprint else None,
+              'research_start_timestamp':engine.db.execute('SELECT min(ts) FROM marks').fetchone()[0],
+              'next_scheduled_horizon':dict(next_schedule) if next_schedule else None,
               'market_risk_drawdown':'unavailable: executable liquidation marks absent',
               'fee_basis':'assumed historical schedule; actual fees unverified',
               'observation_service':service.checkpoint() if service else None,
@@ -126,6 +131,10 @@ def render_dashboard(result):
         return html.escape(str(value))
     def money(value):
         return 'Unavailable' if value is None else f'${value:,.2f}'
+    def utc_time(value):
+        if value is None: return 'Unavailable'
+        from datetime import datetime,timezone
+        return datetime.fromtimestamp(float(value),timezone.utc).isoformat()
     rows = []
     for p in result['portfolios']:
         rows.append('<tr>' + ''.join(f'<td>{esc(v)}</td>' for v in (
@@ -202,6 +211,8 @@ def render_dashboard(result):
                 val=periods[key]['net_pnl'];h=70*abs(val)/scale;y=90-h if val>=0 else 90
                 rects.append(f'<rect x="{10+j*width+i*bar_width:.2f}" y="{y:.2f}" width="{bar_width:.2f}" height="{h:.2f}" fill="{colors[i%len(colors)]}"><title>{esc(key)}: {val:.2f}</title></rect>')
         return '<svg viewBox="0 0 760 180" role="img" aria-label="'+esc(kind)+' cost-basis P&amp;L">' + ''.join(rects) + '</svg><p>Cost-basis changes; first and last periods may be partial.</p>'
+    upcoming=result.get('next_scheduled_horizon')
+    next_horizon=(f"{upcoming['horizon']} at {utc_time(upcoming['due'])}" if upcoming else 'None scheduled')
     return ('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         '<title>EM1 research dashboard</title><style>body{font:16px system-ui;margin:2rem auto;max-width:1200px;padding:0 1rem;color:#18212b}'
         'svg{width:100%;max-width:760px;background:#f3f6fa}table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{padding:.6rem;border-bottom:1px solid #ddd;text-align:right}'
@@ -209,6 +220,7 @@ def render_dashboard(result):
         '<h1>EM1 research dashboard</h1><p class="notice">Diagnostic only. Assumed fees. Cost-basis equity is not market value; liquidation value and market-risk drawdown are unavailable.</p>'
         f"<p>Mode: {esc(result['mode'])} · Model invocations: {esc(result['model_invocations'])} · "
         f"Execution attempts: {esc(result['execution_attempts'])} · Pending horizons: {esc(result['upcoming_decisions'])}</p>"
+        f"<p>Configuration fingerprint: {esc(result.get('configuration_fingerprint') or 'Unavailable')} · Research start: {esc(utc_time(result.get('research_start_timestamp')))} · Next horizon: {esc(next_horizon)}</p>"
         '<h2>Portfolio comparison</h2><div class="scroll"><table><thead><tr>' + ''.join(f'<th>{esc(x)}</th>' for x in headings) +
         '</tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div>'
         '<h2>Cost-basis equity</h2>' + chart('equity','Cost-basis equity by portfolio') +
