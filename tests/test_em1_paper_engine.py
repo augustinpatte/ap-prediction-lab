@@ -482,3 +482,31 @@ def test_report_separates_theoretical_midpoint_from_bid_depth_value(tmp_path,bun
     stale=engine.report('P0-T300',6900)
     assert stale['theoretical_midpoint_equity'] is None and stale['theoretical_midpoint_coverage']==0
     engine.close()
+
+
+def test_execution_processing_after_window_cannot_backdate_fill(tmp_path,bundle):
+    engine=Engine(tmp_path/'processing-timeout.db',bundle);engine.admit(market(),0);evaluate(engine)
+    ident='P0-T300:m:1h'
+    result=engine.attempt(ident,'book',book(6760),6760,True,processed_at=6761)
+    assert not result['executed'] and result['reason']=='execution_processing_timeout'
+    assert result['execution_observed_ts']==6760 and result['execution_processed_at']==6761
+    assert engine.db.execute('SELECT count(*) FROM positions').fetchone()[0]==0
+    assert engine.db.execute("SELECT amount FROM cash WHERE arm='P0-T300'").fetchone()[0]==1000
+    engine.close()
+
+
+def test_position_open_time_uses_actual_processing_time(tmp_path,bundle):
+    engine=Engine(tmp_path/'processing-time.db',bundle);engine.admit(market(),0);evaluate(engine)
+    ident='P0-T300:m:1h'
+    result=engine.attempt(ident,'book',book(6700),6700,True,processed_at=6702)
+    assert result['executed'] and result['execution_observed_ts']==6700 and result['execution_processed_at']==6702
+    position=json.loads(engine.db.execute('SELECT payload FROM positions WHERE id=?',(ident,)).fetchone()[0])
+    assert position['opened_at']==6702
+    engine.close()
+
+
+def test_strict_observations_require_execution_processing_time(tmp_path,bundle):
+    engine=Engine(tmp_path/'strict-time.db',bundle,strict_observations=True)
+    with pytest.raises(ValueError,match='require execution processing time'):
+        engine.attempt('missing','book',None,6700,False)
+    engine.close()

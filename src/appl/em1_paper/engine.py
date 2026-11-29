@@ -208,19 +208,24 @@ class Engine:
         self.db.execute("UPDATE schedules SET status='evaluated' WHERE market=? AND horizon=?", (market_id,horizon))
         return rows
 
-    def attempt(self, decision_id, book_id, book, observed, accepting, min_shares=5):
+    def attempt(self, decision_id, book_id, book, observed, accepting, min_shares=5, *, processed_at=None):
         # Lock before reading cash, exposure or settlement state. All writes and
         # decisions in this operation commit or roll back as one transaction.
+        if self.strict_observations and processed_at is None:
+            raise ValueError('strict observations require execution processing time')
         with self.db:
             self.db.execute('BEGIN IMMEDIATE')
-            return self._attempt_locked(decision_id, book_id, book, observed, accepting, min_shares)
+            return self._attempt_locked(decision_id, book_id, book, observed, accepting, min_shares, processed_at)
 
-    def _attempt_locked(self, decision_id, book_id, book, observed, accepting, min_shares=5):
+    def _attempt_locked(self, decision_id, book_id, book, observed, accepting, min_shares=5, processed_at=None):
         prior = self.db.execute('SELECT payload FROM executions WHERE id=?', (decision_id,)).fetchone()
         if prior: return json.loads(prior[0])
         record = self.db.execute('SELECT payload FROM decisions WHERE id=?', (decision_id,)).fetchone()
         if not record: raise KeyError(decision_id)
         d = json.loads(record[0]); arm = d['arm']
+        processed_at=observed if processed_at is None else processed_at
+        if not math.isfinite(processed_at) or processed_at < observed:
+            raise ValueError('invalid execution processing time')
         if observed < d['earliest_exec_ts']: return None
         # Invalid states are ignored within the window, allowing the first valid state.
         if observed <= d['earliest_exec_ts']+60 and not _book(book, observed, 60): return None
@@ -231,6 +236,7 @@ class Engine:
         reason = None
         if not d['accepted']: reason='decision_rejected'
         elif observed > d['earliest_exec_ts']+60: reason='no_valid_post_latency_book'
+        elif processed_at > d['earliest_exec_ts']+60: reason='execution_processing_timeout'
         elif arm.startswith('P1') and any(p['market']==d['market'] for p in open_positions): reason='single_open_market'
         elif arm.startswith('P2') and event_used >= 50-1e-9: reason='event_cap'
         elif cash <= 0: reason='cash_shortage'
@@ -256,6 +262,7 @@ class Engine:
             if not result['executed'] and cash < 10 and result['reason']=='insufficient_depth_or_budget': result['reason']='cash_shortage_or_insufficient_depth'
         parsed = _book(book,observed,60) if book else None
         result.setdefault('execution_observed_ts',observed)
+        result['execution_processed_at'] = processed_at
         result.setdefault('earliest_exec_ts',d['earliest_exec_ts'])
         result['observation_id'] = book_id if parsed else None
         result['price_ceiling'] = d.get('ceiling')
@@ -271,7 +278,7 @@ class Engine:
         result['quantity_precision'] = 'unverified; fractional paper quantity'
         self.db.execute('INSERT INTO executions VALUES (?,?)', (decision_id,dumps(result)))
         if result['executed']:
-            position = dict(result, market=d['market'], event_id=d['event_id'], arm=arm, token_id=d.get('token_id'), opened_at=observed)
+            position = dict(result, market=d['market'], event_id=d['event_id'], arm=arm, token_id=d.get('token_id'), opened_at=processed_at)
             self.db.execute('INSERT INTO positions VALUES (?,?,?,?,?,0)', (decision_id,arm,d['market'],d['event_id'],dumps(position)))
             updated = self.db.execute('UPDATE cash SET amount=amount-? WHERE arm=? AND amount>=?', (result['total_acquisition_cost'],arm,result['total_acquisition_cost']))
             if updated.rowcount != 1:
@@ -383,7 +390,7 @@ class Engine:
                 weighted=[{'return_per_dollar':s['realized_pnl']/p['total_acquisition_cost'],
                            'weight':p['decision_weight']*p['total_acquisition_cost']} for s,p in settled]
             # Activity is based on actual ledger event times, not whether P&L is zero.
-            activity = [x.get('execution_observed_ts') for x in fills] + [s.get('received_at') for s,_ in settled]
+            activity = [x.get('execution_processed_at',x.get('execution_observed_ts')) for x in fills] + [s.get('received_at') for s,_ in settled]
             financial = summarize(points, transactions, weighted, rejected=sum(not x.get('executed') for x in executions),
                                   activity_timestamps=activity if all(t is not None for t in activity) else None)
             financial['max_drawdown_marked'] = None

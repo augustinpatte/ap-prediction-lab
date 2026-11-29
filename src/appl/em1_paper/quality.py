@@ -17,9 +17,12 @@ def summarize_quality(db, decisions, executions):
     for d in decisions:
         for c in d.get('candidates',[]):
             if c.get('eligible') and c.get('spread_eligible',True): elig[c['side']]+=1
-    delays=[]
+    delays=[];processing_delays=[]
     for e in executions:
         if e.get('execution_observed_ts') is not None and e.get('earliest_exec_ts') is not None:
             delays.append(e['execution_observed_ts']-e['earliest_exec_ts'])
+        if e.get('execution_processed_at') is not None and e.get('earliest_exec_ts') is not None:
+            processing_delays.append(e['execution_processed_at']-e['earliest_exec_ts'])
     return {'observations':total,'valid_books':valid,'latest_observation':latest,'errors':dict(errors),
-            'spreads':spreads,'side_eligibility':dict(elig),'execution_delays_seconds':delays}
+            'spreads':spreads,'side_eligibility':dict(elig),'execution_delays_seconds':delays,
+            'execution_processing_delays_seconds':processing_delays}

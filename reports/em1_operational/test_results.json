@@ -1,9 +1,9 @@
 {
   "command": ".venv/bin/python -m pytest -q",
-  "passed": 454,
+  "passed": 458,
   "skipped": 5,
   "failed": 0,
-  "duration_seconds": 67.77,
+  "duration_seconds": 67.29,
   "scope": "complete existing local test suite, including new synthetic tests",
   "limitation": "test count is not evidence of full requested matrix or independent financial performance"
 }

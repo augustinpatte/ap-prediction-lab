@@ -602,3 +602,22 @@ def test_parallel_snapshot_journals_both_started_requests_when_one_is_denied(tmp
     assert len(records)==2 and 'AccessRefused' in records[0]['error']
     assert records[1]['book']['token_id']=='2'
     e.close()
+
+
+def test_execution_snapshot_requests_only_selected_token(tmp_path):
+    import time
+    from appl.em1_paper.engine import Engine
+    class Client:
+        def __init__(self): self.tokens=[]
+        def get_json(self,url,params):
+            self.tokens.append(params['token_id'])
+            return {'asset_id':params['token_id'],'market':'m','tick_size':'.01','min_order_size':'1',
+                    'timestamp':str(int(time.time()*1000)),
+                    'bids':[{'price':'.4','size':'10'}],'asks':[{'price':'.5','size':'10'}]}
+    e=Engine(tmp_path/'single-side.db',None)
+    e.db.execute('CREATE TABLE observations (market TEXT,side TEXT,started REAL,received REAL,payload TEXT)')
+    client=Client()
+    books=orchestrator._snapshot(e,client,{'id':'m','tokens':['1','2']},require_both=False,sides=('B',))
+    assert client.tokens==['2'] and list(books)==['B']
+    assert e.db.execute('SELECT count(*) FROM observations').fetchone()[0]==1
+    e.close()

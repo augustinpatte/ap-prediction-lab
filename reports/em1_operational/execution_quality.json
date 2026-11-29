@@ -1,11 +1,12 @@
 {
   "status": "PARTIAL",
-  "implementation": "recorded-depth limits; per-arm liquidity; shared snapshots by market, side and latency; pre-cutoff inputs persist; first valid unfavorable execution is final; metadata failure retains actual time; execution journal records book identifier, attempt time, ceiling, observed ask, depth before and after reuse, filled quantity, slippage and acceptance.; A/B book acquisition uses at most two concurrent HTTP requests with shared accounting.",
+  "implementation": "recorded-depth limits; per-arm liquidity; shared snapshots by market, side and latency; pre-cutoff inputs persist; first valid unfavorable execution is final; metadata failure retains actual time; execution journal records book identifier, attempt time, ceiling, observed ask, depth before and after reuse, filled quantity, slippage and acceptance.; A/B book acquisition uses at most two concurrent HTTP requests with shared accounting.; execution requests only the selected token, journals receipt and processing times separately, rejects processing after the execution window, and uses processing time for position and financial marks.",
   "live_execution_count": 0,
   "limitations": [
     "market and event metadata, market groups and valuation refreshes remain serial; dense windows can still be missed",
     "no live post-latency execution observation",
     "current fee rounding and quantity precision unverified"
   ],
-  "synthetic_depth_test": "Two ask levels yield $10 notional, 22 shares and $0.054 assumed historical fee; a second attempt cannot reuse consumed depth."
+  "synthetic_depth_test": "Two ask levels yield $10 notional, 22 shares and $0.054 assumed historical fee; a second attempt cannot reuse consumed depth.",
+  "synthetic_processing_tests": "A valid quote processed after timeout cannot fill; an in-window delayed processing timestamp is preserved as position open time."
 }

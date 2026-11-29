@@ -21,7 +21,7 @@ from appl.em1_paper.quality import summarize_quality
 from appl.ingestion.storage import DownloadLedger, check_budget, write_json_atomic
 
 
-def _snapshot(engine, client, market, *, require_both=True, clock_estimate=None, service=None):
+def _snapshot(engine, client, market, *, require_both=True, clock_estimate=None, service=None, sides=None):
     """Collect two books with at most two requests in flight and journal both."""
     from concurrent.futures import ThreadPoolExecutor
     def fetch(token):
@@ -32,10 +32,14 @@ def _snapshot(engine, client, market, *, require_both=True, clock_estimate=None,
         except Exception as exc:
             return start,mono_start,time.time(),time.monotonic(),None,exc
 
+    selected=('A','B') if sides is None else tuple(sides)
+    if not selected or len(set(selected))!=len(selected) or any(side not in ('A','B') for side in selected) or (require_both and set(selected)!={'A','B'}):
+        raise ValueError('invalid requested book sides')
+    tokens=dict(zip(('A','B'),market['tokens']))
     books = {}
     failures=[]
     with ThreadPoolExecutor(max_workers=2) as pool:
-        requests=[(side,token,pool.submit(fetch,token)) for side,token in zip(('A','B'),market['tokens'])]
+        requests=[(side,tokens[side],pool.submit(fetch,tokens[side])) for side in selected]
         responses=[(side,token,future.result()) for side,token,future in requests]
     for side, token, (start,mono_start,receipt,mono_receipt,raw,failure) in responses:
         try:
@@ -199,8 +203,8 @@ def render_dashboard(result):
     spreads=quality.get('spreads',[])
     spread_bins={'under 2 cents':sum(0<=x<.02 for x in spreads), '2 to 5 cents':sum(.02<=x<.05 for x in spreads),
                  '5 to 10 cents':sum(.05<=x<.1 for x in spreads), '10 cents or more':sum(x>=.1 for x in spreads)} if spreads else {}
-    delays=quality.get('execution_delays_seconds',[])
-    delay_bins={'under 5 seconds':sum(0<=x<5 for x in delays),'5 to 15 seconds':sum(5<=x<15 for x in delays),
+    def delay_bins(delays):
+        return {'under 5 seconds':sum(0<=x<5 for x in delays),'5 to 15 seconds':sum(5<=x<15 for x in delays),
                 '15 to 30 seconds':sum(15<=x<30 for x in delays),'30 seconds or more':sum(x>=30 for x in delays),
                 'invalid negative delay':sum(x<0 for x in delays)} if delays else {}
     colors=('#285f9e','#d66a24','#329164','#994f98','#997221','#487b81')
@@ -273,7 +277,8 @@ def render_dashboard(result):
         '<h2>Decision reasons</h2><ul>' + reason_rows + '</ul>' +
         '<h2>A/B eligibility</h2>' + bars(side_counts) +
         '<h2>Observed spreads</h2>' + bars(spread_bins) +
-        '<h2>Execution delays after configured latency</h2>' + bars(delay_bins) +
+        '<h2>Quote receipt delays after configured latency</h2>' + bars(delay_bins(quality.get('execution_delays_seconds',[]))) +
+        '<h2>Execution processing delays after configured latency</h2>' + bars(delay_bins(quality.get('execution_processing_delays_seconds',[]))) +
         f"<h2>Observation quality</h2><p>Recorded observations: {esc(quality.get('observations','Unavailable'))} · Valid books: {esc(quality.get('valid_books','Unavailable'))} · Latest receipt (Unix seconds): {esc(quality.get('latest_observation','Unavailable'))}</p>" +
         '<h3>Observation errors</h3>' + bars(quality.get('errors',{})) +
         '<h2>Evidence gaps</h2><p>Independent sampling, original reference equivalence, current fees, public settlement and executable liquidation marks remain unverified. No graph is shown when the necessary observations are absent.</p></html>')
@@ -478,7 +483,7 @@ def run(cfg, args):
                 now = time.time()
                 if now > earliest + 60:
                     for row, d in group:
-                        engine.attempt(row['id'], 'expired', None, now, False)
+                        engine.attempt(row['id'], 'expired', None, now, False,processed_at=time.time())
                         engine.report(d['arm'], now)
                     continue
                 market = json.loads(engine.db.execute('SELECT metadata FROM markets WHERE id=?', (market_id,)).fetchone()[0])
@@ -491,13 +496,13 @@ def run(cfg, args):
                             (market_id,'META',now,time.time(),dumps({'error':'execution_metadata_unavailable_or_changed'})))
                     if fresh: engine.admit(fresh,time.time())
                     continue
-                books = _snapshot(engine, client, fresh, require_both=False, clock_estimate=clock_estimate, service=service)
+                books = _snapshot(engine, client, fresh, require_both=False, clock_estimate=clock_estimate, service=service,sides=(side,))
                 if side in books:
                     b = books[side]
                     for row, d in group:
-                        result = engine.attempt(row['id'], b['book_id'], b, b['received_at'], True, min_shares=b['min_order_size'])
+                        result = engine.attempt(row['id'], b['book_id'], b, b['received_at'], True, min_shares=b['min_order_size'],processed_at=time.time())
                         if result is not None:
-                            engine.report(d['arm'], b['received_at'])
+                            engine.report(d['arm'], result['execution_processed_at'])
             if time.monotonic() >= next_valuation:
                 now=time.time()
                 urgent_horizon=engine.db.execute("SELECT 1 FROM schedules WHERE status='pending' AND due<=? LIMIT 1",(now+30,)).fetchone()
