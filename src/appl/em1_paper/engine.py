@@ -393,6 +393,8 @@ class Engine:
             activity = [x.get('execution_processed_at',x.get('execution_observed_ts')) for x in fills] + [s.get('received_at') for s,_ in settled]
             financial = summarize(points, transactions, weighted, rejected=sum(not x.get('executed') for x in executions),
                                   activity_timestamps=activity if all(t is not None for t in activity) else None)
+            financial['max_drawdown_cost_basis'] = financial['max_drawdown_marked']
+            financial['drawdown_recovery_cost_basis'] = financial.pop('drawdown_recovery')
             financial['max_drawdown_marked'] = None
             financial['valuation_basis'] = 'cost basis; market-risk drawdown unavailable'
             financial['event_weighted_scope'] = 'settled positions only; unresolved positions excluded' if weighted else None

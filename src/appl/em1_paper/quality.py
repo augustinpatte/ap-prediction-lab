@@ -19,7 +19,7 @@ def summarize_quality(db, decisions, executions):
             if c.get('eligible') and c.get('spread_eligible',True): elig[c['side']]+=1
     delays=[];processing_delays=[]
     for e in executions:
-        if e.get('execution_observed_ts') is not None and e.get('earliest_exec_ts') is not None:
+        if e.get('observation_id') is not None and e.get('execution_observed_ts') is not None and e.get('earliest_exec_ts') is not None:
             delays.append(e['execution_observed_ts']-e['earliest_exec_ts'])
         if e.get('execution_processed_at') is not None and e.get('earliest_exec_ts') is not None:
             processing_delays.append(e['execution_processed_at']-e['earliest_exec_ts'])

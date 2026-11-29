@@ -18,5 +18,5 @@
   "shared_rest_service": "One service validates REST snapshots used across counterfactual portfolios; decisions retain protocol provenance.",
   "quality_summary": "State-driven counts, errors, spreads, A/B eligibility and execution delay buckets are available.",
   "bounded_concurrency": "A and B REST books are requested concurrently with at most two in-flight bodies, shared pacing and locked byte accounting; both attempts are journaled and any refusal propagates without retry. Synthetic barrier tests verify overlap.",
-  "execution_delay_metrics": "Dashboard separately summarizes quote receipt and execution processing delay after the configured latency; older records without processing timestamps remain unmeasured."
+  "execution_delay_metrics": "Dashboard separately summarizes quote receipt and execution processing delay after the configured latency; older records without processing timestamps remain unmeasured. Attempts without a recorded valid observation are excluded from quote-arrival counts and remain visible in processing-delay counts."
 }

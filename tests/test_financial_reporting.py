@@ -59,6 +59,15 @@ def test_inactive_months_require_activity_times_and_exclude_partial_months():
     assert known['geometric_average_monthly_return']==pytest.approx(1.1**.25-1)
 
 
+def test_drawdown_recovery_uses_observed_peak_and_separates_unrecovered_period():
+    def point(t,equity):
+        return dict(timestamp=t,cash=equity,marked_value=0,deployed_capital=0,realized_pnl=0,unrealized_pnl=0)
+    report=summarize([point(0,100),point(10,90),point(20,110),point(30,100),point(40,105)],[],[])
+    assert report['max_drawdown_marked']==pytest.approx(.1)
+    assert report['drawdown_recovery']['longest_completed_seconds']==20
+    assert report['drawdown_recovery']['current_underwater_seconds']==20
+
+
 def test_realized_concentration_keeps_losses_and_calendar_periods_distinct():
     from datetime import datetime, timezone
     from appl.reporting.financial import realized_concentration

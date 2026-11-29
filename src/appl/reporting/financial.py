@@ -65,8 +65,18 @@ def summarize(points, executions, events, rejected=0, activity_timestamps=None):
     returns, periods = calendar_returns(times, equity)
     peak = equity[0]
     drawdown = 0.0
-    for value in equity:
-        peak = max(peak, value)
+    peak_time = times[0]
+    underwater_since = None
+    recoveries = []
+    for timestamp, value in zip(times,equity):
+        if value >= peak:
+            if underwater_since is not None:
+                recoveries.append(timestamp-underwater_since)
+                underwater_since = None
+            peak = value
+            peak_time = timestamp
+        elif underwater_since is None:
+            underwater_since = peak_time
         drawdown = max(drawdown, 1 - value / peak)
     weight = sum(float(e['weight']) for e in events)
     if any(float(e['weight']) <= 0 for e in events):
@@ -117,6 +127,9 @@ def summarize(points, executions, events, rejected=0, activity_timestamps=None):
             'turnover_notional_over_initial_equity': sum(abs(float(x['notional'])) for x in executions) / equity[0],
             'realized_pnl': float(ordered[-1]['realized_pnl']), 'unrealized_pnl': float(ordered[-1]['unrealized_pnl']),
             'max_drawdown_marked': drawdown, 'costs': sum(float(x['costs']) for x in executions),
+            'drawdown_recovery': {'longest_completed_seconds':max(recoveries) if recoveries else None,
+                                  'current_underwater_seconds':times[-1]-underwater_since if underwater_since is not None else None,
+                                  'basis':'observed marks with previous marks carried forward; not necessarily executable'},
             'rejected_opportunities': int(rejected), 'valuation_basis': 'provided marks; not executable liquidation'}
 
 
