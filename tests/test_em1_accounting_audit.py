@@ -96,6 +96,7 @@ def test_audit_rejects_unrecorded_or_wrong_token_execution_checkpoint(tmp_path):
     raw={'asset_id':'1','market':'m','timestamp':'100000','tick_size':'.01','min_order_size':'1',
          'bids':[{'price':'.4','size':'10'}],'asks':[{'price':'.5','size':'10'}]}
     book,error=validate_book(raw,'1','m',100,100);assert error is None
+    book['protocol']='REST-SNAPSHOT-DIAGNOSTIC'
     payload={'book':book,'metadata_received_at':100,'observation_received_at':100,'observation_error':None,
              'scheduled_end':10000,'accepting':True}
     decision={'market':'m','arm':'P0-T300','event_id':'e','side':'A','token_id':'1',

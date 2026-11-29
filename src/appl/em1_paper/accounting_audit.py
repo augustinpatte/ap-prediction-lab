@@ -103,6 +103,7 @@ def inspect_accounting(path):
                         book=payload['book'];received=number(book['received_at']);request_start=number(book.get('request_started_at'))
                         index=0 if side=='A' else 1
                         if (payload.get('accepting') is not True or book.get('verified') is not True or
+                                book.get('protocol')!='REST-SNAPSHOT-DIAGNOSTIC' or
                                 book.get('condition_id')!=window['market'] or book.get('token_id')!=market['tokens'][index] or
                                 not book.get('book_id') or received is None or request_start is None or
                                 received<earliest or metadata_at>request_start or 'observations' not in tables or

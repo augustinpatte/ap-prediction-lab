@@ -557,3 +557,31 @@ def test_nonfinite_market_and_invocation_times_fail_before_decision(tmp_path,bun
         engine.evaluate('m','1h',float('nan'),None,{},True)
     assert engine.db.execute('SELECT count(*) FROM decisions').fetchone()[0]==0
     engine.close()
+
+
+@pytest.mark.parametrize('variant,expected',[
+    ('valid','awaiting_post_latency_book'),
+    ('wrong_midpoint','diagnostic_reference_book_mismatch'),
+    ('wrong_time','diagnostic_reference_book_mismatch'),
+    ('wrong_protocol','unsupported_book_provenance'),
+])
+def test_strict_diagnostic_reference_is_bound_to_recorded_rest_book(tmp_path,bundle,variant,expected):
+    from appl.em1_paper.public import validate_book
+    engine=Engine(tmp_path/'strict-reference.db',bundle,strict_observations=True);engine.admit(market(),0)
+    engine.db.execute('CREATE TABLE observations (market TEXT,side TEXT,started REAL,received REAL,payload TEXT)')
+    books={}
+    for side,token in [('A','111'),('B','222')]:
+        raw={'asset_id':token,'market':'m','timestamp':'6400000','tick_size':'.01','min_order_size':'1',
+             'bids':[{'price':'.09','size':'1000'}],'asks':[{'price':'.1','size':'1000'}]}
+        value,error=validate_book(raw,token,'m',6400,6400);assert error is None
+        value['protocol']='WS-DIAGNOSTIC' if variant=='wrong_protocol' and side=='B' else 'REST-SNAPSHOT-DIAGNOSTIC'
+        books[side]=value
+        engine.db.execute('INSERT INTO observations VALUES (?,?,?,?,?)',('m',side,6400,6400,json.dumps({'book':value,'error':None})))
+    engine.db.commit()
+    reference={'value':.095,'source':'REST side A midpoint','convention':'midpoint_diagnostic','timestamp':6400,'received_at':6400}
+    if variant=='wrong_midpoint': reference['value']=.2
+    if variant=='wrong_time': reference.update(timestamp=6399,received_at=6399)
+    result=engine.evaluate('m','1h',6400,reference,books,True,diagnostic=True)[0]
+    assert result['reason']==expected
+    assert ('p_hat' in result)==(variant=='valid')
+    engine.close()

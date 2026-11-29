@@ -23,5 +23,6 @@
     "src/appl/calibration/observations.py"
   ],
   "live_midpoint": "EM1-MIDPOINT-DIAGNOSTIC only; not established equivalent",
-  "input_validation": "Reference values and timestamps must be finite numeric values with observation time no later than receipt and receipt no later than cutoff; invalid inputs are journaled as unavailable. Strict mode blocks original-convention invocation until its adapter is verified. Both reference and predicted outcome probabilities are journaled."
+  "input_validation": "Reference values and timestamps must be finite numeric values with observation time no later than receipt and receipt no later than cutoff; invalid inputs are journaled as unavailable. Strict mode blocks original-convention invocation until its adapter is verified. Both reference and predicted outcome probabilities are journaled.",
+  "diagnostic_provenance": "Strict midpoint diagnostics require the stored reference to equal the midpoint of the recorded side-A REST book at that book receipt time. Both books must have recorded REST protocol provenance. This is not proof of original history-price equivalence."
 }

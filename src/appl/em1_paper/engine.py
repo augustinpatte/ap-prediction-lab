@@ -49,6 +49,17 @@ def _valid_reference(reference, convention, cutoff):
         return False
 
 
+def _diagnostic_reference_matches(reference, book, cutoff):
+    parsed=_book(book,cutoff,60)
+    if not parsed or book.get('protocol')!='REST-SNAPSHOT-DIAGNOSTIC':
+        return False
+    midpoint=(parsed[0][0][0]+parsed[1][0][0])/2
+    return (reference.get('source')=='REST side A midpoint' and
+            reference.get('timestamp')==book.get('received_at') and
+            reference.get('received_at')==book.get('received_at') and
+            abs(reference['value']-midpoint)<=1e-12)
+
+
 class Engine:
     def __init__(self, path, bundle, *, strict_observations=False):
         self.db = sqlite3.connect(str(path))
@@ -113,7 +124,7 @@ class Engine:
     def _recorded_book(self, market, side, token, book):
         if not self.strict_observations:
             return True
-        if not book or book.get('condition_id') != market or book.get('token_id') != token:
+        if not book or book.get('condition_id') != market or book.get('token_id') != token or book.get('protocol') != 'REST-SNAPSHOT-DIAGNOSTIC':
             return False
         rows = self.db.execute('SELECT payload FROM observations WHERE market=? AND side=? AND received=?',
                                (market,side,book.get('received_at'))).fetchall()
@@ -192,9 +203,12 @@ class Engine:
             reason = 'unsupported_book_provenance'
         elif self.strict_observations and abs(books['A']['received_at'] - books['B']['received_at']) > 2:
             reason = 'decision_book_skew'
+        elif self.strict_observations and diagnostic and not _diagnostic_reference_matches(reference,books['A'],due):
+            reason = 'diagnostic_reference_book_mismatch'
         base = {'current_market_info':market.get('current_market_info', {'verified':False}), 'independence':market.get('independence', {'status':'UNKNOWN_INDEPENDENCE'}), 'decision_ts': due, 'invoked_at': now, 'configuration': 'EM1-MIDPOINT-DIAGNOSTIC' if diagnostic else 'EM1-R0', 'scheduled_end': s['end'], 'end_observed_at': s['observed'], 'reference': reference if reference_valid else None, 'reference_status':'valid' if reference_valid else 'invalid_or_missing', 'accepted': False, 'reason': reason}
         if reason is None:
-            base.update(reference_probability_A=reference['value'],reference_probability_B=1-reference['value'])
+            base.update(reference_probability_A=reference['value'],reference_probability_B=1-reference['value'],
+                        reference_age_at_cutoff=due-reference['timestamp'],reference_receipt_lead=due-reference['received_at'])
             model = self.bundle.models.get('1h' if horizon == 'diagnostic:1h' and diagnostic else horizon)
             d = pl.DataFrame({'p': [reference['value']], 'category': [market['category']]})
             if model is None or not model.in_range(d)[0]:
