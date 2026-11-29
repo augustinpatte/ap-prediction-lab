@@ -4,9 +4,11 @@ import json
 
 
 def summarize_quality(db, decisions, executions):
-    errors=Counter();spreads=[];latest=None;total=0;valid=0
+    errors=Counter();spreads=[];pair_skews=[];latest=None;total=0;valid=0
     for row in db.execute('SELECT received,payload FROM observations'):
         total+=1;payload=json.loads(row['payload']);latest=max(latest or row['received'],row['received'])
+        if payload.get('wall_skew_seconds') is not None:
+            pair_skews.append(payload['wall_skew_seconds'])
         book=payload.get('book')
         if book:
             valid+=1
@@ -24,5 +26,5 @@ def summarize_quality(db, decisions, executions):
         if e.get('execution_processed_at') is not None and e.get('earliest_exec_ts') is not None:
             processing_delays.append(e['execution_processed_at']-e['earliest_exec_ts'])
     return {'observations':total,'valid_books':valid,'latest_observation':latest,'errors':dict(errors),
-            'spreads':spreads,'side_eligibility':dict(elig),'execution_delays_seconds':delays,
+            'spreads':spreads,'pair_wall_skews_seconds':pair_skews,'side_eligibility':dict(elig),'execution_delays_seconds':delays,
             'execution_processing_delays_seconds':processing_delays}

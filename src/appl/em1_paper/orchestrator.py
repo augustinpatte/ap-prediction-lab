@@ -45,6 +45,31 @@ def _cap_sqlite_growth(engine, root, max_storage_gb, reserve_bytes):
             'reserved_other_bytes':reserve_bytes,'project_bytes_at_check':used}
 
 
+def _record_pair_quality(engine, market_id, books):
+    """Journal receipt skew without treating two REST requests as atomic."""
+    import math
+    a=float(books['A']['received_at']);b=float(books['B']['received_at'])
+    if not math.isfinite(a) or not math.isfinite(b):
+        raise ValueError('invalid pair receipt time')
+    wall_skew=abs(a-b)
+    a_mono=books['A'].get('received_monotonic');b_mono=books['B'].get('received_monotonic')
+    mono_delta=float(b_mono)-float(a_mono) if a_mono is not None and b_mono is not None else None
+    mono_skew=abs(mono_delta) if mono_delta is not None else None
+    if mono_skew is not None and not math.isfinite(mono_skew):
+        raise ValueError('invalid pair monotonic time')
+    if mono_delta is not None and abs((b-a)-mono_delta)>.5:
+        error='ab_clock_discontinuity'
+    elif (mono_skew if mono_skew is not None else wall_skew)>2:
+        error='ab_receipt_skew'
+    else:
+        error=None
+    payload={'error':error,'wall_skew_seconds':wall_skew,'monotonic_skew_seconds':mono_skew,
+             'atomic':False,'protocol':'REST-SNAPSHOT-DIAGNOSTIC'}
+    with engine.db:
+        engine.db.execute('INSERT INTO observations VALUES (?,?,?,?,?)',(market_id,'PAIR',min(a,b),max(a,b),dumps(payload)))
+    return error is None
+
+
 def _snapshot(engine, client, market, *, require_both=True, clock_estimate=None, service=None, sides=None, execution_window=None):
     """Collect two books with at most two requests in flight and journal both."""
     from concurrent.futures import ThreadPoolExecutor
@@ -73,6 +98,8 @@ def _snapshot(engine, client, market, *, require_both=True, clock_estimate=None,
                 raise failure
             book, error = (service.rest_book(raw,token,market['id'],start,receipt) if service else validate_book(raw, token, market['id'], start, receipt))
             mono_normalized = time.monotonic()
+            if book:
+                book.update(received_monotonic=mono_receipt, normalized_monotonic=mono_normalized, request_monotonic_start=mono_start)
             if book and clock_estimate is not None:
                 if abs((receipt-start)-(mono_receipt-mono_start)) > .5:
                     book, error = None, 'wall_clock_jump'
@@ -83,7 +110,7 @@ def _snapshot(engine, client, market, *, require_both=True, clock_estimate=None,
                     if not quality['valid']:
                         book, error = None, quality['reason']
                     else:
-                        book.update(received_monotonic=mono_receipt, normalized_monotonic=mono_normalized, request_monotonic_start=mono_start, clock_quality=quality)
+                        book['clock_quality']=quality
         except Exception as exc:
             # Journal each already-started request, then propagate the failure.
             book, error = None, f'{type(exc).__name__}: {exc}'
@@ -108,8 +135,9 @@ def _snapshot(engine, client, market, *, require_both=True, clock_estimate=None,
             books[side] = book
     if failures:
         raise failures[0]
-    if require_both and (len(books) != 2 or abs(books['A']['received_at'] - books['B']['received_at']) > 2):
-        return None
+    if require_both:
+        if len(books)!=2 or not _record_pair_quality(engine,market['id'],books):
+            return None
     return books
 
 
@@ -322,6 +350,9 @@ def render_dashboard(result):
         peak=max(counts.values())
         return '<ul>'+''.join(f'<li>{esc(k)}: {esc(v)} <span style="display:inline-block;background:#285f9e;height:.7em;width:{100*v/peak:.1f}px"></span></li>' for k,v in counts.items())+'</ul>'
     side_counts=quality.get('side_eligibility',{})
+    pair_skews=quality.get('pair_wall_skews_seconds',[])
+    pair_summary=(f'{len(pair_skews)} pairs; maximum wall-clock receipt skew {max(pair_skews):.3f} s'
+                  if pair_skews else 'No paired receipt measurements')
     spreads=quality.get('spreads',[])
     spread_bins={'under 2 cents':sum(0<=x<.02 for x in spreads), '2 to 5 cents':sum(.02<=x<.05 for x in spreads),
                  '5 to 10 cents':sum(.05<=x<.1 for x in spreads), '10 cents or more':sum(x>=.1 for x in spreads)} if spreads else {}
@@ -402,6 +433,7 @@ def render_dashboard(result):
         '<h2>Quote receipt delays after configured latency</h2>' + bars(delay_bins(quality.get('execution_delays_seconds',[]))) +
         '<h2>Execution processing delays after configured latency</h2>' + bars(delay_bins(quality.get('execution_processing_delays_seconds',[]))) +
         f"<h2>Observation quality</h2><p>Recorded observations: {esc(quality.get('observations','Unavailable'))} · Valid books: {esc(quality.get('valid_books','Unavailable'))} · Latest receipt (Unix seconds): {esc(quality.get('latest_observation','Unavailable'))}</p>" +
+        '<p>'+esc(pair_summary)+'; REST pairs are not atomic.</p>' +
         '<h3>Observation errors</h3>' + bars(quality.get('errors',{})) +
         '<h2>Evidence gaps</h2><p>Independent sampling, original reference equivalence, current fees, public settlement and executable liquidation marks remain unverified. No graph is shown when the necessary observations are absent.</p></html>')
 

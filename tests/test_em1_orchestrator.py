@@ -793,3 +793,20 @@ def test_eight_simultaneous_horizons_collect_before_cutoff_under_delay(tmp_path,
     assert len(decisions)==8 and all('p_hat' in item for item in decisions)
     assert all(item['reference']['received_at']<=1050 for item in decisions)
     assert all(item['invoked_at']>=1050 for item in decisions)
+
+
+def test_pair_receipt_skew_and_clock_discontinuity_are_journaled(tmp_path):
+    from appl.em1_paper.engine import Engine
+    engine=Engine(tmp_path/'pair-quality.db',None)
+    engine.db.execute('CREATE TABLE observations (market TEXT,side TEXT,started REAL,received REAL,payload TEXT)')
+    def pair(wall_b,mono_b):
+        return {'A':{'received_at':100,'received_monotonic':50},
+                'B':{'received_at':wall_b,'received_monotonic':mono_b}}
+    assert orchestrator._record_pair_quality(engine,'m',pair(102,52))
+    assert not orchestrator._record_pair_quality(engine,'m',pair(103,53))
+    assert not orchestrator._record_pair_quality(engine,'m',pair(103,51))
+    assert not orchestrator._record_pair_quality(engine,'m',pair(99,51))
+    payloads=[json.loads(row[0]) for row in engine.db.execute('SELECT payload FROM observations ORDER BY rowid')]
+    assert [p['error'] for p in payloads]==[None,'ab_receipt_skew','ab_clock_discontinuity','ab_clock_discontinuity']
+    assert all(p['atomic'] is False for p in payloads)
+    engine.close()
