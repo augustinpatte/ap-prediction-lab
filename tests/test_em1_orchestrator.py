@@ -8,6 +8,11 @@ from appl.em1_paper import orchestrator
 from appl.em1_paper.public import normalize_market, validate_book
 
 
+@pytest.fixture(autouse=True)
+def synthetic_access_scope(monkeypatch):
+    monkeypatch.setattr(orchestrator,'require_diagnostic_access',lambda cfg:'synthetic-access-scope')
+
+
 class Clock:
     def __init__(self): self.t = 1000.0
     def time(self): return self.t

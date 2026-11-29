@@ -18,7 +18,7 @@ The six last-recorded portfolios each hold $1,000 hypothetical cash, no position
 
 ## Remaining gates
 
-The owner confirmed this is independent personal research. The public geoblock endpoint returned `blocked: true` for this connection; the provider documents this field as an order-placement restriction, not a decision on public research use. Authoritative clarification is still needed on whether the specific automated API workflow is permitted under the provider's terms. The proposed inquiry is in `provider_access_request.md` and has not been sent. No geographic or access-control workaround is permitted.
+The owner confirmed this is independent personal research. The public geoblock endpoint returned `blocked: true` for this connection; the provider documents this field as an order-placement restriction, not a decision on public research use. Authoritative clarification is still needed on whether the specific automated API workflow is permitted under the provider's terms. The proposed inquiry is in `provider_access_request.md` and has not been sent. The diagnostic CLI refuses network collection while that scope is unverified. No geographic or access-control workaround is permitted.
 
 Other remaining gates include complete independent identity and related-event coverage, verified original reference-price equivalence, complete live fee and clock verification, comprehensive fault and resource testing, a frozen future registration, and a functioning confirmatory runner. The readiness command fails closed and reports its individual blockers. The acceptance matrix gives the criterion-level status.
 

@@ -1,6 +1,6 @@
 # EM1 operational commands
 
-Run from the repository root. Confirmation is not available. The owner confirmed this is independent personal research, but the provider's general automated-gathering terms and researcher API guide need clarification for the proposed collection. Do not start or resume automated Polymarket collection until that scope is resolved. A concrete unsent inquiry is in `provider_access_request.md`.
+Run from the repository root. Confirmation is not available. The owner confirmed this is independent personal research, but the provider's general automated-gathering terms and researcher API guide need clarification for the proposed collection. The diagnostic CLI now refuses to start or resume automated Polymarket collection until a reviewed provider evidence record establishes that scope. A concrete unsent inquiry is in `provider_access_request.md`.
 
 Tested without network collection:
 

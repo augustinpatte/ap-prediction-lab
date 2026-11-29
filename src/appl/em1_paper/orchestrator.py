@@ -18,6 +18,7 @@ from appl.em1_paper.clock_quality import measure_server_time, check_observation,
 from appl.em1_paper.independence import from_market_metadata, from_token_manifests, screen
 from appl.em1_paper.observation_service import ObservationService
 from appl.em1_paper.quality import summarize_quality
+from appl.em1_paper.access import require_diagnostic_access
 from appl.ingestion.storage import DownloadLedger, check_budget, write_json_atomic
 
 
@@ -310,6 +311,7 @@ def render_dashboard(result):
 def run(cfg, args):
     if args.minutes <= 0 or args.max_markets <= 0 or args.max_mb <= 0:
         raise ValueError('minutes, max-markets and max-mb must be positive')
+    access_scope_hash=require_diagnostic_access(cfg)
     path = Path(args.state)
     if path.exists() and not args.resume:
         raise ValueError('state already exists; use --resume')
@@ -330,7 +332,7 @@ def run(cfg, args):
         source_root = Path(__file__).resolve().parents[1]
         code_paths = ('em1_paper/engine.py', 'em1_paper/orchestrator.py', 'em1_paper/public.py',
                       'v4_em1/execution.py', 'entry_models/em1.py', 'entry_models/pricing.py',
-                      'ingestion/http.py', 'ingestion/rpc.py', 'ingestion/storage.py', 'em1_paper/settlement.py', 'em1_paper/valuation.py', 'em1_paper/clock_quality.py', 'em1_paper/independence.py', 'em1_paper/market_metadata.py', 'em1_paper/observation_service.py', 'em1_paper/quality.py', 'em1_paper/accounting_audit.py', 'ingestion/ws.py', 'v31/stream.py', 'reporting/financial.py')
+                      'ingestion/http.py', 'ingestion/rpc.py', 'ingestion/storage.py', 'em1_paper/settlement.py', 'em1_paper/valuation.py', 'em1_paper/clock_quality.py', 'em1_paper/independence.py', 'em1_paper/market_metadata.py', 'em1_paper/observation_service.py', 'em1_paper/quality.py', 'em1_paper/accounting_audit.py', 'em1_paper/access.py', 'ingestion/ws.py', 'v31/stream.py', 'reporting/financial.py')
         code_hashes = {name: hashlib.sha256((source_root/name).read_bytes()).hexdigest() for name in code_paths}
         import sys, polars
         runtime_versions = {'python':sys.version.split()[0], 'polars':polars.__version__}
@@ -348,7 +350,7 @@ def run(cfg, args):
             'protocol':'rest-midpoint-v1', 'immediate':args.immediate_diagnostic,
             'max_markets':args.max_markets, 'horizons':HORIZONS, 'rates':RATES,
             'arms':ARMS, 'allocation':'10 pre-fee; cash and recorded depth limited',
-            'event_cap':50, 'execution_wait_seconds':60, 'ctf_settlement':getattr(args,'ctf_settlement',False), 'clock_check':getattr(args,'clock_check',False), 'verify_market_info':getattr(args,'verify_market_info',False), 'prior_identity_sources':prior_sources, 'runtime_versions':runtime_versions, 'code_sha256':code_hashes}).encode()).hexdigest()
+            'event_cap':50, 'execution_wait_seconds':60, 'ctf_settlement':getattr(args,'ctf_settlement',False), 'clock_check':getattr(args,'clock_check',False), 'verify_market_info':getattr(args,'verify_market_info',False), 'prior_identity_sources':prior_sources, 'diagnostic_access_scope_hash':access_scope_hash, 'runtime_versions':runtime_versions, 'code_sha256':code_hashes}).encode()).hexdigest()
         if args.resume:
             import sqlite3
             from urllib.parse import quote

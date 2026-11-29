@@ -34,6 +34,7 @@ def test_cli_diagnostic_and_resume_with_synthetic_adapters(tmp_path,monkeypatch,
         engine.admit(market,now)
         return [market],{'admitted':1}
     monkeypatch.setattr(cli,'load',lambda:Config())
+    monkeypatch.setattr(orchestrator,'require_diagnostic_access',lambda cfg:'synthetic-access-scope')
     monkeypatch.setattr(orchestrator,'time',clock)
     monkeypatch.setattr(orchestrator,'ReadOnlyClient',Client)
     monkeypatch.setattr(orchestrator,'discover_keyset',discovery)

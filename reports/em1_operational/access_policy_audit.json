@@ -29,5 +29,15 @@
     "action": "No trading, no attempt to circumvent restrictions; automated research scope remains unverified.",
     "reusable_command": ".venv/bin/python -m appl em1-geoblock",
     "command_validation": "Equivalent one-off client operation was live; reusable command logic was tested with synthetic success and refusal responses."
+  },
+  "diagnostic_scope_verified": false,
+  "diagnostic_scope_evidence": null,
+  "diagnostic_gate": "The CLI requires a provider-backed, reviewed record for automated Gamma/CLOB research from the current jurisdiction and binds its digest to the run fingerprint. A boolean alone is insufficient; this record does not itself authenticate the evidence.",
+  "diagnostic_gate_test": {
+    "command": ".venv/bin/python -m appl em1-paper --mode diagnostic --minutes 1 --state data/em1_paper/access_guard_check.db --max-markets 1 --max-mb 1",
+    "exit_code": 2,
+    "result": "automated diagnostic data-use scope is unverified",
+    "state_created": false,
+    "network_started": false
   }
 }

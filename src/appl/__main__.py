@@ -495,8 +495,12 @@ def cmd_v31_report(cfg, args) -> int:
 
 def cmd_em1_paper(cfg, args) -> int:
     from .em1_paper.orchestrator import run
+    from .em1_paper.access import DiagnosticAccessUnverified
     try:
         return run(cfg, args)
+    except DiagnosticAccessUnverified as exc:
+        say(str(exc))
+        return 2
     except KeyboardInterrupt:
         say('EM1 diagnostic interrupted; state and downloaded-byte ledger were saved.')
         return 130
