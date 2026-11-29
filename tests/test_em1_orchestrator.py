@@ -127,8 +127,10 @@ def test_rolling_discovery_admits_new_market(tmp_path, monkeypatch):
     market = {'id':'new', 'event_id':'e', 'tokens':['11','22'], 'outcomes':['A','B'],
               'end':200000., 'category':'tech', 'accepting':True}
     calls = []
+    requested_tags = []
     def discover(client, engine, now, **kw):
         calls.append(now)
+        requested_tags.append(kw.get('tag_slug'))
         if len(calls) > 1:
             engine.admit(market, now)
         return ([] if len(calls) == 1 else [market]), {'admitted':int(len(calls)>1)}
@@ -141,6 +143,8 @@ def test_rolling_discovery_admits_new_market(tmp_path, monkeypatch):
     db = sqlite3.connect(args.state)
     assert db.execute('SELECT id FROM markets').fetchall() == [('new',)]
     assert db.execute('SELECT count(*) FROM discovery_runs').fetchone()[0] == 2
+    assert requested_tags==[None,'sports']
+    assert db.execute('SELECT next_index FROM discovery_rotation').fetchone()[0]==2
     db.close()
 
 
@@ -513,3 +517,65 @@ def test_normalized_market_records_question_outcomes_and_metadata_version():
     assert market['venue']=='polymarket-international' and len(market['metadata_version'])==64
     assert market['restriction_flags']=={'market':False,'event':False}
     assert normalize_market(raw | {'question':''},{'id':'1','restricted':False},'sports')[1]=='missing_market_question'
+
+
+def test_event_keyset_category_filters_have_separate_resumable_cursors(tmp_path):
+    from appl.em1_paper.public import discover_keyset
+    from appl.em1_paper.engine import Engine
+    e=Engine(tmp_path/'tagged.db',None)
+    def market(cid,tokens):
+        return {'restricted':False,'active':True,'closed':False,'acceptingOrders':True,
+                'enableOrderBook':True,'clobTokenIds':tokens,'outcomes':['A','B'],
+                'conditionId':'0x'+cid*64,'question':'Test?','endDate':'2030-01-01T00:00:00Z'}
+    class Client:
+        def __init__(self): self.calls=[]
+        def get_json(self,url,params):
+            self.calls.append((url,params.copy()))
+            assert url.endswith('/events/keyset') and params['limit']<=5
+            tag=params['tag_slug']
+            if 'after_cursor' in params:
+                return {'events':[]}
+            valid={'id':tag,'restricted':False,'tags':[{'slug':tag}],
+                   'markets':[market('a' if tag=='sports' else 'b',['1','2'] if tag=='sports' else ['3','4'])]}
+            ignored={'id':'ignored','restricted':False,'tags':[{'slug':'other'}],
+                     'markets':[market('c',['5','6'])]}
+            return {'events':[valid,ignored], 'next_cursor':'shared-cursor'}
+    client=Client()
+    sports,first=discover_keyset(client,e,1000,max_pages=1,tag_slug='sports')
+    politics,second=discover_keyset(client,e,1000,max_pages=1,tag_slug='politics')
+    assert [m['category'] for m in sports]==['sports']
+    assert [m['category'] for m in politics]==['politics']
+    assert first['tag_filter_unverified_or_mismatched']==second['tag_filter_unverified_or_mismatched']==1
+    assert first['unique_conditions']==1 and second['cumulative_unique_conditions']==2
+    e.close();e=Engine(tmp_path/'tagged.db',None)
+    resumed,_=discover_keyset(client,e,1001,max_pages=1,tag_slug='sports')
+    assert resumed==[] and client.calls[-1][1]['after_cursor']=='shared-cursor'
+    assert e.db.execute("SELECT cycle FROM discovery_cursor WHERE name='events:sports'").fetchone()[0]==1
+    assert e.db.execute("SELECT cursor FROM discovery_cursor WHERE name='events:politics'").fetchone()[0]=='shared-cursor'
+    e.close()
+
+
+def test_discovery_uses_actual_receipt_time_and_reports_oversized_page(tmp_path):
+    from appl.em1_paper.public import discover_keyset
+    from appl.em1_paper.engine import Engine
+    e=Engine(tmp_path/'late-discovery.db',None)
+    def raw(cid,tokens):
+        return {'restricted':False,'active':True,'closed':False,'acceptingOrders':True,
+                'enableOrderBook':True,'clobTokenIds':tokens,'outcomes':['A','B'],
+                'conditionId':'0x'+cid*64,'question':'Test?','endDate':'1970-01-01T01:16:50Z',
+                'events':[{'id':cid,'restricted':False,'tags':[{'slug':'sports'}]}]}
+    class Client:
+        def get_json(self,url,params):
+            return {'markets':[raw('a',['1','2']),raw('b',['3','4'])]}
+    admitted,audit=discover_keyset(Client(),e,1000,max_pages=1,page_size=1,clock=lambda:1011)
+    assert len(admitted)==1 and audit['market_rows_truncated']==1
+    assert e.db.execute("SELECT observed FROM markets").fetchone()[0]==1011
+    assert e.db.execute("SELECT status FROM schedules WHERE horizon='1h'").fetchone()[0]=='missed'
+    e.close()
+
+
+def test_market_end_without_timezone_is_rejected():
+    raw={'restricted':False,'active':True,'closed':False,'acceptingOrders':True,
+         'enableOrderBook':True,'clobTokenIds':['1','2'],'outcomes':['A','B'],
+         'conditionId':'0x'+'a'*64,'question':'Test?','endDate':'2030-01-01T00:00:00'}
+    assert normalize_market(raw,{'id':'1','restricted':False},'sports')[1]=='invalid_end'

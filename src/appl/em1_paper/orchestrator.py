@@ -9,7 +9,7 @@ import time
 from pathlib import Path
 
 from appl.em1_paper.engine import ARMS, HORIZONS, RATES, Engine, dumps
-from appl.em1_paper.public import discover_keyset, normalize_market, validate_book
+from appl.em1_paper.public import CATEGORY_DISCOVERY_TAGS, discover_keyset, normalize_market, validate_book
 from appl.entry_models.em1 import Bundle
 from appl.ingestion.http import ReadOnlyClient
 from appl.ingestion.rpc import RpcClient
@@ -293,6 +293,9 @@ def run(cfg, args):
     try:
         ledger = DownloadLedger(cfg.path('data','download_ledger.json'))
         engine.db.executescript('CREATE TABLE IF NOT EXISTS run_config (fingerprint TEXT NOT NULL); CREATE TABLE IF NOT EXISTS observations (market TEXT, side TEXT, started REAL, received REAL, payload TEXT); CREATE TABLE IF NOT EXISTS discovery_runs (payload TEXT NOT NULL); CREATE TABLE IF NOT EXISTS resolution_checks (market TEXT, started REAL, received REAL, payload TEXT); CREATE TABLE IF NOT EXISTS decision_inputs (market TEXT NOT NULL, horizon TEXT NOT NULL, due REAL NOT NULL, payload TEXT NOT NULL, PRIMARY KEY(market,horizon,due)); CREATE TABLE IF NOT EXISTS run_faults (observed REAL NOT NULL, kind TEXT NOT NULL, detail TEXT NOT NULL);')
+        engine.db.execute('CREATE TABLE IF NOT EXISTS discovery_rotation (id INTEGER PRIMARY KEY CHECK(id=1), next_index INTEGER NOT NULL)')
+        engine.db.execute('INSERT OR IGNORE INTO discovery_rotation VALUES (1,1)')
+        engine.db.commit()
         old = engine.db.execute('SELECT fingerprint FROM run_config').fetchone()
         if old and old[0] != fingerprint:
             raise ValueError('incompatible database fingerprint')
@@ -323,7 +326,7 @@ def run(cfg, args):
             with engine.db: engine.db.execute('INSERT INTO clock_checks VALUES (?)',(dumps(clock_estimate),))
         next_clock_check = time.monotonic()+240
         independence = lambda market, ts: screen(market, ts, [prior_manifest] if prior_manifest else [])
-        markets, coverage = discover_keyset(client, engine, start, max_pages=1, page_size=min(args.max_markets, 100), independence=independence, verify_market_info=getattr(args,'verify_market_info',False))
+        markets, coverage = discover_keyset(client, engine, start, max_pages=1, page_size=min(args.max_markets, 100), independence=independence, verify_market_info=getattr(args,'verify_market_info',False),clock=time.time)
         with engine.db:
             engine.db.execute('INSERT INTO discovery_runs VALUES (?)', (dumps(coverage),))
         _check_settlements(engine, client, time.time())
@@ -355,9 +358,14 @@ def run(cfg, args):
                 with engine.db: engine.db.execute('INSERT INTO clock_checks VALUES (?)',(dumps(clock_estimate),))
                 next_clock_check = time.monotonic()+240
             if time.monotonic() >= next_discovery:
-                fresh_markets, coverage = discover_keyset(client, engine, now, max_pages=1, page_size=min(args.max_markets, 100), independence=independence, verify_market_info=getattr(args,'verify_market_info',False))
+                rotation=(None,)+CATEGORY_DISCOVERY_TAGS
+                index=engine.db.execute('SELECT next_index FROM discovery_rotation WHERE id=1').fetchone()[0]
+                if not isinstance(index,int) or not 0 <= index < len(rotation):
+                    raise ValueError('invalid discovery rotation checkpoint')
+                fresh_markets, coverage = discover_keyset(client, engine, now, max_pages=1, page_size=min(args.max_markets, 100), independence=independence, verify_market_info=getattr(args,'verify_market_info',False),tag_slug=rotation[index],clock=time.time)
                 with engine.db:
                     engine.db.execute('INSERT INTO discovery_runs VALUES (?)', (dumps(coverage),))
+                    engine.db.execute('UPDATE discovery_rotation SET next_index=? WHERE id=1',((index+1)%len(rotation),))
                 known = {m['id'] for m in markets}
                 for candidate in fresh_markets:
                     prior = engine.db.execute('SELECT metadata FROM markets WHERE id=?', (candidate['id'],)).fetchone()

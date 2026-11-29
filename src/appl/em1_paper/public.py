@@ -17,6 +17,8 @@ from appl.em1_paper.engine import HORIZONS, RATES
 
 TAGS = {'sports': 'sports', 'politics': 'politics', 'economy': 'economics',
         'finance': 'finance', 'tech': 'technology', 'pop-culture': 'culture', 'other': 'world'}
+CATEGORY_DISCOVERY_TAGS = ('sports','crypto','weather','politics','geopolitics',
+                           'economy','finance','tech','pop-culture')
 
 
 def _array(value):
@@ -61,7 +63,10 @@ def normalize_market(raw, event, category):
         return None, 'invalid_outcomes'
     condition, event_id = raw.get('conditionId'), event.get('id')
     try:
-        end = datetime.fromisoformat(raw['endDate'].replace('Z', '+00:00')).timestamp()
+        end_date = datetime.fromisoformat(raw['endDate'].replace('Z', '+00:00'))
+        if end_date.tzinfo is None or end_date.utcoffset() is None:
+            raise ValueError('end date has no UTC offset')
+        end = end_date.timestamp()
     except (KeyError, TypeError, ValueError):
         return None, 'invalid_end'
     if not isinstance(condition,str) or not re.fullmatch(r'0x[0-9a-fA-F]{64}',condition) or not event_id or category not in RATES:
@@ -174,7 +179,7 @@ def validate_book(raw, token, condition, start, receipt):
         return None, str(exc)
 
 
-def discover_keyset(client, engine, now, max_pages=4, page_size=50, independence=None, verify_market_info=False):
+def discover_keyset(client, engine, now, max_pages=4, page_size=50, independence=None, verify_market_info=False, tag_slug=None, clock=None):
     """Checkpoint each completed keyset page; failed pages are replayed safely.
 
     This is a diagnostic listing only. Embedded event tags and both explicit
@@ -183,17 +188,21 @@ def discover_keyset(client, engine, now, max_pages=4, page_size=50, independence
     """
     if not 1 <= page_size <= 100 or not 1 <= max_pages <= 20:
         raise ValueError('invalid discovery page bounds')
+    if tag_slug is not None and tag_slug not in CATEGORY_DISCOVERY_TAGS:
+        raise ValueError('unsupported discovery tag')
+    scope = 'markets' if tag_slug is None else 'events:'+tag_slug
     db = engine.db
     db.execute('CREATE TABLE IF NOT EXISTS discovery_cursor (name TEXT PRIMARY KEY, cursor TEXT, cycle INTEGER NOT NULL)')
     db.execute('CREATE TABLE IF NOT EXISTS discovery_cursors_seen (cycle INTEGER NOT NULL, cursor TEXT NOT NULL, PRIMARY KEY(cycle,cursor))')
+    db.execute('CREATE TABLE IF NOT EXISTS discovery_scoped_cursors_seen (scope TEXT NOT NULL, cycle INTEGER NOT NULL, cursor TEXT NOT NULL, PRIMARY KEY(scope,cycle,cursor))')
     db.execute('CREATE TABLE IF NOT EXISTS discovery_event_cache (id TEXT PRIMARY KEY, observed REAL NOT NULL, payload TEXT NOT NULL)')
     db.execute('CREATE TABLE IF NOT EXISTS discovery_seen_conditions (id TEXT PRIMARY KEY)')
     db.execute('CREATE TABLE IF NOT EXISTS discovery_seen_tokens (id TEXT PRIMARY KEY)')
     db.execute('CREATE TABLE IF NOT EXISTS discovery_seen_events (id TEXT PRIMARY KEY)')
     db.execute('CREATE TABLE IF NOT EXISTS discovery_seen_groups (id TEXT PRIMARY KEY)')
-    db.execute("INSERT OR IGNORE INTO discovery_cursor VALUES ('markets',NULL,0)")
+    db.execute('INSERT OR IGNORE INTO discovery_cursor VALUES (?,NULL,0)',(scope,))
     db.commit()
-    state = db.execute("SELECT cursor,cycle FROM discovery_cursor WHERE name='markets'").fetchone()
+    state = db.execute('SELECT cursor,cycle FROM discovery_cursor WHERE name=?',(scope,)).fetchone()
     if state is None or not isinstance(state['cycle'], int) or state['cycle'] < 0 or (state['cursor'] is not None and (not isinstance(state['cursor'],str) or not state['cursor'])):
         raise ValueError('invalid discovery checkpoint')
     cursor, cycle = state['cursor'], state['cycle']
@@ -202,25 +211,53 @@ def discover_keyset(client, engine, now, max_pages=4, page_size=50, independence
     admitted = []
     progression = []
     event_fetches = 0
+    last_observed = float(now)
     categories = [('sports','sports'), ('crypto','crypto'), ('weather','weather'),
                   ('politics','politics'), ('elections','politics'), ('geopolitics','geopolitics'),
                   ('economy','economy'), ('finance','finance'), ('tech','tech'),
                   ('ai','tech'), ('pop-culture','pop-culture')]
     for _ in range(max_pages):
-        params = {'closed':'false', 'limit':page_size, 'include_tag':'true'}
+        params = {'closed':'false', 'limit':page_size, 'include_tag':'true'} if tag_slug is None else {'closed':'false','limit':min(page_size,5),'tag_slug':tag_slug}
         if cursor:
             params['after_cursor'] = cursor
-        response = client.get_json('https://gamma-api.polymarket.com/markets/keyset', params)
-        if not isinstance(response, dict) or not isinstance(response.get('markets'), list):
+        endpoint='markets' if tag_slug is None else 'events'
+        response = client.get_json('https://gamma-api.polymarket.com/'+endpoint+'/keyset', params)
+        if not isinstance(response, dict) or not isinstance(response.get(endpoint), list):
             raise ValueError('invalid keyset response')
         counts['requests'] += 1
+        counts['pages'] += 1
         next_cursor = response.get('next_cursor')
         if next_cursor is not None and (not isinstance(next_cursor, str) or not next_cursor):
             raise ValueError('invalid keyset cursor')
         if next_cursor and (next_cursor == cursor or db.execute(
-                'SELECT 1 FROM discovery_cursors_seen WHERE cycle=? AND cursor=?', (cycle, next_cursor)).fetchone()):
+                'SELECT 1 FROM discovery_scoped_cursors_seen WHERE scope=? AND cycle=? AND cursor=?', (scope,cycle,next_cursor)).fetchone()):
             raise ValueError('keyset cursor repeated')
-        for raw in response['markets']:
+        if tag_slug is None:
+            counts['market_rows_truncated'] += max(0,len(response['markets'])-page_size)
+            rows=response['markets'][:page_size]
+        else:
+            rows=[]
+            event_limit=min(page_size,5)
+            counts['event_rows_truncated'] += max(0,len(response['events'])-event_limit)
+            for event in response['events'][:event_limit]:
+                counts['event_rows'] += 1
+                if not isinstance(event,dict):
+                    counts['invalid_event'] += 1
+                    continue
+                tags=event.get('tags')
+                if not isinstance(tags,list) or tag_slug not in {t.get('slug') for t in tags if isinstance(t,dict)}:
+                    counts['tag_filter_unverified_or_mismatched'] += 1
+                    continue
+                markets=event.get('markets')
+                if not isinstance(markets,list):
+                    counts['event_markets_missing'] += 1
+                    continue
+                # Cap processing of large embedded event payloads and disclose
+                # truncation. The HTTP client's separate body cap remains active.
+                counts['event_markets_truncated'] += max(0,len(markets)-100)
+                identity={k:event.get(k) for k in ('id','restricted','tags','seriesSlug')}
+                rows.extend({**market,'events':[identity]} for market in markets[:100] if isinstance(market,dict))
+        for raw in rows:
             counts['market_rows'] += 1
             counts['active_markets'] += raw.get('active') is True
             counts['accepting_markets'] += raw.get('acceptingOrders') is True
@@ -284,7 +321,6 @@ def discover_keyset(client, engine, now, max_pages=4, page_size=50, independence
             if reason:
                 counts['rejected:'+reason] += 1
                 continue
-            market['independence'] = independence(market, now) if independence else {'status':'UNKNOWN_INDEPENDENCE','reasons':['screening not configured']}
             if verify_market_info:
                 from appl.em1_paper.market_metadata import observe_market_info
                 try:
@@ -292,10 +328,15 @@ def discover_keyset(client, engine, now, max_pages=4, page_size=50, independence
                     counts['requests'] += 1
                 except ValueError as exc:
                     market['current_market_info'] = {'verified':False,'reason':str(exc)}
+            observed = float(clock()) if clock is not None else float(now)
+            if not math.isfinite(observed) or observed < last_observed:
+                raise ValueError('invalid discovery receipt time')
+            last_observed = observed
+            market['independence'] = independence(market, observed) if independence else {'status':'UNKNOWN_INDEPENDENCE','reasons':['screening not configured']}
             try:
                 prior = db.execute('SELECT metadata FROM markets WHERE id=?', (market['id'],)).fetchone()
                 if not prior or json.loads(prior['metadata']) != market:
-                    engine.admit(market, now)
+                    engine.admit(market, observed)
             except ValueError:
                 counts['identity_conflict'] += 1
                 continue
@@ -303,7 +344,7 @@ def discover_keyset(client, engine, now, max_pages=4, page_size=50, independence
             counts['admitted'] += 1
             counts['category:'+category] += 1
             for horizon,seconds in HORIZONS.items():
-                if market['end']-seconds > now:
+                if market['end']-seconds > observed:
                     counts['future_horizon:'+horizon] += 1
         # If interrupted before this point, replay is safe because admission is
         # idempotent and schedules/identity are keyed to the original market.
@@ -311,16 +352,16 @@ def discover_keyset(client, engine, now, max_pages=4, page_size=50, independence
             for table,values in (('discovery_seen_conditions',seen_conditions),('discovery_seen_tokens',seen_tokens),('discovery_seen_events',seen_events),('discovery_seen_groups',seen_groups)):
                 db.executemany('INSERT OR IGNORE INTO '+table+' VALUES (?)',[(value,) for value in values])
             if next_cursor:
-                db.execute('INSERT INTO discovery_cursors_seen VALUES (?,?)', (cycle, next_cursor))
-                db.execute("UPDATE discovery_cursor SET cursor=? WHERE name='markets'", (next_cursor,))
+                db.execute('INSERT INTO discovery_scoped_cursors_seen VALUES (?,?,?)', (scope,cycle,next_cursor))
+                db.execute('UPDATE discovery_cursor SET cursor=? WHERE name=?', (next_cursor,scope))
             else:
-                db.execute('DELETE FROM discovery_cursors_seen WHERE cycle=?', (cycle,))
-                db.execute("UPDATE discovery_cursor SET cursor=NULL,cycle=cycle+1 WHERE name='markets'")
+                db.execute('DELETE FROM discovery_scoped_cursors_seen WHERE scope=? AND cycle=?', (scope,cycle))
+                db.execute('UPDATE discovery_cursor SET cursor=NULL,cycle=cycle+1 WHERE name=?',(scope,))
         progression.append({'cursor_in':cursor, 'cursor_out':next_cursor})
         cursor = next_cursor
         if not cursor:
             break
-    return admitted, {**counts, 'pages_requested':counts['requests'], 'markets_returned':counts['market_rows'],
+    return admitted, {**counts, 'pages_requested':counts['pages'], 'markets_returned':counts['market_rows'],
                       'unique_conditions':len(seen_conditions), 'unique_tokens':len(seen_tokens),
                       'unique_events':len(seen_events), 'unique_related_groups':len(seen_groups),
                       'cumulative_unique_conditions':db.execute('SELECT count(*) FROM discovery_seen_conditions').fetchone()[0],
@@ -328,4 +369,4 @@ def discover_keyset(client, engine, now, max_pages=4, page_size=50, independence
                       'cumulative_unique_events':db.execute('SELECT count(*) FROM discovery_seen_events').fetchone()[0],
                       'cumulative_unique_groups':db.execute('SELECT count(*) FROM discovery_seen_groups').fetchone()[0],
                       'cursor_progression':progression,
-                      'protocol':'Gamma markets keyset; diagnostic only'}
+                      'protocol':'Gamma '+endpoint+' keyset; diagnostic only', 'scope':scope}

@@ -17,7 +17,7 @@
     "M02": {
       "name": "Robust market discovery",
       "status": "IN PROGRESS",
-      "remaining": "Keyset cursor, rolling refresh and conservative recognized-tag categorization implemented; broad category coverage and permitted live restart remain unverified."
+      "remaining": "Market and category-tagged event keyset cursors, rotation and filter validation are synthetically tested; broad coverage and permitted live restart remain unverified."
     },
     "M03": {
       "name": "Market identity and independence",

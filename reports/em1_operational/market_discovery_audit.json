@@ -1,6 +1,6 @@
 {
   "status": "PARTIAL",
-  "implementation": "bounded keyset cursor persisted; event details cached for candidate unrestricted markets; persistent unique condition, token, event and group tracking with horizon and restriction counts; outcome labels and versioned metadata preserved.",
+  "implementation": "Bounded market keyset plus rotating category-tagged event keyset; each scope has a persistent cursor and loop detection. Event tag filters are checked against returned event tags, event pages are capped at five events and first 100 markets per event with truncation disclosed. Event details are cached where needed. Unique condition, token, event and group tracking is persistent.",
   "live_pilot": {
     "pages": 1,
     "market_rows": 50,
@@ -14,9 +14,10 @@
     "event_restricted_true": 50
   },
   "limitations": [
-    "no full category or horizon coverage",
+    "no verified broad live category or horizon coverage",
     "automated collection stopped when terms ambiguity was found",
-    "cursor resume not live-verified"
+    "tagged event endpoint and cursor resume not live-verified",
+    "per-event market processing cap may truncate coverage"
   ],
   "event_detail": "documented event detail and tag GET adapters, bounded per page with cache",
   "independence": "outcome-blind metadata screening attached to diagnostic markets; incomplete coverage is unknown",
@@ -27,5 +28,9 @@
     "event_tags_available": true,
     "note": "bounded separate informational metadata inspection; no candidates admitted"
   },
-  "category_rule": "Registered historical first-match ordering is retained for recognized tags; candidates with no recognized tag are rejected instead of assigning an arbitrary other category."
+  "category_rule": "Registered historical first-match ordering is retained for recognized tags; candidates with no recognized tag are rejected instead of assigning an arbitrary other category.",
+  "documented_event_keyset": "https://docs.polymarket.com/api-reference/events/list-events-keyset-pagination",
+  "category_keyset_validation": "Deterministic synthetic tests verify requested tags, mismatched filters, independent cursors, and restart; actual provider response behavior has not been verified.",
+  "timestamp_control": "Admissions use actual post-request receipt time when the foreground clock is supplied; a delayed page cannot turn an already missed horizon into an upcoming one. End dates without an explicit UTC offset and backwards receipt timestamps are rejected.",
+  "response_limits": "Oversized market and event result lists are truncated at the requested processing bound, and reported; event market arrays have a separate 100-market cap."
 }

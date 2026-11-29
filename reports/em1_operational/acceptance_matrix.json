@@ -5,7 +5,7 @@
   },
   "AC02": {
     "status": "PARTIAL",
-    "evidence": "Resumable keyset and periodic refresh implemented and synthetic tests pass; live restart and broad category coverage unverified."
+    "evidence": "Market and category event keyset cursors, bounded rotation and filter validation are tested synthetically; live tagged endpoint and restart remain unverified."
   },
   "AC03": {
     "status": "PARTIAL",
