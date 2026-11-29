@@ -7,12 +7,13 @@
     "rolling returns",
     "manual realized P&L concentration with event losses and UTC month boundary",
     "inactive full UTC months use actual activity timestamps, not zero P&L; arithmetic and geometric monthly means verified manually",
-    "manual peak, drawdown recovery and unresolved underwater interval"
+    "manual peak, drawdown recovery and unresolved underwater interval",
+    "settled gross P&L and assumed fees reconciled manually; missing cost records remain unavailable"
   ],
   "limitations": [
     "unresolved positions excluded from settled-weighted return",
     "cost-basis marks are not market-value marks",
     "full calendar, valuation and broader concentration reporting needs further verification"
   ],
-  "implementation": "decision-time causal event weights journaled; settled weighted ratio uses persisted costs and weights; settled realized P&L is grouped by event and UTC month, with positive and negative net groups and largest positive-group share separately identified.; full inactive months are counted from acquisition and settlement timestamps when complete; arithmetic and geometric monthly means are reported with partial-period convention.; cost-basis drawdown and recovery durations are labelled separately from unavailable market-risk drawdown."
+  "implementation": "decision-time causal event weights journaled; settled weighted ratio uses persisted costs and weights; settled realized P&L is grouped by event and UTC month, with positive and negative net groups and largest positive-group share separately identified.; full inactive months are counted from acquisition and settlement timestamps when complete; arithmetic and geometric monthly means are reported with partial-period convention.; cost-basis drawdown and recovery durations are labelled separately from unavailable market-risk drawdown.; settled gross P&L, settled assumed fees and realized net P&L are separate."
 }

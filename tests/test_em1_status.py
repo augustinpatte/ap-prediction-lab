@@ -25,6 +25,7 @@ def test_read_only_status_uses_persisted_event_concentration(tmp_path):
     e.close();before=path.read_bytes()
     portfolio=inspect_state(path)['portfolios'][0]
     assert portfolio['realized_pnl']==5
+    assert portfolio['realized_gross_pnl'] is None and portfolio['realized_fees_assumed'] is None
     assert portfolio['realized_profit_concentration']['event']['net_pnl']=={'e':5}
     assert portfolio['realized_profit_concentration']['event']['largest_positive_share']==1
     assert path.read_bytes()==before

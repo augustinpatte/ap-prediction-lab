@@ -8,6 +8,20 @@ from statistics import mean, median
 import math
 
 
+def realized_cost_breakdown(settlements):
+    """Separate gross settled P&L and assumed acquisition fees when recorded."""
+    gross=[];fees=[]
+    for settlement,position in settlements:
+        try:
+            payout=float(settlement['payout']);notional=float(position['acquisition_notional']);fee=float(position['fees'])
+            if not all(math.isfinite(x) for x in (payout,notional,fee)) or min(payout,notional,fee)<0:
+                raise ValueError('invalid settlement cost')
+        except (KeyError,TypeError,ValueError,OverflowError):
+            return {'gross_pnl':None,'assumed_fees':None,'reason':'missing or invalid settled cost records'}
+        gross.append(payout-notional);fees.append(fee)
+    return {'gross_pnl':sum(gross),'assumed_fees':sum(fees),'reason':None}
+
+
 def realized_concentration(settlements):
     """Group realized P&L by event and UTC month, without treating losses as profit.
 

@@ -14,7 +14,7 @@ import polars as pl
 
 from appl.entry_models.pricing import ev_at, price_ceiling
 from appl.v4_em1.execution import _book, execute
-from appl.reporting.financial import summarize, realized_concentration
+from appl.reporting.financial import summarize, realized_concentration, realized_cost_breakdown
 
 HORIZONS = {'30d': 2592000, '14d': 1209600, '7d': 604800, '72h': 259200,
             '24h': 86400, '6h': 21600, '1h': 3600}
@@ -370,6 +370,7 @@ class Engine:
         committed = sum(p['total_acquisition_cost'] for p in positions)
         realized = sum(s['realized_pnl'] for s, _ in settled)
         proceeds = sum(s['payout'] for s, _ in settled)
+        cost_breakdown = realized_cost_breakdown(settled)
         with self.db:
             self.db.execute('INSERT OR REPLACE INTO marks VALUES (?,?,?,?,?)', (arm, now, cash, committed, realized))
         marks = self.db.execute('SELECT * FROM marks WHERE arm=? ORDER BY ts', (arm,)).fetchall()
@@ -421,6 +422,8 @@ class Engine:
         return {'arm':arm, 'initial_equity':1000., 'cost_basis_equity':cash+committed,
                 'cash':cash, 'committed':committed, 'pending_positions':len(positions),
                 'settled_positions':len(settled), 'realized_pnl':realized, 'settled_proceeds':proceeds,
+                'realized_gross_pnl':cost_breakdown['gross_pnl'], 'realized_fees_assumed':cost_breakdown['assumed_fees'],
+                'realized_cost_breakdown_unavailable_reason':cost_breakdown['reason'],
                 'acquisition_notional':sum(x['acquisition_notional'] for x in fills),
                 'acquisition_cost':sum(x['total_acquisition_cost'] for x in fills),
                 'fees_assumed':sum(x['fees'] for x in fills),

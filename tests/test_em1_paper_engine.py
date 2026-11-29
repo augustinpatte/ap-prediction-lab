@@ -127,6 +127,8 @@ def test_report_uses_persisted_settlement_and_holding_period(tmp_path, bundle):
     report = e.report('P0-T300', 10000)
     assert report['settled_proceeds'] == pytest.approx(fill['shares'])
     assert report['realized_pnl'] == pytest.approx(fill['shares'] - fill['total_acquisition_cost'])
+    assert report['realized_gross_pnl'] == pytest.approx(fill['shares'] - fill['acquisition_notional'])
+    assert report['realized_fees_assumed'] == pytest.approx(fill['fees'])
     assert report['realized_profit_concentration']['event']['net_pnl']['e'] == pytest.approx(report['realized_pnl'])
     assert report['realized_profit_concentration']['event']['largest_positive_share'] == 1
     assert report['average_holding_seconds'] == report['median_holding_seconds'] == 3300

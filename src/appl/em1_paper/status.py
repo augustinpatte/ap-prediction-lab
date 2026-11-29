@@ -9,7 +9,7 @@ import time
 from urllib.parse import quote
 from appl.em1_paper.engine import ARMS
 from appl.em1_paper.quality import summarize_quality
-from appl.reporting.financial import realized_concentration
+from appl.reporting.financial import realized_concentration, realized_cost_breakdown
 from appl.em1_paper.valuation import latest_books, liquidation_estimate
 
 
@@ -26,6 +26,7 @@ def inspect_state(path, now=None):
             positions=[(dict(json.loads(r['payload']),id=r['id']),r['settled']) for r in db.execute('SELECT id,payload,settled FROM positions WHERE arm=?',(arm,))]
             settled=[(json.loads(r['settlement']),json.loads(r['position'])) for r in db.execute(
                 'SELECT s.payload AS settlement,p.payload AS position FROM settlements s JOIN positions p ON p.id=s.id WHERE p.arm=?',(arm,))]
+            cost_breakdown=realized_cost_breakdown(settled)
             executions=[json.loads(r[0]) for r in db.execute('SELECT e.payload FROM executions e JOIN decisions d ON d.id=e.id WHERE d.arm=?',(arm,))]
             committed=sum(p['total_acquisition_cost'] for p,done in positions if not done)
             open_positions=[p for p,done in positions if not done]
@@ -36,6 +37,8 @@ def inspect_state(path, now=None):
             portfolios.append({'arm':arm,'initial_equity':1000.,'cash':row[0],'committed':committed,
                 'cost_basis_equity':row[0]+committed,'pending_positions':sum(not done for _,done in positions),
                 'settled_positions':len(settled),'realized_pnl':sum(s['realized_pnl'] for s,_ in settled),
+                'realized_gross_pnl':cost_breakdown['gross_pnl'],'realized_fees_assumed':cost_breakdown['assumed_fees'],
+                'realized_cost_breakdown_unavailable_reason':cost_breakdown['reason'],
                 'realized_profit_concentration':realized_concentration([
                     {'event_id':p.get('event_id'),'received_at':s['received_at'],'realized_pnl':s['realized_pnl']} for s,p in settled]),
                 'open_exposure_by_event':{event:sum(p['total_acquisition_cost'] for p,done in positions if not done and p.get('event_id')==event)

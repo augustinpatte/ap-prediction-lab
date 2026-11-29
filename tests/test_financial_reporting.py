@@ -68,6 +68,16 @@ def test_drawdown_recovery_uses_observed_peak_and_separates_unrecovered_period()
     assert report['drawdown_recovery']['current_underwater_seconds']==20
 
 
+def test_realized_gross_and_assumed_fees_are_not_conflated():
+    from appl.reporting.financial import realized_cost_breakdown
+    settled=[({'payout':20},{'acquisition_notional':10,'fees':.2}),
+             ({'payout':0},{'acquisition_notional':5,'fees':.1})]
+    result=realized_cost_breakdown(settled)
+    assert result['gross_pnl']==5 and result['assumed_fees']==pytest.approx(.3)
+    assert result['gross_pnl']-result['assumed_fees']==pytest.approx(4.7)
+    assert realized_cost_breakdown([({'payout':1},{})])['gross_pnl'] is None
+
+
 def test_realized_concentration_keeps_losses_and_calendar_periods_distinct():
     from datetime import datetime, timezone
     from appl.reporting.financial import realized_concentration

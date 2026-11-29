@@ -200,14 +200,15 @@ def render_dashboard(result):
     for p in result['portfolios']:
         rows.append('<tr>' + ''.join(f'<td>{esc(v)}</td>' for v in (
             p['arm'], money(p['initial_equity']), money(p['cash']), money(p['committed']),
-            p['pending_positions'], p['settled_positions'], money(p['realized_pnl']),
+            p['pending_positions'], p['settled_positions'], money(p.get('realized_gross_pnl')),
+            money(p.get('realized_fees_assumed')), money(p['realized_pnl']),
             money(p['cost_basis_equity']), money(p.get('theoretical_midpoint_equity')),
             money(p.get('observed_gross_liquidation_proceeds')), percentage(p.get('liquidation_valuation_coverage')), money(p['fees_assumed']),
             f"{100*p['current_capital_utilization']:.1f}%")) + '</tr>')
     coverage = result.get('coverage', {})
     reasons = result.get('decision_reasons', {})
     reason_rows = ''.join(f'<li>{esc(k)}: {esc(v)}</li>' for k, v in sorted(reasons.items())) or '<li>No decisions recorded.</li>'
-    headings = ('Portfolio', 'Initial', 'Cash', 'Committed', 'Open', 'Settled', 'Realized P&L', 'Cost-basis equity', 'Theoretical midpoint equity', 'Observed gross bid proceeds', 'Full bid-depth coverage', 'Assumed fees', 'Utilization')
+    headings = ('Portfolio', 'Initial', 'Cash', 'Committed', 'Open', 'Settled', 'Realized gross P&L', 'Settled assumed fees', 'Realized net P&L', 'Cost-basis equity', 'Theoretical midpoint equity', 'Observed gross bid proceeds', 'Full bid-depth coverage', 'Total assumed fees', 'Utilization')
     quality=result.get('quality') or {}
     concentration_rows=[]
     for portfolio in result['portfolios']:
