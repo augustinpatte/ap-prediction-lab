@@ -11,5 +11,6 @@
   "market_specific_parameters": "Not verified for any live admitted market.",
   "economic_evidence": "Historical assumed fees are not verified net costs; no changes to frozen historical model.",
   "implementation": "optional Gamma/CLOB metadata cross-check and separate unrounded current fee estimate; historical fee remains decision basis",
-  "live_market_specific_verification": false
+  "live_market_specific_verification": false,
+  "validation": "Synthetic checks reject non-finite Gamma tick/minimum and CLOB fee-curve parameters, as well as mismatched token labels and curves. A missing CLOB fee descriptor is unverified even if Gamma says fees are disabled; fee-free cross-check requires an explicit zero CLOB rate."
 }

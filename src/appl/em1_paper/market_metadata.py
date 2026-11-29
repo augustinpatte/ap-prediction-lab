@@ -25,15 +25,18 @@ def compare_market_info(gamma, clob):
         if not (math.isfinite(tick) and 0 < tick < 1 and math.isfinite(minimum) and minimum > 0):
             raise ValueError('invalid market parameters')
         gamma_tick=gamma.get('orderPriceMinTickSize'); gamma_min=gamma.get('orderMinSize')
-        if gamma_tick is not None and abs(float(gamma_tick)-tick)>1e-12: raise ValueError('tick conflict')
-        if gamma_min is not None and abs(float(gamma_min)-minimum)>1e-12: raise ValueError('minimum size conflict')
+        if gamma_tick is not None and (not math.isfinite(float(gamma_tick)) or abs(float(gamma_tick)-tick)>1e-12): raise ValueError('tick conflict')
+        if gamma_min is not None and (not math.isfinite(float(gamma_min)) or abs(float(gamma_min)-minimum)>1e-12): raise ValueError('minimum size conflict')
         enabled=gamma.get('feesEnabled'); g=gamma.get('feeSchedule'); c=clob.get('fd')
-        if enabled is False and (not c or c.get('r')==0):
+        if (enabled is False and isinstance(c,dict) and not isinstance(c.get('r'),bool)
+                and c.get('r') is not None and float(c['r']) == 0):
             rate=0.; fee_status='cross_checked_fee_free'
         elif enabled is True and isinstance(g,dict) and isinstance(c,dict):
             rate=float(g['rate']); exponent=float(g['exponent'])
-            if not (math.isfinite(rate) and 0<=rate<1 and exponent==1 and
-                    abs(rate-float(c['r']))<1e-12 and exponent==float(c['e'])):
+            clob_rate=float(c['r']); clob_exponent=float(c['e'])
+            if not (math.isfinite(rate) and math.isfinite(clob_rate) and math.isfinite(clob_exponent)
+                    and 0<=rate<1 and exponent==1 and
+                    abs(rate-clob_rate)<1e-12 and exponent==clob_exponent):
                 raise ValueError('fee curve conflict or unsupported exponent')
             fee_status='cross_checked_curve_unrounded'
         else:
