@@ -20,3 +20,27 @@ primary_metric: event-weighted net return per acquisition dollar on settled inde
 secondary_metrics: [portfolio return, exposure, fees, utilization, holding period, drawdown where valid liquidation marks exist]
 stopping: fixed evaluation window, no significance-based stopping; resource or safety stops only
 budgets: {cumulative_download_bytes: 5000000000, storage_bytes: 5000000000, expenditure_usd: 0}
+statistical_plan_draft:
+  primary_unit: independent event cluster; related events must be grouped before inference
+  significance_target: 0.05
+  power_target: 0.8
+  event_sd_source: 'reports/v4_em1/statistical_validation.json: training-based standard-cost
+    proxy; not an exact low-cost estimate'
+  indicative_independent_event_targets:
+    '0.01': 68563
+    '0.02': 17141
+    '0.03': 7619
+    '0.045': 3386
+  precision_note: Normal approximation with independent clusters. Related events,
+    serial dependence, unequal weights and uncertain variance reduce effective sample
+    size or increase requirements. Six portfolio arms are paired comparisons, not
+    independent datasets. No significance-based stopping.
+  effective_sample_size: report cluster-weight effective sample size as well as raw
+    positions and events
+  uncertainty: prespecify event-cluster resampling and treatment of related groups
+    before freezing
+  secondary_comparisons: paired across shared observations and descriptive unless
+    a multiplicity policy is frozen
+  underpowered_period: report the result and achieved effective sample size without
+    claiming the target power
+  inspection: no significance-based stopping or model changes using prospective outcomes
