@@ -5,12 +5,13 @@
     "calendar boundary P&L",
     "flat and negative months",
     "rolling returns",
-    "manual realized P&L concentration with event losses and UTC month boundary"
+    "manual realized P&L concentration with event losses and UTC month boundary",
+    "inactive full UTC months use actual activity timestamps, not zero P&L; arithmetic and geometric monthly means verified manually"
   ],
   "limitations": [
     "unresolved positions excluded from settled-weighted return",
     "cost-basis marks are not market-value marks",
     "full calendar, valuation and broader concentration reporting needs further verification"
   ],
-  "implementation": "decision-time causal event weights journaled; settled weighted ratio uses persisted costs and weights; settled realized P&L is grouped by event and UTC month, with positive and negative net groups and largest positive-group share separately identified."
+  "implementation": "decision-time causal event weights journaled; settled weighted ratio uses persisted costs and weights; settled realized P&L is grouped by event and UTC month, with positive and negative net groups and largest positive-group share separately identified.; full inactive months are counted from acquisition and settlement timestamps when complete; arithmetic and geometric monthly means are reported with partial-period convention."
 }

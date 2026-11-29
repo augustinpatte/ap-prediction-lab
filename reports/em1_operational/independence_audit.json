@@ -16,9 +16,10 @@
   ],
   "unique_conditions": 24894,
   "unique_events": 3489,
-  "token_ids": "not present in projected metadata",
-  "related_groups": "not present in projected metadata",
+  "token_ids": "Both prior market parquet schemas were inspected without reading outcome files; neither includes token identifiers.",
+  "related_groups": "Neither market parquet schema contains a verified related-event group identifier; group_title is not assumed to establish one.",
   "complete_prior_coverage": false,
   "policy": "Any overlap rejects confirmatory independence; missing dimensions produce UNKNOWN_INDEPENDENCE. No outcome files or outcome columns read.",
-  "integration": "Screening is attached to diagnostic discovery and journaled in decisions. Unknown identity dimensions cannot become confirmed independence."
+  "integration": "Screening is attached to diagnostic discovery and journaled in decisions. Unknown identity dimensions cannot become confirmed independence.",
+  "manifest_review": "Prior split manifest provides dataset and hash metadata, not a token or related-event identity mapping. Completeness remains unknown."
 }

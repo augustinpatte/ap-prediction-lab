@@ -44,7 +44,7 @@ def realized_concentration(settlements):
     return result
 
 
-def summarize(points, executions, events, rejected=0):
+def summarize(points, executions, events, rejected=0, activity_timestamps=None):
     """Points contain timestamp, cash, marked_value, deployed_capital, realized_pnl and unrealized_pnl.
 
     Executions contain signed notional, costs and optional holding_seconds. Event returns contain
@@ -76,6 +76,16 @@ def summarize(points, executions, events, rejected=0):
     monthly = list(returns['monthly'].values())
     daily = list(returns['daily'].values())
     monthly_detail = list(periods['monthly'].values())
+    inactive_months = None
+    if activity_timestamps is not None:
+        active_months=set()
+        for timestamp in activity_timestamps:
+            timestamp=float(timestamp)
+            if not math.isfinite(timestamp):
+                raise ValueError('invalid activity timestamp')
+            active_months.add(datetime.fromtimestamp(timestamp,timezone.utc).strftime('%Y-%m'))
+        inactive_months=sum(not period['partial'] and month not in active_months
+                            for month,period in periods['monthly'].items())
     rolling = {}
     for window in (7,30,90):
         rolling[str(window)+'d'] = {list(returns['daily'])[i]: math.prod(1+r for r in daily[i-window+1:i+1])-1
@@ -84,10 +94,14 @@ def summarize(points, executions, events, rejected=0):
                   'daily_return_dispersion':math.sqrt(mean((x-mean(daily))**2 for x in daily)) if daily else None,
                   'daily_downside_deviation':math.sqrt(mean(min(x,0)**2 for x in daily)) if daily else None,
                   'median_monthly_return':median(monthly) if monthly else None,
+                  'arithmetic_average_monthly_return':mean(monthly) if monthly else None,
+                  'geometric_average_monthly_return':math.expm1(mean(math.log1p(x) for x in monthly)) if monthly and all(x>-1 for x in monthly) else None,
                   'positive_months':sum(p['net_pnl']>0 for p in monthly_detail),
                   'negative_months':sum(p['net_pnl']<0 for p in monthly_detail),
                   'flat_months':sum(p['net_pnl']==0 for p in monthly_detail),
                   'flat_months_note':'zero P&L does not establish no activity',
+                  'inactive_full_months':inactive_months,
+                  'inactive_months_note':'full UTC months with no recorded acquisition or settlement; partial months excluded' if activity_timestamps is not None else 'unavailable: activity timestamps not supplied',
                   'worst_week':min(returns['weekly'].values()) if returns['weekly'] else None,
                   'worst_month':min(monthly) if monthly else None,
                   'rolling_returns':rolling}

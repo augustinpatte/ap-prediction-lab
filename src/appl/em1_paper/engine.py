@@ -364,7 +364,10 @@ class Engine:
             if settled and all(p.get('decision_weight') is not None and p.get('total_acquisition_cost',0)>0 for _,p in settled):
                 weighted=[{'return_per_dollar':s['realized_pnl']/p['total_acquisition_cost'],
                            'weight':p['decision_weight']*p['total_acquisition_cost']} for s,p in settled]
-            financial = summarize(points, transactions, weighted, rejected=sum(not x.get('executed') for x in executions))
+            # Activity is based on actual ledger event times, not whether P&L is zero.
+            activity = [x.get('execution_observed_ts') for x in fills] + [s.get('received_at') for s,_ in settled]
+            financial = summarize(points, transactions, weighted, rejected=sum(not x.get('executed') for x in executions),
+                                  activity_timestamps=activity if all(t is not None for t in activity) else None)
             financial['max_drawdown_marked'] = None
             financial['valuation_basis'] = 'cost basis; market-risk drawdown unavailable'
             financial['event_weighted_scope'] = 'settled positions only; unresolved positions excluded' if weighted else None

@@ -45,6 +45,20 @@ def test_return_regularity_tracks_flat_and_negative_periods():
     assert len(r['rolling_returns']['7d'])>0
 
 
+def test_inactive_months_require_activity_times_and_exclude_partial_months():
+    from datetime import datetime, timezone
+    def ts(s): return datetime.fromisoformat(s).replace(tzinfo=timezone.utc).timestamp()
+    def point(s,value):
+        return dict(timestamp=ts(s),cash=value,marked_value=0,deployed_capital=0,realized_pnl=0,unrealized_pnl=0)
+    points=[point('2026-01-15T00:00:00',100),point('2026-04-15T00:00:00',110)]
+    unknown=summarize(points,[],[])['return_regularity']
+    assert unknown['inactive_full_months'] is None
+    known=summarize(points,[],[],activity_timestamps=[ts('2026-03-03T00:00:00')])['return_regularity']
+    assert known['inactive_full_months']==1  # February only; March had activity.
+    assert known['arithmetic_average_monthly_return']==pytest.approx(.025)
+    assert known['geometric_average_monthly_return']==pytest.approx(1.1**.25-1)
+
+
 def test_realized_concentration_keeps_losses_and_calendar_periods_distinct():
     from datetime import datetime, timezone
     from appl.reporting.financial import realized_concentration
