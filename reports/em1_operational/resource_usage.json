@@ -1,7 +1,7 @@
 {
-  "ledger_bytes": 3483237267,
+  "ledger_bytes": 3483237333,
   "download_ceiling_bytes": 5000000000,
-  "remaining_bytes": 1516762733,
+  "remaining_bytes": 1516762667,
   "data_directory_bytes": 274298207,
   "storage_ceiling_bytes": 5000000000,
   "financial_expenditure_usd": 0,
@@ -15,7 +15,7 @@
     "30_days": 3088851840,
     "365_days": 37581030720
   },
-  "additional_bytes_for_30_days_listing_only": 1572089107,
+  "additional_bytes_for_30_days_listing_only": 1572089173,
   "limitations": [
     "A single page cannot establish sustained usage or eligible events per byte.",
     "No statistically relevant observation duration can be estimated from zero eligible independent events.",

@@ -25,3 +25,5 @@ If and only if the provider confirms the intended automated API research use, a 
 The same command with `--resume` resumes a compatible database. It does not migrate an incompatible database. The immediate model invocation is an engineering diagnostic, not a genuine horizon or independent economic evidence. The bounded CTF scanner supports ordinary binary USDC.e positions only; other structures remain pending. Research data-use guidance does not authorize trading.
 
 The download ledger reserves the configured run allowance before requests. A hard termination leaves the reservation counted; do not delete or reset the ledger to recover it. Transport overhead and independent clients that do not reserve are not fully accounted for. Confirmatory launch and resume commands do not exist while the gate is closed.
+
+The bounded public order-eligibility check can be repeated with `.venv/bin/python -m appl em1-geoblock`. Its command logic was tested with synthetic responses; the equivalent one-off live request returned `blocked: true`. It retains neither IP nor location and does not establish research permission.

@@ -18,5 +18,16 @@
   ],
   "admission_rule": "Existing explicit false market and event flags remain required; this is a conservative metadata filter, not proof of research permission.",
   "remaining": "Clarify whether the terms prohibition on automated data-gathering tools applies to documented research API use; no trading or restriction circumvention.",
-  "owner_context": "Owner confirmed the project is independent personal research and is not conducted by or for a professional capital-market entity or market-data distributor."
+  "owner_context": "Owner confirmed the project is independent personal research and is not conducted by or for a professional capital-market entity or market-data distributor.",
+  "geoblock_compliance_check": {
+    "checked_utc": "2026-11-29T03:18:01.830096+00:00",
+    "operation": "GET https://polymarket.com/api/geoblock via allowlisted read-only client",
+    "blocked": true,
+    "decoded_response_bytes": 66,
+    "meaning": "Provider documentation defines blocked as order-placement restriction; it does not establish or deny permission for automated public-data research.",
+    "privacy": "IP address and location were not recorded.",
+    "action": "No trading, no attempt to circumvent restrictions; automated research scope remains unverified.",
+    "reusable_command": ".venv/bin/python -m appl em1-geoblock",
+    "command_validation": "Equivalent one-off client operation was live; reusable command logic was tested with synthetic success and refusal responses."
+  }
 }

@@ -17,6 +17,8 @@ from urllib.parse import urlsplit
 import httpx
 
 ALLOWED: dict[str, tuple[str, ...]] = {
+    # Public compliance check only; it grants no trading or data-use permission.
+    "polymarket.com": (r"/api/geoblock",),
     "gamma-api.polymarket.com": (r"/markets", r"/markets/keyset", r"/events", r"/events/keyset", r"/events/[0-9]+", r"/events/[0-9]+/tags"),
     # V3 additions (read-only GET endpoints documented at docs.polymarket.com, read 2026-11-27):
     # /v2/activity (wallet activity incl. split, merge, redeem, rewards), /v2/positions, /v2/status (data freshness)

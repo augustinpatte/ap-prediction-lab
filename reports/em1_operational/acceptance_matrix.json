@@ -9,7 +9,7 @@
   },
   "AC03": {
     "status": "PARTIAL",
-    "evidence": "Research guidance explicitly documents API use including a restricted=true example; terms still apply and admission remains conservative."
+    "evidence": "Public geoblock check returned blocked=true for order placement; research guidance and automated-gathering terms remain unresolved for this diagnostic workflow, and admission remains conservative."
   },
   "AC04": {
     "status": "PARTIAL",
@@ -81,7 +81,7 @@
   },
   "AC21": {
     "status": "PARTIAL",
-    "evidence": "Observed bid-depth valuation allocates liquidity once per portfolio and distinguishes full, partial, stale and missing coverage; live coverage is zero."
+    "evidence": "Recorded bid-depth and theoretical midpoint valuations distinguish full, partial, stale and missing coverage; live coverage is unavailable because no positions exist."
   },
   "AC22": {
     "status": "PARTIAL",

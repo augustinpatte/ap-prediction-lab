@@ -1,0 +1,34 @@
+import json
+import pytest
+from appl.em1_paper.access import check_geoblock
+from appl.ingestion.http import AccessRefused
+
+
+def test_geoblock_returns_only_block_status_and_accounts_bytes(tmp_cfg):
+    class Client:
+        bytes_downloaded=37
+        def __init__(self,**kwargs): assert kwargs['max_retries']==0
+        def get_json(self,url):
+            assert url=='https://polymarket.com/api/geoblock'
+            ledger=json.loads(tmp_cfg.path('data','download_ledger.json').read_text())
+            assert sum(x['bytes'] for x in ledger['entries'])==50000
+            return {'blocked':True,'ip':'sensitive-ip','country':'sensitive-location'}
+        def close(self): pass
+    result=check_geoblock(tmp_cfg,Client)
+    assert result['blocked'] is True and result['ip_and_location_saved'] is False
+    assert 'sensitive' not in json.dumps(result)
+    assert sum(x['bytes'] for x in json.loads(tmp_cfg.path('data','download_ledger.json').read_text())['entries'])==37
+
+
+def test_geoblock_denial_is_not_retried_or_bypassed(tmp_cfg):
+    class Client:
+        bytes_downloaded=8
+        calls=0
+        def __init__(self,**kwargs): pass
+        def get_json(self,url):
+            Client.calls+=1
+            raise AccessRefused('HTTP 403')
+        def close(self): pass
+    with pytest.raises(AccessRefused): check_geoblock(tmp_cfg,Client)
+    assert Client.calls==1
+    assert sum(x['bytes'] for x in json.loads(tmp_cfg.path('data','download_ledger.json').read_text())['entries'])==8

@@ -527,6 +527,12 @@ def cmd_em1_audit(cfg, args) -> int:
     return 0 if result['passed'] else 2
 
 
+def cmd_em1_geoblock(cfg, args) -> int:
+    from .em1_paper.access import check_geoblock
+    print(json.dumps(check_geoblock(cfg),indent=2))
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="appl", description="AP Prediction Lab (research and simulation only)")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -540,6 +546,7 @@ def main(argv=None) -> int:
 
     add("doctor", cmd_doctor)
     add("em1-readiness", cmd_em1_readiness)
+    add("em1-geoblock", cmd_em1_geoblock)
     p = add("em1-status", cmd_em1_status)
     p.add_argument("--state", required=True)
     p.add_argument("--dashboard")

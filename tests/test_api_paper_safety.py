@@ -264,3 +264,10 @@ def test_command_line_full_path_on_trades_only_api_data(tmp_cfg):
     page = tmp_cfg.path("reports", "dashboard_polymarket.html").read_text()
     assert "Wallet analysis: NOT AVAILABLE" not in page
     assert not tmp_cfg.path("reports", "executive_report.md").exists()   # main report not overwritten
+
+
+def test_geoblock_allowlist_is_limited_to_public_compliance_endpoint():
+    from appl.ingestion.http import assert_allowed, ForbiddenRequest
+    assert_allowed('https://polymarket.com/api/geoblock')
+    with pytest.raises(ForbiddenRequest):
+        assert_allowed('https://polymarket.com/api/orders')
