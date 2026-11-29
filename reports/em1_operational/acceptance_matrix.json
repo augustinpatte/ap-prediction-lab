@@ -113,7 +113,7 @@
   },
   "AC29": {
     "status": "PARTIAL",
-    "evidence": "CLI help verified; launch and resume flows not reverified after changes"
+    "evidence": "CLI help, read-only status/audit and diagnostic launch plus resume through the actual CLI with synthetic adapters pass. Revised live launch and resume remain unverified under the access blocker."
   },
   "AC30": {
     "status": "PASS",

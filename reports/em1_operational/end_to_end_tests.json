@@ -13,5 +13,6 @@
   "limitations": [
     "not all requested test families covered",
     "automatic CTF settlement has no live position verification"
-  ]
+  ],
+  "synthetic_cli": "Actual CLI parser and runner exercised with deterministic synthetic market/clock adapters: one model invocation, six positions, successful resume with no duplicate entries. No live outcome or profitability implied."
 }
