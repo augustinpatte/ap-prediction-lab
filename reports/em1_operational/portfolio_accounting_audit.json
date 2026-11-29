@@ -9,5 +9,6 @@
   ],
   "limitations": [
     "full fault matrix and long-duration risk validation not complete"
-  ]
+  ],
+  "related_event_exposure": "Open acquisition cost is grouped by recorded related-event identifier; costs without a known group are reported separately, never assumed independent."
 }

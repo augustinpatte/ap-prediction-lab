@@ -13,7 +13,7 @@ import polars as pl
 
 from appl.entry_models.pricing import ev_at, price_ceiling
 from appl.v4_em1.execution import _book, execute
-from appl.reporting.financial import summarize
+from appl.reporting.financial import summarize, realized_concentration
 
 HORIZONS = {'30d': 2592000, '14d': 1209600, '7d': 604800, '72h': 259200,
             '24h': 86400, '6h': 21600, '1h': 3600}
@@ -351,6 +351,9 @@ class Engine:
         financial = None
         holdings = [s['received_at'] - p['opened_at'] for s, p in settled
                     if s.get('received_at') is not None and p.get('opened_at') is not None and s['received_at'] >= p['opened_at']]
+        concentration = realized_concentration([
+            {'event_id':p.get('event_id'), 'received_at':s['received_at'], 'realized_pnl':s['realized_pnl']}
+            for s,p in settled])
         # The event-weighting rule must be fixed before signals and persisted with
         # them. Do not reconstruct weights from later outcomes or settlement order.
         if len(marks) >= 2:
@@ -380,6 +383,15 @@ class Engine:
                         books[position['token_id']] = book
                         break
         liquidation = liquidation_estimate(valuation_positions,books,now)
+        groups = {}
+        unknown_group_exposure = 0.
+        for position in positions:
+            record = self.db.execute('SELECT metadata FROM markets WHERE id=?',(position['market'],)).fetchone()
+            related = json.loads(record['metadata']).get('related_event') if record else None
+            if related:
+                groups[str(related)] = groups.get(str(related),0.) + position['total_acquisition_cost']
+            else:
+                unknown_group_exposure += position['total_acquisition_cost']
         # Missing or unverified current fees make net liquidation proceeds unknown.
         gross_values = [x['gross_proceeds'] for x in liquidation['positions'] if x['gross_proceeds'] is not None]
         gross = sum(gross_values) if gross_values else None
@@ -389,8 +401,11 @@ class Engine:
                 'acquisition_notional':sum(x['acquisition_notional'] for x in fills),
                 'acquisition_cost':sum(x['total_acquisition_cost'] for x in fills),
                 'fees_assumed':sum(x['fees'] for x in fills),
+                'realized_profit_concentration':concentration,
                 'open_exposure_by_event':{event:sum(p['total_acquisition_cost'] for p in positions if p['event_id']==event) for event in sorted({p['event_id'] for p in positions})},
                 'open_exposure_by_market':{market_id:sum(p['total_acquisition_cost'] for p in positions if p['market']==market_id) for market_id in sorted({p['market'] for p in positions})},
+                'open_exposure_by_related_group':dict(sorted(groups.items())),
+                'open_exposure_unknown_related_group':unknown_group_exposure,
                 'average_holding_seconds':mean(holdings) if holdings else None,
                 'median_holding_seconds':median(holdings) if holdings else None,
                 'current_capital_utilization':committed/1000., 'market_risk_drawdown':None,

@@ -43,3 +43,23 @@ def test_return_regularity_tracks_flat_and_negative_periods():
     assert r['worst_month']==pytest.approx(-.1)
     assert r['daily_downside_deviation']>0
     assert len(r['rolling_returns']['7d'])>0
+
+
+def test_realized_concentration_keeps_losses_and_calendar_periods_distinct():
+    from datetime import datetime, timezone
+    from appl.reporting.financial import realized_concentration
+    def ts(value): return datetime.fromisoformat(value).replace(tzinfo=timezone.utc).timestamp()
+    values=[{'event_id':'a','received_at':ts('2026-01-31T23:00:00'),'realized_pnl':12},
+            {'event_id':'a','received_at':ts('2026-02-01T00:00:00'),'realized_pnl':-2},
+            {'event_id':'b','received_at':ts('2026-02-01T00:00:00'),'realized_pnl':5},
+            {'event_id':'c','received_at':ts('2026-02-01T00:00:00'),'realized_pnl':-9}]
+    result=realized_concentration(values)
+    assert result['event']['net_pnl']=={'a':10,'b':5,'c':-9}
+    assert result['event']['largest_positive_share']==pytest.approx(2/3)
+    assert result['event']['negative_group_pnl']==-9
+    assert result['month']['net_pnl']=={'2026-01':12,'2026-02':-6}
+    assert result['month']['largest_positive_share']==1
+    assert realized_concentration([])['event']['largest_positive_share'] is None
+    unknown=realized_concentration([{'received_at':0,'realized_pnl':1}])
+    assert unknown['missing_event_count']==1 and unknown['event']['largest_positive_share'] is None
+    with pytest.raises(ValueError): realized_concentration([{'event_id':'x','received_at':0,'realized_pnl':float('nan')}])

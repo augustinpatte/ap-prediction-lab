@@ -8,6 +8,42 @@ from statistics import mean, median
 import math
 
 
+def realized_concentration(settlements):
+    """Group realized P&L by event and UTC month, without treating losses as profit.
+
+    Concentration is the largest positive *net group* divided by the sum of
+    positive net groups. Losses and unsettled positions are reported separately.
+    """
+    grouped = {'event': defaultdict(float), 'month': defaultdict(float)}
+    missing_event = 0
+    for item in settlements:
+        pnl = float(item['realized_pnl'])
+        ts = float(item['received_at'])
+        if not math.isfinite(pnl) or not math.isfinite(ts):
+            raise ValueError('non-finite settlement')
+        event = item.get('event_id')
+        if event is None or not str(event):
+            missing_event += 1
+        else:
+            grouped['event'][str(event)] += pnl
+        month = datetime.fromtimestamp(ts, timezone.utc).strftime('%Y-%m')
+        grouped['month'][month] += pnl
+    result = {}
+    for kind, values in grouped.items():
+        gains = [v for v in values.values() if v > 0]
+        total_gains = sum(gains)
+        result[kind] = {'net_pnl':dict(sorted(values.items())),
+                        'positive_group_pnl':total_gains,
+                        'negative_group_pnl':sum(v for v in values.values() if v < 0),
+                        'largest_positive_share':max(gains)/total_gains if total_gains else None}
+    if missing_event:
+        # A missing group could have changed the numerator and denominator.
+        result['event']['largest_positive_share'] = None
+    result['missing_event_count'] = missing_event
+    result['scope'] = 'settled positions only; shares use positive net group P&L, not total net P&L'
+    return result
+
+
 def summarize(points, executions, events, rejected=0):
     """Points contain timestamp, cash, marked_value, deployed_capital, realized_pnl and unrealized_pnl.
 

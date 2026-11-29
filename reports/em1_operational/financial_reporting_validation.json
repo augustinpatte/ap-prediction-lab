@@ -4,12 +4,13 @@
     "synthetic settlement proceeds and holding time",
     "calendar boundary P&L",
     "flat and negative months",
-    "rolling returns"
+    "rolling returns",
+    "manual realized P&L concentration with event losses and UTC month boundary"
   ],
   "limitations": [
     "unresolved positions excluded from settled-weighted return",
     "cost-basis marks are not market-value marks",
-    "full calendar and concentration reporting needs further verification"
+    "full calendar, valuation and broader concentration reporting needs further verification"
   ],
-  "implementation": "decision-time causal event weights journaled; settled weighted ratio uses persisted costs and weights"
+  "implementation": "decision-time causal event weights journaled; settled weighted ratio uses persisted costs and weights; settled realized P&L is grouped by event and UTC month, with positive and negative net groups and largest positive-group share separately identified."
 }

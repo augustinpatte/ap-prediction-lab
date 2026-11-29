@@ -127,6 +127,8 @@ def test_report_uses_persisted_settlement_and_holding_period(tmp_path, bundle):
     report = e.report('P0-T300', 10000)
     assert report['settled_proceeds'] == pytest.approx(fill['shares'])
     assert report['realized_pnl'] == pytest.approx(fill['shares'] - fill['total_acquisition_cost'])
+    assert report['realized_profit_concentration']['event']['net_pnl']['e'] == pytest.approx(report['realized_pnl'])
+    assert report['realized_profit_concentration']['event']['largest_positive_share'] == 1
     assert report['average_holding_seconds'] == report['median_holding_seconds'] == 3300
     assert report['financial']['event_weighted_return'] == pytest.approx(89.91/10.09)
     e.close()
@@ -349,4 +351,20 @@ def test_frozen_reference_and_persistent_engine_side_parity(tmp_path, predicted,
     selected=next(c for c in result['candidates'] if c['side']==expected_side)
     assert selected['token_id']==('111' if expected_side=='A' else '222')
     assert selected['outcome_label']==('Rain' if expected_side=='A' else 'Dry')
+    engine.close()
+
+
+def test_related_event_exposure_reports_known_and_unknown_separately(tmp_path,bundle):
+    engine=Engine(tmp_path/'related.db',bundle)
+    engine.admit(market() | {'related_event':'series'},0)
+    evaluate(engine)
+    fill=engine.attempt('P0-T300:m:1h','snapshot',book(6700),6700,True)
+    report=engine.report('P0-T300',6700)
+    assert report['open_exposure_by_related_group']=={'series':pytest.approx(fill['total_acquisition_cost'])}
+    assert report['open_exposure_unknown_related_group']==0
+    engine.db.execute("UPDATE markets SET metadata=json_remove(metadata, '$.related_event') WHERE id='m'")
+    engine.db.commit()
+    report=engine.report('P0-T300',6701)
+    assert report['open_exposure_by_related_group']=={}
+    assert report['open_exposure_unknown_related_group']==pytest.approx(fill['total_acquisition_cost'])
     engine.close()

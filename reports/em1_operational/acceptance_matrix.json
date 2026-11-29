@@ -77,7 +77,7 @@
   },
   "AC20": {
     "status": "PARTIAL",
-    "evidence": "Persisted proceeds, holding times, causal decision weights and UTC return summaries integrated; full concentration and market-value reporting remain."
+    "evidence": "Persisted proceeds, holdings, causal weights, UTC returns and settled event/month concentration are integrated; complete calendar and market-value verification remains."
   },
   "AC21": {
     "status": "PARTIAL",
