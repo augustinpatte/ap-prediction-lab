@@ -20,6 +20,20 @@
   "related_groups": "Neither market parquet schema contains a verified related-event group identifier; group_title is not assumed to establish one.",
   "complete_prior_coverage": false,
   "policy": "Any overlap rejects confirmatory independence; missing dimensions produce UNKNOWN_INDEPENDENCE. No outcome files or outcome columns read.",
-  "integration": "Screening is attached to diagnostic discovery and journaled in decisions. Unknown identity dimensions cannot become confirmed independence.",
-  "manifest_review": "Prior split manifest provides dataset and hash metadata, not a token or related-event identity mapping. Completeness remains unknown."
+  "integration": "Condition and event history plus the prior diagnostic token manifest are screened and bound to the run fingerprint. Any overlap rejects; incomplete dimensions or unknown prior decision period remain unknown.",
+  "manifest_review": "Prior split manifest provides dataset and hash metadata, not a token or related-event identity mapping. Completeness remains unknown.",
+  "diagnostic_token_manifest": {
+    "path": "data/prospective/tokens_run1.json",
+    "sha256": "22d6983c57c8a67088f0ad2cb4e81036557960b909cfedcd376312585271c906",
+    "unique_conditions": 72,
+    "unique_tokens": 144,
+    "decision_period": "unknown from this manifest",
+    "complete_prior_coverage": false,
+    "fields_used": [
+      "condition_id",
+      "token",
+      "token_other"
+    ],
+    "outcome_files_opened": false
+  }
 }

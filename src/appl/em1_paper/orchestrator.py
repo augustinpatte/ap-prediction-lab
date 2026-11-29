@@ -15,7 +15,7 @@ from appl.ingestion.http import ReadOnlyClient
 from appl.ingestion.rpc import RpcClient
 from appl.em1_paper.settlement import initialize_ctf_scan, poll_ctf_scans
 from appl.em1_paper.clock_quality import measure_server_time, check_observation, compare_clock_samples
-from appl.em1_paper.independence import from_market_metadata, screen
+from appl.em1_paper.independence import from_market_metadata, from_token_manifests, screen
 from appl.em1_paper.observation_service import ObservationService
 from appl.em1_paper.quality import summarize_quality
 from appl.ingestion.storage import DownloadLedger, check_budget, write_json_atomic
@@ -336,8 +336,14 @@ def run(cfg, args):
         runtime_versions = {'python':sys.version.split()[0], 'polars':polars.__version__}
         prior_paths = [cfg.path('data','processed',name,'markets.parquet') for name in ('priceset','priceset_a2')]
         existing_prior_paths = [p for p in prior_paths if p.is_file()]
-        prior_manifest = from_market_metadata(existing_prior_paths, decision_cutoff=1790812800) if existing_prior_paths else None
-        prior_sources = [(Path(name).parent.name,digest) for name,digest in prior_manifest.sources] if prior_manifest else []
+        token_paths = [cfg.path('data','prospective','tokens_run1.json')]
+        existing_token_paths = [p for p in token_paths if p.is_file()]
+        prior_manifests=[]
+        if existing_prior_paths:
+            prior_manifests.append(from_market_metadata(existing_prior_paths,decision_cutoff=1790812800))
+        if existing_token_paths:
+            prior_manifests.append(from_token_manifests(existing_token_paths))
+        prior_sources = [(Path(name).parent.name,digest) for manifest in prior_manifests for name,digest in manifest.sources]
         fingerprint = hashlib.sha256(dumps({'version': 2, 'model':state, 'mode':args.mode,
             'protocol':'rest-midpoint-v1', 'immediate':args.immediate_diagnostic,
             'max_markets':args.max_markets, 'horizons':HORIZONS, 'rates':RATES,
@@ -410,7 +416,7 @@ def run(cfg, args):
             engine.db.execute('CREATE TABLE IF NOT EXISTS clock_checks (payload TEXT NOT NULL)')
             with engine.db: engine.db.execute('INSERT INTO clock_checks VALUES (?)',(dumps(clock_estimate),))
         next_clock_check = time.monotonic()+240
-        independence = lambda market, ts: screen(market, ts, [prior_manifest] if prior_manifest else [])
+        independence = lambda market, ts: screen(market, ts, prior_manifests)
         markets, coverage = discover_keyset(client, engine, start, max_pages=1, page_size=min(args.max_markets, 100), independence=independence, verify_market_info=getattr(args,'verify_market_info',False),clock=time.time)
         with engine.db:
             engine.db.execute('INSERT INTO discovery_runs VALUES (?)', (dumps(coverage),))

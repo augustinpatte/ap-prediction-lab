@@ -17,7 +17,7 @@
   },
   "AC05": {
     "status": "PARTIAL",
-    "evidence": "Condition and event overlap screening is attached to diagnostic decisions; token and related-group coverage remains unknown."
+    "evidence": "Outcome-blind condition/event metadata and 72 prior diagnostic conditions with 144 tokens are screened. Historical token, related-group and decision-period coverage remains incomplete."
   },
   "AC06": {
     "status": "PASS",
