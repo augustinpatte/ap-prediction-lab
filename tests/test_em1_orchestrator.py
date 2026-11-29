@@ -646,3 +646,20 @@ def test_sqlite_growth_cap_stops_atomic_write_and_preserves_integrity(tmp_path):
     assert engine.db.execute('PRAGMA quick_check').fetchone()[0]=='ok'
     assert engine.db.execute("SELECT amount FROM cash WHERE arm='P0-T300'").fetchone()[0]==1000
     engine.close()
+
+
+@pytest.mark.parametrize('tag,category',[('elections','politics'),('ai','tech'),('other','other')])
+def test_category_aliases_match_registered_first_match_rule(tmp_path,tag,category):
+    from appl.em1_paper.public import discover_keyset
+    from appl.em1_paper.engine import Engine
+    e=Engine(tmp_path/'category-alias.db',None)
+    raw={'restricted':False,'active':True,'closed':False,'acceptingOrders':True,
+         'enableOrderBook':True,'clobTokenIds':['1','2'],'outcomes':['A','B'],
+         'conditionId':'0x'+'a'*64,'question':'Test?','endDate':'2030-01-01T00:00:00Z'}
+    class Client:
+        def get_json(self,url,params):
+            assert params['tag_slug']==tag
+            return {'events':[{'id':'1','restricted':False,'tags':[{'slug':tag}],'markets':[raw]}]}
+    admitted,_=discover_keyset(Client(),e,1000,max_pages=1,tag_slug=tag)
+    assert [item['category'] for item in admitted]==[category]
+    e.close()

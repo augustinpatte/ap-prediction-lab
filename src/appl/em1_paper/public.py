@@ -17,8 +17,8 @@ from appl.em1_paper.engine import HORIZONS, RATES
 
 TAGS = {'sports': 'sports', 'politics': 'politics', 'economy': 'economics',
         'finance': 'finance', 'tech': 'technology', 'pop-culture': 'culture', 'other': 'world'}
-CATEGORY_DISCOVERY_TAGS = ('sports','crypto','weather','politics','geopolitics',
-                           'economy','finance','tech','pop-culture')
+CATEGORY_DISCOVERY_TAGS = ('sports','crypto','weather','politics','elections','geopolitics',
+                           'economy','finance','tech','ai','pop-culture','other')
 
 
 def _array(value):
@@ -215,7 +215,7 @@ def discover_keyset(client, engine, now, max_pages=4, page_size=50, independence
     categories = [('sports','sports'), ('crypto','crypto'), ('weather','weather'),
                   ('politics','politics'), ('elections','politics'), ('geopolitics','geopolitics'),
                   ('economy','economy'), ('finance','finance'), ('tech','tech'),
-                  ('ai','tech'), ('pop-culture','pop-culture')]
+                  ('ai','tech'), ('pop-culture','pop-culture'), ('other','other')]
     for _ in range(max_pages):
         params = {'closed':'false', 'limit':page_size, 'include_tag':'true'} if tag_slug is None else {'closed':'false','limit':min(page_size,5),'tag_slug':tag_slug}
         if cursor:

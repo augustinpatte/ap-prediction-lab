@@ -28,7 +28,7 @@
     "event_tags_available": true,
     "note": "bounded separate informational metadata inspection; no candidates admitted"
   },
-  "category_rule": "Registered historical first-match ordering is retained for recognized tags; candidates with no recognized tag are rejected instead of assigning an arbitrary other category.",
+  "category_rule": "Registered historical first-match ordering is retained for recognized tags, including elections to politics and ai to tech. An explicit other tag maps to other; candidates with no recognized tag are rejected. Event-tag filter behavior remains unverified live.",
   "documented_event_keyset": "https://docs.polymarket.com/api-reference/events/list-events-keyset-pagination",
   "category_keyset_validation": "Deterministic synthetic tests verify requested tags, mismatched filters, independent cursors, and restart; actual provider response behavior has not been verified.",
   "timestamp_control": "Admissions use actual post-request receipt time when the foreground clock is supplied; a delayed page cannot turn an already missed horizon into an upcoming one. End dates without an explicit UTC offset and backwards receipt timestamps are rejected.",
