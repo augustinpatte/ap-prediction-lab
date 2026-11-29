@@ -176,3 +176,94 @@ sys.exit(cli.main(command))
     assert report['entries']==6 and all(p['pending_positions']==1 for p in report['portfolios'])
     assert DownloadLedger(tmp_path/'data/download_ledger.json').total()==1_000_000
     assert inspect_accounting(state)['passed']
+
+
+@pytest.mark.parametrize('phase',['after_quote','during_request','after_one_fill','after_deadline'])
+def test_cli_never_skips_first_execution_quote_after_process_death(tmp_path,phase):
+    from appl.ingestion.storage import DownloadLedger
+    state=tmp_path/'window-crash.db'
+    code='''import os,sys
+from pathlib import Path
+from types import SimpleNamespace
+from appl import __main__ as cli
+from appl.em1_paper import orchestrator
+from appl.em1_paper.engine import Engine as BaseEngine
+root=Path.cwd();work=Path(sys.argv[1]);phase=sys.argv[2];scenario=sys.argv[3]
+class Config:
+ budgets=SimpleNamespace(max_download_gb=5,max_storage_gb=5,max_workers=2)
+ def path(self,*parts): return root.joinpath(*parts) if parts[0]=='experiments' else work.joinpath(*parts)
+class Clock:
+ t=(1400. if scenario=='after_deadline' else 1301.) if phase=='resume' else 1000.
+ def time(self): return self.t
+ def monotonic(self): return self.t
+ def sleep(self,seconds): self.t+=seconds
+clock=Clock()
+class Client:
+ bytes_downloaded=0
+ def __init__(self,*args,**kwargs): pass
+ def get_json(self,url,params):
+  if phase=='during_request' and clock.time()>=1300: os._exit(42)
+  bad=phase=='after_quote' and clock.time()>=1300
+  changed=phase=='resume' and scenario=='after_one_fill' and clock.time()<1400
+  bid,ask=('.98','.99') if bad else (('.59','.60') if changed else ('.49','.51'))
+  return {'asset_id':params['token_id'],'market':'condition','tick_size':'.01','min_order_size':'1',
+          'timestamp':str(int(clock.time()*1000)),'hash':'stable',
+          'bids':[{'price':bid,'size':'1000'}],'asks':[{'price':ask,'size':'1000'}]}
+ def stats(self): return {'requests':0,'bytes_downloaded':0}
+ def close(self): pass
+class Engine(BaseEngine):
+ def attempt(self,*args,**kwargs):
+  if phase in ('after_quote','after_deadline') and clock.time()>=1300: os._exit(42)
+  if phase=='after_one_fill' and getattr(self,'filled_once',False): os._exit(42)
+  result=super().attempt(*args,**kwargs)
+  if phase=='after_one_fill' and result and result.get('executed'): self.filled_once=True
+  return result
+market={'id':'condition','event_id':'event','tokens':['111','222'],'outcomes':['A','B'],
+        'end':10000.,'category':'tech','accepting':True}
+def discovery(client,engine,now,**kwargs):
+ engine.admit(market,now)
+ return [market],{'admitted':1}
+cli.load=lambda:Config()
+orchestrator.require_diagnostic_access=lambda cfg:'synthetic-access-scope'
+orchestrator.time=clock
+orchestrator.ReadOnlyClient=Client
+orchestrator.Engine=Engine
+orchestrator.discover_keyset=discovery
+orchestrator._refresh=lambda client,market:market
+orchestrator._check_settlements=lambda *args:None
+command=['em1-paper','--mode','diagnostic','--state',str(work/'window-crash.db'),'--minutes','6',
+         '--max-markets','1','--max-mb','1','--immediate-diagnostic']
+if phase=='resume': command.append('--resume')
+sys.exit(cli.main(command))
+'''
+    def invoke(which):
+        return subprocess.run([sys.executable,'-c',code,str(tmp_path),which,phase],timeout=30,check=False,capture_output=True,text=True)
+    crashed=invoke(phase)
+    assert crashed.returncode==42, crashed.stderr
+    import sqlite3
+    with sqlite3.connect(state) as db:
+        checkpoint=db.execute('SELECT status FROM execution_windows').fetchone()[0]
+    assert checkpoint==('in_flight' if phase=='during_request' else 'observed')
+    assert inspect_accounting(state)['passed']
+    resumed=invoke('resume')
+    assert resumed.returncode==0, resumed.stderr
+    with sqlite3.connect(state) as db:
+        executions=[json.loads(row[0]) for row in db.execute("SELECT e.payload FROM executions e JOIN decisions d ON d.id=e.id WHERE d.arm LIKE '%T300'")]
+    assert len(executions)==3
+    if phase=='after_quote':
+        assert not any(item['executed'] for item in executions)
+        assert all(item['reason']=='insufficient_depth_or_budget' and item['observed_ask']==.99 for item in executions)
+        assert all(item['execution_observed_ts']==1300 and item['execution_processed_at']==1301 for item in executions)
+    elif phase=='during_request':
+        assert not any(item['executed'] for item in executions)
+        assert all(item['reason']=='execution_observation_gap_after_restart' and item['observation_id'] is None for item in executions)
+    elif phase=='after_deadline':
+        assert not any(item['executed'] for item in executions)
+        assert all(item['reason']=='execution_processing_timeout' and item['observed_ask']==.51 for item in executions)
+    else:
+        assert all(item['executed'] and item['observed_ask']==.51 for item in executions)
+        assert all(item['execution_observed_ts']==1300 for item in executions)
+    report=json.loads((tmp_path/'reports/em1_operational/portfolio_status.json').read_text())
+    assert report['entries']==(6 if phase=='after_one_fill' else 3)
+    assert DownloadLedger(tmp_path/'data/download_ledger.json').total()==1_000_000
+    assert inspect_accounting(state)['passed']

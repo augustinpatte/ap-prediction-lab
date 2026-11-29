@@ -43,7 +43,7 @@ def _cap_sqlite_growth(engine, root, max_storage_gb, reserve_bytes):
             'reserved_other_bytes':reserve_bytes,'project_bytes_at_check':used}
 
 
-def _snapshot(engine, client, market, *, require_both=True, clock_estimate=None, service=None, sides=None):
+def _snapshot(engine, client, market, *, require_both=True, clock_estimate=None, service=None, sides=None, execution_window=None):
     """Collect two books with at most two requests in flight and journal both."""
     from concurrent.futures import ThreadPoolExecutor
     def fetch(token):
@@ -57,6 +57,8 @@ def _snapshot(engine, client, market, *, require_both=True, clock_estimate=None,
     selected=('A','B') if sides is None else tuple(sides)
     if not selected or len(set(selected))!=len(selected) or any(side not in ('A','B') for side in selected) or (require_both and set(selected)!={'A','B'}):
         raise ValueError('invalid requested book sides')
+    if execution_window is not None and (require_both or len(selected)!=1):
+        raise ValueError('execution window requires one selected side')
     tokens=dict(zip(('A','B'),market['tokens']))
     books = {}
     failures=[]
@@ -89,6 +91,16 @@ def _snapshot(engine, client, market, *, require_both=True, clock_estimate=None,
             continue
         with engine.db:
             engine.db.execute('INSERT INTO observations VALUES (?,?,?,?,?)', (market['id'], side, start, receipt, dumps({'book':book, 'error':error, 'raw':raw})))
+            if execution_window is not None:
+                earliest=execution_window['earliest']
+                if book and (receipt < earliest or execution_window['metadata_received_at'] > receipt):
+                    raise ValueError('nonmonotonic execution observation')
+                payload={'book':book,'metadata_received_at':execution_window['metadata_received_at'],
+                         'scheduled_end':market['end'],'accepting':True}
+                updated=engine.db.execute("UPDATE execution_windows SET status=?,payload=? WHERE market=? AND side=? AND earliest=? AND status='in_flight'",
+                    ('observed' if book else 'invalid',dumps(payload),market['id'],side,earliest))
+                if updated.rowcount!=1:
+                    raise ValueError('execution window checkpoint changed')
         if book:
             books[side] = book
     if failures:
@@ -153,6 +165,88 @@ def _sample_open_valuation(engine, client, clock_estimate, service):
     for arm in [r['arm'] for r in engine.db.execute('SELECT DISTINCT arm FROM positions WHERE market=? AND settled=0',(row['market'],))]:
         engine.report(arm,time.time())
     return True
+
+
+def _execute_group(engine, client, market_id, side, earliest, group, clock_estimate, service):
+    """Use the first journaled execution quote, or reject an uncertain gap."""
+    now=time.time()
+    window=engine.db.execute('SELECT status,payload FROM execution_windows WHERE market=? AND side=? AND earliest=?',
+                             (market_id,side,earliest)).fetchone()
+    if window and window['status'] in ('in_flight','gap'):
+        for row,decision in group:
+            engine.reject_execution(row['id'],'execution_observation_gap_after_restart',time.time())
+            engine.report(decision['arm'],time.time())
+        with engine.db:
+            engine.db.execute("UPDATE execution_windows SET status='gap' WHERE market=? AND side=? AND earliest=?",(market_id,side,earliest))
+        return
+    if window and window['status']=='observed':
+        saved=json.loads(window['payload'])
+        book=saved.get('book')
+        if not book or saved.get('accepting') is not True:
+            raise ValueError('invalid recorded execution window')
+        # After a restart, recheck current acceptance without replacing the
+        # first recorded quote. A timeout cannot be backdated into a fill.
+        if now<=earliest+60:
+            market=json.loads(engine.db.execute('SELECT metadata FROM markets WHERE id=?',(market_id,)).fetchone()[0])
+            fresh=_refresh(client,market)
+            if not fresh:
+                return
+            if fresh['end']!=market['end']:
+                engine.admit(fresh,time.time())
+            current_end=fresh['end']
+        else:
+            current_end=saved['scheduled_end']
+        for row,decision in group:
+            if decision['scheduled_end']!=saved['scheduled_end'] or decision['scheduled_end']!=current_end:
+                engine.reject_execution(row['id'],'scheduled_end_changed_before_execution',time.time())
+                engine.report(decision['arm'],time.time())
+                continue
+            result=engine.attempt(row['id'],book['book_id'],book,book['received_at'],True,
+                                  min_shares=book['min_order_size'],processed_at=time.time())
+            if result is not None: engine.report(decision['arm'],result['execution_processed_at'])
+        return
+    if window and window['status']!='invalid':
+        raise ValueError('invalid execution window status')
+    if now>earliest+60:
+        for row,decision in group:
+            engine.attempt(row['id'],'expired',None,now,False,processed_at=time.time())
+            engine.report(decision['arm'],now)
+        return
+    market=json.loads(engine.db.execute('SELECT metadata FROM markets WHERE id=?',(market_id,)).fetchone()[0])
+    fresh=_refresh(client,market)
+    metadata_received=time.time()
+    if not fresh:
+        with engine.db:
+            engine.db.execute('INSERT INTO observations VALUES (?,?,?,?,?)',
+                (market_id,'META',now,metadata_received,dumps({'error':'execution_metadata_unavailable'})))
+        return
+    if fresh['end']!=market['end']:
+        engine.admit(fresh,metadata_received)
+    remaining=[]
+    for row,decision in group:
+        if decision['scheduled_end']!=fresh['end']:
+            engine.reject_execution(row['id'],'scheduled_end_changed_before_execution',time.time())
+            engine.report(decision['arm'],time.time())
+        else:
+            remaining.append((row,decision))
+    if not remaining:
+        return
+    # Persist intent before the request. A crash before the result is journaled
+    # leaves an explicit gap, which must never be replaced by a later quote.
+    with engine.db:
+        updated=engine.db.execute('''INSERT INTO execution_windows VALUES (?,?,?,'in_flight',?)
+            ON CONFLICT(market,side,earliest) DO UPDATE SET status='in_flight',payload=excluded.payload
+            WHERE execution_windows.status='invalid' ''',
+            (market_id,side,earliest,dumps({'metadata_received_at':metadata_received})))
+        if updated.rowcount!=1: raise ValueError('execution window checkpoint changed')
+    books=_snapshot(engine,client,fresh,require_both=False,clock_estimate=clock_estimate,service=service,
+                    sides=(side,),execution_window={'earliest':earliest,'metadata_received_at':metadata_received})
+    if side in books:
+        book=books[side]
+        for row,decision in remaining:
+            result=engine.attempt(row['id'],book['book_id'],book,book['received_at'],True,
+                                  min_shares=book['min_order_size'],processed_at=time.time())
+            if result is not None: engine.report(decision['arm'],result['execution_processed_at'])
 
 
 def _report(engine, coverage, stats, path, service=None):
@@ -335,11 +429,15 @@ def run(cfg, args):
         # databases made with the older, narrower fingerprint must not resume silently.
         source_root = Path(__file__).resolve().parents[1]
         code_paths = ('em1_paper/engine.py', 'em1_paper/orchestrator.py', 'em1_paper/public.py',
-                      'v4_em1/execution.py', 'entry_models/em1.py', 'entry_models/pricing.py',
+                      'v4_em1/execution.py', 'entry_models/em1.py', 'entry_models/pricing.py', 'statistics/core.py',
                       'ingestion/http.py', 'ingestion/rpc.py', 'ingestion/storage.py', 'em1_paper/settlement.py', 'em1_paper/valuation.py', 'em1_paper/clock_quality.py', 'em1_paper/independence.py', 'em1_paper/market_metadata.py', 'em1_paper/observation_service.py', 'em1_paper/quality.py', 'em1_paper/accounting_audit.py', 'em1_paper/access.py', 'em1_paper/readiness.py', 'ingestion/ws.py', 'v31/stream.py', 'reporting/financial.py')
         code_hashes = {name: hashlib.sha256((source_root/name).read_bytes()).hexdigest() for name in code_paths}
-        import sys, polars
-        runtime_versions = {'python':sys.version.split()[0], 'polars':polars.__version__}
+        import sys, platform
+        from importlib.metadata import version, PackageNotFoundError
+        runtime_versions = {'python':sys.version.split()[0], 'platform':platform.system(), 'machine':platform.machine()}
+        for package in ('polars','numpy','scipy','httpx','PyYAML','websockets'):
+            try: runtime_versions[package]=version(package)
+            except PackageNotFoundError: runtime_versions[package]='unavailable'
         prior_paths = [cfg.path('data','processed',name,'markets.parquet') for name in ('priceset','priceset_a2')]
         existing_prior_paths = [p for p in prior_paths if p.is_file()]
         token_paths = [cfg.path('data','prospective','tokens_run1.json')]
@@ -384,7 +482,9 @@ def run(cfg, args):
     service = ObservationService()
     try:
         ledger = DownloadLedger(cfg.path('data','download_ledger.json'))
-        engine.db.executescript('CREATE TABLE IF NOT EXISTS run_config (fingerprint TEXT NOT NULL); CREATE TABLE IF NOT EXISTS observations (market TEXT, side TEXT, started REAL, received REAL, payload TEXT); CREATE TABLE IF NOT EXISTS discovery_runs (payload TEXT NOT NULL); CREATE TABLE IF NOT EXISTS resolution_checks (market TEXT, started REAL, received REAL, payload TEXT); CREATE TABLE IF NOT EXISTS decision_inputs (market TEXT NOT NULL, horizon TEXT NOT NULL, due REAL NOT NULL, payload TEXT NOT NULL, PRIMARY KEY(market,horizon,due)); CREATE TABLE IF NOT EXISTS run_faults (observed REAL NOT NULL, kind TEXT NOT NULL, detail TEXT NOT NULL);')
+        engine.db.executescript('CREATE TABLE IF NOT EXISTS run_config (fingerprint TEXT NOT NULL); CREATE TABLE IF NOT EXISTS observations (market TEXT, side TEXT, started REAL, received REAL, payload TEXT); CREATE TABLE IF NOT EXISTS discovery_runs (payload TEXT NOT NULL); CREATE TABLE IF NOT EXISTS resolution_checks (market TEXT, started REAL, received REAL, payload TEXT); CREATE TABLE IF NOT EXISTS decision_inputs (market TEXT NOT NULL, horizon TEXT NOT NULL, due REAL NOT NULL, payload TEXT NOT NULL, PRIMARY KEY(market,horizon,due)); CREATE TABLE IF NOT EXISTS execution_windows (market TEXT NOT NULL, side TEXT NOT NULL, earliest REAL NOT NULL, status TEXT NOT NULL, payload TEXT NOT NULL, PRIMARY KEY(market,side,earliest)); CREATE TABLE IF NOT EXISTS run_faults (observed REAL NOT NULL, kind TEXT NOT NULL, detail TEXT NOT NULL);')
+        engine.db.execute('CREATE INDEX IF NOT EXISTS observations_identity_time ON observations(market,side,received)')
+        engine.db.execute('CREATE INDEX IF NOT EXISTS observations_market_time ON observations(market,received)')
         engine.db.execute('CREATE TABLE IF NOT EXISTS discovery_rotation (id INTEGER PRIMARY KEY CHECK(id=1), next_index INTEGER NOT NULL)')
         engine.db.execute('INSERT OR IGNORE INTO discovery_rotation VALUES (1,1)')
         engine.db.commit()
@@ -519,29 +619,7 @@ def run(cfg, args):
                 if d['accepted'] and time.time() >= d['earliest_exec_ts']:
                     groups.setdefault((d['market'], d['side'], d['earliest_exec_ts']), []).append((row, d))
             for (market_id, side, earliest), group in groups.items():
-                now = time.time()
-                if now > earliest + 60:
-                    for row, d in group:
-                        engine.attempt(row['id'], 'expired', None, now, False,processed_at=time.time())
-                        engine.report(d['arm'], now)
-                    continue
-                market = json.loads(engine.db.execute('SELECT metadata FROM markets WHERE id=?', (market_id,)).fetchone()[0])
-                fresh = _refresh(client, market)
-                if not fresh or fresh['end'] != market['end']:
-                    # The actual attempt time is recorded; an invalid metadata
-                    # response is not an execution observation from the future.
-                    with engine.db:
-                        engine.db.execute('INSERT INTO observations VALUES (?,?,?,?,?)',
-                            (market_id,'META',now,time.time(),dumps({'error':'execution_metadata_unavailable_or_changed'})))
-                    if fresh: engine.admit(fresh,time.time())
-                    continue
-                books = _snapshot(engine, client, fresh, require_both=False, clock_estimate=clock_estimate, service=service,sides=(side,))
-                if side in books:
-                    b = books[side]
-                    for row, d in group:
-                        result = engine.attempt(row['id'], b['book_id'], b, b['received_at'], True, min_shares=b['min_order_size'],processed_at=time.time())
-                        if result is not None:
-                            engine.report(d['arm'], result['execution_processed_at'])
+                _execute_group(engine,client,market_id,side,earliest,group,clock_estimate,service)
             if time.monotonic() >= next_valuation:
                 now=time.time()
                 urgent_horizon=engine.db.execute("SELECT 1 FROM schedules WHERE status='pending' AND due<=? LIMIT 1",(now+30,)).fetchone()

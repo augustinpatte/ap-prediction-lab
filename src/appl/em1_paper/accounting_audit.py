@@ -28,6 +28,11 @@ def inspect_accounting(path):
         if set(cash)!=set(ARMS): errors['portfolio_set']+=1
         markets={r['id']:json.loads(r['metadata']) for r in db.execute('SELECT id,metadata FROM markets')}
         decisions={r['id']:json.loads(r['payload']) for r in db.execute('SELECT id,payload FROM decisions')}
+        decision_windows=defaultdict(list)
+        for decision in decisions.values():
+            if decision.get('accepted'):
+                key=(decision.get('market'),decision.get('side'),decision.get('earliest_exec_ts'))
+                decision_windows[key].append(decision)
         executions={r['id']:json.loads(r['payload']) for r in db.execute('SELECT id,payload FROM executions')}
         settlements={r['id']:json.loads(r['payload']) for r in db.execute('SELECT id,payload FROM settlements')}
         positions=db.execute('SELECT id,arm,market,event_id,payload,settled FROM positions').fetchall()
@@ -79,6 +84,45 @@ def inspect_accounting(path):
         errors['orphan_filled_execution']+=sum(bool(v.get('executed')) and k not in position_ids for k,v in executions.items())
         errors['p1_multiple_open_market']+=sum(count>1 for (arm,_),count in open_markets.items() if arm.startswith('P1'))
         errors['p2_event_cap']+=sum(value>50+1e-7 for (arm,_),value in event_exposure.items() if arm.startswith('P2'))
+        tables={r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+        if 'execution_windows' in tables:
+            from appl.em1_paper.public import validate_book
+            for window in db.execute('SELECT * FROM execution_windows'):
+                try:
+                    payload=json.loads(window['payload']);status=window['status'];side=window['side']
+                    market=markets[window['market']];earliest=number(window['earliest'])
+                    if not isinstance(payload,dict) or earliest is None or side not in ('A','B') or status not in ('in_flight','invalid','observed','gap'):
+                        raise ValueError('invalid checkpoint')
+                    metadata_at=number(payload.get('metadata_received_at'))
+                    if metadata_at is None or metadata_at<earliest:
+                        raise ValueError('invalid metadata time')
+                    matching=decision_windows.get((window['market'],side,earliest),[])
+                    if not matching:
+                        raise ValueError('missing execution decision')
+                    if status=='observed':
+                        book=payload['book'];received=number(book['received_at']);request_start=number(book.get('request_started_at'))
+                        index=0 if side=='A' else 1
+                        if (payload.get('accepting') is not True or book.get('verified') is not True or
+                                book.get('condition_id')!=window['market'] or book.get('token_id')!=market['tokens'][index] or
+                                not book.get('book_id') or received is None or request_start is None or
+                                received<earliest or metadata_at>request_start or 'observations' not in tables or
+                                not any(d.get('scheduled_end')==payload.get('scheduled_end') for d in matching)):
+                            raise ValueError('invalid observation')
+                        raw={'asset_id':book['token_id'],'market':book['condition_id'],'timestamp':book['exchange_timestamp'],
+                             'hash':book.get('exchange_hash'),'tick_size':book['tick_size'],'min_order_size':book['min_order_size'],
+                             'bids':[{'price':p,'size':q} for p,q in book['bids']],
+                             'asks':[{'price':p,'size':q} for p,q in book['asks']]}
+                        validated,error=validate_book(raw,book['token_id'],window['market'],book['request_started_at'],received)
+                        if error or any(book.get(key)!=value for key,value in validated.items()):
+                            raise ValueError('invalid stored book')
+                        rows=db.execute('SELECT payload FROM observations WHERE market=? AND side=? AND received=?',
+                                        (window['market'],side,received)).fetchall()
+                        if not any((lambda item:item.get('book')==book and not item.get('error'))(json.loads(row[0])) for row in rows):
+                            raise ValueError('missing recorded observation')
+                    elif status=='invalid' and payload.get('book') is not None:
+                        raise ValueError('invalid rejected observation')
+                except (KeyError,TypeError,ValueError,IndexError,json.JSONDecodeError):
+                    errors['execution_window_integrity']+=1
         for arm,summary in summaries.items():
             observed=number(summary['cash'])
             expected=1000-summary['acquisition_cost']+summary['settlement_proceeds']

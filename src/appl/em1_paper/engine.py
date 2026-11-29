@@ -208,6 +208,27 @@ class Engine:
         self.db.execute("UPDATE schedules SET status='evaluated' WHERE market=? AND horizon=?", (market_id,horizon))
         return rows
 
+    def reject_execution(self, decision_id, reason, processed_at):
+        """Journal a conservative execution rejection without inventing a book."""
+        if reason not in ('execution_observation_gap_after_restart','scheduled_end_changed_before_execution'):
+            raise ValueError('unsupported execution rejection')
+        if not math.isfinite(processed_at):
+            raise ValueError('invalid execution processing time')
+        with self.db:
+            self.db.execute('BEGIN IMMEDIATE')
+            prior=self.db.execute('SELECT payload FROM executions WHERE id=?',(decision_id,)).fetchone()
+            if prior: return json.loads(prior[0])
+            record=self.db.execute('SELECT payload FROM decisions WHERE id=?',(decision_id,)).fetchone()
+            if not record: raise KeyError(decision_id)
+            decision=json.loads(record[0])
+            if not decision.get('accepted') or processed_at < decision['earliest_exec_ts']:
+                raise ValueError('execution rejection is not yet eligible')
+            result={'executed':False,'reason':reason,'execution_observed_ts':None,
+                    'execution_processed_at':processed_at,'earliest_exec_ts':decision['earliest_exec_ts'],
+                    'observation_id':None,'market_accepting':None}
+            self.db.execute('INSERT INTO executions VALUES (?,?)',(decision_id,dumps(result)))
+            return result
+
     def attempt(self, decision_id, book_id, book, observed, accepting, min_shares=5, *, processed_at=None):
         # Lock before reading cash, exposure or settlement state. All writes and
         # decisions in this operation commit or roll back as one transaction.

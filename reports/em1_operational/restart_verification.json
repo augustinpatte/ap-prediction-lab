@@ -12,7 +12,8 @@
     "a resumed compatible ledger with tampered cash is rejected before any new download reservation",
     "actual CLI launch and resume with deterministic adapters preserves six synthetic positions without duplicates",
     "actual process death in discovery, observation, acquisition and settlement paths, followed by reopen and invariant checks",
-    "actual CLI and orchestrator recover after process death during a synthetic request with the crash reservation retained and six positions surviving repeated resume"
+    "actual CLI and orchestrator recover after process death during a synthetic request with the crash reservation retained and six positions surviving repeated resume",
+    "execution-window intent and first valid quote survive real CLI process death; an uncertain in-flight gap is rejected and partial counterfactual fills resume without replacing the quote"
   ],
   "live": "new diagnostic interrupted after terms ambiguity; live restart not attempted",
   "limitations": [

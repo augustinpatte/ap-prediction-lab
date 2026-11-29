@@ -15,7 +15,8 @@
     "process death during second discovery page preserves first-page cursor and admission",
     "process death inside synthetic observation request leaves the ledger intact",
     "repeated CLI resume preserves six synthetic positions without duplicates",
-    "actual CLI process exits during a synthetic book request: full download reservation remains counted, subsequent resume opens six synthetic positions, and repeated resume creates no duplicates"
+    "actual CLI process exits during a synthetic book request: full download reservation remains counted, subsequent resume opens six synthetic positions, and repeated resume creates no duplicates",
+    "actual CLI process-death tests preserve an unfavorable first quote, reject an uncertain request gap, reuse a shared quote after one portfolio filled, and reject processing after the deadline"
   ],
   "limitations": [
     "not the complete requested fault-injection matrix",

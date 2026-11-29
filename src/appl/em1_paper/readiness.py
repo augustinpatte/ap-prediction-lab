@@ -13,6 +13,7 @@ FROZEN_MANIFEST_SHA256='bfc51fbdc1ff072735aa168b8d4ab63e39c17d02ff9e2217dc2dd738
 AUDITED_MODEL_SOURCE_SHA256={
     'src/appl/entry_models/em1.py':'488138b2e49e6edd6ae273cce199ad088eb5d9299d005c70120c7669504f5e65',
     'src/appl/entry_models/pricing.py':'8a7dd8eb70337133cd62faa12dedaaf66828ed0131d04fbee7b05c5f2e5a2c9b',
+    'src/appl/statistics/core.py':'2b0eac88d5ac32688c7e21b66d191b11d2be2a2ba566613135380ab15dd411a1',
 }
 
 

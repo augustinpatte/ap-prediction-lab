@@ -93,7 +93,7 @@
   },
   "AC24": {
     "status": "PARTIAL",
-    "evidence": "Process-death tests cover discovery, observation request, actual acquisition and settlement transaction paths, plus repeated synthetic CLI resume; live position restart remains unavailable."
+    "evidence": "Real CLI process-death tests cover in-flight execution gaps, an unfavorable first quote, partial counterfactual fills and restart after timeout; engine transactions, discovery and observation recovery also pass synthetically. Live position restart remains unavailable."
   },
   "AC25": {
     "status": "FAIL",

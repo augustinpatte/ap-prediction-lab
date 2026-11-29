@@ -19,7 +19,7 @@ def test_frozen_model_checks_manifest_parameters_and_audited_sources(tmp_path):
     from pathlib import Path
     from appl.em1_paper.readiness import verify_frozen_model
     root=Path.cwd()
-    for rel in ('experiments/manifests/frozen_v3_candidates.json','src/appl/entry_models/em1.py','src/appl/entry_models/pricing.py'):
+    for rel in ('experiments/manifests/frozen_v3_candidates.json','src/appl/entry_models/em1.py','src/appl/entry_models/pricing.py','src/appl/statistics/core.py'):
         target=tmp_path/rel;target.parent.mkdir(parents=True,exist_ok=True)
         target.write_bytes((root/rel).read_bytes())
     assert verify_frozen_model(tmp_path)['passed']
@@ -29,3 +29,6 @@ def test_frozen_model_checks_manifest_parameters_and_audited_sources(tmp_path):
     manifest.write_bytes(original)
     source=tmp_path/'src/appl/entry_models/em1.py';source.write_bytes(source.read_bytes()+b'\n')
     assert 'source:src/appl/entry_models/em1.py' in verify_frozen_model(tmp_path)['errors']
+    source.write_bytes((root/'src/appl/entry_models/em1.py').read_bytes())
+    helper=tmp_path/'src/appl/statistics/core.py';helper.write_bytes(helper.read_bytes()+b'\n')
+    assert 'source:src/appl/statistics/core.py' in verify_frozen_model(tmp_path)['errors']

@@ -668,3 +668,32 @@ def test_category_aliases_match_registered_first_match_rule(tmp_path,tag,categor
     admitted,_=discover_keyset(Client(),e,1000,max_pages=1,tag_slug=tag)
     assert [item['category'] for item in admitted]==[category]
     e.close()
+
+
+def test_changed_end_rejects_existing_execution_without_new_quote(tmp_path,monkeypatch):
+    from appl.em1_paper.engine import Engine
+    from appl.entry_models.em1 import Bundle
+    manifest=json.loads(Path('experiments/manifests/frozen_v3_candidates.json').read_text())
+    engine=Engine(tmp_path/'end-change-execution.db',Bundle.from_state(manifest['body']['entry_model']))
+    market={'id':'m','event_id':'e','end':10000.,'category':'politics','tokens':['1','2'],'outcomes':['A','B'],'accepting':True}
+    engine.admit(market,0)
+    book={'verified':True,'received_at':6400,'bids':[[.09,100]],'asks':[[.1,100]]}
+    ref={'value':.5,'source':'synthetic','convention':'original','timestamp':6400,'received_at':6400}
+    engine.evaluate('m','1h',6400,ref,{'A':book,'B':book},True)
+    engine.db.execute('CREATE TABLE observations (market TEXT,side TEXT,started REAL,received REAL,payload TEXT)')
+    engine.db.execute('CREATE TABLE execution_windows (market TEXT,side TEXT,earliest REAL,status TEXT,payload TEXT,PRIMARY KEY(market,side,earliest))')
+    engine.db.commit()
+    rows=engine.db.execute("SELECT id,payload FROM decisions WHERE arm LIKE '%T300'").fetchall()
+    group=[(row,json.loads(row['payload'])) for row in rows]
+    side=group[0][1]['side']
+    clock=Clock();clock.t=6700
+    monkeypatch.setattr(orchestrator,'time',clock)
+    monkeypatch.setattr(orchestrator,'_refresh',lambda client,old:market | {'end':11000.})
+    class Client:
+        def get_json(self,*args,**kwargs): raise AssertionError('no quote after changed end')
+    orchestrator._execute_group(engine,Client(),'m',side,6700,group,None,None)
+    results=[json.loads(row[0]) for row in engine.db.execute('SELECT payload FROM executions')]
+    assert len(results)==3 and all(item['reason']=='scheduled_end_changed_before_execution' for item in results)
+    assert engine.db.execute('SELECT count(*) FROM positions').fetchone()[0]==0
+    assert json.loads(engine.db.execute("SELECT metadata FROM markets WHERE id='m'").fetchone()[0])['end']==11000
+    engine.close()

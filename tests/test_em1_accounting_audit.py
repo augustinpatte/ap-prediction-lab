@@ -85,3 +85,30 @@ def test_audit_accepts_actual_engine_acquisition_and_settlement(tmp_path):
                            'received_at':10001,'winning_token':fill['token_id']})
     e.close()
     assert inspect_accounting(path)['passed']
+
+
+def test_audit_rejects_unrecorded_or_wrong_token_execution_checkpoint(tmp_path):
+    from appl.em1_paper.public import validate_book
+    path=tmp_path/'window.db';e=Engine(path,None)
+    e.admit({'id':'m','event_id':'e','end':10000,'category':'sports','tokens':['1','2'],'outcomes':['A','B']},0)
+    e.db.execute('CREATE TABLE observations (market TEXT,side TEXT,started REAL,received REAL,payload TEXT)')
+    e.db.execute('CREATE TABLE execution_windows (market TEXT,side TEXT,earliest REAL,status TEXT,payload TEXT,PRIMARY KEY(market,side,earliest))')
+    raw={'asset_id':'1','market':'m','timestamp':'100000','tick_size':'.01','min_order_size':'1',
+         'bids':[{'price':'.4','size':'10'}],'asks':[{'price':'.5','size':'10'}]}
+    book,error=validate_book(raw,'1','m',100,100);assert error is None
+    payload={'book':book,'metadata_received_at':100,'scheduled_end':10000,'accepting':True}
+    decision={'market':'m','arm':'P0-T300','event_id':'e','side':'A','token_id':'1',
+              'accepted':True,'earliest_exec_ts':100,'scheduled_end':10000}
+    with e.db:
+        e.db.execute('INSERT INTO decisions VALUES (?,?,?,?,?)',('d','m','1h','P0-T300',json.dumps(decision)))
+        e.db.execute('INSERT INTO execution_windows VALUES (?,?,?,?,?)',('m','A',100,'observed',json.dumps(payload)))
+    e.close()
+    assert inspect_accounting(path)['errors']['execution_window_integrity']==1
+    e=Engine(path,None)
+    with e.db:
+        e.db.execute('INSERT INTO observations VALUES (?,?,?,?,?)',('m','A',100,100,json.dumps({'book':book,'error':None})))
+    e.close();assert inspect_accounting(path)['passed']
+    e=Engine(path,None)
+    payload['book']['token_id']='2'
+    with e.db: e.db.execute('UPDATE execution_windows SET payload=?',(json.dumps(payload),))
+    e.close();assert inspect_accounting(path)['errors']['execution_window_integrity']==1

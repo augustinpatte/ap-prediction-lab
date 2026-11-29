@@ -18,5 +18,6 @@
     "scope": "accounting consistency only, not execution or profitability evidence"
   },
   "cash_finiteness": "SQLite triggers reject positive infinity as well as negative balances; SQLite NOT NULL rejects NaN converted to NULL.",
-  "resume_guard": "A compatible resumed database must pass the read-only accounting audit before opening the engine or reserving download budget. Synthetic tests tamper with cash and verify the resume fails before network activity."
+  "resume_guard": "A compatible resumed database must pass the read-only accounting audit before opening the engine or reserving download budget. Synthetic tests tamper with cash and verify the resume fails before network activity.",
+  "execution_window_audit": "Resume checks window status, matching decisions, metadata timing, token mapping, revalidated book and persisted observation; an uncertain in-flight window is conservatively rejected."
 }

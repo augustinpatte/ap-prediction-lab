@@ -8,5 +8,7 @@
     "current fee rounding and quantity precision unverified"
   ],
   "synthetic_depth_test": "Two ask levels yield $10 notional, 22 shares and $0.054 assumed historical fee; a second attempt cannot reuse consumed depth.",
-  "synthetic_processing_tests": "A valid quote processed after timeout cannot fill; an in-window delayed processing timestamp is preserved as position open time."
+  "synthetic_processing_tests": "A valid quote processed after timeout cannot fill; an in-window delayed processing timestamp is preserved as position open time.",
+  "restart_first_quote": "Execution request intent is committed before requesting a book; the first valid book and its window checkpoint are committed atomically. Resume uses that same quote, rejects an uncertain in-flight gap, and rejects processing after timeout. Changed scheduled ends reject affected executions.",
+  "synthetic_process_death": "Actual CLI subprocess tests cover a crash during the request, after an unfavorable first quote, after one portfolio fill, and before a restart beyond the execution deadline."
 }
