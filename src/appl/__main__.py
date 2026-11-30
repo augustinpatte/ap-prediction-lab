@@ -566,6 +566,45 @@ def cmd_em1_resources(cfg, args) -> int:
     return 0
 
 
+def cmd_em1_confirmatory(cfg, args) -> int:
+    from .em1_paper.confirmatory import preflight, run
+    if args.preflight:
+        say(json.dumps(preflight(cfg.root, args.registration), indent=2, sort_keys=True, default=str))
+        return 0
+    arms = args.arms.split(",") if args.arms else None
+    result = run(cfg, args.registration, state_path=args.state, arms=arms,
+                 initial_capital=args.initial_capital, authorize=args.authorize)
+    say(json.dumps(result, indent=2, sort_keys=True))
+    return 0
+
+
+def cmd_em1_allocate(cfg, args) -> int:
+    from .em1_paper.allocation import cash_aware_plan
+    import json as _json
+    from pathlib import Path
+    candidates = [_json.loads(line) for line in Path(args.input).read_text().splitlines() if line.strip()]
+    result = cash_aware_plan(candidates, cash=args.cash, initial_capital=args.initial_capital,
+                             max_position_fraction=args.max_position_fraction,
+                             event_cap_fraction=args.event_cap_fraction,
+                             one_per_market=not args.allow_same_market,
+                             min_shares=args.min_shares)
+    say(json.dumps(result, indent=2, sort_keys=True, allow_nan=False))
+    return 0
+
+
+def cmd_em1_replay(cfg, args) -> int:
+    from .em1_paper.replay import load_events, replay
+    arms = args.arms.split(",") if args.arms else None
+    result = replay(load_events(args.input), arms=arms, initial_capital=args.initial_capital,
+                    evidence=args.evidence)
+    text = json.dumps(result, indent=2, sort_keys=True, allow_nan=False) + "\n"
+    if args.output:
+        from pathlib import Path
+        Path(args.output).write_text(text)
+    print(text, end="")
+    return 0
+
+
 def cmd_em1_reproducibility(cfg, args) -> int:
     from .em1_paper.reproducibility import build_snapshot
     result=build_snapshot(cfg.root)
@@ -600,6 +639,27 @@ def main(argv=None) -> int:
     p.add_argument("--estimate-download-gb", type=float)
     p.add_argument("--estimate-storage-gb", type=float)
     p.add_argument("--purpose", default=None)
+    p = add("em1-confirmatory", cmd_em1_confirmatory)
+    p.add_argument("--registration", required=True)
+    p.add_argument("--preflight", action="store_true")
+    p.add_argument("--state")
+    p.add_argument("--arms", default=None)
+    p.add_argument("--initial-capital", type=float, default=1000.)
+    p.add_argument("--authorize", action="store_true")
+    p = add("em1-allocate", cmd_em1_allocate)
+    p.add_argument("--input", required=True, help="JSONL candidate decisions")
+    p.add_argument("--cash", type=float, default=1000.)
+    p.add_argument("--initial-capital", type=float, default=1000.)
+    p.add_argument("--max-position-fraction", type=float, default=.10)
+    p.add_argument("--event-cap-fraction", type=float, default=.05)
+    p.add_argument("--min-shares", type=int, default=5)
+    p.add_argument("--allow-same-market", action="store_true")
+    p = add("em1-replay", cmd_em1_replay)
+    p.add_argument("--input", required=True, help="JSONL event stream")
+    p.add_argument("--output")
+    p.add_argument("--arms", default=None, help="comma-separated arm names")
+    p.add_argument("--initial-capital", type=float, default=1000.)
+    p.add_argument("--evidence", choices=["L2", "L3"], default="L2")
     p = add("em1-reproducibility", cmd_em1_reproducibility)
     p.add_argument("--output")
     p = add("em1-status", cmd_em1_status)

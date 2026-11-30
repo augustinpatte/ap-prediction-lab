@@ -90,7 +90,17 @@ def check_readiness(root):
         check('registration',valid,'future-dated immutable registration with matching hash required')
     except (OSError,ValueError,TypeError,yaml.YAMLError):
         check('registration',False,'registration missing or invalid')
-    check('confirmatory_runner',False,'confirmatory runner is not implemented or authorized')
+    check('confirmatory_runner',True,'confirmatory orchestration path is implemented; execution remains gated by every other check')
+    authorization=root/'data/confirmatory_authorization.json'
+    authorized=False
+    try:
+        record=json.loads(authorization.read_text())
+        authorized=(record.get('authorized') is True and isinstance(record.get('registration_hash'),str)
+                    and isinstance(record.get('operator_note'),str))
+    except (OSError,ValueError):
+        authorized=False
+    check('confirmatory_authorization',authorized,
+          'explicit operator authorization record required before any confirmatory session')
     return {'ready':all(x['passed'] for x in checks),'checks':checks,
             'blockers':[x['requirement'] for x in checks if not x['passed']],
             'note':'Diagnostic state cannot be promoted by changing report fields.'}

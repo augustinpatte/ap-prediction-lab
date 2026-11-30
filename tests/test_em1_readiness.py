@@ -4,7 +4,8 @@ from appl.em1_paper.readiness import check_readiness
 def test_readiness_fails_closed_on_missing_evidence(tmp_path):
     result=check_readiness(tmp_path)
     assert result['ready'] is False
-    assert 'confirmatory_runner' in result['blockers']
+    assert 'confirmatory_authorization' in result['blockers']
+    assert 'confirmatory_runner' not in result['blockers']
     assert 'frozen_model_hash' in result['blockers']
 
 

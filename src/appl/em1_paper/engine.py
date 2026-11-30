@@ -347,6 +347,11 @@ class Engine:
         # Weight is determined at signal time, never from later outcomes. An
         # out-of-order earlier decision is left unweighted rather than rewriting
         # weights after future signals have been observed.
+        rows = self._persist_decision(base, market_id, market, horizon, due)
+        self.db.execute("UPDATE schedules SET status='evaluated' WHERE market=? AND horizon=?", (market_id,horizon))
+        return rows
+
+    def _persist_decision(self, base, market_id, market, horizon, due):
         earlier = []
         immediate = horizon.startswith('diagnostic:')
         for previous in self.db.execute('SELECT horizon,payload FROM decisions WHERE arm=?',(self.arms[0],)):
@@ -364,8 +369,37 @@ class Engine:
             ident = f'{arm}:{market_id}:{horizon}'
             self.db.execute('INSERT OR IGNORE INTO decisions VALUES (?,?,?,?,?)', (ident, market_id, horizon, arm, dumps(row)))
             rows.append(row)
-        self.db.execute("UPDATE schedules SET status='evaluated' WHERE market=? AND horizon=?", (market_id,horizon))
         return rows
+
+    def record_decision(self, market_id, horizon, due, decision):
+        """Persist an externally reconstructed decision without re-running the model.
+
+        This is for labelled offline replay of recorded signals. It refuses to
+        invent a model decision: p_hat, side and acceptance must be supplied by
+        the source record, and all per-arm execution rules still apply.
+        """
+        required = ('p_hat', 'se', 'accepted', 'reason', 'decision_ts')
+        if any(key not in decision for key in required):
+            raise ValueError('incomplete replay decision')
+        if not _finite_number(due) or not _finite_number(decision['decision_ts']) or decision['decision_ts'] > due:
+            raise ValueError('invalid replay decision timing')
+        if decision['accepted'] and not (decision.get('side') in ('A', 'B') and decision.get('token_id')):
+            raise ValueError('accepted replay decision needs a side and token')
+        with self.db:
+            self.db.execute('BEGIN IMMEDIATE')
+            row = self.db.execute('SELECT metadata FROM markets WHERE id=?', (market_id,)).fetchone()
+            if not row:
+                raise KeyError(market_id)
+            market = json.loads(row[0])
+            base = dict(decision)
+            base.setdefault('invoked_at', due)
+            base.setdefault('configuration', 'EM1-REPLAY-RECORDED')
+            base.setdefault('scheduled_end', market.get('end'))
+            base.setdefault('rate', RATES[market['category']])
+            base.setdefault('fee_basis', 'assumed historical schedule')
+            rows = self._persist_decision(base, market_id, market, horizon, due)
+            self.db.execute("UPDATE schedules SET status='evaluated' WHERE market=? AND horizon=?", (market_id,horizon))
+            return rows
 
     def reject_execution(self, decision_id, reason, processed_at):
         """Journal a conservative execution rejection without inventing a book."""
