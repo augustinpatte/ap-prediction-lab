@@ -130,6 +130,28 @@ def verify_binary_evidence(log, latest_block, market, received_at, confirmations
             'limitation':'transport provenance and accounting integration must be independently verified'}
 
 
+def verify_onchain_binary(log, latest_block, condition_id, tokens, received_at, confirmations=128):
+    """Verify a finalized CTF resolution against archive token ids WITHOUT any Polymarket API metadata.
+
+    The token ids are checked against the position ids derived from the condition id and USDC.e collateral.
+    Because those ids hash the collateral, a match confirms both the index-set order and the collateral;
+    a mismatch (for example a neg-risk market) leaves the position pending. Payouts come from the
+    on-chain numerators only.
+    """
+    import math
+    result = decode_resolution(log, latest_block, confirmations)
+    if not isinstance(received_at, (int, float)) or not math.isfinite(received_at) or received_at <= 0:
+        raise ValueError('invalid evidence receipt time')
+    if str(condition_id).lower() != result['condition_id']:
+        raise ValueError('condition mismatch')
+    expected = [binary_position_id(result['condition_id'], i, USDC_E) for i in (1, 2)]
+    if [str(t) for t in tokens] != expected:
+        raise ValueError('token mapping mismatch')
+    return {**result, 'token_payouts': dict(zip(expected, result['payout_fractions'])), 'collateral': USDC_E,
+            'received_at': float(received_at), 'token_mapping_verified': True, 'accounting_eligible': True,
+            'evidence_basis': 'finalized on-chain log with matching receipt; token ids derived locally'}
+
+
 def observe_ctf_window(engine, rpc, client, condition_id, first_block, last_block, received_at):
     """Inspect one bounded finalized block window and journal usable proof.
 

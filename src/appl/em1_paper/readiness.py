@@ -1,7 +1,7 @@
 """Fail-closed confirmatory readiness checks.
 
-A report cannot enable confirmation: the current program has no confirmatory
-runner, and this gate explicitly reports that missing capability.
+A report cannot enable confirmation. The confirmatory runner exists (confirmatory.py); this gate still
+fails closed until every external check below has a versioned evidence artifact.
 """
 from __future__ import annotations
 
@@ -74,22 +74,9 @@ def check_readiness(root):
                                   ('end_to_end_tests.json','confirmatory_matrix_verified','end-to-end verification')]:
         item=load(filename)
         check(key,item.get(key) is True and bool(item.get('evidence_hash')),label+' requires a versioned evidence artifact')
-    registration=(base/'preregistration.yaml')
-    try:
-        import yaml
-        doc=yaml.safe_load(registration.read_text())
-        from datetime import datetime, timezone
-        valid=False
-        if isinstance(doc,dict) and doc.get('status')=='FROZEN':
-            recorded=doc.get('registration_hash')
-            canonical=json.dumps({k:v for k,v in doc.items() if k!='registration_hash'},sort_keys=True,default=str).encode()
-            start=doc.get('start_utc')
-            if isinstance(start,str): start=datetime.fromisoformat(start.replace('Z','+00:00'))
-            valid=(isinstance(start,datetime) and start.tzinfo is not None and start>datetime.now(timezone.utc)
-                   and recorded==hashlib.sha256(canonical).hexdigest())
-        check('registration',valid,'future-dated immutable registration with matching hash required')
-    except (OSError,ValueError,TypeError,yaml.YAMLError):
-        check('registration',False,'registration missing or invalid')
+    from appl.em1_paper.registration import verify_registration
+    result=verify_registration(base/'preregistration.yaml')
+    check('registration',result['valid'],'frozen registration with matching hash, frozen before its period starts; errors: '+'; '.join(result['errors']))
     check('confirmatory_runner',True,'confirmatory orchestration path is implemented; execution remains gated by every other check')
     authorization=root/'data/confirmatory_authorization.json'
     authorized=False

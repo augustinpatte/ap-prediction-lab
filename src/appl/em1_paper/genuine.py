@@ -138,93 +138,121 @@ def candidate_manifest(markets, table, horizons=HORIZONS, day_bounds_ms=None):
     return out
 
 
-def run(markets, table, bundle, *, arms, initial_capital=1000., db_path=':memory:', max_decision_age=86400,
-        horizons=None):
-    """Run the genuine frozen-model replay. Returns the engine (open) and a run summary; caller closes it.
+class Replay:
+    """Resumable event processor over the persistent engine database.
 
-    markets: dicts with id, event_id, end (epoch s), category, tokens [A, B], outcomes, slug.
-    No outcome is read or needed here.
+    All state lives in the engine's tables, so a crash or a stop loses nothing: `step` rebuilds its queue from
+    pending schedules and from accepted decisions that have no execution row yet, then processes every event
+    whose time is at or before `until`. Repeating a step is harmless because evaluation and execution are
+    idempotent in the engine.
     """
-    horizons = set(horizons or HORIZONS)
-    engine = Engine(db_path, bundle, arms=arms, initial_capital=initial_capital, decision_book_max_age=max_decision_age,
-                    research_mode=True)
-    latencies = sorted({arm_latency(a) for a in arms})
-    by_id = {m['id']: m for m in markets}
-    counts = {'markets': len(markets), 'scheduled': 0, 'no_data': 0, 'admitted': 0, 'books_rejected_by_contract': {}}
-    heap, seq = [], 0
 
-    def push(ts, kind, payload):
-        nonlocal seq
-        heapq.heappush(heap, (ts, 0 if kind == 'eval' else 1, seq, kind, payload))
-        seq += 1
+    def __init__(self, engine, markets, table, horizons=None):
+        self.engine, self.table = engine, table
+        self.markets = {m['id']: m for m in markets}
+        self.horizons = set(horizons or HORIZONS)
+        self.counts = {'markets': len(markets), 'scheduled': 0, 'no_data': 0, 'admitted': 0,
+                       'books_rejected_by_contract': {}}
+        self.processed = 0
 
-    for m in sorted(markets, key=lambda x: x['id']):
-        a, b = m['tokens']
-        spans = (table.span(a), table.span(b))
-        if not all(spans):
-            counts['no_data'] += 1
-            continue
-        admitted_at = max(spans[0][0], spans[1][0]) / 1000.
-        engine.admit({k: m[k] for k in ('id', 'event_id', 'end', 'category', 'tokens', 'outcomes')}, admitted_at)
-        counts['admitted'] += 1
-        for h in horizons:
-            counts['scheduled'] += 1
-            due = float(m['end']) - HORIZONS[h]
-            if due > admitted_at:
-                push(due, 'eval', (m['id'], h, due))
-    reasons = counts['books_rejected_by_contract']
+    def admit_all(self):
+        for m in sorted(self.markets.values(), key=lambda x: x['id']):
+            a, b = m['tokens']
+            spans = (self.table.span(a), self.table.span(b))
+            if not all(spans):
+                self.counts['no_data'] += 1
+                continue
+            admitted_at = max(spans[0][0], spans[1][0]) / 1000.
+            self.engine.admit({k: m[k] for k in ('id', 'event_id', 'end', 'category', 'tokens', 'outcomes')}, admitted_at)
+            self.counts['admitted'] += 1
+            self.counts['scheduled'] += len(self.horizons)
 
-    def contract(token, index, market_id, clock):
-        book, errors = table.book(token, index, market_id, clock)
+    def _contract(self, token, index, market_id, clock):
+        book, errors = self.table.book(token, index, market_id, clock)
         if errors:
-            key = errors[0]
-            reasons[key] = reasons.get(key, 0) + 1
+            reasons = self.counts['books_rejected_by_contract']
+            reasons[errors[0]] = reasons.get(errors[0], 0) + 1
         return book
 
-    while heap:
-        ts, _, _, kind, payload = heapq.heappop(heap)
-        if kind == 'eval':
-            market_id, h, due = payload
-            m = by_id[market_id]
-            books = {}
-            for side, token in zip(('A', 'B'), m['tokens']):
-                i = table.state_index(token, int(due * 1000))
-                if i is not None:
-                    book = contract(token, i, market_id, due)
-                    if book:
-                        books[side] = book
-            reference = None
-            if 'A' in books:
-                mid = (books['A']['bids'][0][0] + books['A']['asks'][0][0]) / 2
-                reference = {'value': mid, 'source': 'archive l1 first-outcome midpoint in force at decision time',
-                             'convention': 'midpoint_diagnostic', 'timestamp': books['A']['received_at'],
-                             'received_at': books['A']['received_at']}
-            accepting = len(books) == 2    # inference from two valid two-sided quotes, labelled in the book
-            rows = engine.evaluate(market_id, h, due, reference, books, accepting, diagnostic=True,
-                                   configuration=CONFIGURATION_R1)
-            for row in rows:
-                if not row.get('accepted'):
-                    continue
-                token = row['token_id']
-                t0 = row['earliest_exec_ts']
-                i = table.first_valid_index(token, int(t0 * 1000), int((t0 + EXEC_WINDOW_SECONDS) * 1000))
-                ident = f"{row['arm']}:{market_id}:{h}"
-                if i is None:
-                    push(t0 + EXEC_WINDOW_SECONDS + 1, 'miss', (ident,))
+    def _exec_event(self, row):
+        """When this accepted decision gets its first valid row (or is known to have none)."""
+        token, t0 = row['token_id'], row['earliest_exec_ts']
+        i = self.table.first_valid_index(token, int(t0 * 1000), int((t0 + EXEC_WINDOW_SECONDS) * 1000))
+        ident = f"{row['arm']}:{row['market']}:{row['horizon']}"
+        if i is None:
+            return (t0 + EXEC_WINDOW_SECONDS + 1, 1, ident, 'miss', None)
+        return (self.table.rows[token]['local_ts'][i] / 1000., 1, ident, 'exec', i)
+
+    def _queue(self):
+        db, heap = self.engine.db, []
+        for r in db.execute("SELECT market,horizon,due FROM schedules WHERE status='pending'"):
+            if r['market'] in self.markets and r['horizon'] in self.horizons and r['due'] > 0:
+                heap.append((r['due'], 0, f"{r['market']}:{r['horizon']}", 'eval', None))
+        done = {r[0] for r in db.execute('SELECT id FROM executions')}
+        for r in db.execute('SELECT id,payload FROM decisions'):
+            row = json.loads(r['payload'])
+            if row.get('accepted') and r['id'] not in done and row['market'] in self.markets:
+                heap.append(self._exec_event(row))
+        heapq.heapify(heap)
+        return heap
+
+    def step(self, until=math.inf):
+        engine, table = self.engine, self.table
+        heap = self._queue()
+        n = 0
+        while heap and heap[0][0] <= until:
+            ts, _, ident, kind, index = heapq.heappop(heap)
+            n += 1
+            if kind == 'eval':
+                market_id, h = ident.rsplit(':', 1)
+                m, due = self.markets[market_id], ts
+                books = {}
+                for side, token in zip(('A', 'B'), m['tokens']):
+                    i = table.state_index(token, int(due * 1000))
+                    if i is not None:
+                        book = self._contract(token, i, market_id, due)
+                        if book:
+                            books[side] = book
+                reference = None
+                if 'A' in books:
+                    mid = (books['A']['bids'][0][0] + books['A']['asks'][0][0]) / 2
+                    reference = {'value': mid, 'source': 'archive l1 first-outcome midpoint in force at decision time',
+                                 'convention': 'midpoint_diagnostic', 'timestamp': books['A']['received_at'],
+                                 'received_at': books['A']['received_at']}
+                rows = engine.evaluate(market_id, h, due, reference, books, len(books) == 2, diagnostic=True,
+                                       configuration=CONFIGURATION_R1)
+                for row in rows:
+                    if row.get('accepted'):
+                        heapq.heappush(heap, self._exec_event(row))
+            elif kind == 'exec':
+                market_id = ident.split(':')[1]
+                token = engine.db.execute('SELECT payload FROM decisions WHERE id=?', (ident,)).fetchone()
+                token = json.loads(token[0])['token_id']
+                book = self._contract(token, index, market_id, ts)
+                if book is None:
+                    engine.attempt(ident, 'invalid', None, ts + EXEC_WINDOW_SECONDS + 1, True,
+                                   processed_at=ts + EXEC_WINDOW_SECONDS + 1)
                 else:
-                    observed = table.rows[token]['local_ts'][i] / 1000.
-                    push(observed, 'exec', (ident, market_id, token, i))
-        elif kind == 'exec':
-            ident, market_id, token, i = payload
-            book = contract(token, i, market_id, ts)
-            if book is None:
-                engine.attempt(ident, 'invalid', None, ts + EXEC_WINDOW_SECONDS + 1, True,
-                               processed_at=ts + EXEC_WINDOW_SECONDS + 1)
+                    engine.attempt(ident, book['book_id'], book, book['received_at'], True, processed_at=book['received_at'])
             else:
-                engine.attempt(ident, book['book_id'], book, book['received_at'], True, processed_at=book['received_at'])
-        else:
-            engine.attempt(payload[0], 'none', None, ts, True, processed_at=ts)
-    return engine, counts
+                engine.attempt(ident, 'none', None, ts, True, processed_at=ts)
+        self.processed += n
+        return n
+
+
+def run(markets, table, bundle, *, arms, initial_capital=1000., db_path=':memory:', max_decision_age=86400,
+        horizons=None):
+    """Run the genuine frozen-model replay to completion. Returns (engine, counts); the caller closes the engine.
+
+    markets: dicts with id, event_id, end (epoch s), category, tokens [A, B], outcomes.
+    No outcome is read or needed here.
+    """
+    engine = Engine(db_path, bundle, arms=arms, initial_capital=initial_capital, decision_book_max_age=max_decision_age,
+                    research_mode=True)
+    replay = Replay(engine, markets, table, horizons)
+    replay.admit_all()
+    replay.step()
+    return engine, replay.counts
 
 
 def journal_digest(engine):

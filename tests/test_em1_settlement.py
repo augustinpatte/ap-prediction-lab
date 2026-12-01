@@ -285,3 +285,28 @@ def test_shared_cursor_survives_restart(tmp_path):
     initialize_shared_ctf_scan(e2, rpc)
     assert e2.db.execute('SELECT next_block FROM ctf_global').fetchone()[0] == cursor
     e2.close()
+
+
+def test_onchain_settlement_needs_matching_receipt_tokens_and_applies_once(tmp_path):
+    import json
+    from appl.em1_paper.engine import Engine
+    from appl.em1_paper.settlement import USDC_E, binary_position_id
+    log = resolution(1, 0); cid = log['topics'][1]; tokens = [binary_position_id(cid, i, USDC_E) for i in (1, 2)]
+    proof = {'log': log, 'receipt': {'status': '0x1', 'logs': [log]}, 'latest_block': 400, 'condition_id': cid,
+             'tokens': tokens, 'received_at': 1000}
+    e = Engine(tmp_path / 'c.db', None)
+    pos = {'shares': 20, 'total_acquisition_cost': 12, 'token_id': tokens[1], 'opened_at': 500}
+    with e.db:
+        e.db.execute('INSERT INTO positions VALUES (?,?,?,?,?,0)', ('p', 'P0-T300', cid, 'e', json.dumps(pos)))
+        e.db.execute("UPDATE cash SET amount=988 WHERE arm='P0-T300'")
+    bad_tokens = dict(proof, tokens=['1', '2'])                      # neg-risk or wrong mapping stays pending
+    assert not e.settle_onchain('p', bad_tokens)
+    bad_receipt = dict(proof, receipt={'status': '0x0', 'logs': [log]})
+    assert not e.settle_onchain('p', bad_receipt)
+    assert not e.settle_onchain('p', dict(proof, latest_block=110))   # insufficient confirmations
+    assert e.settle_onchain('p', proof)
+    assert not e.settle_onchain('p', proof)
+    assert e.db.execute("SELECT amount FROM cash WHERE arm='P0-T300'").fetchone()[0] == pytest.approx(988)  # losing token pays 0
+    s = json.loads(e.db.execute('SELECT payload FROM settlements').fetchone()[0])
+    assert s['realized_pnl'] == -12 and s['source'] == 'ctf_finalized_log_onchain'
+    e.close()

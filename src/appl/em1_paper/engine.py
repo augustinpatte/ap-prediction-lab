@@ -592,6 +592,42 @@ class Engine:
         self.db.execute('UPDATE cash SET amount=amount+? WHERE arm=?', (payout,row['arm']))
         return True
 
+    def settle_onchain(self, position_id, proof):
+        """Settle from a finalized on-chain resolution log whose receipt matches (no API metadata needed)."""
+        with self.db:
+            self.db.execute('BEGIN IMMEDIATE')
+            return self._settle_onchain_locked(position_id, proof)
+
+    def _settle_onchain_locked(self, position_id, proof):
+        import hashlib
+        from appl.em1_paper.settlement import verify_onchain_binary, CTF
+        row = self.db.execute('SELECT * FROM positions WHERE id=?', (position_id,)).fetchone()
+        if not row:
+            raise KeyError(position_id)
+        if row['settled']:
+            return False
+        log, receipt = proof.get('log', {}), proof.get('receipt', {})
+        matches = [x for x in receipt.get('logs', []) if x.get('logIndex') == log.get('logIndex') and str(x.get('address', '')).lower() == CTF]
+        if receipt.get('status') != '0x1' or len(matches) != 1 or any(matches[0].get(k) != log.get(k) for k in ('data', 'topics', 'transactionHash', 'blockNumber')):
+            return False
+        try:
+            verified = verify_onchain_binary(log, proof['latest_block'], proof['condition_id'], proof['tokens'], proof['received_at'])
+        except (KeyError, TypeError, ValueError):
+            return False
+        p = json.loads(row['payload'])
+        if verified['condition_id'] != row['market'].lower() or p.get('token_id') not in verified['token_payouts'] or verified['received_at'] < p['opened_at']:
+            return False
+        payout = p['shares'] * verified['token_payouts'][p['token_id']]
+        settlement = {'source': 'ctf_finalized_log_onchain', 'received_at': verified['received_at'],
+                      'proof_sha256': hashlib.sha256(dumps(proof).encode()).hexdigest(),
+                      'block_number': verified['block_number'], 'payout': payout,
+                      'payout_fraction': verified['token_payouts'][p['token_id']],
+                      'realized_pnl': payout - p['total_acquisition_cost']}
+        self.db.execute('INSERT INTO settlements VALUES (?,?)', (position_id, dumps(settlement)))
+        self.db.execute('UPDATE positions SET settled=1 WHERE id=? AND settled=0', (position_id,))
+        self.db.execute('UPDATE cash SET amount=amount+? WHERE arm=?', (payout, row['arm']))
+        return True
+
     def report(self, arm, now):
         cash = self.db.execute('SELECT amount FROM cash WHERE arm=?', (arm,)).fetchone()[0]
         position_rows = self.db.execute('SELECT id,payload,settled FROM positions WHERE arm=?', (arm,)).fetchall()
