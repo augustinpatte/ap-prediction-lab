@@ -43,13 +43,13 @@ def decide(model, p, category, horizon, decision_ts, books, rate, k=1.0, latency
     return {**row,'accepted':True,'reason':'awaiting_post_latency_book','earliest_exec_ts':decision_ts+latency_s,'latency_s':latency_s}
 
 
-def execute(decision, book, observed_ts, accepting_orders, budget, min_shares=5, notional_target=None):
+def execute(decision, book, observed_ts, accepting_orders, budget, min_shares=5, notional_target=None, max_age=60):
     row={**decision,'executed':False,'execution_observed_ts':observed_ts}
     if not decision['accepted']: return {**row,'reason':'decision_rejected'}
     if not accepting_orders: return {**row,'reason':'market_not_accepting_orders'}
     if observed_ts < decision['earliest_exec_ts'] or observed_ts>decision['earliest_exec_ts']+60:
         return {**row,'reason':'outside_execution_window'}
-    parsed=_book(book,observed_ts,60)
+    parsed=_book(book,observed_ts,max_age)
     if not parsed: return {**row,'reason':'missing_or_invalid_execution_book'}
     bids,asks=parsed; remaining=float(budget); shares=cost=fees=0.0; filled=[]
     for price,quantity in asks:

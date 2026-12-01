@@ -176,7 +176,7 @@ def time_weighted_utilization(marks, now, initial_capital):
 
 
 class Engine:
-    def __init__(self, path, bundle, *, strict_observations=False, arms=None, initial_capital=1000., decision_book_max_age=60, research_mode=False):
+    def __init__(self, path, bundle, *, strict_observations=False, arms=None, initial_capital=1000., decision_book_max_age=60, research_mode=False, execution_book_max_age=60):
         self.db = sqlite3.connect(str(path))
         self.db.row_factory = sqlite3.Row
         try:
@@ -196,6 +196,10 @@ class Engine:
         # In research mode every decision must come from evaluate(), i.e. from the frozen model. Externally supplied
         # acceptance, probabilities, sides or ceilings (record_decision) are refused.
         self.research_mode = bool(research_mode)
+        # 60 s is the live rule. A larger value is only for a labelled state-in-force sensitivity on a change-only archive.
+        if not _finite_number(execution_book_max_age) or execution_book_max_age <= 0:
+            raise ValueError('invalid execution book age')
+        self.execution_book_max_age = execution_book_max_age
         self.arms = tuple(ARMS if arms is None else arms)
         if not self.arms or len(set(self.arms)) != len(self.arms):
             raise ValueError('invalid arm configuration')
@@ -460,7 +464,7 @@ class Engine:
             raise ValueError('invalid execution processing time')
         if observed < d['earliest_exec_ts']: return None
         # Invalid states are ignored within the window, allowing the first valid state.
-        if observed <= d['earliest_exec_ts']+60 and not _book(book, observed, 60): return None
+        if observed <= d['earliest_exec_ts']+60 and not _book(book, observed, self.execution_book_max_age): return None
         if observed <= d['earliest_exec_ts']+60 and (not self._recorded_book(d['market'],d['side'],d.get('token_id'),book) or (self.strict_observations and book_id != book.get('book_id'))): return None
         cash = self.db.execute('SELECT amount FROM cash WHERE arm=?', (arm,)).fetchone()[0]
         open_positions = [json.loads(r[0]) for r in self.db.execute('SELECT payload FROM positions WHERE arm=? AND settled=0', (arm,))]
@@ -488,7 +492,8 @@ class Engine:
             available = dict(book)
             used = {r['price']:r['qty'] for r in self.db.execute('SELECT price,qty FROM liquidity WHERE arm=? AND book_id=?', (arm,book_id))}
             available['asks'] = [[p, max(0., q-used.get(float(p),0.))] for p,q in book['asks']]
-            result = execute(d, available, observed, accepting, budget, min_shares, notional_target=allocation)
+            result = execute(d, available, observed, accepting, budget, min_shares, notional_target=allocation,
+                             max_age=self.execution_book_max_age)
             result['allocation_basis'] = f'up to ${allocation:g} pre-fee notional; partial if depth or cash constrained'
             current_info=d.get('current_market_info') or {}
             if result['executed'] and current_info.get('verified'):
@@ -502,7 +507,8 @@ class Engine:
             if result['executed'] and result['total_acquisition_cost'] > budget:
                 result.update(executed=False, reason='rounding_exceeds_available_budget')
             if not result['executed'] and cash < allocation and result['reason']=='insufficient_depth_or_budget': result['reason']='cash_shortage_or_insufficient_depth'
-        parsed = _book(book,observed,60) if book else None
+        parsed = _book(book,observed,self.execution_book_max_age) if book else None
+        result['observation_mode'] = (book or {}).get('observation_mode', 'first_row_in_window')
         result.setdefault('execution_observed_ts',observed)
         result['execution_processed_at'] = processed_at
         result.setdefault('earliest_exec_ts',d['earliest_exec_ts'])

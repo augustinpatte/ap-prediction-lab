@@ -1,4 +1,18 @@
-# EM1 economic pilot. Frozen before any outcome or end-date lookup.
+# EM1 economic pilot. Frozen before any outcome or end-date lookup. Amendments are appended, never edited in place.
+amendments:
+- change: 'Adds a separately labelled sensitivity EXEC-STATE-IN-FORCE: the quote state in force at decision + latency
+    (the last row received at or before that instant) is used as the execution book. It is an exploratory modified-input
+    replay, reported beside and never merged with the primary. The primary remains the strict first-row-in-window
+    rule exactly as registered.'
+  date: '2026-12-01'
+  end_dates_seen: false
+  id: A1
+  outcomes_seen: false
+  results_seen: false
+  trigger: A mechanics check on real l1 rows with INVENTED end dates (discarded, never reported) showed that the
+    archive stores only rows where a quote changed, so a strict first-row-inside-60-seconds rule finds no book for
+    most quiet markets (14 of 16 attempts).
+  unchanged: model, reference R1, horizons, ceilings, fees, portfolios, universe and settlement rules
 data:
   categories:
   - politics
@@ -56,6 +70,7 @@ model:
     local_ts <= due). This is R1. It is NOT the original R0 input and R0 is not evaluated because its input semantics
     cannot be reconstructed from this archive.
   training_outcome_cutoff: '2026-10-01'
+original_registration_hash: 60e24dc8873ac4ce85dbace5fd85b6cb17e63d87c5912a55a453697cc27fd7b3
 outcomes_seen: false
 portfolios:
   allocations:
@@ -81,7 +96,7 @@ portfolios:
 purpose: 'Measure, on recorded Vike quotes after the frozen model training cutoff, how many EM1 decisions are eligible,
   how many survive first-valid-book timing and recorded size, and what simulated net result they produce. A small
   pilot: execution feasibility first, economics second, no significance claim.'
-registration_hash: 60e24dc8873ac4ce85dbace5fd85b6cb17e63d87c5912a55a453697cc27fd7b3
+registration_hash: b8cda79d7346e56f31ed585f5af5afaf81aa68be33ad4e5f34003fcc4a86fe46
 reporting:
   forbidden_claims:
   - profitability

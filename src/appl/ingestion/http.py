@@ -39,7 +39,8 @@ ALLOWED: dict[str, tuple[str, ...]] = {
     # for everything except the manifest and samples. No order, trading or account route is listed here.
     "data.vike.io": (r"/archive/manifest\.json", r"/archive/samples/[A-Za-z0-9_.-]+",
                      r"/v1/polymarket/archive/datasets", r"/v1/polymarket/archive/url",
-                     r"/v1/polymarket/markets", r"/v1/polymarket/markets/0x[0-9a-fA-F]{64}"),
+                     r"/v1/polymarket/markets", r"/v1/polymarket/markets/0x[0-9a-fA-F]{64}",
+                     r"/v1/polymarket/settlements/0x[0-9a-fA-F]{64}"),
 }
 
 # host -> (header name, environment variable). The ONLY place a credential can come from.

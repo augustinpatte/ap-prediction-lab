@@ -147,7 +147,10 @@ class Replay:
     idempotent in the engine.
     """
 
-    def __init__(self, engine, markets, table, horizons=None):
+    def __init__(self, engine, markets, table, horizons=None, exec_mode='first_row_in_window'):
+        if exec_mode not in ('first_row_in_window', 'state_in_force'):
+            raise ValueError('unknown execution observation mode')
+        self.exec_mode = exec_mode
         self.engine, self.table = engine, table
         self.markets = {m['id']: m for m in markets}
         self.horizons = set(horizons or HORIZONS)
@@ -177,6 +180,14 @@ class Replay:
     def _exec_event(self, row):
         """When this accepted decision gets its first valid row (or is known to have none)."""
         token, t0 = row['token_id'], row['earliest_exec_ts']
+        if self.exec_mode == 'state_in_force':
+            # EXPLORATORY sensitivity, not the pre-registered primary: the quote state in force at decision + latency.
+            # In a change-only archive "no row in the window" means "nothing changed", so this is the true book at t0.
+            j = self.table.state_index(token, int(t0 * 1000))
+            ident = f"{row['arm']}:{row['market']}:{row['horizon']}"
+            if j is None or not self.table._valid(self.table.rows[token], j):
+                return (t0 + EXEC_WINDOW_SECONDS + 1, 1, ident, 'miss', None)
+            return (t0, 1, ident, 'exec', j)
         i = self.table.first_valid_index(token, int(t0 * 1000), int((t0 + EXEC_WINDOW_SECONDS) * 1000))
         ident = f"{row['arm']}:{row['market']}:{row['horizon']}"
         if i is None:
@@ -229,11 +240,14 @@ class Replay:
                 token = engine.db.execute('SELECT payload FROM decisions WHERE id=?', (ident,)).fetchone()
                 token = json.loads(token[0])['token_id']
                 book = self._contract(token, index, market_id, ts)
+                if book is not None and self.exec_mode == 'state_in_force':
+                    book = dict(book, observation_mode='state_in_force', book_id=f"{token}:{int(ts * 1000)}:state")
                 if book is None:
                     engine.attempt(ident, 'invalid', None, ts + EXEC_WINDOW_SECONDS + 1, True,
                                    processed_at=ts + EXEC_WINDOW_SECONDS + 1)
                 else:
-                    engine.attempt(ident, book['book_id'], book, book['received_at'], True, processed_at=book['received_at'])
+                    observed = ts if self.exec_mode == 'state_in_force' else book['received_at']
+                    engine.attempt(ident, book['book_id'], book, observed, True, processed_at=observed)
             else:
                 engine.attempt(ident, 'none', None, ts, True, processed_at=ts)
         self.processed += n
@@ -241,15 +255,15 @@ class Replay:
 
 
 def run(markets, table, bundle, *, arms, initial_capital=1000., db_path=':memory:', max_decision_age=86400,
-        horizons=None):
+        horizons=None, exec_mode='first_row_in_window'):
     """Run the genuine frozen-model replay to completion. Returns (engine, counts); the caller closes the engine.
 
     markets: dicts with id, event_id, end (epoch s), category, tokens [A, B], outcomes.
     No outcome is read or needed here.
     """
     engine = Engine(db_path, bundle, arms=arms, initial_capital=initial_capital, decision_book_max_age=max_decision_age,
-                    research_mode=True)
-    replay = Replay(engine, markets, table, horizons)
+                    research_mode=True, execution_book_max_age=max_decision_age if exec_mode == 'state_in_force' else 60)
+    replay = Replay(engine, markets, table, horizons, exec_mode)
     replay.admit_all()
     replay.step()
     return engine, replay.counts

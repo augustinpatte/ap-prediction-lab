@@ -219,3 +219,26 @@ def test_engineering_replay_keeps_synthetic_books_in_a_separate_mode():
     from appl.em1_paper.replay import assumed_book
     book = assumed_book(100., .4, .5)
     assert book['protocol'] == 'REPLAY-ASSUMED' and errs(book)         # never L3 evidence
+
+
+def test_state_in_force_sensitivity_fills_where_the_strict_rule_has_no_row(bundle):
+    due = END - 86400
+    t0 = due + 300
+    quiet_b = steady(B, .09, .10, stop=int(t0) - 100) + steady(B, .09, .10, start=int(t0) + 500)   # nothing in [t0, t0+60]
+    tbl = table(steady(A, .54, .55), quiet_b)
+    strict, _ = run([mk_market()], tbl, bundle)
+    e = json.loads(strict.db.execute("SELECT payload FROM executions WHERE id='S1-P0-T300:%s:24h'" % COND).fetchone()[0])
+    assert not e['executed'] and e['reason'] == 'no_valid_post_latency_book'
+    loose, _ = genuine.run([mk_market()], tbl, bundle, arms=('S1-P0-T300',), horizons=['24h'], exec_mode='state_in_force')
+    e2 = json.loads(loose.db.execute("SELECT payload FROM executions").fetchone()[0])
+    assert e2['executed'] and e2['observation_mode'] == 'state_in_force'
+    assert e2['execution_observed_ts'] == pytest.approx(t0)             # decision + latency, not a later row
+    strict.close(); loose.close()
+
+
+def test_strict_mode_is_the_default_and_labelled(bundle):
+    tbl = table(steady(A, .54, .55), steady(B, .09, .10))
+    engine, _ = run([mk_market()], tbl, bundle)
+    e = json.loads(engine.db.execute("SELECT payload FROM executions WHERE id='S1-P0-T300:%s:24h'" % COND).fetchone()[0])
+    assert e['observation_mode'] == 'first_row_in_window'
+    engine.close()
