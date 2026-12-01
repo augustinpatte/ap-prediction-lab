@@ -34,4 +34,4 @@ No profitability, income or confirmation is claimed. One day of decisions suppor
 
 After 2026-12-02T00:00:00Z: `.venv/bin/python scripts/multi_strategy_pilot.py run`, repeated until it reports completion (see `operational_commands.md`).
 
-Tests: 691 passed, 5 skipped in 84.16s (0:01:24).
+Tests: 692 passed, 5 skipped in 81.54s (0:01:21).

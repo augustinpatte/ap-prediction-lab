@@ -179,3 +179,12 @@ def test_lookup_stops_before_any_request_while_the_provider_quota_is_exhausted(w
     QuotaState(P.STATE / 'quota_state.json').observe({'x-vike-quota-limit': '400', 'x-vike-quota-remaining': '0', 'x-vike-quota-reset': '2099-01-01'}, 'test')
     res = P.stage_lookup()
     assert res['requests_made'] == 0 and 'reset in' in res['stopped'] and client.paths == []
+
+
+def test_lookup_progress_is_case_insensitive_so_no_condition_is_requested_twice(world):
+    root, client = world
+    rows = [json.loads(l) for l in (P.ARCHIVE / '_market_lookup.jsonl').read_text().splitlines()]
+    rows[0]['condition_id'] = rows[0]['condition_id'].upper().replace('0X', '0x')       # a provider may echo a different letter case
+    (P.ARCHIVE / '_market_lookup.jsonl').write_text('\n'.join(json.dumps(r) for r in rows) + '\n')
+    assert P.lookup_status()['remaining'] == 0
+    assert P.stage_lookup()['remaining'] == 0 and client.paths == []

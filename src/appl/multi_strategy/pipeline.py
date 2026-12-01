@@ -103,9 +103,9 @@ def lookup_status():
             row = json.loads(line)
         except ValueError:
             continue
-        done[row['condition_id']] = row
+        done[row['condition_id'].lower()] = row
     order = lookup_order()
-    return {'pool': len(order), 'looked_up': sum(1 for c in order if c in done), 'remaining': sum(1 for c in order if c not in done)}
+    return {'pool': len(order), 'looked_up': sum(1 for c in order if c.lower() in done), 'remaining': sum(1 for c in order if c.lower() not in done)}
 
 
 def stage_lookup(max_requests=None, clock=time.time):
@@ -121,11 +121,11 @@ def stage_lookup(max_requests=None, clock=time.time):
     cfg = Config()
     order = lookup_order()
     checkpoint = ARCHIVE / '_market_lookup.jsonl'
-    done = {json.loads(l)['condition_id'] for l in checkpoint.read_text().splitlines() if l.strip()} if checkpoint.exists() else set()
+    done = {json.loads(l)['condition_id'].lower() for l in checkpoint.read_text().splitlines() if l.strip()} if checkpoint.exists() else set()
     made, stopped = 0, None
     with vike.accounted_client(cfg, 'multi-strategy: Vike market metadata lookups (outcome-blind fields only)', 8_000_000, requests_per_second=0.8) as client:
         for cid in order:
-            if cid in done:
+            if cid.lower() in done:
                 continue
             if max_requests is not None and made >= max_requests:
                 stopped = f'--max-requests {max_requests} reached'
@@ -145,7 +145,7 @@ def stage_lookup(max_requests=None, clock=time.time):
             row = ({k: rows[0].get(k) for k in vike.MARKET_FIELDS} | {'source': rows[0].get('source')}) if rows else {'condition_id': cid, 'unknown': True}
             with checkpoint.open('a') as handle:
                 handle.write(json.dumps(row, sort_keys=True) + '\n')
-            done.add(cid)
+            done.add(cid.lower())
     return {**lookup_status(), 'requests_made': made, 'stopped': stopped, 'quota_last': (state.state.get('last') or {})}
 
 

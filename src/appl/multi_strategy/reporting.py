@@ -59,11 +59,11 @@ def facts(root: Path) -> dict:
     p = root / 'data/archive/vike/_market_lookup.jsonl'
     for line in p.read_text().splitlines() if p.exists() else []:
         try:
-            done.add(json.loads(line)['condition_id'])
+            done.add(json.loads(line)['condition_id'].lower())
         except ValueError:
             pass
     f['mapping'] = archive_mapping_check(root)
-    f['lookup'] = {'pool': len(order), 'looked_up': sum(1 for c in order if c in done), 'remaining': sum(1 for c in order if c not in done)}
+    f['lookup'] = {'pool': len(order), 'looked_up': sum(1 for c in order if c.lower() in done), 'remaining': sum(1 for c in order if c.lower() not in done)}
     return f
 
 
