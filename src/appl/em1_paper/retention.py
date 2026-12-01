@@ -19,8 +19,10 @@ from pathlib import Path
 from urllib.parse import quote
 
 TARGET_DIRS = ("data/raw", "data/market_ws", "data/prospective", "logs")
-PROTECTED_DIRS = ("reports", "experiments", "config", "data/protected", "data/processed", "data/v4_em1")
-PROTECTED_FILES = ("data/download_ledger.json", "data/resource_profile.json")
+# data/archive holds licensed archive partitions and the digest records that results are bound to; it is never
+# removed automatically. Cleaning it is a manual owner decision after the dependent results are frozen.
+PROTECTED_DIRS = ("reports", "experiments", "config", "data/protected", "data/processed", "data/v4_em1", "data/archive")
+PROTECTED_FILES = ("data/download_ledger.json", "data/resource_profile.json", "data/confirmatory_authorization.json")
 TEXT_REFERENCE_DIRS = ("reports", "experiments", "config")
 REMOVABLE_SUFFIXES = (".jsonl", ".json", ".csv", ".parquet", ".bin", ".log", ".gz")
 COMPRESSIBLE_SUFFIXES = (".jsonl", ".log")
@@ -64,15 +66,20 @@ def _reference_tokens(root: Path) -> set[str]:
     return tokens
 
 
+def portfolio_databases(root: Path) -> list[Path]:
+    """Every portfolio or session database under data/, wherever a runner put it (never the retention trash)."""
+    base = Path(root) / "data"
+    if not base.exists():
+        return []
+    return sorted(p for p in base.rglob("*.db") if ".retention_trash" not in p.parts and p.is_file())
+
+
 def _db_open_state(root: Path) -> dict:
     """Inspect portfolio databases read-only for records that must be protected."""
     result = {"databases": [], "open_markets": set(), "open_events": set(),
               "open_positions": 0, "pending_decisions": 0, "pending_schedules": 0,
               "pending_executions": 0, "unresolved_markets": 0}
-    directory = root / "data" / "em1_paper"
-    if not directory.exists():
-        return result
-    for path in sorted(directory.glob("*.db")):
+    for path in portfolio_databases(root):
         result["databases"].append(path)
         try:
             db = sqlite3.connect("file:" + quote(str(path.resolve())) + "?mode=ro", uri=True)
@@ -208,17 +215,15 @@ def plan_retention(root, *, days: int = 30, now: float | None = None) -> dict:
 
 def _verify_databases(root: Path) -> dict:
     errors = []
-    directory = root / "data" / "em1_paper"
-    if directory.exists():
-        for path in sorted(directory.glob("*.db")):
-            try:
-                db = sqlite3.connect("file:" + quote(str(path.resolve())) + "?mode=ro", uri=True)
-                check = [row[0] for row in db.execute("PRAGMA quick_check")]
-                db.close()
-                if check != ["ok"]:
-                    errors.append({"path": str(path), "result": check[:3]})
-            except sqlite3.DatabaseError as exc:
-                errors.append({"path": str(path), "error": str(exc)})
+    for path in portfolio_databases(root):
+        try:
+            db = sqlite3.connect("file:" + quote(str(path.resolve())) + "?mode=ro", uri=True)
+            check = [row[0] for row in db.execute("PRAGMA quick_check")]
+            db.close()
+            if check != ["ok"]:
+                errors.append({"path": str(path), "result": check[:3]})
+        except sqlite3.DatabaseError as exc:
+            errors.append({"path": str(path), "error": str(exc)})
     return {"passed": not errors, "errors": errors}
 
 

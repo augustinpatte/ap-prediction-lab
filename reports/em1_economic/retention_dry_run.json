@@ -1,0 +1,33 @@
+{
+ "mode": "dry-run",
+ "root": "/Users/augustinpatte/Projects/appredictionlab/ap-prediction-lab",
+ "retention_days": 30,
+ "cutoff_unix": 1793498311.645449,
+ "eligible": [],
+ "estimated_reclaimed_bytes": 0,
+ "protected_records": {
+  "databases": [
+   "data/em1_paper/campaign_20261128.db",
+   "data/em1_paper/diagnostic.db"
+  ],
+  "open_positions": 0,
+  "pending_decisions": 0,
+  "pending_schedules": 0,
+  "pending_executions": 0,
+  "unresolved_markets": 0,
+  "open_markets": []
+ },
+ "remaining_research_dependencies": [
+  "data/raw/polymarket_smoke/listing_state.json",
+  "data/raw/priceset/complement_check.json",
+  "data/raw/priceset/events.jsonl",
+  "data/raw/priceset/history_stats.json",
+  "data/raw/priceset/listing_checkpoint.json",
+  "data/raw/priceset_a2/events.jsonl",
+  "data/raw/priceset_a2/history_stats.json",
+  "data/raw/priceset_a2/listing_checkpoint.json",
+  "data/market_ws/market_1795881794937076000.jsonl",
+  "data/prospective/tokens_run1.json"
+ ],
+ "note": "Age alone never authorizes deletion. Apply requires --apply and a successful integrity check."
+}

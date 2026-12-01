@@ -90,3 +90,70 @@ def test_recent_file_is_not_eligible(tmp_cfg):
     assert any(item["path"] == "data/raw/recent.jsonl" for item in plan["recent_not_eligible"])
     assert not any(item["path"] == "data/raw/recent.jsonl" for item in plan["eligible"])
     assert path.exists()
+
+
+def _db(path, rows):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    db = sqlite3.connect(path)
+    db.executescript("""
+        CREATE TABLE positions (id TEXT, arm TEXT, market TEXT, event_id TEXT, payload TEXT, settled INTEGER);
+        CREATE TABLE decisions (id TEXT); CREATE TABLE executions (id TEXT);
+        CREATE TABLE schedules (market TEXT, status TEXT); CREATE TABLE markets (id TEXT);
+        CREATE TABLE execution_windows (status TEXT);
+    """)
+    for market, settled in rows:
+        db.execute("INSERT INTO positions VALUES (?,?,?,?,?,?)", (market + 'p', 'P0-T300', market, 'e', '{}', settled))
+        db.execute("INSERT INTO markets VALUES (?)", (market,))
+    db.commit(); db.close()
+
+
+def test_open_position_in_a_session_database_outside_em1_paper_still_protects_raw_data(tmp_cfg):
+    _db(tmp_cfg.path("data", "confirmatory", "session.db"), [('0xdef', 0)])
+    raw = old(tmp_cfg.path("data", "market_ws", "market_0xdef.jsonl"))
+    plan = retention.plan_retention(tmp_cfg.root, days=30, now=1000 + 31 * 86400)
+    assert any(i["path"].endswith("market_0xdef.jsonl") and i["reason"] == "referenced_by_open_position" for i in plan["protected"])
+    assert plan["protected_records"]["open_positions"] == 1 and raw.exists()
+
+
+def test_settled_positions_do_not_protect_old_raw_data_but_their_database_is_never_a_candidate(tmp_cfg):
+    _db(tmp_cfg.path("data", "em1_paper", "done.db"), [('0x111', 1)])
+    old(tmp_cfg.path("data", "market_ws", "market_0x111.jsonl"))
+    plan = retention.plan_retention(tmp_cfg.root, days=30, now=1000 + 31 * 86400)
+    assert any(i["path"].endswith("market_0x111.jsonl") for i in plan["eligible"])
+    assert not any(i["path"].endswith(".db") for i in plan["eligible"])
+
+
+def test_licensed_archive_and_digest_records_are_protected_even_when_old(tmp_cfg):
+    for rel in ("data/archive/vike/l1_quotes__2026-11-16__politics.parquet", "data/archive/vike/_records_discovery_a.json"):
+        old(tmp_cfg.path(*rel.split('/')))
+    protected = retention._protect_reason("data/archive/vike/l1_quotes__2026-11-16__politics.parquet", tmp_cfg.root, set(),
+                                          retention._db_open_state(tmp_cfg.root))
+    assert protected == "protected_research_dataset"
+    plan = retention.plan_retention(tmp_cfg.root, days=30, now=1000 + 400 * 86400)
+    assert not any("archive" in i["path"] for i in plan["eligible"])
+
+
+def test_frozen_config_reports_and_authorization_are_protected(tmp_cfg):
+    state = retention._db_open_state(tmp_cfg.root)
+    for rel in ("config/preregistration_em1_economic.yaml", "reports/em1_economic/independence_audit.json",
+                "experiments/manifests/frozen_v3_candidates.json", "data/protected/holdout.parquet",
+                "data/processed/priceset/observations.parquet", "data/confirmatory_authorization.json",
+                "data/download_ledger.json", "data/resource_profile.json"):
+        assert retention._protect_reason(rel, tmp_cfg.root, set(), state), rel
+
+
+def test_apply_with_no_eligible_files_deletes_nothing_and_checks_every_database(tmp_cfg):
+    _db(tmp_cfg.path("data", "confirmatory", "session.db"), [('0xaaa', 0)])
+    plan = retention.plan_retention(tmp_cfg.root, days=30, now=1000)
+    result = retention.apply_retention(tmp_cfg.root, plan)
+    assert result["removed"] == [] and result["integrity"]["passed"]
+    assert tmp_cfg.path("data", "confirmatory", "session.db").exists()
+
+
+def test_integrity_failure_in_a_database_outside_em1_paper_rolls_back(tmp_cfg, monkeypatch):
+    _db(tmp_cfg.path("data", "confirmatory", "session.db"), [('0xbbb', 1)])
+    path = old(tmp_cfg.path("data", "raw", "segment.jsonl"))
+    plan = retention.plan_retention(tmp_cfg.root, days=30, now=1000 + 31 * 86400)
+    monkeypatch.setattr(retention, "_verify_databases", lambda root: {"passed": False, "errors": [{"path": "x"}]})
+    result = retention.apply_retention(tmp_cfg.root, plan)
+    assert result["status"] == "rolled_back" and path.exists() and not path.with_name(path.name + ".gz").exists()
