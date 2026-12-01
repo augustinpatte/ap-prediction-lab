@@ -176,8 +176,10 @@ def time_weighted_utilization(marks, now, initial_capital):
 
 
 class Engine:
-    def __init__(self, path, bundle, *, strict_observations=False, arms=None, initial_capital=1000., decision_book_max_age=60, research_mode=False, execution_book_max_age=60):
+    def __init__(self, path, bundle, *, strict_observations=False, arms=None, initial_capital=1000., decision_book_max_age=60, research_mode=False, execution_book_max_age=60, strategy=None):
         self.db = sqlite3.connect(str(path))
+        # A multi-strategy run supplies a frozen appl.multi_strategy Strategy; without one the legacy EM1 model path below is unchanged.
+        self.strategy = strategy
         self.db.row_factory = sqlite3.Row
         try:
             check = [row[0] for row in self.db.execute('PRAGMA quick_check')]
@@ -345,9 +347,11 @@ class Engine:
         if reason is None:
             base.update(reference_probability_A=reference['value'],reference_probability_B=1-reference['value'],
                         reference_age_at_cutoff=due-reference['timestamp'],reference_receipt_lead=due-reference['received_at'])
-            model = self.bundle.models.get('1h' if horizon == 'diagnostic:1h' and diagnostic else horizon)
+            model = None if self.strategy is not None else self.bundle.models.get('1h' if horizon == 'diagnostic:1h' and diagnostic else horizon)
             d = pl.DataFrame({'p': [reference['value']], 'category': [market['category']]})
-            if model is None or not model.in_range(d)[0]:
+            if self.strategy is not None:
+                self._apply_strategy(base, market, market_id, horizon, due, reference, books)
+            elif model is None or not model.in_range(d)[0]:
                 base['reason'] = 'no_model_or_input_outside_valid_range'
             else:
                 ph, se = (float(x[0]) for x in model.predict(d))
@@ -370,6 +374,42 @@ class Engine:
         rows = self._persist_decision(base, market_id, market, horizon, due)
         self.db.execute("UPDATE schedules SET status='evaluated' WHERE market=? AND horizon=?", (market_id,horizon))
         return rows
+
+    def _apply_strategy(self, base, market, market_id, horizon, due, reference, books):
+        """Shared-engine decision for a registered multi-strategy strategy. Same candidate fields as the EM1 path."""
+        from appl.multi_strategy.interface import PointInTimeInput, QuoteView
+        quotes, parsed = {}, {}
+        for side in ('A', 'B'):
+            bids, asks = _book(books[side], due, self.decision_book_max_age)
+            parsed[side] = (bids[0][0], asks[0][0])
+            quotes[side] = QuoteView(bids[0][0], asks[0][0], float(bids[0][1]), float(asks[0][1]), books[side].get('received_at'))
+        inp = PointInTimeInput(market_id, market['event_id'], market['category'], horizon, due, float(reference['value']),
+                               quotes, tuple(market['tokens']))
+        dec = self.strategy.decide(inp)
+        base.update(strategy_id=dec.strategy_id, strategy_config_hash=dec.config_hash, strategy_invoked=dec.invoked,
+                    strategy_decision=dec.to_record())
+        if not dec.invoked:
+            base['reason'] = dec.rejection_reason
+            return
+        rate = RATES[market['category']]
+        candidates = []
+        for a in sorted(dec.assessments, key=lambda x: x.side):
+            bid, ask = parsed[a.side]
+            index = 0 if a.side == 'A' else 1
+            ceiling = a.ceiling if a.rule_eligible else None
+            eligible = ceiling is not None and ask <= ceiling + 1e-12
+            candidates.append({'side': a.side, 'outcome_label': market['outcomes'][index], 'token_id': market['tokens'][index],
+                               'probability': a.probability, 'ceiling': ceiling, 'bid': bid, 'ask': ask, 'eligible': eligible,
+                               'spread_eligible': (ask - bid) / 2 <= .010000000001, 'ev': ev_at(a.probability, ask, rate)})
+        best = max(candidates, key=lambda x: (x['eligible'], x['ev']))
+        accepted = best['eligible'] and best['spread_eligible']
+        reason = 'awaiting_post_latency_book' if accepted else (
+            'half_spread_exceeds_one_cent' if best['eligible'] else (dec.rejection_reason or 'no_eligible_side'))
+        base.update(p_hat=dec.predicted_probability_A, se=dec.se, predicted_probability_A=dec.predicted_probability_A,
+                    predicted_probability_B=None if dec.predicted_probability_A is None else 1 - dec.predicted_probability_A,
+                    uncertainty=dec.se, candidates=candidates, side=best['side'],
+                    token_id=market['tokens'][0 if best['side'] == 'A' else 1], ceiling=best['ceiling'], rate=rate,
+                    fee_basis='assumed historical schedule', accepted=accepted, reason=reason)
 
     def _persist_decision(self, base, market_id, market, horizon, due):
         earlier = []
@@ -663,7 +703,9 @@ class Engine:
                       'proof_sha256': hashlib.sha256(dumps(proof).encode()).hexdigest(),
                       'block_number': verified['block_number'], 'payout': payout,
                       'payout_fraction': verified['token_payouts'][p['token_id']],
-                      'realized_pnl': payout - p['total_acquisition_cost']}
+                      'realized_pnl': payout - p['total_acquisition_cost'],
+                      # verification time is `received_at` (today); capital becomes available at the historical instant below
+                      'verified_at': verified['received_at'], 'historical_available_at': proof.get('historical_available_at')}
         self.db.execute('INSERT INTO settlements VALUES (?,?)', (position_id, dumps(settlement)))
         self.db.execute('UPDATE positions SET settled=1 WHERE id=? AND settled=0', (position_id,))
         self.db.execute('UPDATE cash SET amount=amount+? WHERE arm=?', (payout, row['arm']))

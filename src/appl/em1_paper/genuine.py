@@ -147,7 +147,8 @@ class Replay:
     idempotent in the engine.
     """
 
-    def __init__(self, engine, markets, table, horizons=None, exec_mode='first_row_in_window'):
+    def __init__(self, engine, markets, table, horizons=None, exec_mode='first_row_in_window', configuration=CONFIGURATION_R1):
+        self.configuration = configuration
         if exec_mode not in ('first_row_in_window', 'state_in_force'):
             raise ValueError('unknown execution observation mode')
         self.exec_mode = exec_mode
@@ -231,7 +232,7 @@ class Replay:
                                  'convention': 'midpoint_diagnostic', 'timestamp': books['A']['received_at'],
                                  'received_at': books['A']['received_at']}
                 rows = engine.evaluate(market_id, h, due, reference, books, len(books) == 2, diagnostic=True,
-                                       configuration=CONFIGURATION_R1)
+                                       configuration=self.configuration)
                 for row in rows:
                     if row.get('accepted'):
                         heapq.heappush(heap, self._exec_event(row))
@@ -255,15 +256,16 @@ class Replay:
 
 
 def run(markets, table, bundle, *, arms, initial_capital=1000., db_path=':memory:', max_decision_age=86400,
-        horizons=None, exec_mode='first_row_in_window'):
+        horizons=None, exec_mode='first_row_in_window', strategy=None, configuration=CONFIGURATION_R1):
     """Run the genuine frozen-model replay to completion. Returns (engine, counts); the caller closes the engine.
 
     markets: dicts with id, event_id, end (epoch s), category, tokens [A, B], outcomes.
     No outcome is read or needed here.
     """
     engine = Engine(db_path, bundle, arms=arms, initial_capital=initial_capital, decision_book_max_age=max_decision_age,
-                    research_mode=True, execution_book_max_age=max_decision_age if exec_mode == 'state_in_force' else 60)
-    replay = Replay(engine, markets, table, horizons, exec_mode)
+                    research_mode=True, execution_book_max_age=max_decision_age if exec_mode == 'state_in_force' else 60,
+                    strategy=strategy)
+    replay = Replay(engine, markets, table, horizons, exec_mode, configuration)
     replay.admit_all()
     replay.step()
     return engine, replay.counts
