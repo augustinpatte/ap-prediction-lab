@@ -125,6 +125,7 @@ class ReadOnlyClient:
         self.requests_made = 0          # responses received (any status)
         self.retries = 0                # attempts repeated after a timeout, 429 or 5xx
         self.by_host: dict[str, int] = {}
+        self.last_quota: dict[str, str] = {}   # provider quota headers only (never request headers)
         self._granted_downloads: set[str] = set()   # signed URLs returned by a keyed host, never guessed
 
     def _headers_for(self, url: str) -> dict:
@@ -244,6 +245,9 @@ class ReadOnlyClient:
                             if len(body) + len(chunk) > self.max_response_bytes:
                                 raise RuntimeError("response body limit exceeded")
                             body.extend(chunk)
+                        quota = {k: v for k, v in r.headers.items() if k.lower().startswith(("x-vike-quota", "x-ratelimit"))}
+                        if quota:
+                            self.last_quota = quota
                         if r.status_code in (401, 403, 451):
                             raise AccessRefused(f"HTTP {r.status_code} for {url}. Not retried, not bypassed.")
                         if r.status_code == 429 or r.status_code >= 500:

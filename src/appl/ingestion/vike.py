@@ -115,3 +115,38 @@ def _digest_streaming(path):
         for chunk in iter(lambda: handle.read(1 << 22), b''):
             h.update(chunk)
     return h.hexdigest()
+
+
+MARKET_FIELDS = ('condition_id', 'end_date', 'token_ids', 'neg_risk', 'tick_size', 'slug')   # outcome-blind projection
+
+
+def lookup_markets(client, condition_ids, *, quota_reserve=25, checkpoint=None):
+    """One request per condition. Keeps only outcome-blind fields; stops before the daily quota reserve.
+
+    The provider's `closed` and `active` flags are derived from on-chain resolution and are therefore dropped
+    here, so that no resolution status enters the candidate manifest before the design is frozen.
+    Each result is appended to `checkpoint` (a JSONL path) immediately, so an interruption loses nothing, and
+    conditions already in the checkpoint are not requested again.
+    """
+    done = {}
+    if checkpoint and Path(checkpoint).exists():
+        for line in Path(checkpoint).read_text().splitlines():
+            if line.strip():
+                row = json.loads(line)
+                done[row['condition_id']] = row
+    stopped = None
+    for cid in condition_ids:
+        if cid in done:
+            continue
+        remaining = client.last_quota.get('x-vike-quota-remaining')
+        if remaining is not None and int(remaining) <= quota_reserve:
+            stopped = f'daily quota reserve reached ({remaining} remaining)'
+            break
+        rows = client.get_json(f'{BASE}/v1/polymarket/markets/{cid}')
+        row = ({k: rows[0].get(k) for k in MARKET_FIELDS} | {'source': rows[0].get('source')}) if rows else \
+            {'condition_id': cid, 'unknown': True}
+        done[cid] = row
+        if checkpoint:
+            with Path(checkpoint).open('a') as handle:
+                handle.write(json.dumps(row, sort_keys=True) + '\n')
+    return done, stopped

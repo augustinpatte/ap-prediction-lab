@@ -10,6 +10,16 @@ def market():
             'tokens': ['111', '222'], 'outcomes': ['Yes', 'No']}
 
 
+def recorded_book(ts, protocol='RECORDED-DEPTH'):
+    return {'verified': True, 'protocol': protocol, 'received_at': ts, 'condition_id': 'm', 'token_id': '111',
+            'source': {'dataset_id': 'synthetic', 'sha256': 'c' * 64,
+                       'schema': ['token_id', 'condition_id', 'ts', 'local_ts', 'event_type', 'bids', 'asks']},
+            'ts_ms': int(ts * 1000) - 5, 'local_ts_ms': int(ts * 1000), 'receipt_semantics': 'recorder_receipt_time',
+            'depth_provenance': 'archive_book_reconstruction', 'reconstruction_status': 'reconstructed_complete',
+            'gap_status': 'no_gap_detected', 'acceptance_evidence': {'basis': 'synthetic fixture'},
+            'bids': [[.09, 1000]], 'asks': [[.1, 1000]]}
+
+
 def stream(book_ts=6700, decision_ts=6400, book_protocol='REPLAY-ASSUMED', winning='111'):
     return [
         {'type': 'market', 'ts': 100, 'market': market()},
@@ -18,9 +28,7 @@ def stream(book_ts=6700, decision_ts=6400, book_protocol='REPLAY-ASSUMED', winni
                       'side': 'A', 'token_id': '111', 'ceiling': .9}},
         {'type': 'book', 'ts': book_ts, 'market_id': 'm', 'side': 'A',
          'book': assumed_book(book_ts, .09, .1) if book_protocol == 'REPLAY-ASSUMED' else
-                 {'verified': True, 'protocol': book_protocol, 'received_at': book_ts,
-                  'condition_id': 'm', 'token_id': '111',
-                  'bids': [[.09, 1000]], 'asks': [[.1, 1000]]}},
+                 recorded_book(book_ts, book_protocol)},
         {'type': 'settlement', 'ts': 10000, 'market_id': 'm', 'winning_token': winning},
     ]
 
@@ -79,3 +87,32 @@ def test_load_events_orders_by_timestamp_and_rejects_bad_type(tmp_path):
     bad.write_text(json.dumps({'type': 'order', 'ts': 1}) + '\n')
     with pytest.raises(ValueError, match='event type'):
         load_events(bad)
+
+
+def test_l3_rejects_diagnostic_protocols_and_missing_provenance():
+    for protocol in ('WS-DIAGNOSTIC', 'REST-SNAPSHOT-DIAGNOSTIC'):
+        with pytest.raises(ValueError, match='recorded depth'):
+            replay(stream(book_protocol=protocol), arms=('S1-P0-T300',), evidence='L3')
+    events = stream(book_protocol='RECORDED-DEPTH')
+    del events[2]['book']['source']
+    with pytest.raises(ValueError, match='source dataset'):
+        replay(events, arms=('S1-P0-T300',), evidence='L3')
+    events = stream(book_protocol='RECORDED-DEPTH')
+    events[2]['book']['condition_id'] = None
+    with pytest.raises(ValueError, match='condition identity'):
+        replay(events, arms=('S1-P0-T300',), evidence='L3')
+
+
+def test_malformed_event_timestamp_cannot_bypass_chronology(tmp_path):
+    path = tmp_path / 'e.jsonl'
+    path.write_text(json.dumps({'type': 'market', 'ts': 'NaN', 'market': market()}) + '\n')
+    with pytest.raises(ValueError, match='timestamp'):
+        load_events(path)
+    path.write_text('{"type": "market", "ts": NaN, "market": {}}\n')
+    with pytest.raises(ValueError, match='timestamp'):
+        load_events(path)
+
+
+def test_replay_of_supplied_decisions_is_labelled_not_em1_evidence():
+    result = replay(stream(), arms=('S1-P0-T300',), evidence='L2')
+    assert result['model_invoked'] is False and 'NOT EM1 evidence' in result['epistemic_status']

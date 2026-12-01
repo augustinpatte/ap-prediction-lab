@@ -174,7 +174,7 @@ def time_weighted_utilization(marks, now, initial_capital):
 
 
 class Engine:
-    def __init__(self, path, bundle, *, strict_observations=False, arms=None, initial_capital=1000.):
+    def __init__(self, path, bundle, *, strict_observations=False, arms=None, initial_capital=1000., decision_book_max_age=60, research_mode=False):
         self.db = sqlite3.connect(str(path))
         self.db.row_factory = sqlite3.Row
         try:
@@ -186,6 +186,14 @@ class Engine:
             raise
         self.bundle = bundle
         self.strict_observations = strict_observations
+        # Live observers poll, so a decision book must be at most 60 s old. A change-only recorded archive
+        # holds a state until the next change, so a replay may declare a longer age explicitly.
+        if not _finite_number(decision_book_max_age) or decision_book_max_age <= 0:
+            raise ValueError('invalid decision book age')
+        self.decision_book_max_age = decision_book_max_age
+        # In research mode every decision must come from evaluate(), i.e. from the frozen model. Externally supplied
+        # acceptance, probabilities, sides or ceilings (record_decision) are refused.
+        self.research_mode = bool(research_mode)
         self.arms = tuple(ARMS if arms is None else arms)
         if not self.arms or len(set(self.arms)) != len(self.arms):
             raise ValueError('invalid arm configuration')
@@ -292,12 +300,12 @@ class Engine:
             status = 'pending' if due > observed else 'missed'
             self.db.execute('INSERT INTO schedules VALUES (?,?,?,?,?,?) ON CONFLICT(market,horizon) DO UPDATE SET due=excluded.due,end=excluded.end,observed=excluded.observed,status=excluded.status', (market['id'], h, due, market['end'], observed, status))
 
-    def evaluate(self, market_id, horizon, now, reference, books, accepting, *, diagnostic=False, missed=False):
+    def evaluate(self, market_id, horizon, now, reference, books, accepting, *, diagnostic=False, missed=False, configuration=None):
         with self.db:
             self.db.execute('BEGIN IMMEDIATE')
-            return self._evaluate_locked(market_id,horizon,now,reference,books,accepting,diagnostic=diagnostic,missed=missed)
+            return self._evaluate_locked(market_id,horizon,now,reference,books,accepting,diagnostic=diagnostic,missed=missed,configuration=configuration)
 
-    def _evaluate_locked(self, market_id, horizon, now, reference, books, accepting, *, diagnostic=False, missed=False):
+    def _evaluate_locked(self, market_id, horizon, now, reference, books, accepting, *, diagnostic=False, missed=False, configuration=None):
         """Evaluate at due time using a reference received by then; missed decisions are rejected.
 
         The original arm requires the original convention. The separately labelled
@@ -319,7 +327,7 @@ class Engine:
         elif self.strict_observations and not diagnostic: reason = 'original_reference_adapter_unverified'
         elif not reference_valid:
             reason = 'missing_valid_midpoint_reference' if diagnostic else 'missing_valid_original_reference'
-        elif not all(_book(books.get(side), due, 60) for side in ('A', 'B')):
+        elif not all(_book(books.get(side), due, self.decision_book_max_age) for side in ('A', 'B')):
             reason = 'missing_or_invalid_decision_book'
         elif not all(self._recorded_book(market_id, side, market['tokens'][i], books.get(side)) for i, side in enumerate(('A','B'))):
             reason = 'unsupported_book_provenance'
@@ -327,7 +335,7 @@ class Engine:
             reason = 'decision_book_skew'
         elif self.strict_observations and diagnostic and not _diagnostic_reference_matches(reference,books['A'],due):
             reason = 'diagnostic_reference_book_mismatch'
-        base = {'current_market_info':market.get('current_market_info', {'verified':False}), 'independence':market.get('independence', {'status':'UNKNOWN_INDEPENDENCE'}), 'decision_ts': due, 'invoked_at': now, 'configuration': 'EM1-MIDPOINT-DIAGNOSTIC' if diagnostic else 'EM1-R0', 'scheduled_end': s['end'], 'end_observed_at': s['observed'], 'reference': reference if reference_valid else None, 'reference_status':'valid' if reference_valid else 'invalid_or_missing', 'accepted': False, 'reason': reason}
+        base = {'current_market_info':market.get('current_market_info', {'verified':False}), 'independence':market.get('independence', {'status':'UNKNOWN_INDEPENDENCE'}), 'decision_ts': due, 'invoked_at': now, 'configuration': configuration or ('EM1-MIDPOINT-DIAGNOSTIC' if diagnostic else 'EM1-R0'), 'scheduled_end': s['end'], 'end_observed_at': s['observed'], 'reference': reference if reference_valid else None, 'reference_status':'valid' if reference_valid else 'invalid_or_missing', 'accepted': False, 'reason': reason}
         if reason is None:
             base.update(reference_probability_A=reference['value'],reference_probability_B=1-reference['value'],
                         reference_age_at_cutoff=due-reference['timestamp'],reference_receipt_lead=due-reference['received_at'])
@@ -339,7 +347,7 @@ class Engine:
                 ph, se = (float(x[0]) for x in model.predict(d))
                 candidates = []
                 for side, probability in (('A', ph), ('B', 1-ph)):
-                    bids, asks = _book(books[side], due, 60)
+                    bids, asks = _book(books[side], due, self.decision_book_max_age)
                     bid, ask = bids[0][0], asks[0][0]
                     ceiling = price_ceiling(probability, se, 1., RATES[market['category']])
                     eligible = ceiling is not None and ask <= ceiling + 1e-12
@@ -384,6 +392,8 @@ class Engine:
         invent a model decision: p_hat, side and acceptance must be supplied by
         the source record, and all per-arm execution rules still apply.
         """
+        if self.research_mode:
+            raise ValueError('research mode refuses externally supplied decisions; decisions must come from the frozen model')
         required = ('p_hat', 'se', 'accepted', 'reason', 'decision_ts')
         if any(key not in decision for key in required):
             raise ValueError('incomplete replay decision')

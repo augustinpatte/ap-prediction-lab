@@ -3,24 +3,30 @@
 The replay is a simulator, not a collector. Every event is supplied by the
 caller with an explicit timestamp, and the runner refuses any observation that
 would have been unavailable at that point. Evidence level L2 means assumed
-prices and execution; L3 means recorded depth. Neither is prospective paper
-evidence (L4).
+prices and execution; L3 means recorded depth under the strict contract in l3.py. Neither is prospective
+paper evidence (L4).
+
+THIS MODULE IS AN ENGINEERING REPLAY OF CALLER-SUPPLIED DECISIONS. It never invokes the frozen model, so its
+results are not EM1 evidence whatever the book quality. The genuine frozen-model replay is genuine.py.
 """
 from __future__ import annotations
 
 import hashlib
 import json
+import math
 from pathlib import Path
 
 from appl.em1_paper.engine import Engine, make_arms
+from appl.em1_paper.l3 import l3_errors
 
 EVENT_TYPES = ('market', 'decision', 'book', 'settlement')
 EVIDENCE_LEVELS = ('L2', 'L3')
-L3_PROTOCOLS = ('RECORDED-DEPTH', 'REST-SNAPSHOT-DIAGNOSTIC', 'WS-DIAGNOSTIC')
+# Diagnostic protocols are deliberately absent: they are not recorded executable depth (see l3.py).
+from appl.em1_paper.l3 import L3_PROTOCOLS  # noqa: E402
 
 
 def _number(value):
-    return isinstance(value, (int, float)) and not isinstance(value, bool)
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
 
 
 def load_events(path):
@@ -57,22 +63,23 @@ def _validate_market(market):
         raise ValueError('replay market needs two outcomes')
 
 
-def _validate_book(book, level, side, market, ts):
+def _validate_book(book, level, side, market, ts, tokens=None):
     if not isinstance(book, dict):
         raise ValueError('invalid replay book')
-    if not _number(book.get('received_at')) or book['received_at'] > ts:
+    if not _number(book.get('received_at')) or not math.isfinite(book['received_at']) or book['received_at'] > ts:
         raise ValueError('book is unavailable at the replay clock')
     if level == 'L3':
-        if book.get('verified') is not True or book.get('protocol') not in L3_PROTOCOLS:
-            raise ValueError('L3 replay requires verified recorded depth')
-        if book.get('condition_id') not in (None, market):
-            raise ValueError('recorded book identity mismatch')
-    else:
-        if book.get('protocol') != 'REPLAY-ASSUMED':
-            raise ValueError('L2 replay requires explicitly assumed books')
+        expected = tokens[0 if side == 'A' else 1] if tokens else None
+        errors = l3_errors(book, market_id=market, token_id=expected, expected_side_token=expected, replay_clock=ts)
+        if errors:
+            raise ValueError('L3 replay requires verified recorded depth: ' + errors[0])
+        return
+    if book.get('protocol') != 'REPLAY-ASSUMED':
+        raise ValueError('L2 replay requires explicitly assumed books')
     if not book.get('bids') or not book.get('asks'):
         raise ValueError('replay book needs both sides')
     if any(len(level_row) != 2 or not _number(level_row[0]) or not _number(level_row[1])
+           or not math.isfinite(level_row[0]) or not math.isfinite(level_row[1])
            for level_row in list(book['bids']) + list(book['asks'])):
         raise ValueError('invalid replay book level')
     if not 0 < book['bids'][0][0] < book['asks'][0][0] < 1:
@@ -136,7 +143,7 @@ def replay(events, *, arms=None, initial_capital=1000., evidence='L2'):
                 if market_id not in markets or side not in ('A', 'B'):
                     raise ValueError('book for an unknown market or side')
                 book = event['book']
-                _validate_book(book, evidence, side, market_id, ts)
+                _validate_book(book, evidence, side, market_id, ts, markets[market_id]['tokens'])
                 expected_token = markets[market_id]['tokens'][0 if side == 'A' else 1]
                 if book.get('token_id') is not None and str(book['token_id']) != str(expected_token):
                     raise ValueError('book token does not match its side')
@@ -178,6 +185,9 @@ def replay(events, *, arms=None, initial_capital=1000., evidence='L2'):
     finally:
         engine.close()
     return {
+        'mode': 'engineering_replay_of_supplied_decisions',
+        'model_invoked': False,
+        'epistemic_status': 'engineering demonstration; the decisions were supplied by the caller, so this is NOT EM1 evidence',
         'evidence_level': evidence,
         'evidence_note': ('L2 assumed prices and execution' if evidence == 'L2'
                           else 'L3 recorded depth; simulated fills only'),

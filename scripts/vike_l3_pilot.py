@@ -1,6 +1,8 @@
 """Bounded L3 engineering pilot on the already-downloaded Vike free sample.
 
-This is not EM1 evidence. The sample is one post-cutoff 5-minute crypto market,
+ENGINEERING DEMONSTRATION ONLY. The decision below is a hardcoded constant (p_hat 0.6, se 0.1, side A, ceiling
+0.9), so the recorded loss is not an EM1 financial result; the genuine frozen-model replay is
+src/appl/em1_paper/genuine.py. The sample is one post-cutoff 5-minute crypto market,
 so it cannot cover EM1 horizons. The purpose is to prove that recorded depth is
 parsed, validated and replayed without assuming a price.
 """
@@ -15,7 +17,7 @@ import polars as pl
 from appl.em1_paper.replay import replay
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'reports/em1_next'
+OUT = ROOT / 'reports/em1_economic'
 PARQUET = ROOT / 'data/v4_em1/vike_book_events.parquet'
 METADATA = ROOT / 'data/v4_em1/vike_metadata.json'
 
@@ -29,6 +31,8 @@ def main():
     frame = pl.read_parquet(PARQUET).filter(
         (pl.col('event_type') == 'book') & (pl.col('is_snapshot') == 1) & (pl.col('is_synthetic') == 0)
     ).sort('local_ts')
+    import hashlib
+    digest = hashlib.sha256(PARQUET.read_bytes()).hexdigest()
     meta = json.loads(METADATA.read_text())[0]
     tokens = json.loads(meta['clobTokenIds'])
     outcomes = json.loads(meta['outcomes'])
@@ -56,13 +60,20 @@ def main():
          'book': {'verified': True, 'protocol': 'RECORDED-DEPTH',
                   'received_at': chosen['local_ts'] / 1000.,
                   'condition_id': meta['conditionId'], 'token_id': tokens[0],
+                  'source': {'dataset_id': 'vike free sample book_events (BTC 5m)', 'sha256': digest,
+                             'schema': frame.columns, 'provider': 'Vike'},
+                  'ts_ms': chosen['ts'], 'local_ts_ms': chosen['local_ts'],
+                  'receipt_semantics': 'recorder_receipt_time', 'depth_provenance': 'archive_book_reconstruction',
+                  'reconstruction_status': 'derived_by_provider', 'gap_status': 'no_gap_detected',
+                  'acceptance_evidence': {'basis': 'recorded book snapshot', 'inference': True},
                   'bids': ladders(chosen['bids']), 'asks': ladders(chosen['asks'])}},
         {'type': 'settlement', 'ts': end + 60, 'market_id': meta['conditionId'], 'winning_token': winning},
     ]
     result = replay(events, arms=('S1-P0-T300',), evidence='L3')
     report = result['reports']['S1-P0-T300']
     payload = {
-        'evidence_level': 'L3 engineering pilot, not EM1 evidence',
+        'evidence_level': 'engineering demonstration with hardcoded decision constants; NOT an EM1 result',
+        'model_invoked': result['model_invoked'],
         'source': 'data/v4_em1/vike_book_events.parquet (already local free sample)',
         'market': {'condition_id': meta['conditionId'], 'question': meta['question'],
                    'outcomes': outcomes, 'winning_token': winning,
