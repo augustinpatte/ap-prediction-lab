@@ -13,7 +13,7 @@ from appl.em1_paper.public import CATEGORY_DISCOVERY_TAGS, discover_keyset, norm
 from appl.entry_models.em1 import Bundle
 from appl.ingestion.http import ReadOnlyClient
 from appl.ingestion.rpc import RpcClient
-from appl.em1_paper.settlement import initialize_ctf_scan, poll_ctf_scans
+from appl.em1_paper.settlement import initialize_shared_ctf_scan, poll_shared_ctf_scan
 from appl.em1_paper.clock_quality import measure_server_time, check_observation, compare_clock_samples
 from appl.em1_paper.independence import from_market_metadata, from_token_manifests, screen
 from appl.em1_paper.observation_service import ObservationService
@@ -548,7 +548,7 @@ def run(cfg, args):
         client = ReadOnlyClient(2, max_retries=0, max_download_bytes=http_allowance,max_concurrent_bodies=2)
         if rpc_allowance:
             rpc = RpcClient(requests_per_second=2, max_download_bytes=rpc_allowance-16384)
-            initialize_ctf_scan(engine, rpc)
+            initialize_shared_ctf_scan(engine, rpc)
         print('EM1 midpoint diagnostic: experimental, not confirmatory; CTF settlement '+('enabled for supported binary markets.' if rpc else 'disabled.'), flush=True)
         start = time.time(); deadline = time.monotonic() + args.minutes*60
         clock_estimate = None
@@ -609,7 +609,7 @@ def run(cfg, args):
                         known.add(candidate['id'])
                 next_discovery = time.monotonic() + 300
             if rpc and time.monotonic() >= next_ctf_check:
-                ctf_result = poll_ctf_scans(engine, rpc, client, time.time, max_windows=4)
+                ctf_result = poll_shared_ctf_scan(engine, rpc, client, time.time, max_windows=4)
                 if ctf_result['positions_settled']:
                     for arm in ARMS: engine.report(arm, time.time())
                 next_ctf_check = time.monotonic() + 60

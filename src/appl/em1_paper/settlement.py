@@ -143,6 +143,15 @@ def observe_ctf_window(engine, rpc, client, condition_id, first_block, last_bloc
         raise ValueError('CTF window not sufficiently finalized')
     logs = rpc.call('eth_getLogs',[{'address':CTF,'fromBlock':hex(first_block),
                                     'toBlock':hex(last_block),'topics':[TOPIC,condition_id]}])
+    return settle_from_logs(engine, rpc, client, condition_id, logs, latest, received_at)
+
+
+def settle_from_logs(engine, rpc, client, condition_id, logs, latest, received_at):
+    """Verify the resolution logs found for one condition and settle its positions.
+
+    Shared by the per-condition window scan and the shared-cursor scan so that both
+    apply identical evidence rules. Anything inconclusive leaves positions pending.
+    """
     if not logs:
         return {'status':'pending', 'reason':'no_resolution_in_window'}
     if len(logs) != 1:
@@ -216,3 +225,90 @@ def poll_ctf_scans(engine, rpc, client, clock, max_windows=4):
         # positions retain their own cursor even when the process is offline.
         db.execute('UPDATE ctf_anchor SET block=? WHERE id=1',(max(0,finalized),))
     return {'windows_scanned':scanned,'positions_settled':settled,'finalized_block':finalized}
+
+
+def ctf_scan_capacity(*, open_conditions, block_seconds=2.1, blocks_per_window=10,
+                      windows_per_poll=4, poll_seconds=60, shared_cursor=True):
+    """Aggregate scan arithmetic. Per-condition cursors each must cover the whole chain.
+
+    With one cursor per condition, the work needed to keep up is the chain growth rate
+    TIMES the number of open conditions. With one shared cursor and a topic filter on
+    the CTF address and ConditionResolution signature, it is the chain growth rate once.
+    """
+    if open_conditions < 0 or block_seconds <= 0 or poll_seconds <= 0:
+        raise ValueError('invalid capacity inputs')
+    chain_per_minute = 60 / block_seconds
+    capacity = blocks_per_window * windows_per_poll * 60 / poll_seconds
+    required = chain_per_minute * (1 if shared_cursor else max(1, open_conditions))
+    return {'chain_blocks_per_minute': chain_per_minute,
+            'scan_capacity_blocks_per_minute': capacity,
+            'required_blocks_per_minute': required,
+            'keeps_up': capacity >= required,
+            'headroom_ratio': capacity / required,
+            'scan_mode': 'shared_cursor' if shared_cursor else 'per_condition_cursor',
+            'open_conditions': open_conditions}
+
+
+def initialize_shared_ctf_scan(engine, rpc):
+    """Create the shared-cursor tables; the cursor starts at the pre-acquisition anchor."""
+    initialize_ctf_scan(engine, rpc)
+    db = engine.db
+    db.execute('CREATE TABLE IF NOT EXISTS ctf_global (id INTEGER PRIMARY KEY CHECK(id=1), next_block INTEGER NOT NULL)')
+    db.execute('CREATE TABLE IF NOT EXISTS ctf_found (condition TEXT PRIMARY KEY, logs TEXT NOT NULL, status TEXT NOT NULL, reason TEXT)')
+    if not db.execute('SELECT 1 FROM ctf_global WHERE id=1').fetchone():
+        anchor = db.execute('SELECT block FROM ctf_anchor WHERE id=1').fetchone()[0]
+        db.execute('INSERT INTO ctf_global VALUES (1,?)', (anchor,))
+    db.commit()
+
+
+def poll_shared_ctf_scan(engine, rpc, client, clock, max_windows=4):
+    """Advance ONE cursor over finalized blocks and match every resolution locally.
+
+    ASSUMPTION (not verified against the configured endpoint): eth_getLogs accepts a
+    ten-block range filtered by address and topic0 alone. Work is independent of the
+    number of open conditions, and a resolution is found whenever it happens (early,
+    late or after a dispute) because the cursor never skips ahead of an open position.
+    A found log is journalled before the cursor moves, so a transient failure in the
+    follow-up verification is retried from the journal rather than lost.
+    """
+    import json
+    if not 1 <= max_windows <= 20:
+        raise ValueError('invalid scan bound')
+    db = engine.db
+    latest = int(rpc.call('eth_blockNumber'), 16)
+    finalized = latest - 128
+    windows = settled = 0
+    for _ in range(max_windows):
+        cursor = db.execute('SELECT next_block FROM ctf_global WHERE id=1').fetchone()[0]
+        if cursor > finalized:
+            break
+        end = min(finalized, cursor + 9)
+        logs = rpc.call('eth_getLogs', [{'address': CTF, 'fromBlock': hex(cursor), 'toBlock': hex(end), 'topics': [TOPIC]}])
+        pending = {r['market'].lower() for r in db.execute('SELECT DISTINCT market FROM positions WHERE settled=0')}
+        found = {}
+        for log in logs:
+            topics = log.get('topics') or []
+            if len(topics) >= 2 and str(topics[1]).lower() in pending:
+                found.setdefault(str(topics[1]).lower(), []).append(log)
+        with db:
+            for condition, items in found.items():
+                prior = db.execute('SELECT logs FROM ctf_found WHERE condition=?', (condition,)).fetchone()
+                merged = (json.loads(prior[0]) if prior else []) + items
+                status = 'found' if len(merged) == 1 else 'blocked'
+                reason = None if status == 'found' else 'conflicting_resolution_logs'
+                db.execute('INSERT INTO ctf_found VALUES (?,?,?,?) ON CONFLICT(condition) DO UPDATE SET logs=excluded.logs,status=excluded.status,reason=excluded.reason',
+                           (condition, json.dumps(merged, sort_keys=True), status, reason))
+            db.execute('UPDATE ctf_global SET next_block=? WHERE id=1', (end + 1,))
+        windows += 1
+    # Retry verification of journalled logs; a transient API lag must not lose a resolution.
+    for row in db.execute("SELECT condition,logs FROM ctf_found WHERE status='found'").fetchall():
+        if not db.execute('SELECT 1 FROM positions WHERE lower(market)=? AND settled=0', (row['condition'],)).fetchone():
+            continue
+        market_id = db.execute('SELECT market FROM positions WHERE lower(market)=? AND settled=0 LIMIT 1', (row['condition'],)).fetchone()[0]
+        result = settle_from_logs(engine, rpc, client, market_id, json.loads(row['logs']), latest, clock)
+        settled += result.get('positions_settled', 0)
+        if result['status'] == 'verified':
+            with db:
+                db.execute("UPDATE ctf_found SET status='settled' WHERE condition=?", (row['condition'],))
+    return {'windows_scanned': windows, 'positions_settled': settled, 'finalized_block': finalized,
+            'next_block': db.execute('SELECT next_block FROM ctf_global WHERE id=1').fetchone()[0]}

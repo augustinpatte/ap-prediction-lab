@@ -154,3 +154,134 @@ def test_observation_refuses_receipt_mismatch_without_settlement(tmp_path):
     assert e.db.execute('SELECT settled FROM positions').fetchone()[0]==0
     assert e.db.execute('SELECT count(*) FROM resolution_checks').fetchone()[0]==0
     e.close()
+
+
+def _shared_scan_world(tmp_path, conditions=3, resolve_at=None, api_ready_after=0):
+    """Engine with open positions in several conditions and a fake chain."""
+    import json
+    from appl.em1_paper.engine import Engine
+    from appl.em1_paper.settlement import USDC_E, binary_position_id, initialize_shared_ctf_scan
+    worlds = []
+    for i in range(conditions):
+        cid = '0x' + f'{i + 1:02x}' * 32
+        tokens = [binary_position_id(cid, k, USDC_E) for k in (1, 2)]
+        worlds.append((cid, tokens))
+
+    def make_log(cid, block, payout=(1, 0), index=0):
+        words = [2, 64, 2, *payout]
+        return {'address': CTF, 'topics': [TOPIC, cid, '0x' + '00' * 32, '0x' + '22' * 32],
+                'data': '0x' + ''.join(x.to_bytes(32, 'big').hex() for x in words),
+                'blockNumber': hex(block), 'removed': False, 'transactionHash': '0xabc' + str(block),
+                'logIndex': hex(index)}
+
+    class RPC:
+        latest = 1000
+        logs = []
+        calls = 0
+        def call(self, method, params=None):
+            if method == 'eth_blockNumber':
+                return hex(self.latest)
+            if method == 'eth_getLogs':
+                self.calls += 1
+                f = params[0]
+                lo, hi = int(f['fromBlock'], 16), int(f['toBlock'], 16)
+                assert hi - lo <= 9 and f['topics'] == [TOPIC] and f['address'] == CTF
+                return [l for l in self.logs if lo <= int(l['blockNumber'], 16) <= hi]
+            if method == 'eth_getTransactionReceipt':
+                hash_ = params[0]
+                return {'status': '0x1', 'logs': [l for l in self.logs if l['transactionHash'] == hash_]}
+            raise AssertionError(method)
+
+    class HTTP:
+        ready = True
+        def get_json(self, url, params):
+            cid = params['condition_ids']
+            tokens = dict(worlds)[cid]
+            status = 'resolved' if self.ready else 'proposed'
+            data = next(l['data'] for l in rpc.logs if l['topics'][1] == cid)
+            nums = [int(data[2 + 64 * k:2 + 64 * (k + 1)], 16) for k in (3, 4)]
+            prices = [str(n / sum(nums)) for n in nums]
+            return {'markets': [{'conditionId': cid, 'questionID': '0x' + '22' * 32, 'negRisk': False, 'closed': True,
+                                 'umaResolutionStatus': status, 'clobTokenIds': tokens, 'outcomePrices': prices}]}
+
+    rpc = RPC()
+    e = Engine(tmp_path / 'shared.db', None)
+    initialize_shared_ctf_scan(e, rpc)
+    e.db.execute('CREATE TABLE IF NOT EXISTS resolution_checks (market TEXT, started REAL, received REAL, payload TEXT)')
+    with e.db:
+        for i, (cid, tokens) in enumerate(worlds):
+            pos = {'shares': 20, 'total_acquisition_cost': 12, 'token_id': tokens[0], 'opened_at': 500}
+            e.db.execute('INSERT INTO positions VALUES (?,?,?,?,?,0)', (f'p{i}', 'P0-T300', cid, f'e{i}', json.dumps(pos)))
+            e.db.execute("UPDATE cash SET amount=amount-12 WHERE arm='P0-T300'")
+    return e, rpc, HTTP(), worlds, make_log
+
+
+def test_shared_cursor_work_does_not_grow_with_open_conditions(tmp_path):
+    from appl.em1_paper.settlement import poll_shared_ctf_scan
+    few_dir = tmp_path / 'a'; few_dir.mkdir()
+    few = _shared_scan_world(few_dir, conditions=1)
+    many_dir = tmp_path / 'b'; many_dir.mkdir()
+    many = _shared_scan_world(many_dir, conditions=12)
+    for e, rpc, http, worlds, make in (few, many):
+        rpc.latest = 1200
+        out = poll_shared_ctf_scan(e, rpc, http, lambda: 1000, max_windows=20)
+        assert out['windows_scanned'] > 0
+    assert few[1].calls == many[1].calls          # one getLogs per window, not one per condition
+
+
+def test_late_early_and_fractional_resolutions_each_settle_once(tmp_path):
+    from appl.em1_paper.settlement import poll_shared_ctf_scan
+    e, rpc, http, worlds, make = _shared_scan_world(tmp_path, conditions=3)
+    rpc.latest = 1300
+    # early (just after the anchor), late (hundreds of blocks later) and a 50/50 split
+    rpc.logs = [make(worlds[0][0], 880), make(worlds[1][0], 985), make(worlds[2][0], 890, payout=(1, 1))]
+    for _ in range(30):
+        poll_shared_ctf_scan(e, rpc, http, lambda: 2000, max_windows=20)
+    cash = e.db.execute("SELECT amount FROM cash WHERE arm='P0-T300'").fetchone()[0]
+    assert e.db.execute('SELECT count(*) FROM positions WHERE settled=1').fetchone()[0] == 3
+    # three 20-share positions on the first token: wins pay 20 and 20, the 50/50 split pays 10
+    assert cash == pytest.approx(1000 - 36 + 20 + 20 + 10)
+    again = poll_shared_ctf_scan(e, rpc, http, lambda: 2001, max_windows=20)
+    assert again['positions_settled'] == 0
+    assert e.db.execute("SELECT amount FROM cash WHERE arm='P0-T300'").fetchone()[0] == pytest.approx(cash)
+
+
+def test_resolution_before_api_catches_up_is_retried_not_lost(tmp_path):
+    from appl.em1_paper.settlement import poll_shared_ctf_scan
+    e, rpc, http, worlds, make = _shared_scan_world(tmp_path, conditions=1)
+    rpc.latest = 1300
+    rpc.logs = [make(worlds[0][0], 880)]
+    http.ready = False
+    for _ in range(30):
+        poll_shared_ctf_scan(e, rpc, http, lambda: 2000, max_windows=20)
+    assert e.db.execute('SELECT count(*) FROM positions WHERE settled=1').fetchone()[0] == 0
+    cursor_after = e.db.execute('SELECT next_block FROM ctf_global').fetchone()[0]
+    assert cursor_after > 880                    # the cursor moved on, so the log must be journalled
+    http.ready = True
+    poll_shared_ctf_scan(e, rpc, http, lambda: 2002, max_windows=1)
+    assert e.db.execute('SELECT count(*) FROM positions WHERE settled=1').fetchone()[0] == 1
+
+
+def test_conflicting_resolution_logs_stay_pending(tmp_path):
+    from appl.em1_paper.settlement import poll_shared_ctf_scan
+    e, rpc, http, worlds, make = _shared_scan_world(tmp_path, conditions=1)
+    rpc.latest = 1300
+    rpc.logs = [make(worlds[0][0], 880, (1, 0)), make(worlds[0][0], 881, (0, 1), index=1)]
+    for _ in range(30):
+        poll_shared_ctf_scan(e, rpc, http, lambda: 2000, max_windows=20)
+    assert e.db.execute('SELECT count(*) FROM positions WHERE settled=1').fetchone()[0] == 0
+    assert e.db.execute("SELECT status FROM ctf_found").fetchone()[0] == 'blocked'
+
+
+def test_shared_cursor_survives_restart(tmp_path):
+    from appl.em1_paper.engine import Engine
+    from appl.em1_paper.settlement import poll_shared_ctf_scan, initialize_shared_ctf_scan
+    e, rpc, http, worlds, make = _shared_scan_world(tmp_path, conditions=1)
+    rpc.latest = 1300
+    poll_shared_ctf_scan(e, rpc, http, lambda: 1000, max_windows=2)
+    cursor = e.db.execute('SELECT next_block FROM ctf_global').fetchone()[0]
+    e.close()
+    e2 = Engine(tmp_path / 'shared.db', None)
+    initialize_shared_ctf_scan(e2, rpc)
+    assert e2.db.execute('SELECT next_block FROM ctf_global').fetchone()[0] == cursor
+    e2.close()
