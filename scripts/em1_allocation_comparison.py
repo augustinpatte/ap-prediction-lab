@@ -12,7 +12,7 @@ import statistics
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'reports/em1_next'
+OUT = ROOT / 'reports/em1_economic'
 FRACTIONS = {'S1': .01, 'S2': .02, 'S5': .05, 'S10': .10}
 POLICIES = ('P0', 'P1', 'P2R', 'P2')
 POLICY_DEFINITIONS = {
@@ -57,6 +57,7 @@ def simulate(rows, fraction, policy):
     executed = 0
     event_exposure = collections.defaultdict(float)
     wins = 0
+    costs, partial_fills, capped, first_cost, event_cost = [], 0, set(), {}, collections.defaultdict(float)
     events = sorted([(r['entry_grid_ts'], 1, i, r) for i, r in enumerate(settled)] +
                     [(r['closed_ts'], 0, i, r) for i, r in enumerate(settled)])
 
@@ -108,6 +109,11 @@ def simulate(rows, fraction, policy):
             if cash + 1e-9 < cost:
                 rejections['cash'] += 1
                 continue
+            if policy == 'P2' and shares < stake / row['assumed_ask'] - 1e-9:
+                partial_fills += 1
+            costs.append(cost)
+            first_cost.setdefault(row['event_id'], cost)
+            event_cost[row['event_id']] += cost
             cash -= cost
             fees += fee
             bought += cost
@@ -117,6 +123,8 @@ def simulate(rows, fraction, policy):
                              'side': row['side'], 'market': row['market_id']}
             seen.add(row['market_id'])
             event_exposure[row['event_id']] += cost
+            if event_exposure[row['event_id']] >= EVENT_CAP - 1e-9:
+                capped.add(row['event_id'])
             max_concurrent = max(max_concurrent, len(active))
             max_event = max(max_event, max(event_exposure.values()))
         mark(t)
@@ -161,6 +169,13 @@ def simulate(rows, fraction, policy):
         'max_event_exposure': max_event,
         'rejections': dict(rejections),
         'unique_events': len(profits),
+        'position_cost_quantiles': ({f'p{q}': sorted(costs)[min(len(costs) - 1, int(len(costs) * q / 100))] for q in (10, 50, 90)}
+                                    if costs else None),
+        'partial_fills': partial_fills,
+        'events_that_exhausted_the_cap': len(capped),
+        'first_entry_share_of_event_capital': (sum(first_cost.values()) / sum(event_cost.values()) if event_cost else None),
+        'opportunities_offered': len(settled),
+        'rejection_rate': (sum(rejections.values()) / len(settled)) if settled else None,
         'profit_concentration_top5_share': (sum(sorted(profits.values(), reverse=True)[:5]) / realized if realized > 0 else None),
     }
 
@@ -175,6 +190,8 @@ def main():
         'evidence_level': 'L2 exploratory',
         'source': 'data/derived/v3/journal_a2.jsonl',
         'label': 'Consumed A2 outcomes; assumed prices and fees; not independent and not prospective',
+        'policy_definitions': POLICY_DEFINITIONS,
+        'p2_reference_note': 'P2R reproduces the original A2 reference (1520 executions, 1182.06 at S1). The earlier campaign table labelled P2 used the partial top-up rule.',
         'initial_capital': 1000,
         'event_cap_usd': EVENT_CAP,
         'reconstructed_accepted': len(reconstructed),
@@ -192,11 +209,13 @@ def main():
              'Consumed A2 outcomes, assumed prices and fees. Not independent evidence.', '',
              '| Arm | Policy | Executed | Net profit | Return on initial | Mean util. | Median util. | Peak util. | Max event |',
              '|---|---|---:|---:|---:|---:|---:|---:|---:|']
+    def pct(v):
+        return 'n/a' if v is None else f'{v:.1%}'
     for item in results:
         lines.append(f"| {item['allocation']} | {item['policy']} | {item['executed']} | "
                      f"${item['realized_net_profit']:.2f} | {item['return_on_initial']:.2%} | "
-                     f"{item['mean_utilisation']:.1%} | {item['median_utilisation']:.1%} | "
-                     f"{item['peak_utilisation']:.1%} | ${item['max_event_exposure']:.2f} |")
+                     f"{pct(item['mean_utilisation'])} | {pct(item['median_utilisation'])} | "
+                     f"{pct(item['peak_utilisation'])} | ${item['max_event_exposure']:.2f} |")
     (OUT / 'capital_allocation_comparison.md').write_text('\n'.join(lines) + '\n')
     print(json.dumps({'reconstructed': len(reconstructed), 'rows': len(results)}, indent=2))
 

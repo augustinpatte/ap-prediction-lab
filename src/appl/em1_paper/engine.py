@@ -23,7 +23,9 @@ POLICIES = ('P0', 'P1', 'P2')
 # P2R is the ORIGINAL A2 reference: a position whose full cost would exceed the
 # event cap is rejected whole. They are different configurations and must never
 # be reported under one name. P2R is opt-in and not part of the default arms.
-EXTRA_POLICIES = ('P2R',)
+# PC is the cash-aware policy: the P2R event cap plus a reservation of cash for better-ranked acquisitions that are
+# already decided and scheduled. It uses decision-time information only, never borrows and never reuses committed cash.
+EXTRA_POLICIES = ('P2R', 'PC')
 ALL_POLICIES = POLICIES + EXTRA_POLICIES
 LATENCIES = (300, 600)
 ARMS = tuple(f'{p}-T{t}' for p in POLICIES for t in LATENCIES)
@@ -471,13 +473,18 @@ class Engine:
         elif observed > d['earliest_exec_ts']+60: reason='no_valid_post_latency_book'
         elif processed_at > d['earliest_exec_ts']+60: reason='execution_processing_timeout'
         elif policy=='P1' and any(p['market']==d['market'] for p in open_positions): reason='single_open_market'
-        elif policy in ('P2','P2R') and event_used >= event_cap-1e-9: reason='event_cap'
+        elif policy in ('P2','P2R','PC') and event_used >= event_cap-1e-9: reason='event_cap'
         elif cash <= 0: reason='cash_shortage'
         available = None
+        reserved = 0.
+        if policy == 'PC' and not reason:
+            reserved = self._reserved_for_better(d, arm, observed, allocation)
+            if cash - reserved <= 0:
+                reason = 'cash_reserved_for_better_ranked'
         if reason:
             result = {'executed':False,'reason':reason}
         else:
-            budget = min(cash, max(0., event_cap-event_used) if policy=='P2' else cash)  # P2R sizes in full, then rejects below
+            budget = min(cash - reserved, max(0., event_cap-event_used) if policy=='P2' else cash - reserved)  # P2R sizes in full, then rejects below
             available = dict(book)
             used = {r['price']:r['qty'] for r in self.db.execute('SELECT price,qty FROM liquidity WHERE arm=? AND book_id=?', (arm,book_id))}
             available['asks'] = [[p, max(0., q-used.get(float(p),0.))] for p,q in book['asks']]
@@ -490,7 +497,7 @@ class Engine:
                 result['current_fee_estimate_note'] = 'cross-checked curve; rounding and timing not verified'
             else:
                 result['current_fee_estimate_unrounded'] = None
-            if result['executed'] and policy=='P2R' and event_used+result['total_acquisition_cost'] > event_cap+1e-9:
+            if result['executed'] and policy in ('P2R','PC') and event_used+result['total_acquisition_cost'] > event_cap+1e-9:
                 result.update(executed=False, reason='event_cap')
             if result['executed'] and result['total_acquisition_cost'] > budget:
                 result.update(executed=False, reason='rounding_exceeds_available_budget')
@@ -521,6 +528,34 @@ class Engine:
             for p,q in result['levels']:
                 self.db.execute('INSERT INTO liquidity VALUES (?,?,?,?) ON CONFLICT(arm,book_id,price) DO UPDATE SET qty=qty+excluded.qty', (arm,book_id,p,q))
         return result
+
+    @staticmethod
+    def uncertainty_adjusted_edge(decision):
+        """Edge of the chosen side using the lower-confidence probability: ev_at(p - k*se, ask, rate). Known at decision time."""
+        chosen = next((c for c in decision.get('candidates', []) if c.get('side') == decision.get('side')), None)
+        if not chosen or decision.get('se') is None:
+            return float('-inf')
+        return ev_at(max(0., chosen['probability'] - decision['se']), chosen['ask'], decision.get('rate', 0.))
+
+    def _reserved_for_better(self, d, arm, observed, allocation):
+        """Cash to hold back for decided, scheduled, better-ranked acquisitions of this arm.
+
+        Only decisions already made (earliest_exec_ts <= observed) and not yet executed count, so no future
+        information is used. Ties break on the decision id for determinism.
+        """
+        mine = (self.uncertainty_adjusted_edge(d), d['market'] + ':' + d['horizon'])
+        reserved = 0.
+        for row in self.db.execute('SELECT id,payload FROM decisions WHERE arm=?', (arm,)):
+            other = json.loads(row['payload'])
+            if (not other.get('accepted') or row['id'] == f"{arm}:{d['market']}:{d['horizon']}"
+                    or other['earliest_exec_ts'] > observed or other['earliest_exec_ts'] + 60 < observed):
+                continue
+            if self.db.execute('SELECT 1 FROM executions WHERE id=?', (row['id'],)).fetchone():
+                continue
+            theirs = (self.uncertainty_adjusted_edge(other), other['market'] + ':' + other['horizon'])
+            if theirs[0] > mine[0] or (theirs[0] == mine[0] and theirs[1] < mine[1]):
+                reserved += allocation
+        return reserved
 
     def settle(self, position_id, evidence):
         # Lock before reading cash, exposure or settlement state. All writes and
