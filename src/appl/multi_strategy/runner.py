@@ -25,12 +25,16 @@ STAGE_B_ARMS = ('S1-P0-T300', 'S1-P2R-T600', 'S1-PC-T600')
 OTHER_ARMS = STAGE_A_ARMS + STAGE_B_ARMS
 STATE_ARMS = ('S1-P0-T300', 'S1-P0-T600')          # state-in-force sensitivity (amendment A1 of the EM1 pilot)
 MODES = ('first_row_in_window', 'state_in_force')
+# Standardised allocation comparison registered by config/amendment_multi_strategy_A1_target50.yaml (before any outcome access):
+# ONE extra portfolio per executable strategy, same latency as the primary reference arm, same execution engine.
+TARGET_ARM = 'TARGET50-T600'
+REFERENCE_ARM = PRIMARY_ARM
 
 
 def arms_for(strategy_id, mode):
     if mode == 'state_in_force':
         return STATE_ARMS
-    return EM1_ARMS if strategy_id == 'EM1' else OTHER_ARMS
+    return (EM1_ARMS if strategy_id == 'EM1' else OTHER_ARMS) + (TARGET_ARM,)
 
 
 def build_strategies(frozen: dict, bundle=None) -> dict:

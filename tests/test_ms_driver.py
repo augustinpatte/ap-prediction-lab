@@ -11,7 +11,7 @@ import pytest
 
 from appl.em1_paper.settlement import CTF, TOPIC, USDC_E, binary_position_id
 from appl.multi_strategy import pipeline as P
-from appl.multi_strategy import registration, reporting, runner
+from appl.multi_strategy import amendment, registration, reporting, runner
 
 REAL = Path(__file__).resolve().parents[1]
 DAY0 = 1_700_000_000
@@ -76,6 +76,7 @@ def world(tmp_path, monkeypatch):
         (root / rel).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(REAL / rel, root / rel)
     (root / 'experiments/results').mkdir(parents=True)
+    amendment.write(root)                       # amendment A1 (TARGET50) is registered before any journal, as in the real workflow
     arch = root / 'data/archive/vike'
     arch.mkdir(parents=True)
     order = [cid(i) for i in range(1, 5)]
@@ -125,6 +126,14 @@ def test_driver_stages_end_to_end(world):
     assert st['verified'] >= 1 and st['stopped'] is None and st['rpc_requests'] >= 1
     n_hint_requests = len(client.paths)
     assert n_hint_requests == st['verified']                                    # one provider request per condition, however many portfolios hold it
+    led = P.stage_ledger()                                                      # accounting replay: reads the proof cache only
+    assert led['strategies'] and len(client.paths) == n_hint_requests
+    ledgers = json.loads((P.OUT / 'portfolio_ledgers.json').read_text())
+    for sid, d in ledgers['portfolios'].items():
+        assert d[runner.TARGET_ARM]['initial_capital'] == 1000. and d[runner.REFERENCE_ARM]['initial_capital'] == 1000.
+        assert d[runner.TARGET_ARM]['accounting_identity_ok'] and d[runner.REFERENCE_ARM]['accounting_identity_ok']
+    cal_t = ledgers['portfolios']['CAL70-24H'][runner.TARGET_ARM]
+    assert cal_t['acquisitions'] == 4 and cal_t['settled_positions'] == 4 and cal_t['committed_acquisition_cost'] == 0
     res = P.stage_compare()
     assert res['strategies']
     registry = (root / 'experiments/results/registry.jsonl').read_text().strip().splitlines()
@@ -138,7 +147,7 @@ def test_driver_stages_end_to_end(world):
     out = reporting.generate(root)
     assert 'dashboard.html' in out['written']
     page = (P.OUT / 'dashboard.html').read_text()
-    assert 'CAL70-24H' in page and 'Genuine recorded top-of-book' in page
+    assert 'CAL70-24H' in page and 'TARGET50' in page and 'RECORDED' in page and 'SYNTHETIC-FIXTURE' not in page
 
 
 def test_replay_refuses_a_manifest_built_under_another_registration(world):

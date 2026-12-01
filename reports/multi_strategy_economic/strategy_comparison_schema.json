@@ -1,0 +1,95 @@
+{
+ "evidence_labels": {
+  "RECORDED": "real recorded archive, retrospective",
+  "SYNTHETIC-FIXTURE": "invented test data, never written to this directory"
+ },
+ "files": {
+  "dashboard.html": "self-contained local dashboard built from the files above",
+  "portfolio_comparison.json": "FROZEN-JOURNAL basis (registered conservative pending accounting, no recycling): {strategy_id: {mode: {arm: metrics}}}",
+  "portfolio_ledgers.json": "HISTORICAL-RECYCLING ledger basis (settlements merged at historical availability): {portfolios: {strategy_id: {arm: metrics}}, replay_info}",
+  "settlement_status.json": "last settle stage summary (verified, pending, stopped reason)",
+  "statistical_evaluation.json": "replication, Brier and Holm-adjusted bookkeeping",
+  "strategy_execution_comparison.json": "funnel counts per strategy, mode and arm"
+ },
+ "kind": "strategy_comparison_schema",
+ "ledger_metrics_fields": {
+  "capital": [
+   "cost_basis_equity",
+   "available_cash",
+   "committed_acquisition_cost",
+   "pending_acquisition_attempts",
+   "current_capital_utilization",
+   "capital_turnover",
+   "dollar_days_deployed"
+  ],
+  "detail": [
+   "series: step series {ts, cash, committed, equity, realized, utilization}",
+   "positions: one row per accepted decision with execution and settlement evidence",
+   "periods"
+  ],
+  "diagnostics": [
+   "unused_capital: counts by cause",
+   "target (TARGET50 only): executed_by_binding_constraint, blocked_by_reason, exposure-cap share and dollars withheld"
+  ],
+  "identity": [
+   "arm",
+   "policy",
+   "accounting_basis",
+   "initial_capital (always 1000, independent per portfolio)"
+  ],
+  "performance": [
+   "acquisitions",
+   "settled_positions",
+   "pending_positions",
+   "net_realized_pnl (null = nothing settled)",
+   "gross_pnl_before_fees",
+   "fees_assumed",
+   "return_on_initial_capital",
+   "return_on_deployed_capital_settled",
+   "win_rate",
+   "mean_winning_position",
+   "mean_losing_position",
+   "economic_results (UNAVAILABLE | PENDING | PARTIAL | COMPLETE)"
+  ],
+  "risk": [
+   "breakeven_win_frequency",
+   "average_profit_over_average_loss",
+   "winners_needed_to_offset_one_loser",
+   "worst_settled_position",
+   "largest_single_event_loss",
+   "largest_single_event_profit",
+   "profit_concentration",
+   "realized_return_dispersion_std",
+   "max_exposure {position, event_simultaneous, condition_simultaneous, related_group}",
+   "drawdown {value, fraction_of_peak, basis}"
+  ],
+  "utilization": [
+   "utilization_acquisition_window",
+   "utilization_through_observation_end: {mean, median, peak, time_above_25/50/75/90pct, dollar_days_deployed, window_days}"
+  ]
+ },
+ "null_semantics": "null means not computable (no acquisition or nothing settled), never zero. PENDING and N/A are rendered by the dashboard; no placeholder return exists.",
+ "portfolio_groups": {
+  "EM1-RESEARCH": [
+   "S1-P0-T300",
+   "S1-P0-T600",
+   "S1-P1-T300",
+   "S1-P1-T600",
+   "S1-P2R-T300",
+   "S1-P2R-T600",
+   "S1-P2-T300",
+   "S1-P2-T600",
+   "S1-PC-T600",
+   "S2-P2-T600",
+   "S5-P0-T600",
+   "S10-P0-T600"
+  ],
+  "REFERENCE": "S1-P0-T600",
+  "STAGE-B": [
+   "S1-P0-T300",
+   "S1-P2R-T600",
+   "S1-PC-T600"
+  ],
+  "TARGET50": "TARGET50-T600"
+ }
+}

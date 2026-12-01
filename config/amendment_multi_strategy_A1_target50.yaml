@@ -1,0 +1,138 @@
+accounting_replay:
+  basis_labels:
+    frozen_journal_basis: registered conservative pending accounting (no recycling inside the cohort); unchanged
+    ledger_basis: verified settlements merged chronologically; positions without a verified proof stay committed
+  conservative_limitations:
+  - redemption latency after finality is not modelled (an upper bound on how fast capital returns)
+  - block timestamps and the archive receipt clock are different clocks
+  - cost-basis equity excludes unrealised gains of open positions
+  - conditions whose token mapping is not an ordinary USDC.e binary are excluded before any decision and counted; no payout is fabricated
+  - 'one archive day: the decision cohort is a single day'
+  module: appl.multi_strategy.ledger
+  name: HISTORICAL-RECYCLING ledger
+  release_time: historical availability = timestamp of block (resolution block + 127) of the verified ConditionResolution log; present verification
+    time kept separately and never releases capital
+  separation: runs only after the decision journals are frozen and their digests recorded; copies decisions byte for byte (digest asserted) and
+    re-runs execution and accounting only; no strategy is invoked, no decision is added, removed or altered by any outcome
+amendment_hash: 3420d39b5d626234df677d277d7787e79b0340928515f94d3678758a3bbc8e41
+amends:
+  base_registration_edited: false
+  entry_thresholds_changed: false
+  frozen_parameters_sha256: d857d4c65096557c232ddc3a1f1f3b382230a3a82f6264a7c0e72eb012c639db
+  historical_lead_orientation_changed: false
+  registration_file: config/preregistration_multi_strategy.yaml
+  registration_hash: b22d91ee78deefd9346f023e58ef5cc1f364baecacfede8f40bc3fb1de3ba6d8
+  strategy_definitions_changed: false
+comparison_rules:
+- reference and TARGET50 are reported separately and never merged into one ranking
+- EM1-specific configurations are a third group
+- no strategy is declared a winner from a small number of positions
+- weekly, monthly and annual statistics stay unavailable until coverage supports them
+- no extrapolation of the pilot into income
+dashboard:
+  data_source: local persisted research files only
+  file: reports/multi_strategy_economic/dashboard.html
+  network_requests_on_open: 0
+  synthetic_fixtures: labelled SYNTHETIC and never written to the results directory
+diagnostics_reported_for_every_portfolio:
+- initial capital
+- current accounting equity
+- available cash
+- committed acquisition cost
+- pending acquisition attempts
+- current, mean, median and peak utilisation
+- time above 25, 50, 75 and 90 percent
+- dollar-days deployed
+- capital turnover
+- max position, event and related-group exposure
+- why capital stayed unused (counts by cause)
+- binding constraint of every acquisition
+evidence_label: 'RETROSPECTIVE recorded top-of-book comparison. Hypothetical paper simulation: no order, wallet, key, leverage or spend. Not confirmation.'
+forbidden_claims:
+- guaranteed
+- risk-free
+- proven income
+- passive income
+- profitability claim
+- monthly or annual income extrapolation
+frozen_utc: '2026-12-01T04:20:51.505157+00:00'
+id: MULTI-STRATEGY-ECONOMIC-1-A1
+outcomes_seen: false
+portfolios:
+  common_assumptions:
+  - 'execution timing: first recorded valid book at or after decision + latency'
+  - recorded prices and top-of-book depth only
+  - same fee schedule
+  - same settlement evidence
+  - cash never negative, no borrowing, no leverage
+  - one engine code path
+  independent_initial_capital_usd: 1000
+  reference:
+    arm: S1-P0-T600
+    status: 'unchanged: existing registered standardised reference allocation (1 percent positions, 5 percent event cap of INITIAL capital)'
+  shared_capital: false
+  target50:
+    applies_to:
+    - B1-FAV-BENCH
+    - C5-HIER-1H
+    - C5-LOGISTIC-1H
+    - CAL60-30D
+    - CAL70-24H
+    - CAL70-6H
+    - EM1
+    - FAV90
+    - FAV98
+    arm: TARGET50-T600
+    latency_seconds: 600
+    not_applied_to: the EM1-specific arms (S2, S5, S10, P1, P2R, P2, PC, T300) and the state-in-force sensitivity, which keep their registered
+      configuration
+purpose: Add ONE standardised allocation comparison (TARGET50) for every executable strategy beside the existing reference portfolio, and a separately
+  labelled accounting replay that recycles settled capital at its historical availability time. Neither changes a decision.
+quota:
+  no_request_before_reset: true
+  shared_proof_cache: one verified proof per condition for every portfolio of every strategy; adding portfolios adds no request
+results_seen: false
+state_when_written:
+  engine_databases: []
+  journal_record_exists: false
+  market_lookup_rows: 0
+  proof_cache_records: 0
+  settlement_status_exists: false
+  statement: no market end date beyond the lookup rows counted here, no resolution proof, no journal and no outcome had been read
+status: FROZEN
+target50:
+  cash_is_a_valid_outcome: a portfolio that stays in cash because nothing qualifies is behaving correctly; lower utilisation is not inferior performance
+  competing_opportunities: 'processed in the engine event order (time, then decision id). Remaining target is reduced by a reservation of one
+    position cap for each better-ranked decided, scheduled, not-yet-executed opportunity (rank: uncertainty-adjusted edge, ties by market and
+    horizon). Only already-decided opportunities count; a future opportunity is never ranked against a current one.'
+  equity_convention: cost-basis accounting equity = available cash + acquisition cost of positions not yet settled. A payout enters equity only
+    when the ledger releases it at its historical availability time. Unavailable or future settlement proceeds, marked values and liquidation
+    estimates never size a position.
+  event_identity:
+    caveat: 'a slug family is a heuristic: it neither proves that two conditions are one event nor that different families are independent'
+    consequence: the 10 percent related-group limit is implemented and tested but INACTIVE on this archive; it applies only where market metadata
+      carries a verified related_event
+    used: slug family (first four slug tokens) as a conservative proxy for the event
+    verified_related_event_groups: none exist in the archive
+  initial_target_committed_acquisition_cost_usd: 500.0
+  limit_binding_record: every attempt records the binding constraint, and dollars withheld by event or group caps; reported as how often the exposure
+    limits prevented the 50 percent target
+  limits:
+    event_fraction_of_equity: 0.05
+    position_fraction_of_equity: 0.05
+    related_group_fraction_of_equity: 0.1
+    status: NEW EXPERIMENTAL research parameters, not proven optimal. Not applied retroactively to any existing reference portfolio.
+  never:
+  - force an investment
+  - borrow
+  - let cash go negative
+  - raise a price ceiling
+  - loosen a qualification threshold
+  - assume unlimited depth
+  - size by apparent win probability alone
+  objective: approximately 50 percent of cost-basis accounting equity committed, when sufficient admissible opportunities exist
+  sizing_rule: 'per attempt: budget = min(position cap, event remaining, group remaining where verified, remaining target after reservation, cash);
+    shares are bought only from recorded depth under the strategy price ceiling; below the minimum quantity nothing is bought'
+  target_definition: target committed = target_fraction * equity at the moment of each acquisition attempt; remaining target = target - committed
+    (acquisition cost, fees included)
+  target_fraction: 0.5

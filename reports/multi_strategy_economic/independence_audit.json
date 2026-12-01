@@ -13,9 +13,11 @@
  "ordinary_binary_mapping_check_outcome_blind": {
   "available": true,
   "conditions": 509,
+  "finding": "Every unmatched condition equals the position ids derived from a wrapped-collateral address, which is consistent with neg-risk markets (the Vike neg_risk flag decides). The exact matches show the ids are CTF position ids under that collateral, but the address provenance and the way neg-risk conditions resolve are UNVERIFIED and not part of the registered protocol, so these conditions stay excluded and counted. Covering them would need an on-chain check of the address and a new amendment BEFORE any outcome is read; nothing was changed.",
   "match_derived_binary_ids": 391,
   "not_match": 118,
-  "note": "computed from archive token ids alone (no price, end date or outcome); the conditions that do not match are excluded as token_mapping_unverified or neg-risk and counted in the manifest"
+  "note": "computed from archive token ids alone (no price, end date or outcome); the conditions that do not match are excluded as token_mapping_unverified or neg-risk and counted in the manifest",
+  "unmatched_that_equal_ids_derived_from_the_wrapped_collateral_candidate": 118
  },
  "protected_holdout_isolation": {
   "consequence": "no sealed event can enter the universe",

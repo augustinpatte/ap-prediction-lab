@@ -12,6 +12,7 @@ from pathlib import Path
 
 import polars as pl
 
+from appl.em1_paper.allocation import POSITION_FRACTION, target_budget
 from appl.entry_models.pricing import ev_at, price_ceiling
 from appl.v4_em1.execution import _book, execute
 from appl.reporting.financial import summarize, realized_concentration, realized_cost_breakdown
@@ -25,7 +26,9 @@ POLICIES = ('P0', 'P1', 'P2')
 # be reported under one name. P2R is opt-in and not part of the default arms.
 # PC is the cash-aware policy: the P2R event cap plus a reservation of cash for better-ranked acquisitions that are
 # already decided and scheduled. It uses decision-time information only, never borrows and never reuses committed cash.
-EXTRA_POLICIES = ('P2R', 'PC')
+# TARGET50 is the dynamic allocation toward 50 percent utilisation of cost-basis equity (see allocation.target_budget).
+# An arm named TARGET50-T600 has no S-prefix: its size is derived from equity at execution time, never a fixed notional.
+EXTRA_POLICIES = ('P2R', 'PC', 'TARGET50')
 ALL_POLICIES = POLICIES + EXTRA_POLICIES
 LATENCIES = (300, 600)
 ARMS = tuple(f'{p}-T{t}' for p in POLICIES for t in LATENCIES)
@@ -65,6 +68,8 @@ def arm_allocation(arm, initial_capital=1000.):
     carry no allocation prefix and keep the original one percent.
     """
     parts = str(arm).split('-')
+    if parts and parts[0] == 'TARGET50':
+        return POSITION_FRACTION * float(initial_capital)      # nominal: the per-position cap at initial equity; sizing is dynamic
     if parts and parts[0] in ALLOCATIONS:
         return ALLOCATIONS[parts[0]] * float(initial_capital)
     if parts and parts[0].startswith('S') and parts[0][1:].isdigit():
@@ -522,6 +527,19 @@ class Engine:
         elif cash <= 0: reason='cash_shortage'
         available = None
         reserved = 0.
+        alloc = None
+        if policy == 'TARGET50' and not reason:
+            # Dynamic sizing from state that exists now: cash, open committed cost, equity = cash + committed. Nothing future.
+            committed_now = sum(p['total_acquisition_cost'] for p in open_positions)
+            related = self._related_group(d['market'])
+            group_used = sum(p['total_acquisition_cost'] for p in open_positions if self._related_group(p['market']) == related) if related else 0.
+            equity = cash + committed_now
+            per_cap = POSITION_FRACTION * equity
+            reserved = self._reserved_for_better(d, arm, observed, per_cap)
+            alloc = target_budget(equity=equity, cash=cash, committed=committed_now, event_used=event_used, group_used=group_used,
+                                  group_known=bool(related), reserved=reserved)
+            if alloc['blocked_reason']:
+                reason = alloc['blocked_reason']
         if policy == 'PC' and not reason:
             reserved = self._reserved_for_better(d, arm, observed, allocation)
             if cash - reserved <= 0:
@@ -530,12 +548,15 @@ class Engine:
             result = {'executed':False,'reason':reason}
         else:
             budget = min(cash - reserved, max(0., event_cap-event_used) if policy=='P2' else cash - reserved)  # P2R sizes in full, then rejects below
+            if alloc is not None:
+                budget = alloc['budget']
             available = dict(book)
             used = {r['price']:r['qty'] for r in self.db.execute('SELECT price,qty FROM liquidity WHERE arm=? AND book_id=?', (arm,book_id))}
             available['asks'] = [[p, max(0., q-used.get(float(p),0.))] for p,q in book['asks']]
-            result = execute(d, available, observed, accepting, budget, min_shares, notional_target=allocation,
-                             max_age=self.execution_book_max_age)
-            result['allocation_basis'] = f'up to ${allocation:g} pre-fee notional; partial if depth or cash constrained'
+            result = execute(d, available, observed, accepting, budget, min_shares,
+                             notional_target=None if alloc is not None else allocation, max_age=self.execution_book_max_age)
+            result['allocation_basis'] = (f"TARGET50: up to ${budget:.2f} acquisition cost incl. fees, set by {alloc['binding']}; partial if depth constrained"
+                                          if alloc is not None else f'up to ${allocation:g} pre-fee notional; partial if depth or cash constrained')
             current_info=d.get('current_market_info') or {}
             if result['executed'] and current_info.get('verified'):
                 rate=current_info['fee_rate']
@@ -547,8 +568,19 @@ class Engine:
                 result.update(executed=False, reason='event_cap')
             if result['executed'] and result['total_acquisition_cost'] > budget:
                 result.update(executed=False, reason='rounding_exceeds_available_budget')
-            if not result['executed'] and cash < allocation and result['reason']=='insufficient_depth_or_budget': result['reason']='cash_shortage_or_insufficient_depth'
+            if not result['executed'] and cash < allocation and result['reason']=='insufficient_depth_or_budget' and alloc is None: result['reason']='cash_shortage_or_insufficient_depth'
+            if alloc is not None and not result['executed'] and result['reason']=='insufficient_depth_or_budget':
+                # depth under the ceiling suffices but the allowed budget buys fewer than the minimum quantity: a sizing limit, not a depth one
+                depth_shares = sum(float(q) for p,q in available['asks'] if d.get('ceiling') is not None and float(p)<=d['ceiling']+1e-12)
+                if depth_shares >= min_shares: result['reason']='budget_below_minimum_size'
         parsed = _book(book,observed,self.execution_book_max_age) if book else None
+        if alloc is not None or (policy == 'TARGET50' and reason):
+            record = dict(alloc) if alloc is not None else {'blocked_reason': reason}
+            if alloc is not None and result.get('executed'):
+                record['cost'] = result['total_acquisition_cost']
+                record['depth_limited'] = result['total_acquisition_cost'] < alloc['budget'] - 1e-9
+                record['committed_after'] = alloc['committed_before'] + result['total_acquisition_cost']
+            result['allocation'] = record
         result['observation_mode'] = (book or {}).get('observation_mode', 'first_row_in_window')
         result.setdefault('execution_observed_ts',observed)
         result['execution_processed_at'] = processed_at
@@ -575,6 +607,13 @@ class Engine:
             for p,q in result['levels']:
                 self.db.execute('INSERT INTO liquidity VALUES (?,?,?,?) ON CONFLICT(arm,book_id,price) DO UPDATE SET qty=qty+excluded.qty', (arm,book_id,p,q))
         return result
+
+    def _related_group(self, market_id):
+        """Verified related-event group of a market, or None. The archive carries no such identity, so this is None there
+        and the related-group limit is inactive (reported as such); a slug family is NOT treated as a verified group."""
+        row = self.db.execute('SELECT metadata FROM markets WHERE id=?', (market_id,)).fetchone()
+        value = json.loads(row[0]).get('related_event') if row else None
+        return str(value) if value else None
 
     @staticmethod
     def uncertainty_adjusted_edge(decision):

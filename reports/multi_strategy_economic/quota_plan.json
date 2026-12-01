@@ -18,6 +18,12 @@
   "reason": "both partitions are already downloaded and hashed; no archive request is needed"
  },
  "alternative_without_hints": "a shared Polygon log cursor needs no Vike request (about 87,000 ten-block calls for the backlog since 2026-11-16, roughly six hours at 4 requests per second, extrapolated); available as a fallback, not enabled",
+ "before_reset": "no request is made before the provider reset; the quota state file refuses to poll while remaining <= the reserve",
+ "december_2_launch": {
+  "command": ".venv/bin/python scripts/multi_strategy_pilot.py run",
+  "repeat_after_each_utc_midnight_until_complete": true,
+  "requires_engineering_intervention": false
+ },
  "kind": "vike_quota_plan",
  "lookup_pool": {
   "looked_up": 0,
@@ -32,6 +38,7 @@
  "order": "deterministic and outcome-blind: lookups follow data/archive/vike/_lookup_order.json (ascending sha256 of the condition id); hints follow ascending sha256(\"ms-economic-1:\" + condition id) within each tier",
  "per_stage_reserve": 25,
  "plan": "free plan only, zero expenditure; measured limit 400 requests per UTC day (header x-vike-quota-limit)",
+ "portfolio_additions_cost_no_requests": "TARGET50 portfolios, the accounting ledger and the dashboard add ZERO provider and ZERO RPC requests: one verified proof per condition is cached once and applied to every portfolio of every strategy; the ledger reads the cache only; opening the dashboard reads local files only",
  "provider_reset": {
   "epoch": 1796169600.0,
   "limit": 400,

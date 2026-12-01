@@ -83,14 +83,50 @@
    "item": "Historical fee evidence",
    "n": 14,
    "status": "not obtainable"
+  },
+  {
+   "evidence": "config/amendment_multi_strategy_A1_target50.yaml (hash-bound, verified at every stage; base registration unchanged)",
+   "item": "Amendment A1: TARGET50 registered before outcome access",
+   "n": 15,
+   "status": "done"
+  },
+  {
+   "evidence": "allocation.target_budget called from Engine._attempt_locked; tests/test_ms_target50.py",
+   "item": "TARGET50 allocation integrated in the shared engine",
+   "n": 16,
+   "status": "done"
+  },
+  {
+   "evidence": "src/appl/multi_strategy/ledger.py; frozen decisions copied byte for byte",
+   "item": "Settlement-merged accounting replay (historical capital recycling)",
+   "n": 17,
+   "status": "done"
+  },
+  {
+   "evidence": "dashboard.html (self-contained, no network); tests/test_ms_dashboard.py; synthetic fixture rendered and inspected",
+   "item": "Dashboard with leaderboard, detail, charts, diagnostics",
+   "n": 18,
+   "status": "done"
+  },
+  {
+   "evidence": "scripts/multi_strategy_pilot.py run; tests/test_ms_driver.py",
+   "item": "December 2 workflow includes ledger and dashboard",
+   "n": 19,
+   "status": "done"
+  },
+  {
+   "evidence": "same external blocker as item 12: provider quota resets 2026-12-02 00:00 UTC",
+   "item": "Real economic evaluation of reference and TARGET50",
+   "n": 20,
+   "status": "BLOCKED"
   }
  ],
  "kind": "implementation_checklist",
  "tests": {
   "baseline_before_this_campaign": "618 passed, 5 skipped",
-  "new_multi_strategy_tests": 74,
+  "new_multi_strategy_tests": 123,
   "returncode": 0,
-  "run_utc": "2026-12-01T03:56:52.515039+00:00",
-  "summary": "692 passed, 5 skipped in 81.54s (0:01:21)"
+  "run_utc": "2026-12-01T04:22:47.973356+00:00",
+  "summary": "741 passed, 5 skipped in 103.57s (0:01:43)"
  }
 }

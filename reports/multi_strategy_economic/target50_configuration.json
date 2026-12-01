@@ -1,0 +1,89 @@
+{
+ "accounting_replay": {
+  "basis_labels": {
+   "frozen_journal_basis": "registered conservative pending accounting (no recycling inside the cohort); unchanged",
+   "ledger_basis": "verified settlements merged chronologically; positions without a verified proof stay committed"
+  },
+  "conservative_limitations": [
+   "redemption latency after finality is not modelled (an upper bound on how fast capital returns)",
+   "block timestamps and the archive receipt clock are different clocks",
+   "cost-basis equity excludes unrealised gains of open positions",
+   "conditions whose token mapping is not an ordinary USDC.e binary are excluded before any decision and counted; no payout is fabricated",
+   "one archive day: the decision cohort is a single day"
+  ],
+  "module": "appl.multi_strategy.ledger",
+  "name": "HISTORICAL-RECYCLING ledger",
+  "release_time": "historical availability = timestamp of block (resolution block + 127) of the verified ConditionResolution log; present verification time kept separately and never releases capital",
+  "separation": "runs only after the decision journals are frozen and their digests recorded; copies decisions byte for byte (digest asserted) and re-runs execution and accounting only; no strategy is invoked, no decision is added, removed or altered by any outcome"
+ },
+ "amendment_hash": "3420d39b5d626234df677d277d7787e79b0340928515f94d3678758a3bbc8e41",
+ "amendment_id": "MULTI-STRATEGY-ECONOMIC-1-A1",
+ "arm": "TARGET50-T600",
+ "frozen_utc": "2026-12-01T04:20:51.505157+00:00",
+ "kind": "target50_configuration",
+ "portfolios": {
+  "common_assumptions": [
+   "execution timing: first recorded valid book at or after decision + latency",
+   "recorded prices and top-of-book depth only",
+   "same fee schedule",
+   "same settlement evidence",
+   "cash never negative, no borrowing, no leverage",
+   "one engine code path"
+  ],
+  "independent_initial_capital_usd": 1000,
+  "reference": {
+   "arm": "S1-P0-T600",
+   "status": "unchanged: existing registered standardised reference allocation (1 percent positions, 5 percent event cap of INITIAL capital)"
+  },
+  "shared_capital": false,
+  "target50": {
+   "applies_to": [
+    "B1-FAV-BENCH",
+    "C5-HIER-1H",
+    "C5-LOGISTIC-1H",
+    "CAL60-30D",
+    "CAL70-24H",
+    "CAL70-6H",
+    "EM1",
+    "FAV90",
+    "FAV98"
+   ],
+   "arm": "TARGET50-T600",
+   "latency_seconds": 600,
+   "not_applied_to": "the EM1-specific arms (S2, S5, S10, P1, P2R, P2, PC, T300) and the state-in-force sensitivity, which keep their registered configuration"
+  }
+ },
+ "reference_arm": "S1-P0-T600",
+ "target50": {
+  "cash_is_a_valid_outcome": "a portfolio that stays in cash because nothing qualifies is behaving correctly; lower utilisation is not inferior performance",
+  "competing_opportunities": "processed in the engine event order (time, then decision id). Remaining target is reduced by a reservation of one position cap for each better-ranked decided, scheduled, not-yet-executed opportunity (rank: uncertainty-adjusted edge, ties by market and horizon). Only already-decided opportunities count; a future opportunity is never ranked against a current one.",
+  "equity_convention": "cost-basis accounting equity = available cash + acquisition cost of positions not yet settled. A payout enters equity only when the ledger releases it at its historical availability time. Unavailable or future settlement proceeds, marked values and liquidation estimates never size a position.",
+  "event_identity": {
+   "caveat": "a slug family is a heuristic: it neither proves that two conditions are one event nor that different families are independent",
+   "consequence": "the 10 percent related-group limit is implemented and tested but INACTIVE on this archive; it applies only where market metadata carries a verified related_event",
+   "used": "slug family (first four slug tokens) as a conservative proxy for the event",
+   "verified_related_event_groups": "none exist in the archive"
+  },
+  "initial_target_committed_acquisition_cost_usd": 500.0,
+  "limit_binding_record": "every attempt records the binding constraint, and dollars withheld by event or group caps; reported as how often the exposure limits prevented the 50 percent target",
+  "limits": {
+   "event_fraction_of_equity": 0.05,
+   "position_fraction_of_equity": 0.05,
+   "related_group_fraction_of_equity": 0.1,
+   "status": "NEW EXPERIMENTAL research parameters, not proven optimal. Not applied retroactively to any existing reference portfolio."
+  },
+  "never": [
+   "force an investment",
+   "borrow",
+   "let cash go negative",
+   "raise a price ceiling",
+   "loosen a qualification threshold",
+   "assume unlimited depth",
+   "size by apparent win probability alone"
+  ],
+  "objective": "approximately 50 percent of cost-basis accounting equity committed, when sufficient admissible opportunities exist",
+  "sizing_rule": "per attempt: budget = min(position cap, event remaining, group remaining where verified, remaining target after reservation, cash); shares are bought only from recorded depth under the strategy price ceiling; below the minimum quantity nothing is bought",
+  "target_definition": "target committed = target_fraction * equity at the moment of each acquisition attempt; remaining target = target - committed (acquisition cost, fees included)",
+  "target_fraction": 0.5
+ }
+}

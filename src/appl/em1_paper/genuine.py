@@ -147,7 +147,13 @@ class Replay:
     idempotent in the engine.
     """
 
-    def __init__(self, engine, markets, table, horizons=None, exec_mode='first_row_in_window', configuration=CONFIGURATION_R1):
+    def __init__(self, engine, markets, table, horizons=None, exec_mode='first_row_in_window', configuration=CONFIGURATION_R1,
+                 settlements=None):
+        # `settlements` ({condition_id: verified proof record}) is used ONLY by the post-outcome accounting replay
+        # (appl.multi_strategy.ledger). Each record is merged into the chronological event stream at its historical
+        # availability time so released capital is usable by later acquisitions. It never changes which decisions exist.
+        self.settlements = {k.lower(): v for k, v in (settlements or {}).items()}
+        self.settle_stats = {'applied': 0, 'opened_after_availability': 0, 'without_availability_time': 0}
         self.configuration = configuration
         if exec_mode not in ('first_row_in_window', 'state_in_force'):
             raise ValueError('unknown execution observation mode')
@@ -167,7 +173,7 @@ class Replay:
                 self.counts['no_data'] += 1
                 continue
             admitted_at = max(spans[0][0], spans[1][0]) / 1000.
-            self.engine.admit({k: m[k] for k in ('id', 'event_id', 'end', 'category', 'tokens', 'outcomes')}, admitted_at)
+            self.engine.admit({k: m[k] for k in ('id', 'event_id', 'end', 'category', 'tokens', 'outcomes', 'related_event') if k in m}, admitted_at)
             self.counts['admitted'] += 1
             self.counts['scheduled'] += len(self.horizons)
 
@@ -205,8 +211,26 @@ class Replay:
             row = json.loads(r['payload'])
             if row.get('accepted') and r['id'] not in done and row['market'] in self.markets:
                 heap.append(self._exec_event(row))
+        for cid, rec in sorted(self.settlements.items()):
+            t = rec.get('historical_available_at')
+            if cid not in self.markets or rec.get('status') != 'verified':
+                continue
+            if t is None:
+                self.settle_stats['without_availability_time'] += 1   # no supportable release time: the position stays committed
+                continue
+            heap.append((float(t), 2, f'settle:{cid}', 'settle', rec))   # priority 2: after an acquisition at the same instant (conservative)
         heapq.heapify(heap)
         return heap
+
+    def _apply_settlement(self, cid, rec, at_acquisition=False):
+        applied = 0
+        for r in self.engine.db.execute('SELECT id FROM positions WHERE market=? AND settled=0', (cid,)).fetchall():
+            if self.engine.settle_onchain(r['id'], rec['proof']):
+                applied += 1
+        self.settle_stats['applied'] += applied
+        if at_acquisition:
+            self.settle_stats['opened_after_availability'] += applied
+        return applied
 
     def step(self, until=math.inf):
         engine, table = self.engine, self.table
@@ -236,6 +260,8 @@ class Replay:
                 for row in rows:
                     if row.get('accepted'):
                         heapq.heappush(heap, self._exec_event(row))
+            elif kind == 'settle':
+                self._apply_settlement(ident.split(':', 1)[1], index)
             elif kind == 'exec':
                 market_id = ident.split(':')[1]
                 token = engine.db.execute('SELECT payload FROM decisions WHERE id=?', (ident,)).fetchone()
@@ -249,6 +275,9 @@ class Replay:
                 else:
                     observed = ts if self.exec_mode == 'state_in_force' else book['received_at']
                     engine.attempt(ident, book['book_id'], book, observed, True, processed_at=observed)
+                    late = self.settlements.get(market_id.lower())
+                    if late and late.get('status') == 'verified' and late.get('historical_available_at') is not None and late['historical_available_at'] <= observed:
+                        self._apply_settlement(market_id, late, at_acquisition=True)
             else:
                 engine.attempt(ident, 'none', None, ts, True, processed_at=ts)
         self.processed += n

@@ -21,7 +21,7 @@ from appl.em1_paper.genuine import QuoteTable, Source
 from appl.em1_paper.universe import build_markets
 from appl.entry_models.em1 import Bundle
 from appl.ingestion import vike
-from appl.multi_strategy import compare, freeze, registration, runner
+from appl.multi_strategy import amendment, compare, freeze, ledger, registration, runner
 from appl.multi_strategy import settlement as S
 from appl.multi_strategy.quota import QuotaState
 
@@ -86,9 +86,16 @@ def stage_register():
     return {'registration_hash': registration.write(ROOT)}
 
 
+def stage_register_amendment():
+    return {'amendment_hash': amendment.write(ROOT), 'file': amendment.AMENDMENT_FILE}
+
+
 def stage_verify():
     doc = registration.verify(ROOT)
-    return {'registration_hash': doc['registration_hash'], 'strategies': sorted(doc['strategies_included']), 'status': doc['status']}
+    out = {'registration_hash': doc['registration_hash'], 'strategies': sorted(doc['strategies_included']), 'status': doc['status']}
+    am = amendment.verify(ROOT)                      # TARGET50 + accounting replay: registered before any journal, constants equal the executed ones
+    out['amendment'] = {'id': am['id'], 'amendment_hash': am['amendment_hash'], 'frozen_utc': am['frozen_utc']}
+    return out
 
 
 def lookup_order():
@@ -181,6 +188,7 @@ def journal_parts(engine):
 
 def stage_replay():
     doc = registration.verify(ROOT)
+    amendment.verify(ROOT)
     if not (OUT / 'candidate_manifest.json').exists():
         raise SystemExit('no candidate manifest; run `manifest` first')
     manifest_text = (OUT / 'candidate_manifest.json').read_text()
@@ -254,6 +262,7 @@ def priority_order(engines):
 
 def stage_settle(max_requests=None, clock=time.time):
     registration.verify(ROOT)
+    amendment.verify(ROOT)
     engines = open_engines()
     verify_journals_unchanged(engines)
     manifest = json.loads((OUT / 'candidate_manifest.json').read_text())
@@ -296,8 +305,72 @@ def stage_settle(max_requests=None, clock=time.time):
 
 
 # ---------------------------------------------------------------------------------------------------------------------
+def policy_label(arm, strategy_id):
+    from appl.multi_strategy.dashboard_data import portfolio_group
+    return portfolio_group(arm, strategy_id)
+
+
+def stage_ledger(now=None):
+    """Accounting replay with historical capital recycling. Runs only after the journals are frozen and verified unchanged;
+    copies the frozen decisions; never invokes a strategy. Derived data: rebuilt from scratch every time."""
+    registration.verify(ROOT)
+    amendment.verify(ROOT)
+    engines = open_engines()
+    verify_journals_unchanged(engines)
+    now = now or time.time()
+    manifest = json.loads((OUT / 'candidate_manifest.json').read_text())
+    rec = json.loads((STATE / 'journal_record.json').read_text())
+    am = amendment.verify(ROOT)
+    tokens_of = {m['id']: m['tokens'] for m in manifest['markets']}
+    data, digests = archive_frame()
+    table = quote_table(data, digests)
+    cache = S.ProofCache(STATE / 'proof_cache.jsonl')
+    result, info, divergence = {}, {}, {}
+    for (sid, mode), eng in sorted(engines.items()):
+        if mode != 'first_row_in_window':
+            continue
+        arms = [r[0] for r in eng.db.execute('SELECT arm FROM cash ORDER BY arm')]
+        frozen_decisions_sha = journal_parts(eng)[0]
+        led, meta = ledger.build_ledger(STATE / runner.db_name(sid, mode), STATE / 'ledger' / ledger.ledger_name(sid, mode),
+                                        manifest['markets'], table, tuple(arms), cache, tokens_of, initial_capital=eng.initial_capital)
+        if meta['decisions_sha256'] != frozen_decisions_sha:
+            raise SystemExit(f'{sid}: the ledger decisions differ from the frozen journal; refusing')
+        frozen_exec = {r[0]: json.loads(r[1]) for r in eng.db.execute('SELECT id,payload FROM executions')}
+        led_exec = {r[0]: json.loads(r[1]) for r in led.db.execute('SELECT id,payload FROM executions')}
+        diff = sum(1 for k in set(frozen_exec) | set(led_exec)
+                   if (frozen_exec.get(k) or {}).get('executed') != (led_exec.get(k) or {}).get('executed')
+                   or abs(((frozen_exec.get(k) or {}).get('total_acquisition_cost') or 0.) - ((led_exec.get(k) or {}).get('total_acquisition_cost') or 0.)) > 1e-9)
+        divergence[sid] = diff
+        info[sid] = meta | {'executions_differing_from_frozen_basis': diff}
+        result[sid] = {}
+        for arm in arms:
+            m = ledger.ledger_metrics(led, arm, now, policy_label=policy_label(arm, sid))
+            cash = m['available_cash']
+            realized = (m['net_realized_pnl'] or 0.)
+            m['accounting_identity_ok'] = abs(m['cost_basis_equity'] - (m['initial_capital'] + realized)) < 1e-6 and cash >= -1e-9
+            result[sid][arm] = m
+        led.close()
+    for e in engines.values():
+        e.close()
+    payload = {'registration_hash': rec['registration_hash'], 'amendment_hash': am['amendment_hash'], 'combined_journal_sha256': rec['combined_journal_sha256'],
+               'data_kind': 'RECORDED', 'journals_verified_unchanged_utc': datetime.now(timezone.utc).isoformat(), 'as_of_epoch': now,
+               'label': 'RETROSPECTIVE recorded top-of-book accounting replay (historical capital recycling); hypothetical paper simulation; not prospective, not confirmation',
+               'replay_info': info, 'portfolios': result}
+    jdump(OUT / 'portfolio_ledgers.json', payload)
+    with (ROOT / 'experiments/results/registry.jsonl').open('a') as handle:
+        handle.write(json.dumps({'run': 'multi_strategy_economic_1_ledger', 'utc': datetime.now(timezone.utc).isoformat(), 'registration_hash': rec['registration_hash'],
+                                 'amendment_hash': am['amendment_hash'], 'journal_sha256': rec['combined_journal_sha256'],
+                                 'portfolios': {sid: {arm: {'acquisitions': m['acquisitions'], 'settled': m['settled_positions'], 'net_realized_pnl': m['net_realized_pnl'],
+                                                            'mean_utilization': (m['utilization_acquisition_window'] or {}).get('mean')}
+                                                      for arm, m in d.items() if arm in (runner.REFERENCE_ARM, runner.TARGET_ARM)} for sid, d in result.items()}},
+                                sort_keys=True, default=str) + '\n')
+    return {'strategies': sorted(result), 'executions_differing_from_frozen_basis': divergence,
+            'records': {sid: {'settlement_records_available': i['settlement_records_available'], 'applied': i['applied'], 'opened_after_availability': i['opened_after_availability']} for sid, i in info.items()}}
+
+
 def stage_compare(now=None):
     registration.verify(ROOT)
+    amendment.verify(ROOT)
     engines = open_engines()
     verify_journals_unchanged(engines)
     manifest = json.loads((OUT / 'candidate_manifest.json').read_text())

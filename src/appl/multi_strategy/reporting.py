@@ -13,10 +13,11 @@ from pathlib import Path
 
 import yaml
 
-from appl.multi_strategy import registration, runner
+from appl.multi_strategy import amendment, dashboard as dashboard_mod, registration, runner
 from appl.multi_strategy.interface import canonical_hash
 
 OUT_NAME = 'reports/multi_strategy_economic'
+WRAPPED_COLLATERAL_CANDIDATE = '0x3A3BD7bb9528E159577F7C2e685CC81A765002E2'   # unverified, see archive_mapping_check
 RESET_UTC = '2026-12-02T00:00:00Z'
 
 
@@ -47,8 +48,8 @@ def facts(root: Path) -> dict:
          'recon': _j(out / 'historical_lead_reconstruction.json'), 'polygon': _j(out / 'blockchain_access_audit.json'),
          'probe': _j(out / 'vike_quota_probe.json'), 'quota': _j(root / 'data/multi_strategy/quota_state.json', {}),
          'journal': _j(root / 'data/multi_strategy/journal_record.json'), 'manifest_summary': None,
-         'portfolio': _j(out / 'portfolio_comparison.json'), 'execution': _j(out / 'strategy_execution_comparison.json'),
-         'stats': _j(out / 'statistical_evaluation.json'), 'settle_status': _j(out / 'settlement_status.json'),
+         'portfolio': _j(out / 'portfolio_comparison.json'), 'ledgers': _j(out / 'portfolio_ledgers.json'), 'execution': _j(out / 'strategy_execution_comparison.json'),
+         'stats': _j(out / 'statistical_evaluation.json'), 'amendment': (yaml.safe_load((root / amendment.AMENDMENT_FILE).read_text()) if (root / amendment.AMENDMENT_FILE).exists() else None), 'settle_status': _j(out / 'settlement_status.json'),
          'ledger': _j(root / 'data/download_ledger.json', {'entries': []}), 'profile': _j(root / 'data/resource_profile.json', {})}
     m = out / 'candidate_manifest.json'
     if m.exists():
@@ -80,7 +81,14 @@ def archive_mapping_check(root: Path) -> dict:
         for r in d.to_dicts():
             toks.setdefault(r['condition_id'].lower(), set()).add(r['token_id'])
     ok = sum(1 for c, t in toks.items() if t == {binary_position_id(c, i, USDC_E) for i in (1, 2)})
-    return {'available': True, 'conditions': len(toks), 'match_derived_binary_ids': ok, 'not_match': len(toks) - ok}
+    unmatched = [c for c, t in toks.items() if t != {binary_position_id(c, i, USDC_E) for i in (1, 2)}]
+    # ASSUMPTION (unverified): the wrapped-collateral address used by neg-risk markets, recalled from public documentation, NOT checked on chain.
+    wrapped = sum(1 for c in unmatched if toks[c] == {binary_position_id(c, i, WRAPPED_COLLATERAL_CANDIDATE) for i in (1, 2)})
+    return {'available': True, 'conditions': len(toks), 'match_derived_binary_ids': ok, 'not_match': len(toks) - ok,
+            'unmatched_that_equal_ids_derived_from_the_wrapped_collateral_candidate': wrapped,
+            'finding': ('Every unmatched condition equals the position ids derived from a wrapped-collateral address, which is consistent with neg-risk markets (the Vike neg_risk flag decides). '
+                        'The exact matches show the ids are CTF position ids under that collateral, but the address provenance and the way neg-risk conditions resolve are UNVERIFIED and not part of the registered protocol, so these conditions stay excluded and counted. '
+                        'Covering them would need an on-chain check of the address and a new amendment BEFORE any outcome is read; nothing was changed.')}
 
 
 def favourite_ceilings(frozen) -> dict:
@@ -119,6 +127,11 @@ def quota_plan(f) -> dict:
                            'day_1_after_reset': {'metadata_lookups': day1, 'settlement_hints': 0, 'reserve': reserve + (usable - day1)},
                            'day_2': {'metadata_lookups': day2_lookup, 'settlement_hints': day2_hints, 'reserve': reserve},
                            'later_days': {'settlement_hints_per_day': usable, 'reserve': reserve}},
+            'portfolio_additions_cost_no_requests': ('TARGET50 portfolios, the accounting ledger and the dashboard add ZERO provider and ZERO RPC requests: one verified proof per condition is cached once and applied '
+                                                     'to every portfolio of every strategy; the ledger reads the cache only; opening the dashboard reads local files only'),
+            'before_reset': 'no request is made before the provider reset; the quota state file refuses to poll while remaining <= the reserve',
+            'december_2_launch': {'command': '.venv/bin/python scripts/multi_strategy_pilot.py run', 'repeat_after_each_utc_midnight_until_complete': True,
+                                  'requires_engineering_intervention': False},
             'why_hints_wait': 'the universe is frozen only when every lookup is done; the replay then identifies the actual simulated positions; '
                               'only then are hints requested, positions first (tier 1), in-cell replication conditions second (tier 2)',
             'settlement_days_needed_for_N_conditions_with_hints': {str(n): math.ceil(n / usable) for n in (10, 50, 100, 200, 375, 500)},
@@ -209,7 +222,13 @@ def implementation_checklist(f, tests) -> dict:
         (11, 'Produce exact commands for the December 2 evaluation', 'done', 'operational_commands.md; `run` stops safely and resumes'),
         (12, 'Real economic evaluation', 'BLOCKED', 'Vike quota resets 2026-12-02 00:00 UTC (provider header), then lookups need two days'),
         (13, 'Hugging Face v2 source', 'assessed, not acquired', 'data_source_assessment.md: coverage inside the protected window, upstream terms not stated, 52.9 GB total'),
-        (14, 'Historical fee evidence', 'not obtainable', 'fees stay an assumed schedule with 0x, 1x, 2x sensitivity')]
+        (14, 'Historical fee evidence', 'not obtainable', 'fees stay an assumed schedule with 0x, 1x, 2x sensitivity'),
+        (15, 'Amendment A1: TARGET50 registered before outcome access', 'done', 'config/amendment_multi_strategy_A1_target50.yaml (hash-bound, verified at every stage; base registration unchanged)'),
+        (16, 'TARGET50 allocation integrated in the shared engine', 'done', 'allocation.target_budget called from Engine._attempt_locked; tests/test_ms_target50.py'),
+        (17, 'Settlement-merged accounting replay (historical capital recycling)', 'done', 'src/appl/multi_strategy/ledger.py; frozen decisions copied byte for byte'),
+        (18, 'Dashboard with leaderboard, detail, charts, diagnostics', 'done', 'dashboard.html (self-contained, no network); tests/test_ms_dashboard.py; synthetic fixture rendered and inspected'),
+        (19, 'December 2 workflow includes ledger and dashboard', 'done', 'scripts/multi_strategy_pilot.py run; tests/test_ms_driver.py'),
+        (20, 'Real economic evaluation of reference and TARGET50', 'BLOCKED', 'same external blocker as item 12: provider quota resets 2026-12-02 00:00 UTC')]
     return {'kind': 'implementation_checklist', 'items': [{'n': n, 'item': i, 'status': s, 'evidence': e} for n, i, s, e in items], 'tests': tests}
 
 
@@ -278,77 +297,6 @@ def rows_for_dashboard(f):
     return rows
 
 
-def dashboard(f, tests) -> str:
-    e = html.escape
-    rows = rows_for_dashboard(f)
-    ev = (_j(f['root'] / 'reports/v3/entry_price_analysis.json') or {}).get('a2_scenarios', {})
-    a2 = (((ev.get('primary') or {}).get('economics') or {}).get('a2') or {}).get('economics') or {}
-    a2x2 = ((((ev.get('fees_x2') or {}).get('economics') or {}).get('a2') or {}).get('economics') or {})
-    leads = (_j(f['root'] / 'reports/v3/hypothesis_results.json') or {}).get('leads_reanalysis', {}).get('a2_fresh_events', {})
-    last = f['quota'].get('last') or {}
-    css = ('body{font:15px/1.5 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;margin:0;background:#f6f6f4;color:#1b1b1b}'
-           'main{max-width:1180px;margin:0 auto;padding:28px 24px 60px}h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:34px 0 8px;border-top:2px solid #1b1b1b;padding-top:14px}'
-           'p.sub{color:#555;margin:0 0 18px}table{border-collapse:collapse;width:100%;background:#fff;font-size:13px}th,td{border:1px solid #d9d9d4;padding:6px 8px;text-align:left;vertical-align:top}'
-           'th{background:#ececE6;font-weight:600}td.n{text-align:right;font-variant-numeric:tabular-nums}.pend{color:#8a5a00;font-weight:600}.na{color:#777;font-style:italic}'
-           '.banner{background:#fff4d6;border:1px solid #e2c36a;padding:12px 14px;margin:14px 0}.note{background:#fff;border:1px solid #d9d9d4;padding:10px 14px;margin:10px 0}'
-           'small{color:#555}@media(prefers-color-scheme:dark){body{background:#161616;color:#eee}table,.note{background:#202020}th{background:#2a2a2a}th,td,.note{border-color:#3a3a3a}.banner{background:#3a3014;border-color:#6b5a1f}p.sub,small{color:#aaa}}')
-
-    def cell(r, key, pct=False, money=False):
-        if r['state'] == 'PENDING':
-            return '<td class="pend">pending</td>'
-        v = r.get(key)
-        if v is None:
-            return '<td class="na">unavailable</td>'
-        if isinstance(v, (int,)) and not pct:
-            return f'<td class="n">{v}</td>'
-        return f'<td class="n">{"$" if money else ""}{fmt(v, pct=pct)}</td>'
-    body = []
-    body.append(f'<h1>AP Prediction Lab: multi-strategy recorded-market comparison</h1><p class="sub">Private deterministic paper research. No order, wallet or key. '
-                f'Registration {e(f["reg"]["registration_hash"][:16])}. Generated {datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")}.</p>')
-    body.append(f'<div class="banner"><b>Status: no genuine recorded-market result exists yet.</b> The provider quota is 0 of {last.get("limit", 400)} until its reset header '
-                f'({e(str(last.get("reset_raw")))}, read as {RESET_UTC}). Market end dates cost one request each ({f["lookup"]["remaining"]} of {f["lookup"]["pool"]} still needed). '
-                f'Cells below that read PENDING hold no number on purpose; a strategy with no acquisition shows <i>unavailable</i>, never 0%.</div>')
-    body.append('<h2>3. Genuine recorded top-of-book economic evaluation (one UTC day, 2026-11-16, assumed fees)</h2>'
-                '<p class="sub">Standard portfolio S1-P0-T600, $1,000. Retrospective, one day, top of book only: a measurement for shortlisting, never an income estimate.</p>')
-    head = ['Strategy', 'Evidence class', 'Decisions', 'Eligible', 'Acquired', 'Settled', 'Pending', 'Gross P&amp;L', 'Net P&amp;L', 'Net / initial', 'Net / deployed', 'Utilisation (mean)',
-            'Win rate', 'Mean loss', 'Top-5 profit share', 'Screen', 'Evidence limitations']
-    t = ['<table><tr>' + ''.join(f'<th>{h}</th>' for h in head) + '</tr>']
-    for r in rows:
-        if r['state'] == 'PENDING':
-            t.append(f'<tr><td><b>{e(r["id"])}</b></td><td>{e(r["evidence"])}</td><td class="pend" colspan="14">PENDING: no replay, settlement or outcome exists yet</td><td><small>{e(r["limits"])}</small></td></tr>')
-            continue
-        screen = '<td class="pend">pending</td>' if r['state'] == 'PENDING' else f'<td>{e(r["screen"][0])}<br><small>{e("; ".join(r["screen"][1]))}</small></td>'
-        t.append(f'<tr><td><b>{e(r["id"])}</b></td><td>{e(r["evidence"])}</td>' + cell(r, 'decisions') + cell(r, 'eligible') + cell(r, 'acquired') + cell(r, 'settled') + cell(r, 'pending')
-                 + cell(r, 'gross', money=True) + cell(r, 'net', money=True) + cell(r, 'net_ret', pct=True) + cell(r, 'dep_ret', pct=True) + cell(r, 'util', pct=True) + cell(r, 'win', pct=True)
-                 + cell(r, 'loss', money=True) + cell(r, 'conc', pct=True) + screen + f'<td><small>{e(r["limits"])}</small></td></tr>')
-    t.append('<tr><td><b>B0 market-implied</b></td><td>predictive control</td><td colspan="14" class="na">never trades; its Brier score is reported beside each C5 model</td><td></td></tr>')
-    t.append('<tr><td><b>B2 cash</b></td><td>no-trade benchmark</td><td colspan="14">exactly 0.00 by construction</td><td></td></tr></table>')
-    body.append(''.join(t))
-    # section 1
-    n_a2 = a2.get('n_positions')
-    body.append('<h2>1. Historical L2 assumed-fill evidence (consumed A2 sample, trade-derived prices, assumed fills)</h2><div class="note">'
-                f'EM1 on A2: {n_a2} positions, {a2.get("n_events")} events; net per dollar {fmt((a2.get("net_per_dollar") or {}).get("est"), True)} '
-                f'[{fmt((a2.get("net_per_dollar") or {}).get("lo"), True)}, {fmt((a2.get("net_per_dollar") or {}).get("hi"), True)}] at base costs; '
-                f'fees doubled: {fmt(((a2x2.get("net_per_dollar") or {}).get("est")), True)}. Top-5 events carry {fmt(a2.get("top5_event_profit_share"), True)} of profit. '
-                'The sample is consumed: it cannot be used again for selection or validation. Not execution evidence.</div>')
-    lt = ['<table><tr><th>Lead</th><th>Named side</th><th>Training-pool gap</th><th>Fresh A2 gap (aggregate, previously authorised)</th><th>A2 events</th><th>A2 p (nominal)</th></tr>']
-    for name, l in (f['recon'] or {}).get('leads', {}).items():
-        a = leads.get(name, {})
-        lt.append(f'<tr><td>{e(name)}</td><td>{e(l["named_side"])}</td><td class="n">{l["training_pool_gap"] * 100:+.1f}c</td><td class="n">{(a.get("diff_est") or 0) * 100:+.1f}c</td>'
-                  f'<td class="n">{a.get("n_events", "")}</td><td class="n">{a.get("p", "")}</td></tr>')
-    body.append(''.join(lt) + '</table><small>Gap = outcome frequency minus price of the NAMED contract. Positive: the named contract won more often than priced. A gap is not an edge until it exceeds costs.</small>')
-    # section 2
-    body.append('<h2>2. Recorded-depth engineering demonstrations (synthetic archives)</h2><div class="note">'
-                f'These tests prove the plumbing (identical observations for every strategy, separate portfolios, shared proof reuse, quota stop and resume, historical timing). '
-                f'Test suite: {e(str((tests or {}).get("summary", "not run in this report")))}. Synthetic runs produce no return that is shown or counted as evidence.</div>')
-    body.append('<h2>4. Independent prospective evidence</h2><div class="note">None. No frozen candidate has a prospective paper run. The first prospective evidence needs a new dataset, '
-                'a new registration and a hand-started foreground observation after a shortlist exists.</div>')
-    body.append(f'<h2>Universe and quota</h2><div class="note">Market lookups: {f["lookup"]["looked_up"]} of {f["lookup"]["pool"]} done. Archive tokens that do not equal the derived ordinary-binary '
-                f'position ids ({f["mapping"].get("not_match")} of {f["mapping"].get("conditions")}) cannot be settled by the supported mechanism and will be excluded and counted. Event identity is unavailable from the archive: condition and '
-                'slug-family clusters are reported separately and neither is called independent events.</div>')
-    return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Multi-strategy comparison</title><style>{css}</style></head><body><main>{"".join(body)}</main></body></html>'
-
-
 # ---------------------------------------------------------------------------------------------------------------------------
 def generate(root, run_tests=False) -> dict:
     root = Path(root)
@@ -364,6 +312,15 @@ def generate(root, run_tests=False) -> dict:
                  'new_multi_strategy_tests': len(new), 'baseline_before_this_campaign': '618 passed, 5 skipped', 'run_utc': datetime.now(timezone.utc).isoformat()}
         _write(out / 'test_results.json', tests)
     tests = tests or {'summary': 'not run in this invocation'}
+    files = [str(p.relative_to(root)) for p in sorted((root / 'tests').glob('test_ms_*.py')) if p.name in ('test_ms_target50.py', 'test_ms_amendment.py', 'test_ms_dashboard.py', 'test_ms_workflow.py')]
+    coll = subprocess.run([sys.executable, '-m', 'pytest', '--collect-only', '-q', *files], cwd=root, capture_output=True, text=True)
+    ids = [l for l in coll.stdout.splitlines() if '::' in l]
+    _write(out / 'portfolio_allocation_tests.json', {'kind': 'portfolio_allocation_tests', 'files': files, 'count': len(ids), 'tests': ids,
+                                                     'covers': ['independent $1,000 portfolios', 'TARGET50 allocation', 'insufficient opportunities, no forced investment', 'event and related-group exposure caps',
+                                                                'cash and recorded-depth constraints', 'changing equity', 'unresolved positions', 'settlement capital recycling',
+                                                                'shared settlement proof reuse', 'dashboard with zero, pending, winning and losing positions', 'missing risk marks',
+                                                                'evidence labels', 'interrupted workflow', 'quota exhaustion and resume'],
+                                                     'fixtures': 'all synthetic and labelled; none is a research result'})
     _write(out / 'strategy_registry.json', strategy_registry(f))
     _write(out / 'quota_plan.json', quota_plan(f))
     _write(out / 'settlement_capacity.json', settlement_capacity(f))
@@ -375,11 +332,43 @@ def generate(root, run_tests=False) -> dict:
             _write(out / f'{name}.json', pending(label, 'the outcome-blind universe cannot be frozen until all market end dates are looked up; no replay, settlement or outcome exists'))
     f = facts(root)                          # reload so freshly written result files feed the dashboard
     (out / 'preregistration.yaml').write_bytes((root / registration.PREREG_FILE).read_bytes())
-    (out / 'dashboard.html').write_text(dashboard(f, tests))
+    am_path = root / amendment.AMENDMENT_FILE
+    if am_path.exists():
+        (out / 'amendment_A1_target50.yaml').write_bytes(am_path.read_bytes())
+        am = yaml.safe_load(am_path.read_text())
+        _write(out / 'target50_configuration.json', {'kind': 'target50_configuration', 'amendment_id': am['id'], 'amendment_hash': am['amendment_hash'], 'frozen_utc': am['frozen_utc'],
+                                                      'arm': runner.TARGET_ARM, 'reference_arm': runner.REFERENCE_ARM, 'portfolios': am['portfolios'], 'target50': am['target50'],
+                                                      'accounting_replay': am['accounting_replay']})
+    _write(out / 'strategy_comparison_schema.json', comparison_schema())
+    dashboard_mod.write(root)
     for name, text in (('executive_report.md', executive_report(f, tests)), ('strategy_selection_rationale.md', selection_rationale(f)),
                        ('data_source_assessment.md', data_source_assessment(f)), ('operational_commands.md', operational_commands())):
         (out / name).write_text(text)
     return {'written': sorted(p.name for p in out.iterdir())}
+
+
+def comparison_schema() -> dict:
+    """The shape of the comparison files, so a reader (or a later tool) can use them without reading the code."""
+    return {
+        'kind': 'strategy_comparison_schema',
+        'files': {
+            'portfolio_comparison.json': 'FROZEN-JOURNAL basis (registered conservative pending accounting, no recycling): {strategy_id: {mode: {arm: metrics}}}',
+            'portfolio_ledgers.json': 'HISTORICAL-RECYCLING ledger basis (settlements merged at historical availability): {portfolios: {strategy_id: {arm: metrics}}, replay_info}',
+            'strategy_execution_comparison.json': 'funnel counts per strategy, mode and arm', 'statistical_evaluation.json': 'replication, Brier and Holm-adjusted bookkeeping',
+            'settlement_status.json': 'last settle stage summary (verified, pending, stopped reason)', 'dashboard.html': 'self-contained local dashboard built from the files above'},
+        'portfolio_groups': {'REFERENCE': runner.REFERENCE_ARM, 'TARGET50': runner.TARGET_ARM, 'EM1-RESEARCH': list(runner.EM1_ARMS), 'STAGE-B': list(runner.OTHER_ARMS[1:])},
+        'ledger_metrics_fields': {
+            'identity': ['arm', 'policy', 'accounting_basis', 'initial_capital (always 1000, independent per portfolio)'],
+            'capital': ['cost_basis_equity', 'available_cash', 'committed_acquisition_cost', 'pending_acquisition_attempts', 'current_capital_utilization', 'capital_turnover', 'dollar_days_deployed'],
+            'utilization': ['utilization_acquisition_window', 'utilization_through_observation_end: {mean, median, peak, time_above_25/50/75/90pct, dollar_days_deployed, window_days}'],
+            'performance': ['acquisitions', 'settled_positions', 'pending_positions', 'net_realized_pnl (null = nothing settled)', 'gross_pnl_before_fees', 'fees_assumed', 'return_on_initial_capital',
+                            'return_on_deployed_capital_settled', 'win_rate', 'mean_winning_position', 'mean_losing_position', 'economic_results (UNAVAILABLE | PENDING | PARTIAL | COMPLETE)'],
+            'risk': ['breakeven_win_frequency', 'average_profit_over_average_loss', 'winners_needed_to_offset_one_loser', 'worst_settled_position', 'largest_single_event_loss',
+                     'largest_single_event_profit', 'profit_concentration', 'realized_return_dispersion_std', 'max_exposure {position, event_simultaneous, condition_simultaneous, related_group}', 'drawdown {value, fraction_of_peak, basis}'],
+            'diagnostics': ['unused_capital: counts by cause', 'target (TARGET50 only): executed_by_binding_constraint, blocked_by_reason, exposure-cap share and dollars withheld'],
+            'detail': ['series: step series {ts, cash, committed, equity, realized, utilization}', 'positions: one row per accepted decision with execution and settlement evidence', 'periods']},
+        'null_semantics': 'null means not computable (no acquisition or nothing settled), never zero. PENDING and N/A are rendered by the dashboard; no placeholder return exists.',
+        'evidence_labels': {'RECORDED': 'real recorded archive, retrospective', 'SYNTHETIC-FIXTURE': 'invented test data, never written to this directory'}}
 
 
 def executive_report(f, tests) -> str:
@@ -400,18 +389,38 @@ def executive_report(f, tests) -> str:
             m = d['first_row_in_window'][runner.PRIMARY_ARM]
             lines.append(f"| {sid} | {m['acquisitions']} | {m['settled_positions']} | {m['pending_positions']} | {fmt(m['net_realized_pnl'])} | {fmt(m['return_on_deployed_capital_settled'], True)} | {m['screen'][0]} |")
         lines.append('')
+    am = f.get('amendment')
+    lines += ['## Portfolio allocation (amendment A1, registered before any outcome access)', '',
+              f"Every executable strategy has two independent $1,000 hypothetical portfolios: the registered reference ({runner.REFERENCE_ARM}) and TARGET50 ({runner.TARGET_ARM}). "
+              'TARGET50 sizes each acquisition from cost-basis equity (cash plus unsettled acquisition cost): at most 5% of equity per position, 5% per event (slug-family proxy, not a verified event), '
+              '10% per verified related-event group (inactive here: none exist), and it stops when committed cost reaches 50% of equity. It never forces an investment, never raises a price ceiling, '
+              'never assumes unlimited depth. The limits are new experimental parameters, not proven optimal, and are not applied to any reference portfolio. '
+              'Utilisation below 50% is a valid outcome and is not inferior performance.', '',
+              'Capital recycling: the frozen journals keep the registered conservative pending accounting. A separately labelled accounting replay (`ledger.py`) then merges verified settlements at their historical availability time '
+              '(block time + 127) into the chronological stream, copying the frozen decisions byte for byte and never changing which opportunities qualified.', '']
+    led = f.get('ledgers')
+    if led:
+        lines += ['### Ledger-basis results (generated from `portfolio_ledgers.json`)', '', '| Strategy | Policy | Acquired | Settled | Pending | Net P&L | Return on $1,000 | Mean utilisation | Status |', '|---|---|---:|---:|---:|---:|---:|---:|---|']
+        for sid, d in sorted(led['portfolios'].items()):
+            for arm in (runner.REFERENCE_ARM, runner.TARGET_ARM):
+                m = d.get(arm)
+                if m:
+                    u = (m.get('utilization_acquisition_window') or {}).get('mean')
+                    lines.append(f"| {sid} | {m['policy']} | {m['acquisitions']} | {m['settled_positions']} | {m['pending_positions']} | {fmt(m['net_realized_pnl'])} | {fmt(m['return_on_initial_capital'], True)} | {fmt(u, True)} | {m['economic_results']} |")
+        lines += ['', 'A portfolio without positions holds its $1,000 in cash; that is not evidence of profit or loss. No strategy is ranked or declared a winner.', '']
     lines += ['## What was built and verified (all tested, none of it evidence)', '',
               '1. A common deterministic strategy interface. The input type has no outcome or clock field; EM1 through the interface is proven identical to the legacy path.',
               '2. Eight registered strategies and two controls run through one engine, one observation table and one outcome-blind universe, each with its own $1,000 portfolio.',
               '3. Recovered lead orientation: the gap is outcome frequency minus the price of the NAMED contract, so a positive gap means acquiring the named side. The V3 prose that said the opposite was already corrected in the V3.1 annotations; the code was never wrong.',
               '4. Frozen parameters from pre-2026-10-01 training data only; original C5 betas reused after a bit-level refit match; registration hash-verified at every stage.',
               '5. A persistent quota state that refuses to poll an exhausted endpoint, a resumable checkpointed lookup, a shared resolution-proof cache with one proof per condition applied idempotently to every portfolio, and historical capital availability kept apart from verification time.',
-              '6. A Polygon access audit and settlement capacity analysis (measured and extrapolated numbers are labelled).', '',
+              '6. A Polygon access audit and settlement capacity analysis (measured and extrapolated numbers are labelled).',
+              '7. TARGET50 dynamic allocation inside the shared engine, the settlement-merged accounting replay, and a self-contained local dashboard that makes no network request.', '',
               '## Findings that matter now', '',
               '* **The leads are calibration gaps, not acquisition rules.** No original economic rule was ever frozen for them (EM1 is the only one). The rules here are new and exploratory: ceiling = frozen training frequency minus a margin of 2 standard errors minus fee.',
               f"* **Calibrated favourite rules cannot be eligible.** With the conservative margin the FAV90 ceiling is {fc['FAV90']['ceiling_politics_rate']:.3f} against a region of {fc['FAV90']['region_lo']} to {fc['FAV90']['region_hi']}, and FAV98 {fc['FAV98']['ceiling_politics_rate']:.3f} against {fc['FAV98']['region_lo']} to {fc['FAV98']['region_hi']} (politics fee rate). A perfect training record does not make a 98 cent price attractive. Whether buying favourites pays is answered by the B1 benchmark, with breakeven frequency, loss size and tail reported.",
               '* **No low-price hypothesis was recoverable.** V1 S13 (favourite-longshot) failed 7 of 8; V2 longshot cells have negative gaps. The recollection of promising cheap contracts most plausibly traces to the reversed V3 sentence about the first-listed contract priced 30 to 40 percent. It wins LESS often than priced; the profitable orientation is the complement, which CAL60-30D already covers.',
-              f"* **{f['mapping'].get('not_match')} of {f['mapping'].get('conditions')} archive conditions have token ids that are not ordinary USDC.e binary position ids** and cannot be settled by the supported mechanism; they will be excluded and counted.",
+              f"* **{f['mapping'].get('not_match')} of {f['mapping'].get('conditions')} archive conditions have token ids that are not ordinary USDC.e binary position ids** and cannot be settled by the supported mechanism; they will be excluded and counted. {f['mapping'].get('finding', '')}",
               '* **Block time is 1.5 s, not 2.1 s.** The default cursor cadence (40 blocks/min) only matches chain growth, so retrospective settlement uses provider hints or a burst scan.',
               '* **The Hugging Face v2 archive is not usable for economic evaluation:** its reported November 13 to 15 coverage lies inside the protected V2 window, and upstream data terms are not stated (see `data_source_assessment.md`).', '',
               '## Not claimed', '',
@@ -481,8 +490,11 @@ cd ~/Projects/appredictionlab/ap-prediction-lab
 # 0. Optional: integrity check (resource profile, hashes, registration, lookup progress, quota state)
 .venv/bin/python scripts/multi_strategy_pilot.py check
 
-# 1. THE WHOLE WORKFLOW (verify, lookup, manifest, replay, settle, compare, report). Safe to repeat.
+# 1. THE WHOLE WORKFLOW (verify, lookup, manifest, replay, settle, accounting ledger, compare, report + dashboard). Safe to repeat.
 .venv/bin/python scripts/multi_strategy_pilot.py run
+
+# 2. Open or refresh the dashboard (reads local files only; never contacts Vike or Polygon)
+.venv/bin/python scripts/multi_strategy_pilot.py dashboard && open reports/multi_strategy_economic/dashboard.html
 ```
 
 `run` stops on its own when the provider quota is spent, prints how many lookups remain, keeps its checkpoint and exits. After the next reset
@@ -491,18 +503,23 @@ until every position is settled. Nothing is replayed until the lookup is complet
 
 Individual stages (each resumable):
 ```bash
-.venv/bin/python scripts/multi_strategy_pilot.py verify     # registration, frozen parameters, strategy hashes
+.venv/bin/python scripts/multi_strategy_pilot.py verify     # registration, amendment A1 (TARGET50), frozen parameters, strategy hashes
+.venv/bin/python scripts/multi_strategy_pilot.py register-amendment  # ONCE, before the first replay (already done; refuses to repeat)
 .venv/bin/python scripts/multi_strategy_pilot.py lookup     # market end dates, checkpointed; add --max-requests N to cap
 .venv/bin/python scripts/multi_strategy_pilot.py manifest   # outcome-blind universe (refuses while lookups are incomplete)
 .venv/bin/python scripts/multi_strategy_pilot.py replay     # all strategies on the shared observations; freezes the journals
 .venv/bin/python scripts/multi_strategy_pilot.py settle     # shared proofs, applied to every portfolio; stops on quota
-.venv/bin/python scripts/multi_strategy_pilot.py compare    # financial and statistical comparison
+.venv/bin/python scripts/multi_strategy_pilot.py ledger     # accounting replay with historical capital recycling (reads the proof cache only)
+.venv/bin/python scripts/multi_strategy_pilot.py compare    # financial and statistical comparison (frozen-journal basis)
 .venv/bin/python scripts/multi_strategy_pilot.py report     # regenerate every report file and dashboard.html
+.venv/bin/python scripts/multi_strategy_pilot.py dashboard  # regenerate only dashboard.html
 open reports/multi_strategy_economic/dashboard.html
 .venv/bin/python -m pytest -q                               # the full test suite
 ```
 Requirements: `VIKE_API_KEY` and `POLYGON_RPC_URL` in `.env` (never printed). If `replay` says a journal exists, it is frozen on purpose: it is verified, never overwritten.
 If a request ever fails after the reset, the stage stops after one attempt; do not loop it by hand.
+Opening the dashboard file in a browser makes no request: it is one file with its data embedded and a content-security policy that forbids network access. There is no server and no background service.
+If the provider quota is spent, `run` preserves every file and exits; run it again after the reset and it continues from the exact checkpoint. Frozen journals are never regenerated after outcome access.
 Do NOT also run `scripts/em1_economic_pilot.py settle`: EM1 is part of this run with the identical registered arms, and a second settlement would spend the same provider hint requests again.
 The market-metadata checkpoint `data/archive/vike/_market_lookup.jsonl` is shared by both drivers, so no lookup is ever paid twice.
 '''
