@@ -654,3 +654,20 @@ def test_utilization_summary_refuses_nonmonotonic_history():
     marks=[{'timestamp':100,'committed':0.},{'timestamp':50,'committed':500.}]
     result=time_weighted_utilization(marks,200,1000.)
     assert not result['available']
+
+
+def test_record_decision_refuses_incomplete_or_inconsistent_replay_input(tmp_path,bundle):
+    engine=Engine(tmp_path/'replay-input.db',bundle,arms=('S1-P0-T300',));engine.admit(market(),0)
+    with pytest.raises(ValueError, match='incomplete'):
+        engine.record_decision('m','1h',6400,{'accepted':False,'reason':'x'})
+    with pytest.raises(ValueError, match='side and token'):
+        engine.record_decision('m','1h',6400,{'p_hat':.5,'se':.1,'accepted':True,
+                                              'reason':'x','decision_ts':6400})
+    engine.close()
+
+
+def test_engine_rejects_duplicate_or_unsupported_arms(tmp_path,bundle):
+    with pytest.raises(ValueError, match='invalid arm'):
+        Engine(tmp_path/'dup.db',bundle,arms=('S1-P0-T300','S1-P0-T300'))
+    with pytest.raises(ValueError, match='allocation'):
+        Engine(tmp_path/'bad.db',bundle,arms=('S3-P0-T300',))

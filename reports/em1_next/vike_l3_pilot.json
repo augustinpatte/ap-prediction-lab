@@ -1,0 +1,43 @@
+{
+  "evidence_level": "L3 engineering pilot, not EM1 evidence",
+  "source": "data/v4_em1/vike_book_events.parquet (already local free sample)",
+  "market": {
+    "condition_id": "0x50c355dada92c2ba782740105490b65664788bb0dd68c5f413d948477dd69a6f",
+    "question": "Bitcoin Up or Down - November 27, 10:50AM-10:55AM ET",
+    "outcomes": [
+      "Up",
+      "Down"
+    ],
+    "winning_token": "50584183902413192919033095272276333466044311797986893745196842051740186370205",
+    "end_utc": "2026-11-27T15:55:00Z",
+    "restricted_flag": true
+  },
+  "snapshots_available": 4798,
+  "decision_utc": "2026-11-27T15:46:03.819000+00:00",
+  "chosen_snapshot_receipt_utc": "2026-11-27T15:51:05.206000+00:00",
+  "chosen_best_bid": 0.4,
+  "chosen_best_ask": 0.41,
+  "replay": {
+    "executions": 1,
+    "settled_positions": 1,
+    "realized_pnl": -10.291025,
+    "acquisition_cost": 10.291025,
+    "capital_utilization": {
+      "available": true,
+      "mean_utilization": 0.010291024999999999,
+      "median_utilization": 0.010291024999999999,
+      "peak_utilization": 0.010291024999999999,
+      "fraction_of_time_above_50pct": 0.0,
+      "fraction_of_time_above_75pct": 0.0,
+      "fraction_of_time_above_90pct": 0.0,
+      "capital_days_deployed": 3.51126437838826e-05,
+      "observed_days": 0.0034119675915550303
+    }
+  },
+  "limitations": [
+    "One 5-minute crypto market does not cover EM1 horizons.",
+    "The market is post-cutoff and was not used for training, but one market is not a sample.",
+    "The restricted flag is not treated as research permission.",
+    "This proves the replay path, not an economic advantage."
+  ]
+}

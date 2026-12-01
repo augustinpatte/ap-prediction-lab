@@ -1,0 +1,15 @@
+{
+  "active_storage_bytes": 274298952,
+  "active_storage_gb": 0.274298952,
+  "additional_usd": 0,
+  "cumulative_download_bytes": 3483237378,
+  "cumulative_download_gb": 3.483237378,
+  "distinction": "cumulative network consumption is not reduced by local retention cleanup",
+  "max_download_gb": 5.0,
+  "max_storage_gb": 5.0,
+  "profile": "baseline",
+  "profile_status": "reproducibility",
+  "remaining_download_bytes": 1516762622,
+  "remaining_storage_bytes": 4725701048,
+  "temporary_raw_retention_days": null
+}

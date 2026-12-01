@@ -32,6 +32,8 @@ def test_replay_executes_and_settles_a_recorded_decision():
     assert report['settled_positions'] == 1
     assert report['realized_pnl'] > 0
     assert result['executions'] == 1
+    assert report['capital_utilization']['available'] is True
+    assert report['capital_utilization']['peak_utilization'] > 0
 
 
 def test_replay_is_deterministic():

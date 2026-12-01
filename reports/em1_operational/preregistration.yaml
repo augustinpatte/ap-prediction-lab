@@ -44,3 +44,26 @@ statistical_plan_draft:
   underpowered_period: report the result and achieved effective sample size without
     claiming the target power
   inspection: no significance-based stopping or model changes using prospective outcomes
+
+amendments:
+  - id: A1
+    date: "2026-11-29"
+    status: exploratory only; this draft remains NOT FROZEN
+    results_seen: true
+    change: >
+      Add separately identified allocation research arms S1, S2, S5 and S10 at 1, 2, 5 and 10 percent
+      of initial capital per position. Add a deterministic cash-aware allocation planner that ranks
+      admissible opportunities at decision time and never relaxes admission, price-ceiling, spread,
+      depth, minimum-quantity, cash or event-concentration rules. Preserve P0, P1 and P2 and preserve
+      the P2 five-percent event cap without silently increasing it.
+    reason: >
+      The consumed A2 reconstruction used about 33 percent average capital. Higher utilisation is worth
+      studying, but the A2 outcomes are already known, so any S-arm comparison is exploratory L2 and
+      cannot support a profitability claim.
+    reporting: >
+      Report mean, median and peak utilisation, time above 50, 75 and 90 percent, capital-days deployed,
+      cash and depth rejections, maximum event and related-event exposure, realised profit, portfolio
+      return, drawdown where valid, profit concentration and return per dollar deployed.
+    warning: >
+      Larger stakes do not linearly scale profit. Depth, fees, concentration and the fixed event cap
+      can make larger allocation arms worse. No arm is a real-money recommendation.

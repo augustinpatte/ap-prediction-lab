@@ -1,0 +1,91 @@
+{
+  "scanner": {
+    "blocks_per_window": 10,
+    "windows_per_poll": 4,
+    "assumed_polygon_block_seconds": 2.1
+  },
+  "plans_for_ten_open_conditions": {
+    "1h": {
+      "open_conditions": 10,
+      "lifetime_blocks_per_condition": 1714.2857142857142,
+      "targeted_blocks_per_condition": 1714.2857142857142,
+      "blocks_scanned_per_poll": 40,
+      "blocks_scanned_per_minute": 40.0,
+      "chain_blocks_per_minute": 28.57142857142857,
+      "keeps_up_with_chain_when_polled_every_minute": true,
+      "lifetime_polls": 429,
+      "targeted_polls": 429,
+      "lifetime_minutes_at_one_poll_per_minute": 429,
+      "targeted_minutes_at_one_poll_per_minute": 429,
+      "reduction_factor": 1.0,
+      "note": "A lifetime scan from admission is infeasible for long horizons; start near the scheduled end."
+    },
+    "6h": {
+      "open_conditions": 10,
+      "lifetime_blocks_per_condition": 10285.714285714284,
+      "targeted_blocks_per_condition": 1714.2857142857142,
+      "blocks_scanned_per_poll": 40,
+      "blocks_scanned_per_minute": 40.0,
+      "chain_blocks_per_minute": 28.57142857142857,
+      "keeps_up_with_chain_when_polled_every_minute": true,
+      "lifetime_polls": 2572,
+      "targeted_polls": 429,
+      "lifetime_minutes_at_one_poll_per_minute": 2572,
+      "targeted_minutes_at_one_poll_per_minute": 429,
+      "reduction_factor": 5.999999999999999,
+      "note": "A lifetime scan from admission is infeasible for long horizons; start near the scheduled end."
+    },
+    "24h": {
+      "open_conditions": 10,
+      "lifetime_blocks_per_condition": 41142.85714285714,
+      "targeted_blocks_per_condition": 1714.2857142857142,
+      "blocks_scanned_per_poll": 40,
+      "blocks_scanned_per_minute": 40.0,
+      "chain_blocks_per_minute": 28.57142857142857,
+      "keeps_up_with_chain_when_polled_every_minute": true,
+      "lifetime_polls": 10286,
+      "targeted_polls": 429,
+      "lifetime_minutes_at_one_poll_per_minute": 10286,
+      "targeted_minutes_at_one_poll_per_minute": 429,
+      "reduction_factor": 23.999999999999996,
+      "note": "A lifetime scan from admission is infeasible for long horizons; start near the scheduled end."
+    },
+    "7d": {
+      "open_conditions": 10,
+      "lifetime_blocks_per_condition": 288000.0,
+      "targeted_blocks_per_condition": 1714.2857142857142,
+      "blocks_scanned_per_poll": 40,
+      "blocks_scanned_per_minute": 40.0,
+      "chain_blocks_per_minute": 28.57142857142857,
+      "keeps_up_with_chain_when_polled_every_minute": true,
+      "lifetime_polls": 72000,
+      "targeted_polls": 429,
+      "lifetime_minutes_at_one_poll_per_minute": 72000,
+      "targeted_minutes_at_one_poll_per_minute": 429,
+      "reduction_factor": 168.0,
+      "note": "A lifetime scan from admission is infeasible for long horizons; start near the scheduled end."
+    },
+    "30d": {
+      "open_conditions": 10,
+      "lifetime_blocks_per_condition": 1234285.7142857143,
+      "targeted_blocks_per_condition": 1714.2857142857142,
+      "blocks_scanned_per_poll": 40,
+      "blocks_scanned_per_minute": 40.0,
+      "chain_blocks_per_minute": 28.57142857142857,
+      "keeps_up_with_chain_when_polled_every_minute": true,
+      "lifetime_polls": 308572,
+      "targeted_polls": 429,
+      "lifetime_minutes_at_one_poll_per_minute": 308572,
+      "targeted_minutes_at_one_poll_per_minute": 429,
+      "reduction_factor": 720.0,
+      "note": "A lifetime scan from admission is infeasible for long horizons; start near the scheduled end."
+    }
+  },
+  "conclusion": "Lifetime scanning from admission does not scale for long horizons. A targeted scan near the scheduled end reduces blocks by the horizon-to-lead ratio.",
+  "required_engineering": [
+    "Start each condition scan near the scheduled end, not at admission.",
+    "Use verified Gamma/UMA resolution status to narrow the window where permitted.",
+    "Keep the ordinary binary CTF verifier and leave unsupported structures pending.",
+    "Measure real RPC throughput and backlog before a long observation period."
+  ]
+}

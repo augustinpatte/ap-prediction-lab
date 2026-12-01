@@ -1,0 +1,100 @@
+{
+  "reviewed_on": "2026-11-29",
+  "prior_review": {
+    "status": "bounded metadata-only review",
+    "sources": [
+      {
+        "source": "https://huggingface.co/datasets/DineshKumar8399/polymarket-orderbook-dataset",
+        "license": "CC BY 4.0 per NOTICE",
+        "coverage": "2026-07-10 through 2026-09-13, before frozen model training cutoff",
+        "fields": "best bid and ask; no order-book depth quantities in quote schema",
+        "file_size": "dataset page reports 223 MB total; metadata file 3.78 MB",
+        "use": "possible separate engineering diagnostics, not independent confirmation or depth-limited acquisition evidence",
+        "downloaded": false
+      },
+      {
+        "source": "https://archive.pmxt.dev/dashboard",
+        "license": "provider search listing says CC BY 4.0; direct page timed out",
+        "use": "potential archived depth; exact recent eligible market coverage, sizes and access not verified",
+        "downloaded": false
+      },
+      {
+        "source": "https://vike.io/data/polymarket",
+        "license": "not established in this review",
+        "use": "historical depth offered; previous project audit found 25.89 GB daily partition beyond remaining project budget",
+        "downloaded": false
+      },
+      {
+        "source": "https://huggingface.co/datasets/trentmkelly/polymarket_historical_data",
+        "license": "CC BY 4.0 limited to rights licensor may grant; users responsible for applicable terms",
+        "coverage": "legacy sparse to 2026-11-13; v2 book snapshots shown for 2026-11-13 through 2026-11-15, before model freeze",
+        "depth": "both book snapshots and deltas, but no guarantee of complete upstream coverage; reference price adapter unavailable according to dataset card",
+        "size": "v2 snapshots total 3.62 GB; 2026-11-15 snapshots 1.37 GB; hourly partitions require separate review",
+        "use": "promising diagnostic source, not automatic independent confirmation",
+        "downloaded": false,
+        "independence": "post-training cutoff but pre-model-freeze and pre-registration; not prospective confirmation"
+      },
+      {
+        "source": "https://huggingface.co/datasets/ithiria894/polymarket-l2-orderbook",
+        "license": "CC BY 4.0 per dataset card",
+        "coverage": "crypto_all on 2026-11-16 and 2026-11-17; includes more than five-minute markets",
+        "depth": "raw snapshots and deltas, collector reports snapshot-reconstruction mismatch and gaps",
+        "size": "2026-11-17 hourly book snapshots roughly 3 to 16 MB; accompanying deltas and market metadata not yet sized",
+        "use": "potential bounded diagnostic once relevant market IDs, horizon times and permitted data-use scope are established",
+        "downloaded": false
+      }
+    ],
+    "reason_no_substantial_download": "Pre-cutoff sample lacks depth; newer archives require outcome-blind market identifiers, original reference-price compatibility, complete size accounting, and review of upstream data-use terms before selection."
+  },
+  "vike": {
+    "license": {
+      "name": "Vike Terms of Service, section 7",
+      "url": "https://vike.io/data/licensing",
+      "attribution": "\u00a9 Vike (vike.io)",
+      "note": "Personal, non-commercial use. Commercial use needs a separate written agreement: info@vike.io."
+    },
+    "coverage_note": "Full L2 depth (book_events) + taker tape (trades) + derived top-of-book (l1_quotes), one UTC day per partition. Coverage: until 2026-11-05 18:30 UTC the biggest ~2,100 markets by lifetime volume plus the crypto up/down series, 75-82% of traded notional; since then also the markets that trade now, rollout in progress. Not every Polymarket market: https://vike.io/data/polymarket/historical-data#coverage",
+    "partitioning": "venue=polymarket/date=YYYY-MM-DD/{book_events,trades,l1_quotes}.parquet",
+    "auth": {
+      "scheme": "header",
+      "header": "X-API-Key",
+      "how_to_get_a_key": "Request access via vike.io \u2014 the same account/API-key system that gates data.vike.io/v1. The MCP server is data.vike.io/mcp."
+    },
+    "free_sample": {
+      "path": "/archive/samples/",
+      "readme": "/archive/samples/README.txt",
+      "note": "One full crypto up/down 5-minute market (both outcome tokens, open through resolution), regenerated daily \u2014 no key required."
+    },
+    "latest_partition": {
+      "date": "2026-11-27",
+      "streams": {
+        "book_events": {
+          "rows": 1599740949,
+          "bytes": 25886605830
+        },
+        "trades": {
+          "rows": 1188174,
+          "bytes": 16768594
+        },
+        "l1_quotes": {
+          "rows": 292122747,
+          "bytes": 2949104502
+        }
+      }
+    },
+    "full_book_events_day_bytes": 25886605830,
+    "free_sample_local_bytes": 11276686,
+    "free_sample_conditions": 1,
+    "assessment": "Promising L3 recorded-depth archive. Full-day book events exceed the 10 GB active-storage profile; a single family/day partition is small enough for a pilot. Requires an owner-requested API key and explicit research-profile activation."
+  },
+  "pmxt": {
+    "status": "metadata incomplete; prior direct page timed out; no download"
+  },
+  "huggingface": {
+    "status": "prior review found pre-cutoff or pre-freeze archives; no new download"
+  },
+  "bigquery": {
+    "status": "not evaluated in this campaign; public Polygon datasets do not by themselves provide Polymarket order-book depth or outcome semantics"
+  },
+  "decision": "Do not download a full archive. The next bounded action is a Vike family/day pilot after the owner obtains a key and activates the research profile."
+}

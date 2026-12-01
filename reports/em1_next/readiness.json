@@ -1,0 +1,90 @@
+{
+  "ready": false,
+  "checks": [
+    {
+      "requirement": "frozen_model_hash",
+      "passed": true,
+      "detail": "audited manifest, parameter digest and baseline source hashes must match; errors: "
+    },
+    {
+      "requirement": "access_and_data_use",
+      "passed": false,
+      "detail": "specific confirmatory data-use scope and supporting evidence required"
+    },
+    {
+      "requirement": "independent_sampling",
+      "passed": false,
+      "detail": "complete outcome-blind overlap policy and source coverage required"
+    },
+    {
+      "requirement": "original_reference_convention",
+      "passed": false,
+      "detail": "original model input convention must be demonstrated"
+    },
+    {
+      "requirement": "fee_policy",
+      "passed": false,
+      "detail": "market-specific fees and frozen cost policy required"
+    },
+    {
+      "requirement": "settlement_integration",
+      "passed": false,
+      "detail": "verified settlement and recovery must be integrated"
+    },
+    {
+      "requirement": "confirmatory_protocol_verified",
+      "passed": false,
+      "detail": "observation protocol requires a versioned evidence artifact"
+    },
+    {
+      "requirement": "clock_integrity_verified",
+      "passed": false,
+      "detail": "clock integrity requires a versioned evidence artifact"
+    },
+    {
+      "requirement": "atomic_invariants_verified",
+      "passed": false,
+      "detail": "portfolio accounting requires a versioned evidence artifact"
+    },
+    {
+      "requirement": "resource_controls_verified",
+      "passed": false,
+      "detail": "resource limits requires a versioned evidence artifact"
+    },
+    {
+      "requirement": "confirmatory_matrix_verified",
+      "passed": false,
+      "detail": "end-to-end verification requires a versioned evidence artifact"
+    },
+    {
+      "requirement": "registration",
+      "passed": false,
+      "detail": "future-dated immutable registration with matching hash required"
+    },
+    {
+      "requirement": "confirmatory_runner",
+      "passed": true,
+      "detail": "confirmatory orchestration path is implemented; execution remains gated by every other check"
+    },
+    {
+      "requirement": "confirmatory_authorization",
+      "passed": false,
+      "detail": "explicit operator authorization record required before any confirmatory session"
+    }
+  ],
+  "blockers": [
+    "access_and_data_use",
+    "independent_sampling",
+    "original_reference_convention",
+    "fee_policy",
+    "settlement_integration",
+    "confirmatory_protocol_verified",
+    "clock_integrity_verified",
+    "atomic_invariants_verified",
+    "resource_controls_verified",
+    "confirmatory_matrix_verified",
+    "registration",
+    "confirmatory_authorization"
+  ],
+  "note": "Diagnostic state cannot be promoted by changing report fields."
+}

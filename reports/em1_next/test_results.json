@@ -1,0 +1,10 @@
+{
+  "command": ".venv/bin/python -m pytest -q",
+  "passed": 548,
+  "skipped": 5,
+  "failed": 0,
+  "summary": "548 passed, 5 skipped in 78.10s (0:01:18)",
+  "recorded_utc": "2026-12-01T00:48:22.208339+00:00",
+  "head_commit": "3f3f0019a092456b4ab805ed1b1c02831cc36ef1",
+  "note": "Run before the final report commit."
+}

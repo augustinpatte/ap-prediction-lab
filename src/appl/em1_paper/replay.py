@@ -152,6 +152,9 @@ def replay(events, *, arms=None, initial_capital=1000., evidence='L2'):
                                             processed_at=book['received_at'])
                     if result is not None and not result.get('executed'):
                         rejections.append({'decision': key, 'reason': result.get('reason')})
+                    elif result is not None and result.get('executed'):
+                        for arm in arms:
+                            engine.report(arm, book['received_at'])
             elif kind == 'settlement':
                 market_id = event['market_id']
                 market = markets.get(market_id)
@@ -167,6 +170,8 @@ def replay(events, *, arms=None, initial_capital=1000., evidence='L2'):
                     engine.settle(row[0], {'source': 'synthetic', 'final': True,
                                            'settlement_available': True, 'received_at': ts,
                                            'winning_token': winning})
+                for arm in arms:
+                    engine.report(arm, ts)
         final_ts = float(events[-1]['ts'])
         reports = {arm: engine.report(arm, final_ts) for arm in arms}
         executions = engine.db.execute('SELECT count(*) FROM executions').fetchone()[0]

@@ -1,0 +1,28 @@
+{
+  "campaign": "em1_next",
+  "date": "2026-11-29",
+  "baseline_commit": "bbafea3ea690292bc85b67c832ae61a3c6c103c3",
+  "items": [
+    {"item": "Preserve and complete uncommitted valuation changes", "status": "done", "evidence": "commit 1d1a59d; tests/test_em1_valuation.py and tests/test_em1_paper_engine.py"},
+    {"item": "Configurable resource profiles", "status": "done", "evidence": "config/resource_profiles.yaml; src/appl/em1_paper/resources.py; tests/test_em1_resources.py"},
+    {"item": "Explicit profile activation without ledger reset", "status": "done", "evidence": "Config.activate_resource_profile; test_activation_changes_limits_without_resetting_download_ledger"},
+    {"item": "Safe rolling retention planner", "status": "done", "evidence": "src/appl/em1_paper/retention.py; tests/test_em1_retention.py"},
+    {"item": "Retention dry run on real repository", "status": "done", "evidence": "reports/em1_next/retention_dry_run.json; zero eligible deletions"},
+    {"item": "S1, S2, S5, S10 allocation arms", "status": "done", "evidence": "src/appl/em1_paper/engine.py; tests/test_em1_paper_engine.py"},
+    {"item": "Utilisation diagnostics", "status": "done", "evidence": "time_weighted_utilization; engine report capital_utilization"},
+    {"item": "Cash-aware allocation planner", "status": "done", "evidence": "src/appl/em1_paper/allocation.py; tests/test_em1_allocation.py; em1-allocate CLI"},
+    {"item": "Deterministic offline replay", "status": "done", "evidence": "src/appl/em1_paper/replay.py; tests/test_em1_replay.py; em1-replay CLI"},
+    {"item": "L2 and L3 evidence separation", "status": "done", "evidence": "replay evidence labels and L3 verified-depth validation"},
+    {"item": "Confirmatory orchestration path", "status": "done", "evidence": "src/appl/em1_paper/confirmatory.py; tests/test_em1_confirmatory.py; em1-confirmatory CLI"},
+    {"item": "Readiness gate reports runner implemented but unauthorized", "status": "done", "evidence": "src/appl/em1_paper/readiness.py; reports/em1_next/readiness.json"},
+    {"item": "Settlement scan scalability planning", "status": "done", "evidence": "src/appl/em1_paper/settlement_planning.py; reports/em1_next/settlement_scalability.json"},
+    {"item": "Archive assessment", "status": "done", "evidence": "reports/em1_next/archive_assessment.json"},
+    {"item": "Capital allocation comparison", "status": "done", "evidence": "reports/em1_next/capital_allocation_comparison.json"},
+    {"item": "Full test suite", "status": "done", "evidence": "reports/em1_next/test_results.json"},
+    {"item": "Automated provider data collection", "status": "blocked", "reason": "diagnostic data-use scope unverified; do not disable the gate"},
+    {"item": "Vike recorded-depth pilot", "status": "blocked", "reason": "owner API key and explicit research profile activation required"},
+    {"item": "Verified market-specific fees", "status": "blocked", "reason": "no live or archived provider fee evidence in this campaign"},
+    {"item": "Original reference-price equivalence", "status": "blocked", "reason": "no contemporaneous historical price-history and book evidence"},
+    {"item": "Independent prospective economic result", "status": "blocked", "reason": "requires permitted new observations and a frozen registration"}
+  ]
+}

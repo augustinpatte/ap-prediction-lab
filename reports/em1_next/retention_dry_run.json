@@ -1,0 +1,62 @@
+{
+  "mode": "dry-run",
+  "retention_days": 30,
+  "cutoff_unix": 1793407805.980736,
+  "estimated_reclaimed_bytes": 0,
+  "note": "Age alone never authorizes deletion. Apply requires --apply and a successful integrity check.",
+  "counts": {
+    "eligible": 0,
+    "protected": 2,
+    "recent_not_eligible": 25319
+  },
+  "protected": [
+    {
+      "path": "data/market_ws/market_1795881794937076000.jsonl",
+      "reason": "referenced_by_report_or_manifest",
+      "size": 82283
+    },
+    {
+      "path": "data/prospective/tokens_run1.json",
+      "reason": "referenced_by_report_or_manifest",
+      "size": 34765
+    }
+  ],
+  "protected_records": {
+    "databases": [
+      "data/em1_paper/campaign_20261128.db",
+      "data/em1_paper/diagnostic.db"
+    ],
+    "open_markets": [],
+    "open_positions": 0,
+    "pending_decisions": 0,
+    "pending_executions": 0,
+    "pending_schedules": 0,
+    "unresolved_markets": 0
+  },
+  "remaining_research_dependencies": [
+    "data/market_ws/market_1795881794937076000.jsonl",
+    "data/prospective/tokens_run1.json"
+  ],
+  "sample_recent_not_eligible": [
+    {
+      "path": "data/raw/polymarket_smoke/listing_state.json",
+      "size": 118922
+    },
+    {
+      "path": "data/raw/priceset/complement_check.json",
+      "size": 147
+    },
+    {
+      "path": "data/raw/priceset/events.jsonl",
+      "size": 16004899
+    },
+    {
+      "path": "data/raw/priceset/history_stats.json",
+      "size": 113
+    },
+    {
+      "path": "data/raw/priceset/listing_checkpoint.json",
+      "size": 100026
+    }
+  ]
+}

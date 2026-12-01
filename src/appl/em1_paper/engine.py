@@ -183,11 +183,11 @@ class Engine:
         self.arms = tuple(ARMS if arms is None else arms)
         if not self.arms or len(set(self.arms)) != len(self.arms):
             raise ValueError('invalid arm configuration')
-        for arm in self.arms:
-            arm_policy(arm); arm_latency(arm); arm_allocation(arm, initial_capital)
         if not _finite_number(initial_capital) or initial_capital <= 0:
             raise ValueError('invalid initial capital')
         self.initial_capital = float(initial_capital)
+        for arm in self.arms:
+            arm_policy(arm); arm_latency(arm); arm_allocation(arm, self.initial_capital)
         self.db.executescript('''
         PRAGMA foreign_keys=ON;
         CREATE TABLE IF NOT EXISTS markets (id TEXT PRIMARY KEY, event_id TEXT NOT NULL, metadata TEXT NOT NULL, observed REAL NOT NULL);
