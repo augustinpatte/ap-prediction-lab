@@ -14,7 +14,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'reports/em1_next'
 FRACTIONS = {'S1': .01, 'S2': .02, 'S5': .05, 'S10': .10}
-POLICIES = ('P0', 'P1', 'P2')
+POLICIES = ('P0', 'P1', 'P2R', 'P2')
+POLICY_DEFINITIONS = {
+    'P0': 'no per-market or per-event limit',
+    'P1': 'one open position per market',
+    'P2R': 'ORIGINAL A2 REFERENCE: reject a position whose full cost would push event exposure above the event cap',
+    'P2': 'LIVE ENGINE RULE: top the position up to the remaining event allowance (partial acquisition); a distinct configuration, not the A2 reference',
+}
 EVENT_CAP = 50.
 
 
@@ -77,21 +83,23 @@ def simulate(rows, fraction, policy):
             realized += pnl
             profits[row['event_id']] += pnl
         else:
-            if policy == 'P1' and row['market_id'] in seen:
+            if policy == 'P1' and any(x['market'] == row['market_id'] for x in active.values()):
                 rejections['single_market'] += 1
                 continue
-            if policy == 'P2' and event_exposure[row['event_id']] >= EVENT_CAP - 1e-9:
+            if policy in ('P2', 'P2R') and event_exposure[row['event_id']] >= EVENT_CAP - 1e-9:
                 rejections['event_cap'] += 1
                 continue
             unit = row['assumed_ask'] + row['fee']
-            if policy == 'P2':
+            shares = stake / row['assumed_ask']
+            if policy in ('P2', 'P2R'):
                 available_event = EVENT_CAP - event_exposure[row['event_id']]
                 if available_event <= 1e-9:
                     rejections['event_cap'] += 1
                     continue
-                shares = min(stake / row['assumed_ask'], available_event / unit)
-            else:
-                shares = stake / row['assumed_ask']
+                if policy == 'P2R' and shares * unit > available_event + 1e-9:
+                    rejections['event_cap'] += 1
+                    continue
+                shares = min(shares, available_event / unit)
             fee = shares * row['fee']
             cost = shares * unit
             if shares < 5:
@@ -106,7 +114,7 @@ def simulate(rows, fraction, policy):
             executed += 1
             wins += int((row['y'] if row['side'] == 'A' else 1 - row['y']) > .5)
             active[index] = {'shares': shares, 'cost': cost, 'event': row['event_id'],
-                             'side': row['side']}
+                             'side': row['side'], 'market': row['market_id']}
             seen.add(row['market_id'])
             event_exposure[row['event_id']] += cost
             max_concurrent = max(max_concurrent, len(active))
@@ -134,6 +142,7 @@ def simulate(rows, fraction, policy):
     return {
         'allocation': f'S{round(fraction * 100)}',
         'policy': policy,
+        'policy_definition': POLICY_DEFINITIONS[policy],
         'executed': executed,
         'realized_net_profit': realized,
         'final_equity': cash,
@@ -172,7 +181,8 @@ def main():
         'results': results,
         'warnings': [
             'Larger stakes do not linearly scale profit; depth, fees and concentration change.',
-            'The P2 event cap remains five percent of initial capital for every allocation arm.',
+            'The event cap remains five percent of initial capital for every allocation arm.',
+            'P2R is the original A2 reference rule; P2 is the live-engine partial top-up rule. They are different configurations.',
             'Related-event exposure is unavailable in this journal; event_id is the only cluster key.',
             'Cost-basis marks ignore unrealized market movement.',
         ],

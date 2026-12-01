@@ -19,6 +19,12 @@ from appl.reporting.financial import summarize, realized_concentration, realized
 HORIZONS = {'30d': 2592000, '14d': 1209600, '7d': 604800, '72h': 259200,
             '24h': 86400, '6h': 21600, '1h': 3600}
 POLICIES = ('P0', 'P1', 'P2')
+# P2 tops a position up to the remaining event allowance (the live-engine rule).
+# P2R is the ORIGINAL A2 reference: a position whose full cost would exceed the
+# event cap is rejected whole. They are different configurations and must never
+# be reported under one name. P2R is opt-in and not part of the default arms.
+EXTRA_POLICIES = ('P2R',)
+ALL_POLICIES = POLICIES + EXTRA_POLICIES
 LATENCIES = (300, 600)
 ARMS = tuple(f'{p}-T{t}' for p in POLICIES for t in LATENCIES)
 RATES = {'sports': .05, 'crypto': .05, 'politics': .01, 'geopolitics': 0.,
@@ -30,7 +36,7 @@ def arm_policy(arm):
     """Extract the allocation policy from a live or replay arm name."""
     parts = str(arm).split('-')
     for part in parts:
-        if part in POLICIES:
+        if part in ALL_POLICIES:
             return part
     raise ValueError('invalid arm policy: ' + str(arm))
 
@@ -73,7 +79,7 @@ def make_arms(allocations=('S1',), policies=POLICIES, latencies=LATENCIES):
         raise ValueError('at least one allocation, policy and latency is required')
     if any(x not in ALLOCATIONS for x in allocations):
         raise ValueError('unsupported allocation configuration')
-    if any(x not in POLICIES for x in policies):
+    if any(x not in ALL_POLICIES for x in policies):
         raise ValueError('unsupported portfolio policy')
     if any(x not in LATENCIES for x in latencies):
         raise ValueError('unsupported latency')
@@ -455,13 +461,13 @@ class Engine:
         elif observed > d['earliest_exec_ts']+60: reason='no_valid_post_latency_book'
         elif processed_at > d['earliest_exec_ts']+60: reason='execution_processing_timeout'
         elif policy=='P1' and any(p['market']==d['market'] for p in open_positions): reason='single_open_market'
-        elif policy=='P2' and event_used >= event_cap-1e-9: reason='event_cap'
+        elif policy in ('P2','P2R') and event_used >= event_cap-1e-9: reason='event_cap'
         elif cash <= 0: reason='cash_shortage'
         available = None
         if reason:
             result = {'executed':False,'reason':reason}
         else:
-            budget = min(cash, max(0., event_cap-event_used) if policy=='P2' else cash)
+            budget = min(cash, max(0., event_cap-event_used) if policy=='P2' else cash)  # P2R sizes in full, then rejects below
             available = dict(book)
             used = {r['price']:r['qty'] for r in self.db.execute('SELECT price,qty FROM liquidity WHERE arm=? AND book_id=?', (arm,book_id))}
             available['asks'] = [[p, max(0., q-used.get(float(p),0.))] for p,q in book['asks']]
@@ -474,6 +480,8 @@ class Engine:
                 result['current_fee_estimate_note'] = 'cross-checked curve; rounding and timing not verified'
             else:
                 result['current_fee_estimate_unrounded'] = None
+            if result['executed'] and policy=='P2R' and event_used+result['total_acquisition_cost'] > event_cap+1e-9:
+                result.update(executed=False, reason='event_cap')
             if result['executed'] and result['total_acquisition_cost'] > budget:
                 result.update(executed=False, reason='rounding_exceeds_available_budget')
             if not result['executed'] and cash < allocation and result['reason']=='insufficient_depth_or_budget': result['reason']='cash_shortage_or_insufficient_depth'
