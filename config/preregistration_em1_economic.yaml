@@ -1,0 +1,125 @@
+# EM1 economic pilot. Frozen before any outcome or end-date lookup.
+data:
+  categories:
+  - politics
+  - tech
+  depth_limit: recorded size at the best level only (top of book). Deeper levels are unknown and treated as absent.
+  layout: category partition, UTC day 2026-11-16 only (the free key cannot read files newer than 14 days)
+  provider: Vike Polymarket archive, personal non-commercial research licence (Terms section 7)
+  receipt_time: local_ts (recorder receipt, epoch ms) is the availability time; ts is the venue time and is not
+    used for availability
+  sha256:
+    politics: 8eb1ec4e7236cf86b7900c8f892caf07c7cdaa5a61ce02c2aa8c9b397bfd51ff
+    tech: a6880028e70b34f32f604ee6edacab3f883b4b03402ca6ac296ae1ff273d473c
+  stream: l1_quotes
+decisions:
+  accepting_orders_evidence: two-sided quote with 0 < bid < ask < 1 at the decision and at the execution row (inference,
+    not a venue flag)
+  admission: a market is admitted at its first archive row; a horizon whose decision time precedes admission or
+    lies outside the data day is recorded as missing evidence, never filled
+  decision_time: end_date minus horizon
+  half_spread_gate: 0.01
+  horizons_seconds:
+    14d: 1209600
+    1h: 3600
+    24h: 86400
+    30d: 2592000
+    6h: 21600
+    72h: 259200
+    7d: 604800
+  minimum_shares: 5
+  price_ceiling: frozen model ceiling, k = 1.0
+evidence_label: RETROSPECTIVE recorded top-of-book evaluation (L3-TOB). Not prospective, not L4, not confirmation.
+execution:
+  fees: assumed category rate * p * (1 - p) per share, historical validity unverified; sensitivities at 0x, 1x and
+    2x
+  latencies_seconds:
+  - 300
+  - 600
+  rule: first archive row for the chosen token with local_ts in [decision + latency, decision + latency + 60]; never
+    a later or last-known row
+frozen_utc: '2026-12-01T02:00:00+00:00'
+id: EM1-ECONOMIC-PILOT-1
+known_limits:
+- one UTC day of data
+- top of book only
+- end dates retrieved after the fact
+- assumed fees
+- category and cluster identity unverified
+- training-era models were fit on Polymarket Gamma categories; equivalence to archive categories is assumed
+model:
+  candidate: EM1 frozen coefficients from experiments/manifests/frozen_v3_candidates.json
+  configuration_id: EM1-R1-RECORDED-MIDPOINT
+  manifest_sha256: bfc51fbdc1ff072735aa168b8d4ab63e39c17d02ff9e2217dc2dd7382be9f8fc
+  parameters_changed: false
+  reference_input: midpoint of the first-outcome token quote in force at the decision time (last archive row with
+    local_ts <= due). This is R1. It is NOT the original R0 input and R0 is not evaluated because its input semantics
+    cannot be reconstructed from this archive.
+  training_outcome_cutoff: '2026-10-01'
+outcomes_seen: false
+portfolios:
+  allocations:
+    S1: 0.01
+    S10: 0.1
+    S2: 0.02
+    S5: 0.05
+  comparison_policies:
+  - P2
+  event_cap_fraction: 0.05
+  initial_capital: 1000
+  note: the event cap is not changed to rescue any allocation
+  primary: S1-P0-T600
+  reference_policies:
+  - P0
+  - P1
+  - P2R
+  secondary:
+  - S2-P2-T600
+  stress:
+  - S5-P0-T600
+  - S10-P0-T600
+purpose: 'Measure, on recorded Vike quotes after the frozen model training cutoff, how many EM1 decisions are eligible,
+  how many survive first-valid-book timing and recorded size, and what simulated net result they produce. A small
+  pilot: execution feasibility first, economics second, no significance claim.'
+registration_hash: 7cb6708ffa5ade825f0f8bfc3c82da8d3ab512d600669d141dc9c608406a1d8f
+reporting:
+  forbidden_claims:
+  - profitability
+  - income
+  - confirmation
+  - independent prospective evidence
+  primary_numbers:
+  - scheduled decisions
+  - model invocations
+  - eligible A and B signals
+  - execution attempts
+  - valid first quotes
+  - rejections by reason
+  - simulated acquisitions
+  - settled and pending
+  - net result per arm
+  - utilisation
+  significance_claim: none. With a single UTC day the sample cannot support one. Zero eligible opportunities is
+    a valid result.
+  unit_of_inference: cluster, never the snapshot or trade
+results_seen: false
+settlement:
+  outcome_access_rule: outcomes are read only after the decision and execution journal is written and its sha256
+    recorded; no setting, filter or threshold changes afterwards
+  source: Polygon CTF ConditionResolution logs with at least 128 confirmations, receipt-matched
+  token_mapping: position ids derived from the condition id and USDC.e, compared with the archive token ids
+  unresolved: reported as pending, never excluded
+status: FROZEN
+universe:
+  category_source: archive category partition (export-time label); assumed equivalent to the training category (assumption)
+  cluster_key: 'event identity is unavailable from Vike. Clusters are reported two ways: per condition, and per
+    slug family (first four hyphen-separated slug tokens, a heuristic lower bound on dependence). Related-event
+    overlap stays UNKNOWN.'
+  end_date_source: Vike /v1/polymarket/markets/{condition_id} end_date, retrieved after the event; the scheduled
+    end known at decision time may differ (assumption, recorded per market)
+  exclusions:
+  - condition or token id present in any previously studied local dataset (checked by id only, no outcomes read)
+  - neg_risk != 0 (token-to-payout mapping not verified; counted and listed as excluded, never dropped silently)
+  metadata_lookup_order: ascending sha256("em1-economic-pilot-1:" + condition_id); stop when the daily Vike quota
+    reserve of 25 requests is reached
+  pool: every condition present in the two files with exactly two distinct token ids

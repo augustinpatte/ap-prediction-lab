@@ -105,6 +105,10 @@ class Config:
         retention = profile.get("temporary_raw_retention_days")
         if retention is not None and (not isinstance(retention, int) or isinstance(retention, bool) or retention <= 0):
             raise ValueError("invalid resource profile retention days")
+        for key in ("daily_download_cap_gb", "session_download_cap_gb"):
+            value = profile.get(key)
+            if value is not None and (not isinstance(value, (int, float)) or isinstance(value, bool) or value <= 0):
+                raise ValueError(f"invalid resource profile value: {key}")
         if profile.get("additional_usd") != 0:
             raise ValueError("additional monetary expenditure must remain zero")
         profile["name"] = name

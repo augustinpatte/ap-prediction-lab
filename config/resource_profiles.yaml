@@ -9,6 +9,8 @@ profiles:
     max_download_gb: 5.0
     max_storage_gb: 5.0
     temporary_raw_retention_days: null
+    daily_download_cap_gb: null
+    session_download_cap_gb: null
     additional_usd: 0
     description: >-
       Original project budget. Cumulative downloads and active research storage
@@ -18,6 +20,10 @@ profiles:
     max_download_gb: 50.0
     max_storage_gb: 10.0
     temporary_raw_retention_days: 30
+    # Engineering safety caps, deliberately conservative until measured pilots justify raising them.
+    # A cap is a limit per UTC day / per session, enforced under the ledger lock; it is not a target.
+    daily_download_cap_gb: 5.0
+    session_download_cap_gb: 2.0
     additional_usd: 0
     description: >-
       Proposed dedicated-Mac-mini profile. Cumulative network consumption may

@@ -71,8 +71,20 @@ class DownloadLedger:
             self.entries.append({"unix": int(time.time()), "label": label, "bytes": int(nbytes), "note": note})
             write_json_atomic(self.path, {"entries": self.entries})
 
-    def reserve(self, label: str, nbytes: int, max_gb: float) -> str:
-        """Atomically reserve bytes; a crash leaves the full reservation counted."""
+    def day_total(self, now: float | None = None) -> int:
+        """Bytes recorded since 00:00 UTC of the current day (reservations count in full until reconciled)."""
+        import time
+        now = time.time() if now is None else now
+        start = int(now) - int(now) % 86400
+        entries = json.loads(self.path.read_text())["entries"] if self.path.exists() else []
+        return sum(e["bytes"] for e in entries if e.get("unix", 0) >= start)
+
+    def reserve(self, label: str, nbytes: int, max_gb: float, daily_cap_bytes: int | None = None) -> str:
+        """Atomically reserve bytes; a crash leaves the full reservation counted.
+
+        A daily cap is enforced under the same file lock as the cumulative budget, so concurrent
+        processes cannot together exceed either. The cumulative total is never reduced by deletion.
+        """
         import fcntl, time, uuid
         if nbytes <= 0:
             raise ValueError('reservation must be positive')
@@ -82,6 +94,10 @@ class DownloadLedger:
             entries = json.loads(self.path.read_text())['entries'] if self.path.exists() else []
             if sum(e['bytes'] for e in entries)+nbytes > int(max_gb*1e9):
                 raise BudgetExceeded('download budget reservation unavailable')
+            if daily_cap_bytes is not None:
+                start = int(time.time()) - int(time.time()) % 86400
+                if sum(e['bytes'] for e in entries if e.get('unix', 0) >= start) + nbytes > daily_cap_bytes:
+                    raise BudgetExceeded('daily download cap reservation unavailable')
             ident=uuid.uuid4().hex
             entries.append({'unix':int(time.time()),'label':label,'bytes':int(nbytes),
                             'reservation_id':ident,'note':'conservative in-flight reservation'})

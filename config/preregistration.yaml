@@ -46,3 +46,11 @@ amendments:
       Equal cluster weighting divides by the cluster's total signal count, which depends on the future
       price path. On efficient synthetic markets (60 seeds) it reported a +0.0247 momentum edge
       (t = +16.9). The causal weighting reported +0.0003 (t = +0.2).
+  - id: A2
+    date: "2026-12-01"
+    timing: >
+      Made BEFORE any outcome of the new dataset was read. No result had been seen.
+    change: >
+      New dataset (Vike l1_quotes, 2026-11-16, politics and tech) => new pre-registration:
+      config/preregistration_em1_economic.yaml (status FROZEN, hash recorded inside). The original
+      V1/V2/V3 splits, holdouts and criteria are untouched.
