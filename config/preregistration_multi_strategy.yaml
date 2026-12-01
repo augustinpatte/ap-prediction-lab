@@ -1,0 +1,392 @@
+amendments: []
+data:
+  archive:
+    categories:
+    - politics
+    - tech
+    depth_limit: recorded size at the best level only (top of book). Deeper levels are unknown and treated as absent.
+    layout: category partition, UTC day 2026-11-16 only (the free key cannot read files newer than 14 days)
+    provider: Vike Polymarket archive, personal non-commercial research licence (Terms section 7)
+    receipt_time: local_ts (recorder receipt, epoch ms) is the availability time; ts is the venue time and is not used for availability
+    sha256:
+      politics: 8eb1ec4e7236cf86b7900c8f892caf07c7cdaa5a61ce02c2aa8c9b397bfd51ff
+      tech: a6880028e70b34f32f604ee6edacab3f883b4b03402ca6ac296ae1ff273d473c
+    stream: l1_quotes
+  note: One archive, one outcome-blind universe, one observation table, one proof cache for every strategy. No second download.
+  universe:
+    category_source: archive category partition (export-time label); assumed equivalent to the training category (assumption)
+    cluster_key: 'event identity is unavailable from Vike. Clusters are reported two ways: per condition, and per slug family (first four hyphen-separated
+      slug tokens, a heuristic lower bound on dependence). Related-event overlap stays UNKNOWN.'
+    end_date_source: Vike /v1/polymarket/markets/{condition_id} end_date, retrieved after the event; the scheduled end known at decision time
+      may differ (assumption, recorded per market)
+    exclusions:
+    - condition or token id present in any previously studied local dataset (checked by id only, no outcomes read)
+    - neg_risk != 0 (token-to-payout mapping not verified; counted and listed as excluded, never dropped silently)
+    metadata_lookup_order: ascending sha256("em1-economic-pilot-1:" + condition_id); stop when the daily Vike quota reserve of 25 requests is
+      reached
+    pool: every condition present in the two files with exactly two distinct token ids
+end_dates_seen: false
+evidence_label: RETROSPECTIVE recorded top-of-book comparison (L3-TOB). Not prospective, not L4, not confirmation.
+execution:
+  fees: assumed category rate * p * (1 - p) per share, historical validity unverified; sensitivities at 0x, 1x and 2x
+  half_spread_gate: 0.01
+  latencies_seconds:
+  - 300
+  - 600
+  minimum_shares: 5
+  protocol: RECORDED-TOP-OF-BOOK, identical engine code for every strategy
+  quote_age_policy: decision book may be at most 86400 s old (change-only archive); the age of every decision and execution observation is recorded;
+    a quote older than the limit is a stale exclusion, counted. No quote is carried forward beyond that.
+  rule: first archive row for the chosen token with local_ts in [decision + latency, decision + latency + 60]; never a later or last-known row
+  sensitivity: state-in-force observation (amendment A1 of the EM1 pilot) on arms S1-P0-T300, S1-P0-T600; the absence of a new row in a change-only
+    archive does not prove the earlier quote stayed accessible
+  top_of_book_note: recorded size at the best level only; not a complete order book
+fees:
+  assumed: category rate * p * (1 - p) per share, historical validity unverified
+  reported_separately:
+  - gross before fees
+  - observed spread cost (decision-book half spread)
+  - assumed fees
+  - net under the registered assumption
+  - cost sensitivity
+  same_schedule_for_every_strategy: true
+  sensitivity_multipliers:
+  - 0
+  - 1
+  - 2
+frozen_parameters:
+  created_from_revision: b34dcb5edf2c66793cdffbced74f3e17dd2ce809
+  file: experiments/manifests/frozen_multi_strategy.json
+  never_refitted_after_outcomes: true
+  sha256: d857d4c65096557c232ddc3a1f1f3b382230a3a82f6264a7c0e72eb012c639db
+  training: V2 development+validation observations, closed_ts + 2 days before 2026-10-01 (closure as the availability proxy, as in the frozen
+    EM1 model)
+  training_cutoff_utc: '2026-10-01'
+frozen_utc: '2026-12-01T03:40:45.807317+00:00'
+id: MULTI-STRATEGY-ECONOMIC-1
+metrics:
+  primary: 'EM1 S1-P0-T600: net return per dollar deployed on settled positions, clusters = slug families (condition clusters reported beside
+    it)'
+  reported_for_every_portfolio:
+  - initial and final capital
+  - cash and committed
+  - gross, fees, net
+  - return on initial and on deployed capital
+  - win rate, mean win, mean loss, breakeven frequency
+  - holding periods
+  - utilisation (mean, median, peak, time above 50/75/90 percent)
+  - max same-event and related exposure
+  - cash, depth and event-cap rejections
+  - profit concentration
+  - drawdown where supported
+  secondary:
+  - predictive replication gap per cell (CAL/FAV)
+  - Brier difference of each C5 model versus the market-implied probability (B0)
+  - net return per dollar for every strategy under the standard portfolio
+outcomes_seen: false
+portfolio:
+  capital_release: 'positions are settled outcome-blind AFTER the journal is frozen, so no cash is recycled inside the cohort: conservative pending
+    accounting. Historical availability (block time + 127 blocks) is recorded per settlement and used for lockup and utilisation metrics only.'
+  event_cap_fraction: 0.05
+  initial_capital: 1000
+  no_forced_investment: true
+  no_leverage: true
+  no_negative_cash: true
+  stage_A:
+    arm: S1-P0-T600
+    note: one standard allocation and one latency for every strategy
+    strategies: all
+  stage_B:
+    em1_arms:
+    - S1-P0-T300
+    - S1-P0-T600
+    - S1-P1-T300
+    - S1-P1-T600
+    - S1-P2R-T300
+    - S1-P2R-T600
+    - S1-P2-T300
+    - S1-P2-T600
+    - S1-PC-T600
+    - S2-P2-T600
+    - S5-P0-T600
+    - S10-P0-T600
+    note: prespecified secondary latency and portfolio comparisons; never used to choose a winner
+    other_arms:
+    - S1-P0-T600
+    - S1-P0-T300
+    - S1-P2R-T600
+    - S1-PC-T600
+    state_in_force_arms:
+    - S1-P0-T300
+    - S1-P0-T600
+  stage_C: capital-aware allocation comparison on a LATER independent dataset after candidate selection; not run here
+protected_holdout:
+  huggingface_v2_overlap: 'the reported 2026-11-13 to 2026-11-15 coverage lies inside the protected window: not usable for economic evaluation'
+  rule: any candidate observation date inside the protected window is refused for outcome access
+  v2_final: 2026-10-01 to 2026-11-15, sealed
+purpose: Compare a bounded set of previously studied strategies on ONE shared recorded top-of-book archive, with common execution, fees and accounting.
+  EM1 is the primary candidate; all others are separately registered comparisons. The output is a SHORTLIST for a genuinely fresh evaluation,
+  never a confirmation and never an income estimate.
+reference_price:
+  convention: R1
+  definition: midpoint of the first-outcome token quote in force at decision time (last row with local_ts <= decision). NOT the exact historical
+    input (trade-derived price grid); a labelled assumption for every strategy.
+  orientation_assumption: Vike token order equals the position-id order of the CTF index sets 1 and 2 (verified locally for every admitted market)
+    and is assumed to equal the Gamma outcome order used as "first-listed" in V2.
+registration_hash: b22d91ee78deefd9346f023e58ef5cc1f364baecacfede8f40bc3fb1de3ba6d8
+relation_to_em1_pilot:
+  em1_registration_edited: false
+  em1_registration_file: config/preregistration_em1_economic.yaml
+  em1_registration_hash: b8cda79d7346e56f31ed585f5af5afaf81aa68be33ad4e5f34003fcc4a86fe46
+  recorded_in_em1_file: b8cda79d7346e56f31ed585f5af5afaf81aa68be33ad4e5f34003fcc4a86fe46
+  statement: The EM1 pilot registration, its arms and its amendment A1 are unchanged. EM1 here is the same frozen model and registered arms, run
+    through the common interface; equivalence with the legacy path is a test.
+reporting:
+  cohort_period: decision cohort period and settlement observation period are reported separately
+  forbidden_claims:
+  - profitability
+  - income
+  - confirmation
+  - guaranteed
+  - risk-free
+  - independent prospective evidence
+  synthetic_results: never presented as evidence; pending items are labelled pending
+results_seen: false
+rule_classification:
+  B0: 'predictive control: market-implied probability (Brier reference). Never trades.'
+  B1-FAV-BENCH: 'benchmark: buy the favoured outcome in the original favourite regions without correction. Not a positive-EV strategy.'
+  B2: 'no-trade cash benchmark: return exactly zero.'
+  C5-LOGISTIC-1H / C5-HIER-1H: original V2 C5 recalibration models (parameters preserved and verified by refit); the uncertainty margin and acquisition
+    rule are NEW.
+  CAL60-30D / CAL70-24H / CAL70-6H: 'calibration-gap hypotheses (V2 C1 cells, orientation recovered: a positive gap benefits acquiring the NAMED
+    side). The acquisition rule is NEW and EXPLORATORY: ceiling = frozen training-pool frequency - k*se - fee with k=2. Two things are tested
+    apart: (i) PREDICTIVE REPLICATION of the gap on resolved in-cell decisions, (ii) the economic result of the rule.'
+  EM1: previously frozen economic rule
+  FAV90 / FAV98: V2 C1-P1 primary cell and the 98 percent lead. Same construction as CAL. A calibrated rule exists only if its conservative ceiling
+    reaches the quoted price; it may well never be eligible, and that is a valid finding.
+selection_rule: The pilot shortlists candidates for a fresh evaluation. A strategy is shortlisted only if it has acquisitions, settled positions,
+  a net return per dollar above zero under the 1x fee assumption AND the 2x fee sensitivity, and profit not dominated by its top five clusters.
+  No holdout is opened; no parameter is changed after outcomes.
+settlement:
+  order: 'tier 1: conditions holding a simulated position in any strategy; tier 2: in-cell conditions of the five calibration/favourite cells
+    without a position (replication test only). Within a tier ascending sha256("ms-economic-1:" + condition_id). Never by P&L.'
+  ordinary_binary_only: true
+  proof_cache: one verified proof per (chain, contract, condition, token mapping), reused by every portfolio; each position settles idempotently
+    on its own
+  source: Polygon CTF ConditionResolution log, >= 128 confirmations, receipt-matched, token ids derived locally from condition id and USDC.e
+  unsupported: neg-risk or mismatched token mapping stays pending or excluded; no payout is fabricated
+statistics:
+  below_minimum: descriptive only, no p-value is reported
+  correction: Holm-Bonferroni over the seven secondary replication hypotheses; the primary is a single pre-specified endpoint; exploratory comparisons
+    carry no p-values
+  families:
+    exploratory_economic: every strategy against B1 and against cash; descriptive
+    primary:
+    - H-EM1-NET
+    secondary_replication:
+    - REP-CAL60-30D
+    - REP-CAL70-24H
+    - REP-CAL70-6H
+    - REP-FAV90
+    - REP-FAV98
+    - REP-C5-LOGISTIC-1H
+    - REP-C5-HIER-1H
+  forbidden:
+  - significance from treating quotes or trades as independent
+  - selecting a winner by the highest observed return
+  - extrapolating one day to a daily, monthly or annual income
+  minimum_clusters_for_any_inference: 30
+  unit_of_inference: cluster (slug family and condition reported separately); never the quote, never the trade; mirrored A and B exposures are
+    one observation
+status: FROZEN
+strategies_excluded:
+- id: LOW-PRICE
+  reason: 'No original positive low-price hypothesis exists. V1 S13 favourite-longshot calibration: 7 FAILED, 1 INCONCLUSIVE. V2 longshot cells
+    (C2, C4) have negative or interval-straddling gaps, so buying cheap contracts lost on the studied data. The recollection of "promising small
+    bets" most plausibly comes from the V3 report sentence that the first-listed contract priced 30 to 40 percent "wins more often than priced",
+    which is the reversed statement (V3.1 annotations): that cell wins LESS often. Registering a longshot rule would require inventing a hypothesis.'
+- id: MIRROR-CELLS
+  reason: The first-listed contract priced 25 to 45 percent (mirror of L1 to L3) is the same observations as the CAL leads seen from the other
+    side; counted once.
+- id: C5-ISOTONIC-REGIME
+  reason: Not among the V3 corrected-family discoveries (q below 0.10 only for C5 1h logistic and hierarchical).
+- id: WALLET-STRATEGIES
+  reason: 'Deferred by the owner: participant reconciliation and wallet histories are incomplete; in-sample persistence is accounting, not skill.'
+- id: ARBITRAGE-BASKETS
+  reason: Needs synchronized complete baskets; the archive provides top of book per token without cross-leg synchronization or basket depth.
+- id: V1-V2-REJECTED-VARIANTS
+  reason: Hundreds of rejected variants are not reopened.
+strategies_included:
+  B1-FAV-BENCH:
+    config_hash: afa083b2393195cac3e6ffecddc88a0fa8be54e79ef71efaa84e50921b128242
+    evidence_class: benchmark (no statistical correction); not an established positive-EV strategy
+    family: CONTROL
+    horizons:
+    - 72h
+    parameters:
+      hi: 1.0
+      lo: 0.85
+      max_price: 0.99
+      regions:
+      - - 0.85
+        - 0.95
+      - - 0.95
+        - 1.0
+      side_rule: outcome with reference price >= 0.5
+      strategy_id: B1-FAV-BENCH
+  C5-HIER-1H:
+    config_hash: 730ed62247846ad39c64ba8fe86bf7e359b7d46aa6f25634665d83933cdff198
+    evidence_class: recalibration model with a new economic acquisition rule
+    family: C5
+    horizons:
+    - 1h
+    parameters:
+      k: 1.0
+      kind: hierarchical
+      original_object_reused: true
+      sigma_sha: b8c721ef1dc127c588cad39d17a56871ff3d67f63927fa667997167a8eca0582
+      strategy_id: C5-HIER-1H
+      training:
+        horizon: 1h
+        n_rows: 3312
+        original_source: experiments/results/v2_calibration.json model_parameters
+        split: development
+        weights: event weights 1/(markets of the event at the horizon)
+        window: 2026-01-01 to 2026-06-30 (scheduled end)
+      valid_p_range:
+      - 0.02
+      - 0.98
+  C5-LOGISTIC-1H:
+    config_hash: c8ca86eefc6f3565eb4edb26c1521a5dbabf4d2ce4817e47b0dfb23691089b70
+    evidence_class: recalibration model with a new economic acquisition rule
+    family: C5
+    horizons:
+    - 1h
+    parameters:
+      k: 1.0
+      kind: logistic
+      original_object_reused: true
+      sigma_sha: 093d8cbe7826fd52b76811d9dd5577561882b441882b4e9e18c1287cf718a064
+      strategy_id: C5-LOGISTIC-1H
+      training:
+        horizon: 1h
+        n_rows: 3312
+        original_source: experiments/results/v2_calibration.json model_parameters
+        split: development
+        weights: event weights 1/(markets of the event at the horizon)
+        window: 2026-01-01 to 2026-06-30 (scheduled end)
+      valid_p_range:
+      - 0.02
+      - 0.98
+  CAL60-30D:
+    config_hash: 7387896fd82b96b6326994ba783b191fc8df06b08b591fcf94f3356b697f7be5
+    evidence_class: exploratory economic rule derived from a calibration lead
+    family: CAL
+    horizons:
+    - 30d
+    parameters:
+      frequency: 0.7765151515151515
+      frozen_from: training pool known before 2026-10-01
+      hi: 0.65
+      horizon: 30d
+      k: 2.0
+      lead_id: L1_sideB_60_30d
+      lo: 0.55
+      n_clusters: 75
+      region_rule: lo <= q < hi, q = price of the named contract, rounded to 1e-9
+      se: 0.06211199275615292
+      side: B
+      strategy_id: CAL60-30D
+  CAL70-24H:
+    config_hash: 314df0750c5d17d29551ce01a296f0f236389fa1234bd80cb249a11ac7006394
+    evidence_class: exploratory economic rule derived from a calibration lead
+    family: CAL
+    horizons:
+    - 24h
+    parameters:
+      frequency: 0.828125
+      frozen_from: training pool known before 2026-10-01
+      hi: 0.75
+      horizon: 24h
+      k: 2.0
+      lead_id: L2_sideB_70_24h
+      lo: 0.65
+      n_clusters: 272
+      region_rule: lo <= q < hi, q = price of the named contract, rounded to 1e-9
+      se: 0.029525147959402642
+      side: B
+      strategy_id: CAL70-24H
+  CAL70-6H:
+    config_hash: 7e33eecc41f313538ee7a78e4a9d236300cf181672dfeda22602c2424e57041f
+    evidence_class: exploratory economic rule derived from a calibration lead
+    family: CAL
+    horizons:
+    - 6h
+    parameters:
+      frequency: 0.83485401459854
+      frozen_from: training pool known before 2026-10-01
+      hi: 0.75
+      horizon: 6h
+      k: 2.0
+      lead_id: L3_sideB_70_6h
+      lo: 0.65
+      n_clusters: 229
+      region_rule: lo <= q < hi, q = price of the named contract, rounded to 1e-9
+      se: 0.03175050867133111
+      side: B
+      strategy_id: CAL70-6H
+  EM1:
+    config_hash: bound through the EM1 manifest hash below (the model is loaded from the frozen manifest at run time)
+    evidence_class: primary candidate (frozen V3 model, recorded-midpoint reference R1)
+    family: EM1
+    horizons:
+    - 30d
+    - 14d
+    - 7d
+    - 72h
+    - 24h
+    - 6h
+    - 1h
+    parameters:
+      k: 1.0
+      manifest: experiments/manifests/frozen_v3_candidates.json
+      manifest_sha256: bfc51fbdc1ff072735aa168b8d4ab63e39c17d02ff9e2217dc2dd7382be9f8fc
+  FAV90:
+    config_hash: 5e05f1a89f8faa369a4b89cc8945957e9968c8d231eb688afc667b9f42d8cec5
+    evidence_class: exploratory economic rule derived from a calibration lead
+    family: FAV
+    horizons:
+    - 72h
+    parameters:
+      frequency: 0.9323671497584543
+      frozen_from: training pool known before 2026-10-01
+      hi: 0.925
+      horizon: 72h
+      k: 2.0
+      lead_id: L4_sideA_90_72h
+      lo: 0.875
+      n_clusters: 68
+      region_rule: lo <= q < hi, q = price of the named contract, rounded to 1e-9
+      se: 0.05576237493981756
+      side: A
+      strategy_id: FAV90
+  FAV98:
+    config_hash: 0e0fbea5abb5f87d8ee3cfdcb947432f3a0c69567835598d3613884d30f9df2f
+    evidence_class: exploratory economic rule derived from a calibration lead
+    family: FAV
+    horizons:
+    - 72h
+    parameters:
+      frequency: 1.0
+      frozen_from: training pool known before 2026-10-01
+      hi: 0.985
+      horizon: 72h
+      k: 2.0
+      lead_id: L5_sideA_98_72h
+      lo: 0.975
+      n_clusters: 64
+      region_rule: lo <= q < hi, q = price of the named contract, rounded to 1e-9
+      se: 0.04238221447675755
+      side: A
+      strategy_id: FAV98
+strategies_unusable_at_freeze: []

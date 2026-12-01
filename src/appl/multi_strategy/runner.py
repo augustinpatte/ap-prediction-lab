@@ -81,6 +81,7 @@ def run_all(markets, table, strategies: dict, state_dir, *, initial_capital=INIT
             raise SystemExit('a recorded multi-strategy journal exists and the replay no longer reproduces its digest; '
                              'refusing to overwrite it (move it aside deliberately)')
         return existing
+    record_path.write_text(json.dumps(record, indent=1, sort_keys=True) + '\n')
     return record
 
 

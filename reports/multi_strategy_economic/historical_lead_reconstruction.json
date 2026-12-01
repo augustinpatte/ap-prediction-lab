@@ -1,0 +1,633 @@
+{
+ "a2_note": "A2 numbers are the previously authorised aggregates from reports/v3/hypothesis_results.json; no A2 outcome file was opened.",
+ "embargo_days": 2,
+ "kind": "historical_lead_reconstruction",
+ "leads": {
+  "L1_sideB_60_30d": {
+   "a2_fresh_events_aggregate_previously_authorised": {
+    "diff_est": 0.32557861635220126,
+    "diff_hi": 0.4106495500782472,
+    "diff_lo": 0.1100000000000001,
+    "n_events": 22,
+    "n_obs": 30,
+    "p": 0.004998333888703766
+   },
+   "cal_strategy": "CAL60-30D",
+   "classification": "predictive calibration lead; the only previously frozen economic rule is EM1. The acquisition rule in this campaign is NEW and EXPLORATORY: ceiling = frozen cell frequency - k*se - fee.",
+   "direction_established": true,
+   "economic_direction": "BUY the named contract",
+   "horizon": "30d",
+   "lead_id": "L1_sideB_60_30d",
+   "mirror_cell_same_observations": {
+    "band": [
+     0.35,
+     0.45
+    ],
+    "estimate": {
+     "diff_est": -0.16855820610687017,
+     "diff_hi": -0.04799999999999993,
+     "diff_lo": -0.258,
+     "diff_n_clusters": 77,
+     "diff_p": 0.007498125468632842,
+     "diff_se": 0.040257126932104176,
+     "freq": 0.23664122137404578,
+     "mean_q": 0.4051994274809159,
+     "n_eff_events": 60.0559930008749,
+     "n_obs": 127
+    },
+    "gap": -0.16855820610687014,
+    "side": "A"
+   },
+   "named_side": "B",
+   "named_side_meaning": "A = first-listed outcome at its price p, outcome y; B = its complement at price 1-p, outcome 1-y",
+   "original_costs_and_execution": {
+    "execution": "none: trade-derived price grid (L2 sensitivity); no quote, depth or latency existed",
+    "fee": "rate * p * (1 - p) per share, taker, rate by category",
+    "fee_rate_by_category": {
+     "crypto": 0.05,
+     "economy": 0.01,
+     "finance": 0.05,
+     "geopolitics": 0.0,
+     "other": 0.05,
+     "politics": 0.01,
+     "pop-culture": 0.01,
+     "sports": 0.05,
+     "tech": 0.05,
+     "weather": 0.01
+    },
+    "half_spread_base": 0.01,
+    "multipliers": [
+     0.0,
+     1.0,
+     2.0
+    ]
+   },
+   "original_development": {
+    "diff_est": 0.18498449612403103,
+    "diff_hi": 0.29499999999999993,
+    "diff_lo": 0.015000000000000124,
+    "diff_n_clusters": 40,
+    "diff_p": 0.04123969007748063,
+    "freq": 0.7790697674418606,
+    "mean_q": 0.5940852713178295,
+    "n_eff_events": 31.487228003784296,
+    "n_obs": 61
+   },
+   "original_economic_rule_frozen": false,
+   "original_hypothesis_family": "V2 C1_cells: calibration difference per horizon x level x side (config/preregistration_v2.yaml experiment_families.C1_cells)",
+   "original_results_dev_val_pooled": {
+    "diff_est": 0.18560996240601504,
+    "diff_hi": 0.272,
+    "diff_lo": 0.06499999999999995,
+    "diff_n_clusters": 76,
+    "diff_p": 0.003749062734316421,
+    "freq": 0.7781954887218044,
+    "mean_q": 0.5925855263157894,
+    "n_eff_events": 59.48381672971836,
+    "n_obs": 126
+   },
+   "original_validation": {
+    "diff_est": 0.18619890510948905,
+    "diff_hi": 0.30099999999999993,
+    "diff_lo": 0.006000000000000005,
+    "diff_n_clusters": 36,
+    "diff_p": 0.04948762809297676,
+    "freq": 0.7773722627737225,
+    "mean_q": 0.5911733576642336,
+    "n_eff_events": 28.394856278366117,
+    "n_obs": 65
+   },
+   "probability_bin": {
+    "hi": 0.65,
+    "lo": 0.55,
+    "rule": "lo <= q < hi where q is the price of the NAMED contract (hi inclusive only when hi == 1)"
+   },
+   "sign_check": {
+    "diff_est_equals_freq_minus_mean_q": true,
+    "sign": "positive"
+   },
+   "signed_gap_definition": "observed outcome frequency of the NAMED contract minus its mean market price (positive: the named contract won more often than priced)",
+   "source": {
+    "contract_orientation": "src/appl/calibration/tables.py:22",
+    "definition": "src/appl/v3/leads.py:15",
+    "net_buy_economics": "src/appl/calibration/tables.py:102",
+    "region_rule": "src/appl/calibration/tables.py:18",
+    "sign_annotation": "reports/v3_1_quality/v3_report_annotations.md section 1 (the V3 prose had both directions reversed)"
+   },
+   "training_pool_estimate": {
+    "diff_est": 0.18432670454545452,
+    "diff_hi": 0.272,
+    "diff_lo": 0.06299999999999994,
+    "diff_n_clusters": 75,
+    "diff_p": 0.0029992501874531365,
+    "diff_se": 0.03937797239548423,
+    "freq": 0.7765151515151515,
+    "mean_q": 0.592188446969697,
+    "n_eff_events": 58.79038380430198,
+    "n_obs": 125
+   },
+   "training_pool_gap": 0.18432670454545452
+  },
+  "L2_sideB_70_24h": {
+   "a2_fresh_events_aggregate_previously_authorised": {
+    "diff_est": 0.009213581599123765,
+    "diff_hi": 0.07899999999999996,
+    "diff_lo": -0.07199999999999995,
+    "n_events": 174,
+    "n_obs": 241,
+    "p": 0.830056647784072
+   },
+   "cal_strategy": "CAL70-24H",
+   "classification": "predictive calibration lead; the only previously frozen economic rule is EM1. The acquisition rule in this campaign is NEW and EXPLORATORY: ceiling = frozen cell frequency - k*se - fee.",
+   "direction_established": true,
+   "economic_direction": "BUY the named contract",
+   "horizon": "24h",
+   "lead_id": "L2_sideB_70_24h",
+   "mirror_cell_same_observations": {
+    "band": [
+     0.25,
+     0.35
+    ],
+    "estimate": {
+     "diff_est": -0.12633632812499998,
+     "diff_hi": -0.06899999999999995,
+     "diff_lo": -0.17099999999999993,
+     "diff_n_clusters": 271,
+     "diff_p": 0.00024993751562109475,
+     "diff_se": 0.020912568279803218,
+     "freq": 0.16796874999999997,
+     "mean_q": 0.294305078125,
+     "n_eff_events": 202.77227722772273,
+     "n_obs": 325
+    },
+    "gap": -0.12633632812500004,
+    "side": "A"
+   },
+   "named_side": "B",
+   "named_side_meaning": "A = first-listed outcome at its price p, outcome y; B = its complement at price 1-p, outcome 1-y",
+   "original_costs_and_execution": {
+    "execution": "none: trade-derived price grid (L2 sensitivity); no quote, depth or latency existed",
+    "fee": "rate * p * (1 - p) per share, taker, rate by category",
+    "fee_rate_by_category": {
+     "crypto": 0.05,
+     "economy": 0.01,
+     "finance": 0.05,
+     "geopolitics": 0.0,
+     "other": 0.05,
+     "politics": 0.01,
+     "pop-culture": 0.01,
+     "sports": 0.05,
+     "tech": 0.05,
+     "weather": 0.01
+    },
+    "half_spread_base": 0.01,
+    "multipliers": [
+     0.0,
+     1.0,
+     2.0
+    ]
+   },
+   "original_development": {
+    "diff_est": 0.11053439803439805,
+    "diff_hi": 0.16700000000000004,
+    "diff_lo": 0.03699999999999992,
+    "diff_n_clusters": 180,
+    "diff_p": 0.005498625343664084,
+    "freq": 0.8132678132678133,
+    "mean_q": 0.7027334152334153,
+    "n_eff_events": 135.61113385182156,
+    "n_obs": 215
+   },
+   "original_economic_rule_frozen": false,
+   "original_hypothesis_family": "V2 C1_cells: calibration difference per horizon x level x side (config/preregistration_v2.yaml experiment_families.C1_cells)",
+   "original_results_dev_val_pooled": {
+    "diff_est": 0.12397097523219815,
+    "diff_hi": 0.16900000000000004,
+    "diff_lo": 0.06699999999999995,
+    "diff_n_clusters": 274,
+    "diff_p": 0.00024993751562109475,
+    "freq": 0.8266253869969041,
+    "mean_q": 0.7026544117647059,
+    "n_eff_events": 205.52376262004432,
+    "n_obs": 328
+   },
+   "original_validation": {
+    "diff_est": 0.14685251046025102,
+    "diff_hi": 0.2169193935452298,
+    "diff_lo": 0.04699999999999993,
+    "diff_n_clusters": 94,
+    "diff_p": 0.007748062984253936,
+    "freq": 0.8493723849372385,
+    "mean_q": 0.7025198744769874,
+    "n_eff_events": 70.60692212608157,
+    "n_obs": 113
+   },
+   "probability_bin": {
+    "hi": 0.75,
+    "lo": 0.65,
+    "rule": "lo <= q < hi where q is the price of the NAMED contract (hi inclusive only when hi == 1)"
+   },
+   "sign_check": {
+    "diff_est_equals_freq_minus_mean_q": true,
+    "sign": "positive"
+   },
+   "signed_gap_definition": "observed outcome frequency of the NAMED contract minus its mean market price (positive: the named contract won more often than priced)",
+   "source": {
+    "contract_orientation": "src/appl/calibration/tables.py:22",
+    "definition": "src/appl/v3/leads.py:15",
+    "net_buy_economics": "src/appl/calibration/tables.py:102",
+    "region_rule": "src/appl/calibration/tables.py:18",
+    "sign_annotation": "reports/v3_1_quality/v3_report_annotations.md section 1 (the V3 prose had both directions reversed)"
+   },
+   "training_pool_estimate": {
+    "diff_est": 0.125555078125,
+    "diff_hi": 0.16999999999999993,
+    "diff_lo": 0.06800000000000006,
+    "diff_n_clusters": 272,
+    "diff_p": 0.0004998750312421895,
+    "diff_se": 0.021040033220034556,
+    "freq": 0.828125,
+    "mean_q": 0.702569921875,
+    "n_eff_events": 203.73041531957227,
+    "n_obs": 325
+   },
+   "training_pool_gap": 0.125555078125
+  },
+  "L3_sideB_70_6h": {
+   "a2_fresh_events_aggregate_previously_authorised": {
+    "diff_est": 0.042803592814371245,
+    "diff_hi": 0.10699999999999998,
+    "diff_lo": -0.03400000000000003,
+    "n_events": 177,
+    "n_obs": 220,
+    "p": 0.27190936354548484
+   },
+   "cal_strategy": "CAL70-6H",
+   "classification": "predictive calibration lead; the only previously frozen economic rule is EM1. The acquisition rule in this campaign is NEW and EXPLORATORY: ceiling = frozen cell frequency - k*se - fee.",
+   "direction_established": true,
+   "economic_direction": "BUY the named contract",
+   "horizon": "6h",
+   "lead_id": "L3_sideB_70_6h",
+   "mirror_cell_same_observations": {
+    "band": [
+     0.25,
+     0.35
+    ],
+    "estimate": {
+     "diff_est": -0.12578914027149324,
+     "diff_hi": -0.06399999999999995,
+     "diff_lo": -0.17299999999999993,
+     "diff_n_clusters": 230,
+     "diff_p": 0.00024993751562109475,
+     "diff_se": 0.022268362230749905,
+     "freq": 0.167420814479638,
+     "mean_q": 0.2932099547511312,
+     "n_eff_events": 175.76291924571757,
+     "n_obs": 280
+    },
+    "gap": -0.1257891402714932,
+    "side": "A"
+   },
+   "named_side": "B",
+   "named_side_meaning": "A = first-listed outcome at its price p, outcome y; B = its complement at price 1-p, outcome 1-y",
+   "original_costs_and_execution": {
+    "execution": "none: trade-derived price grid (L2 sensitivity); no quote, depth or latency existed",
+    "fee": "rate * p * (1 - p) per share, taker, rate by category",
+    "fee_rate_by_category": {
+     "crypto": 0.05,
+     "economy": 0.01,
+     "finance": 0.05,
+     "geopolitics": 0.0,
+     "other": 0.05,
+     "politics": 0.01,
+     "pop-culture": 0.01,
+     "sports": 0.05,
+     "tech": 0.05,
+     "weather": 0.01
+    },
+    "half_spread_base": 0.01,
+    "multipliers": [
+     0.0,
+     1.0,
+     2.0
+    ]
+   },
+   "original_development": {
+    "diff_est": 0.09694032921810698,
+    "diff_hi": 0.15900000000000003,
+    "diff_lo": 0.016000000000000014,
+    "diff_n_clusters": 151,
+    "diff_p": 0.023744063984004,
+    "freq": 0.8010973936899862,
+    "mean_q": 0.7041570644718792,
+    "n_eff_events": 114.95587280986373,
+    "n_obs": 184
+   },
+   "original_economic_rule_frozen": false,
+   "original_hypothesis_family": "V2 C1_cells: calibration difference per horizon x level x side (config/preregistration_v2.yaml experiment_families.C1_cells)",
+   "original_results_dev_val_pooled": {
+    "diff_est": 0.1196193232413179,
+    "diff_hi": 0.16700000000000004,
+    "diff_lo": 0.05800000000000005,
+    "diff_n_clusters": 234,
+    "diff_p": 0.000999750062484379,
+    "freq": 0.8245770258236864,
+    "mean_q": 0.7049577025823687,
+    "n_eff_events": 179.46904795787677,
+    "n_obs": 283
+   },
+   "original_validation": {
+    "diff_est": 0.16158121827411162,
+    "diff_hi": 0.2237281854353224,
+    "diff_lo": 0.05899999999999994,
+    "diff_n_clusters": 83,
+    "diff_p": 0.00424893776555861,
+    "freq": 0.8680203045685277,
+    "mean_q": 0.7064390862944161,
+    "n_eff_events": 64.57404326123125,
+    "n_obs": 99
+   },
+   "probability_bin": {
+    "hi": 0.75,
+    "lo": 0.65,
+    "rule": "lo <= q < hi where q is the price of the NAMED contract (hi inclusive only when hi == 1)"
+   },
+   "sign_check": {
+    "diff_est_equals_freq_minus_mean_q": true,
+    "sign": "positive"
+   },
+   "signed_gap_definition": "observed outcome frequency of the NAMED contract minus its mean market price (positive: the named contract won more often than priced)",
+   "source": {
+    "contract_orientation": "src/appl/calibration/tables.py:22",
+    "definition": "src/appl/v3/leads.py:16",
+    "net_buy_economics": "src/appl/calibration/tables.py:102",
+    "region_rule": "src/appl/calibration/tables.py:18",
+    "sign_annotation": "reports/v3_1_quality/v3_report_annotations.md section 1 (the V3 prose had both directions reversed)"
+   },
+   "training_pool_estimate": {
+    "diff_est": 0.12996989051094887,
+    "diff_hi": 0.17700000000000005,
+    "diff_lo": 0.06899999999999995,
+    "diff_n_clusters": 229,
+    "diff_p": 0.0004998750312421895,
+    "diff_se": 0.0222119138176803,
+    "freq": 0.83485401459854,
+    "mean_q": 0.704884124087591,
+    "n_eff_events": 174.95135450043696,
+    "n_obs": 277
+   },
+   "training_pool_gap": 0.12996989051094898
+  },
+  "L4_sideA_90_72h": {
+   "a2_fresh_events_aggregate_previously_authorised": {
+    "diff_est": 0.022768115942028967,
+    "diff_hi": 0.09515977804504701,
+    "diff_lo": -0.13,
+    "n_events": 40,
+    "n_obs": 42,
+    "p": 0.7217594135288238
+   },
+   "cal_strategy": "FAV90",
+   "classification": "predictive calibration lead; the only previously frozen economic rule is EM1. The acquisition rule in this campaign is NEW and EXPLORATORY: ceiling = frozen cell frequency - k*se - fee.",
+   "direction_established": true,
+   "economic_direction": "BUY the named contract",
+   "horizon": "72h",
+   "lead_id": "L4_sideA_90_72h",
+   "mirror_cell_same_observations": {
+    "band": [
+     0.075,
+     0.125
+    ],
+    "estimate": {
+     "diff_est": -0.021185792349726746,
+     "diff_hi": 0.09699999999999998,
+     "diff_lo": -0.0805223278074431,
+     "diff_n_clusters": 62,
+     "diff_p": 0.6605848537865534,
+     "diff_se": 0.03785304501700036,
+     "freq": 0.07650273224043715,
+     "mean_q": 0.09768852459016392,
+     "n_eff_events": 42.68833652007649,
+     "n_obs": 65
+    },
+    "gap": -0.02118579234972677,
+    "side": "B"
+   },
+   "named_side": "A",
+   "named_side_meaning": "A = first-listed outcome at its price p, outcome y; B = its complement at price 1-p, outcome 1-y",
+   "original_costs_and_execution": {
+    "execution": "none: trade-derived price grid (L2 sensitivity); no quote, depth or latency existed",
+    "fee": "rate * p * (1 - p) per share, taker, rate by category",
+    "fee_rate_by_category": {
+     "crypto": 0.05,
+     "economy": 0.01,
+     "finance": 0.05,
+     "geopolitics": 0.0,
+     "other": 0.05,
+     "politics": 0.01,
+     "pop-culture": 0.01,
+     "sports": 0.05,
+     "tech": 0.05,
+     "weather": 0.01
+    },
+    "half_spread_base": 0.01,
+    "multipliers": [
+     0.0,
+     1.0,
+     2.0
+    ]
+   },
+   "original_development": {
+    "diff_est": 0.05065734265734265,
+    "diff_hi": 0.10652551136363635,
+    "diff_lo": -0.09199999999999997,
+    "diff_n_clusters": 40,
+    "diff_p": 0.39515121219695076,
+    "freq": 0.9475524475524476,
+    "mean_q": 0.8968951048951047,
+    "n_eff_events": 29.593342981186684,
+    "n_obs": 41
+   },
+   "original_economic_rule_frozen": false,
+   "original_hypothesis_family": "V2 C1_cells: calibration difference per horizon x level x side (config/preregistration_v2.yaml experiment_families.C1_cells)",
+   "original_results_dev_val_pooled": {
+    "diff_est": 0.03705936073059359,
+    "diff_hi": 0.0851968564451254,
+    "diff_lo": -0.06699999999999995,
+    "diff_n_clusters": 70,
+    "diff_p": 0.39540114971257184,
+    "freq": 0.9360730593607307,
+    "mean_q": 0.899013698630137,
+    "n_eff_events": 49.039877300613504,
+    "n_obs": 73
+   },
+   "original_validation": {
+    "diff_est": 0.011473684210526297,
+    "diff_hi": 0.0795430027485112,
+    "diff_lo": -0.18499999999999994,
+    "diff_n_clusters": 30,
+    "diff_p": 0.8952761809547614,
+    "freq": 0.9144736842105262,
+    "mean_q": 0.9030000000000001,
+    "n_eff_events": 20.125435540069684,
+    "n_obs": 32
+   },
+   "probability_bin": {
+    "hi": 0.925,
+    "lo": 0.875,
+    "rule": "lo <= q < hi where q is the price of the NAMED contract (hi inclusive only when hi == 1)"
+   },
+   "sign_check": {
+    "diff_est_equals_freq_minus_mean_q": true,
+    "sign": "positive"
+   },
+   "signed_gap_definition": "observed outcome frequency of the NAMED contract minus its mean market price (positive: the named contract won more often than priced)",
+   "source": {
+    "contract_orientation": "src/appl/calibration/tables.py:22",
+    "definition": "src/appl/v3/leads.py:16",
+    "net_buy_economics": "src/appl/calibration/tables.py:102",
+    "region_rule": "src/appl/calibration/tables.py:18",
+    "sign_annotation": "reports/v3_1_quality/v3_report_annotations.md section 1 (the V3 prose had both directions reversed)"
+   },
+   "training_pool_estimate": {
+    "diff_est": 0.03322222222222221,
+    "diff_hi": 0.08417457066930181,
+    "diff_lo": -0.07499999999999996,
+    "diff_n_clusters": 68,
+    "diff_p": 0.46388402899275183,
+    "diff_se": 0.03374372071735124,
+    "freq": 0.9323671497584543,
+    "mean_q": 0.8991449275362321,
+    "n_eff_events": 47.29470198675497,
+    "n_obs": 71
+   },
+   "training_pool_gap": 0.03322222222222215
+  },
+  "L5_sideA_98_72h": {
+   "a2_fresh_events_aggregate_previously_authorised": {
+    "diff_est": 0.01965306122448979,
+    "diff_hi": 0.02300000000000013,
+    "diff_lo": -0.15700000000000003,
+    "n_events": 25,
+    "n_obs": 26,
+    "p": 0.7634121959346885
+   },
+   "cal_strategy": "FAV98",
+   "classification": "predictive calibration lead; the only previously frozen economic rule is EM1. The acquisition rule in this campaign is NEW and EXPLORATORY: ceiling = frozen cell frequency - k*se - fee.",
+   "direction_established": true,
+   "economic_direction": "BUY the named contract",
+   "horizon": "72h",
+   "lead_id": "L5_sideA_98_72h",
+   "mirror_cell_same_observations": {
+    "band": [
+     0.015,
+     0.025
+    ],
+    "estimate": {
+     "diff_est": -0.01882764505119452,
+     "diff_hi": 0.05899999999999994,
+     "diff_lo": -0.02200000000000002,
+     "diff_n_clusters": 67,
+     "diff_p": 0.4566358410397401,
+     "diff_se": 0.0003368117474827526,
+     "freq": 0.0,
+     "mean_q": 0.01882764505119452,
+     "n_eff_events": 44.876633559853644,
+     "n_obs": 69
+    },
+    "gap": -0.01882764505119452,
+    "side": "B"
+   },
+   "named_side": "A",
+   "named_side_meaning": "A = first-listed outcome at its price p, outcome y; B = its complement at price 1-p, outcome 1-y",
+   "original_costs_and_execution": {
+    "execution": "none: trade-derived price grid (L2 sensitivity); no quote, depth or latency existed",
+    "fee": "rate * p * (1 - p) per share, taker, rate by category",
+    "fee_rate_by_category": {
+     "crypto": 0.05,
+     "economy": 0.01,
+     "finance": 0.05,
+     "geopolitics": 0.0,
+     "other": 0.05,
+     "politics": 0.01,
+     "pop-culture": 0.01,
+     "sports": 0.05,
+     "tech": 0.05,
+     "weather": 0.01
+    },
+    "half_spread_base": 0.01,
+    "multipliers": [
+     0.0,
+     1.0,
+     2.0
+    ]
+   },
+   "original_development": {
+    "diff_est": 0.019821428571428552,
+    "diff_hi": 0.02300000000000013,
+    "diff_lo": -0.10899999999999999,
+    "diff_n_clusters": 38,
+    "diff_p": 0.5921019745063734,
+    "freq": 1.0,
+    "mean_q": 0.9801785714285715,
+    "n_eff_events": 25.704918032786885,
+    "n_obs": 40
+   },
+   "original_economic_rule_frozen": false,
+   "original_hypothesis_family": "V2 C1_cells: calibration difference per horizon x level x side (config/preregistration_v2.yaml experiment_families.C1_cells)",
+   "original_results_dev_val_pooled": {
+    "diff_est": 0.019405454545454528,
+    "diff_hi": 0.02200000000000002,
+    "diff_lo": -0.061999999999999944,
+    "diff_n_clusters": 64,
+    "diff_p": 0.45838540364908775,
+    "freq": 1.0,
+    "mean_q": 0.9805945454545454,
+    "n_eff_events": 43.18960593946317,
+    "n_obs": 66
+   },
+   "original_validation": {
+    "diff_est": 0.01875233644859812,
+    "diff_hi": 0.02200000000000002,
+    "diff_lo": -0.16000000000000003,
+    "diff_n_clusters": 26,
+    "diff_p": 0.7273181704573857,
+    "freq": 1.0,
+    "mean_q": 0.9812476635514019,
+    "n_eff_events": 17.532924961715157,
+    "n_obs": 26
+   },
+   "probability_bin": {
+    "hi": 0.985,
+    "lo": 0.975,
+    "rule": "lo <= q < hi where q is the price of the NAMED contract (hi inclusive only when hi == 1)"
+   },
+   "sign_check": {
+    "diff_est_equals_freq_minus_mean_q": true,
+    "sign": "positive"
+   },
+   "signed_gap_definition": "observed outcome frequency of the NAMED contract minus its mean market price (positive: the named contract won more often than priced)",
+   "source": {
+    "contract_orientation": "src/appl/calibration/tables.py:22",
+    "definition": "src/appl/v3/leads.py:17",
+    "net_buy_economics": "src/appl/calibration/tables.py:102",
+    "region_rule": "src/appl/calibration/tables.py:18",
+    "sign_annotation": "reports/v3_1_quality/v3_report_annotations.md section 1 (the V3 prose had both directions reversed)"
+   },
+   "training_pool_estimate": {
+    "diff_est": 0.019405454545454528,
+    "diff_hi": 0.02200000000000002,
+    "diff_lo": -0.061999999999999944,
+    "diff_n_clusters": 64,
+    "diff_p": 0.45838540364908775,
+    "diff_se": 0.0003250004375233475,
+    "freq": 1.0,
+    "mean_q": 0.9805945454545454,
+    "n_eff_events": 43.18960593946317,
+    "n_obs": 66
+   },
+   "training_pool_gap": 0.019405454545454615
+  }
+ },
+ "training_cutoff": "2026-10-01"
+}

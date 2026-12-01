@@ -387,7 +387,8 @@ class Engine:
                                quotes, tuple(market['tokens']))
         dec = self.strategy.decide(inp)
         base.update(strategy_id=dec.strategy_id, strategy_config_hash=dec.config_hash, strategy_invoked=dec.invoked,
-                    strategy_decision=dec.to_record())
+                    strategy_decision=dec.to_record(),
+                    decision_book_age_seconds={s: due - books[s]['received_at'] for s in ('A', 'B') if isinstance(books[s].get('received_at'), (int, float))})
         if not dec.invoked:
             base['reason'] = dec.rejection_reason
             return
