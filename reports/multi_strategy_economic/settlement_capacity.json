@@ -1,0 +1,84 @@
+{
+ "calls_per_resolution": {
+  "with_hint": "1 provider request + 3 RPC calls (getLogs on a ten-block window, getTransactionReceipt, getBlockByNumber at block+127)",
+  "without_hint": "amortised share of a full cursor scan, see workloads"
+ },
+ "claim_not_made": "a shared cursor does not remove every scalability limit: it is independent of the number of conditions but bounded by the free-tier ten-block window and by chain growth",
+ "conditions_not_settleable_by_this_mechanism": "neg-risk or non-USDC.e token mappings stay pending or excluded (118 of the 509 archive conditions have token ids that do not equal the derived binary position ids)",
+ "finding_block_time": "The earlier scalability report assumed 2.1 s blocks (28.6 blocks/min). The endpoint measured 1.5 s (40 blocks/min). The default polling of four ten-block windows per minute covers exactly 40 blocks/min, so the default cursor only keeps pace with the chain and cannot catch up a backlog. The retrospective path therefore uses the provider hint, or a burst scan at up to 4 requests per second, not the default polling cadence.",
+ "kind": "settlement_capacity",
+ "measured": {
+  "block_seconds": 1.5,
+  "chain_growth_blocks_per_minute": 40.0,
+  "endpoint_success_rate_over_72_calls": 1.0,
+  "eth_getLogs_max_range_blocks": 10,
+  "receipt_bytes": 11450,
+  "rpc_median_latency_s": 0.24962704148492776
+ },
+ "workloads": {
+  "10": {
+   "shared_cursor_without_hint": {
+    "amortised_calls_per_condition": 8729.1,
+    "basis": "EXTRAPOLATED from the measured 0.25 s per ten-block call; independent of the number of conditions",
+    "hours_at_4_rps": 6.06,
+    "ten_block_calls_for_the_whole_backlog": 87291
+   },
+   "with_provider_hint": {
+    "basis": "per-call latency and receipt size MEASURED; the totals are EXTRAPOLATED multiplication, no workload of this size has been run",
+    "rpc_bytes_extrapolated": 134500,
+    "rpc_calls": 30,
+    "rpc_seconds_at_measured_latency": 7.5,
+    "vike_days_at_375_usable_per_day": 1,
+    "vike_requests": 10
+   }
+  },
+  "100": {
+   "shared_cursor_without_hint": {
+    "amortised_calls_per_condition": 872.9,
+    "basis": "EXTRAPOLATED from the measured 0.25 s per ten-block call; independent of the number of conditions",
+    "hours_at_4_rps": 6.06,
+    "ten_block_calls_for_the_whole_backlog": 87291
+   },
+   "with_provider_hint": {
+    "basis": "per-call latency and receipt size MEASURED; the totals are EXTRAPOLATED multiplication, no workload of this size has been run",
+    "rpc_bytes_extrapolated": 1345000,
+    "rpc_calls": 300,
+    "rpc_seconds_at_measured_latency": 74.9,
+    "vike_days_at_375_usable_per_day": 1,
+    "vike_requests": 100
+   }
+  },
+  "50": {
+   "shared_cursor_without_hint": {
+    "amortised_calls_per_condition": 1745.8,
+    "basis": "EXTRAPOLATED from the measured 0.25 s per ten-block call; independent of the number of conditions",
+    "hours_at_4_rps": 6.06,
+    "ten_block_calls_for_the_whole_backlog": 87291
+   },
+   "with_provider_hint": {
+    "basis": "per-call latency and receipt size MEASURED; the totals are EXTRAPOLATED multiplication, no workload of this size has been run",
+    "rpc_bytes_extrapolated": 672500,
+    "rpc_calls": 150,
+    "rpc_seconds_at_measured_latency": 37.4,
+    "vike_days_at_375_usable_per_day": 1,
+    "vike_requests": 50
+   }
+  },
+  "500": {
+   "shared_cursor_without_hint": {
+    "amortised_calls_per_condition": 174.6,
+    "basis": "EXTRAPOLATED from the measured 0.25 s per ten-block call; independent of the number of conditions",
+    "hours_at_4_rps": 6.06,
+    "ten_block_calls_for_the_whole_backlog": 87291
+   },
+   "with_provider_hint": {
+    "basis": "per-call latency and receipt size MEASURED; the totals are EXTRAPOLATED multiplication, no workload of this size has been run",
+    "rpc_bytes_extrapolated": 6725000,
+    "rpc_calls": 1500,
+    "rpc_seconds_at_measured_latency": 374.4,
+    "vike_days_at_375_usable_per_day": 2,
+    "vike_requests": 500
+   }
+  }
+ }
+}

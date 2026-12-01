@@ -1,0 +1,124 @@
+{
+ "block_16777216_archive_depth": {
+  "error": null,
+  "ok": true
+ },
+ "block_645000_blocks_back": {
+  "error": null,
+  "latency_s": 0.253,
+  "ok": true,
+  "timestamp_utc": "2026-11-19T22:57:34+00:00"
+ },
+ "clock_skew_seconds_local_minus_chain": 7.1,
+ "endpoint_label": "https://polygon-mainnet.g.alchemy.com/<redacted>",
+ "eth_blockNumber": {
+  "calls": 20,
+  "errors": [],
+  "latency_s_median": 0.24962704148492776,
+  "latency_s_p90": 0.25193399999989197,
+  "response_bytes_median": 46.0,
+  "success": 20,
+  "success_rate": 1.0
+ },
+ "eth_getLogs_max_range_observed": 10,
+ "eth_getLogs_range_tests_blocks": {
+  "1": {
+   "bytes": 38,
+   "error": null,
+   "latency_s": 0.241,
+   "logs": 0,
+   "ok": true
+  },
+  "10": {
+   "bytes": 1959,
+   "error": null,
+   "latency_s": 0.257,
+   "logs": 2,
+   "ok": true
+  },
+  "100": {
+   "bytes": 272,
+   "error": "RPC HTTP 400 from https://polygon-mainnet.g.alchemy.com/<redacted>: Under the Free tier plan, you can make eth_getLogs requests with up to a 10 block range. Based on your parameters, this block range ",
+   "latency_s": 0.25,
+   "logs": null,
+   "ok": false
+  },
+  "11": {
+   "bytes": 272,
+   "error": "RPC HTTP 400 from https://polygon-mainnet.g.alchemy.com/<redacted>: Under the Free tier plan, you can make eth_getLogs requests with up to a 10 block range. Based on your parameters, this block range ",
+   "latency_s": 0.242,
+   "logs": null,
+   "ok": false
+  }
+ },
+ "finality_policy": {
+  "approx_seconds": 192.0,
+  "confirmations_required": 128,
+  "note": "project rule; Polygon PoS reorg depth statements are not verified here"
+ },
+ "kind": "blockchain_access_audit",
+ "latest_block": 98260723,
+ "latest_block_timestamp_utc": "2026-12-01T03:42:48+00:00",
+ "mean_block_seconds_over_1000_blocks": 1.5,
+ "measured_scan_rate": {
+  "configured_requests_per_second": 4,
+  "effective_blocks_per_minute_at_4rps": 2400,
+  "median_call_latency_s": 0.2500284584821202
+ },
+ "messages_signed": false,
+ "methods_used": [
+  "eth_blockNumber",
+  "eth_getBlockByNumber",
+  "eth_getLogs",
+  "eth_getTransactionReceipt"
+ ],
+ "private_wallet_data_queried": false,
+ "rate_limit_behaviour": {
+  "policy": "a refusal stops the audit and is never retried or bypassed",
+  "refusals_429_or_403": 0
+ },
+ "receipt_old_block": {
+  "latency_s": 0.238,
+  "ok": true,
+  "status": "0x1",
+  "windows_scanned_to_find_one": 1
+ },
+ "recent_resolution_receipt": {
+  "bytes": 11450,
+  "latency_s": 0.238,
+  "ok": true,
+  "status": "0x1"
+ },
+ "resolution_lookup_feasibility": {
+  "with_provider_block_hint": {
+   "calls": "getLogs (10-block window), getTransactionReceipt, getBlockByNumber (block+127)",
+   "rpc_calls_per_condition": 3,
+   "vike_requests_per_condition": 1
+  },
+  "without_hint_shared_cursor": {
+   "backlog_blocks_from_2026-11-16": 872912,
+   "chain_growth_blocks_per_minute": 40.0,
+   "hours_at_4rps": 6.06,
+   "measured_block_seconds": 1.5,
+   "note": "one cursor reads every ConditionResolution log by address and topic; work is independent of the number of conditions; EXTRAPOLATED from the measured per-call rate, not measured over the full backlog",
+   "ten_block_calls": 87291
+  }
+ },
+ "shared_cursor_scan_40_windows": {
+  "blocks_covered": 400,
+  "calls": 40,
+  "errors": [],
+  "latency_s_median": 0.2500284584821202,
+  "latency_s_p90": 0.2537397090345621,
+  "response_bytes_median": 38.0,
+  "success": 40,
+  "success_rate": 1.0,
+  "wall_seconds": 10.01
+ },
+ "totals": {
+  "bytes_downloaded": 156757,
+  "requests": 71
+ },
+ "transactions_constructed_or_submitted": false,
+ "utc": "2026-12-01T03:42:50.068624+00:00"
+}

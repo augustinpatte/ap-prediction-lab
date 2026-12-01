@@ -29,6 +29,13 @@ def parse_reset(raw):
         return None, 'relative_seconds_unsupported'
     except ValueError:
         pass
+    if len(s) == 10 and s[4] == '-' and s[7] == '-':
+        # The provider sends a bare date ("2026-12-02", measured 2026-12-01). It states no time and no timezone: UTC midnight is the
+        # project's documented reading and stays an ASSUMPTION; the first request after that instant verifies it.
+        try:
+            return datetime.fromisoformat(s).replace(tzinfo=timezone.utc).timestamp(), 'date_only_assumed_utc_midnight'
+        except ValueError:
+            return None, 'unparsed'
     try:
         d = datetime.fromisoformat(s.replace('Z', '+00:00'))
         if d.tzinfo is None:
@@ -52,6 +59,11 @@ class QuotaState:
         rec = {'observed_utc': datetime.fromtimestamp(self.clock(), timezone.utc).isoformat(), 'source': source,
                'limit': _int(h.get('x-vike-quota-limit')), 'remaining': _int(h.get('x-vike-quota-remaining')),
                'reset_raw': h.get('x-vike-quota-reset'), 'reset_epoch': reset_ts, 'reset_format': kind}
+        now = self.clock()
+        if rec['remaining'] is not None and rec['remaining'] <= 0 and reset_ts is not None and reset_ts <= now:
+            # The provider says it has reset yet still refuses: do not poll again for an hour (never hammer, never circumvent).
+            rec['reset_epoch'] = now + 3600
+            rec['note'] = 'header reset instant already passed but quota is still 0; blocked for one hour'
         self.state['observations'].append(rec)
         self.state['last'] = rec
         self._save()

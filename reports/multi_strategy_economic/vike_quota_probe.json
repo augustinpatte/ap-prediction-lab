@@ -1,0 +1,15 @@
+{
+ "permit_now": "quota exhausted (0 remaining, reserve 25); provider reset in 20.28 h",
+ "probe": "GET /v1/polymarket/markets/{first condition of the lookup order}, one request, no retry",
+ "quota_headers_recorded": {
+  "limit": 400,
+  "observed_utc": "2026-12-01T03:43:24.899150+00:00",
+  "remaining": 0,
+  "reset_epoch": 1796169600.0,
+  "reset_format": "iso8601",
+  "reset_raw": "2026-12-02",
+  "source": "single probe"
+ },
+ "result": "RuntimeError: GET https://data.vike.io/v1/polymarket/markets/0x7f9bfe4b2665b36c982edb5435005d8e97bf27c637cfb85cdc7a065f8fdf0f57 failed after 1 attempts: HTTP 429",
+ "utc": "2026-12-01T03:43:24.237054+00:00"
+}

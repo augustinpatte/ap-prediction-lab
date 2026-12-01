@@ -1,0 +1,65 @@
+{
+ "active_profile_record": {
+  "activated_utc": "2026-12-01T01:28:41.387058+00:00",
+  "additional_usd": 0,
+  "explicit_confirmation": true,
+  "max_download_gb": 50.0,
+  "max_storage_gb": 10.0,
+  "note": "Activation records a maximum allowance. It does not authorize a download or spend.",
+  "profile": "research",
+  "record_sha256": "a58f80531045d5a21126c2bfd8bdecc7848a629b8127b4dd39271607456c04bc",
+  "temporary_raw_retention_days": 30
+ },
+ "active_storage_bytes": {
+  "data/archive": 51422529,
+  "data/multi_strategy": 463,
+  "reports/multi_strategy_economic": 92621
+ },
+ "configured_profile": {
+  "additional_usd": 0,
+  "daily_download_cap_gb": 5.0,
+  "max_download_gb": 50.0,
+  "max_storage_gb": 10.0,
+  "name": "research",
+  "session_download_cap_gb": 2.0,
+  "temporary_raw_retention_days": 30
+ },
+ "cumulative_download_bytes_ledger": 3514910708,
+ "deletions_performed": 0,
+ "duplicated_downloads": 0,
+ "expenditure_usd": 0,
+ "kind": "resource_usage",
+ "notes": [
+  "no destructive retention cleanup was run; destructive tests use temporary fixtures only",
+  "the Polygon RPC audit and the single quota probe were reserved in and reconciled against the same ledger",
+  "the multi-strategy replay databases hold one journal per strategy and mode (about 0.1 GB measured in an invented-end-date mechanics check that was discarded)"
+ ],
+ "this_campaign_download_bytes": 92000000,
+ "this_campaign_ledger_entries": [
+  {
+   "bytes": 30000000,
+   "label": "multi-strategy: Polygon RPC access audit",
+   "note": "conservative in-flight reservation"
+  },
+  {
+   "bytes": 30000000,
+   "label": "multi-strategy: Polygon RPC access audit",
+   "note": "conservative in-flight reservation"
+  },
+  {
+   "bytes": 30000000,
+   "label": "multi-strategy: Polygon RPC access audit",
+   "note": "conservative in-flight reservation"
+  },
+  {
+   "bytes": 1000000,
+   "label": "multi-strategy: single Vike quota-header probe",
+   "note": "conservative in-flight reservation"
+  },
+  {
+   "bytes": 1000000,
+   "label": "multi-strategy: single Vike quota-header probe (one metadata lookup)",
+   "note": "conservative in-flight reservation"
+  }
+ ]
+}

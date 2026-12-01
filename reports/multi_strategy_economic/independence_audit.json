@@ -1,0 +1,26 @@
+{
+ "conditions_in_pool": 509,
+ "event_identity": "UNKNOWN. Clusters are reported two ways: per condition and per slug family (first four slug tokens, a heuristic lower bound on dependence). Related-event overlap stays UNKNOWN. Neither count may be described as confirmed independent events.",
+ "kind": "independence_audit",
+ "manifest": {
+  "blocked_by": "Vike free-plan daily quota (400 requests) exhausted; provider reset header \"2026-12-02\", read as 2026-12-02T00:00:00Z (UTC midnight, an assumption until the first post-reset request)",
+  "label": "universe counts",
+  "reason": "the outcome-blind universe is frozen only after all market lookups are complete",
+  "status": "PENDING",
+  "values": "none: no real result exists yet, and no placeholder return is shown"
+ },
+ "mirrored_exposure_rule": "a condition counts once however many strategies or sides touch it; A and B positions on one condition are never independent evidence",
+ "ordinary_binary_mapping_check_outcome_blind": {
+  "available": true,
+  "conditions": 509,
+  "match_derived_binary_ids": 391,
+  "not_match": 118,
+  "note": "computed from archive token ids alone (no price, end date or outcome); the conditions that do not match are excluded as token_mapping_unverified or neg-risk and counted in the manifest"
+ },
+ "protected_holdout_isolation": {
+  "consequence": "no sealed event can enter the universe",
+  "identifier_only_check_2026_12_01": "all 3548 condition ids of the sealed events were already in the previously-studied exclusion set (3548 of 3548); only identifiers were read, no outcome field was parsed, printed or used. The check is not part of any pipeline.",
+  "rule": "V2 final 2026-10-01 to 2026-11-15 sealed; the archive day is 2026-11-16"
+ },
+ "unit": "cluster; event identity is NOT available from the Vike archive"
+}

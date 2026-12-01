@@ -113,6 +113,9 @@ def arm_metrics(engine, arm, now, funnel_counts=None, *, window=None):
     cohort = (min(d['decision_ts'] for d in decisions), max([e.get('execution_processed_at') or 0 for e in executions.values()] or [0])) if decisions else (None, None)
     w = window or cohort
     cash = engine.db.execute('SELECT amount FROM cash WHERE arm=?', (arm,)).fetchone()[0]
+    dec_ages = [max(d['decision_book_age_seconds'].values()) for d in decisions if d.get('decision_book_age_seconds')]
+    exe_ages = [e['execution_observed_ts'] - e['earliest_exec_ts'] for e in executions.values()
+                if e.get('observation_id') and e.get('execution_observed_ts') is not None and e.get('earliest_exec_ts') is not None]
     committed = sum(p['total_acquisition_cost'] for pid, p in positions.items() if pid not in settlements)
     n_pos = len(positions)
     out = {
@@ -149,6 +152,12 @@ def arm_metrics(engine, arm, now, funnel_counts=None, *, window=None):
         'settlement_observation_period_utc': [min(avail) if avail else None, max(avail) if avail else None],
         'drawdown': {'cost_basis_realized_path': _realized_drawdown(settled), 'marked': None,
                      'marked_reason': 'no mark series exists for a one-day outcome-blind replay'},
+        'observation_ages_seconds': {'decision_book_oldest_side_median': statistics.median(dec_ages) if dec_ages else None, 'decision_book_max': max(dec_ages) if dec_ages else None,
+                                     'execution_observation_after_earliest_median': statistics.median(exe_ages) if exe_ages else None,
+                                     'execution_observation_after_earliest_max': max(exe_ages) if exe_ages else None,
+                                     'decisions_with_a_recorded_age': len(dec_ages), 'executions_with_an_observation': len(exe_ages)},
+        'independent_units_among_positions': {'conditions': len(exposure_cond), 'slug_families': len(exposure_fam),
+                                              'event_identity': 'UNKNOWN: condition and slug-family counts are not confirmed independent events'},
         'unconditional': {'net_pnl_per_scheduled_decision': (total / len(decisions) if settled and decisions else None),
                           'scheduled_decisions': len(decisions)},
     }

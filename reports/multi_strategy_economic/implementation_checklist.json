@@ -1,0 +1,96 @@
+{
+ "items": [
+  {
+   "evidence": "618 passed, 5 skipped on commit a219e6e before any change",
+   "item": "Verify baseline and existing tests",
+   "n": 1,
+   "status": "done"
+  },
+  {
+   "evidence": "historical_lead_reconstruction.json; tests/test_ms_registration.py",
+   "item": "Recover the exact historical lead directions",
+   "n": 2,
+   "status": "done"
+  },
+  {
+   "evidence": "config/preregistration_multi_strategy.yaml (hash-bound, verified in every stage)",
+   "item": "Select and register a bounded strategy set",
+   "n": 3,
+   "status": "done"
+  },
+  {
+   "evidence": "src/appl/multi_strategy/interface.py; engine hook; EM1 equivalence test",
+   "item": "Implement the shared strategy interface",
+   "n": 4,
+   "status": "done"
+  },
+  {
+   "evidence": "CAL, FAV, C5 (preserved betas verified by refit), B1 benchmark",
+   "item": "Integrate the recovered models",
+   "n": 5,
+   "status": "done"
+  },
+  {
+   "evidence": "Stage A standard arm, Stage B prespecified arms, Stage C deferred by design",
+   "item": "Implement standardized portfolio comparisons",
+   "n": 6,
+   "status": "done"
+  },
+  {
+   "evidence": "tests/test_ms_settlement.py",
+   "item": "Verify shared settlement proof caching",
+   "n": 7,
+   "status": "done"
+  },
+  {
+   "evidence": "blockchain_access_audit.json, settlement_capacity.json",
+   "item": "Audit Polygon capacity",
+   "n": 8,
+   "status": "done"
+  },
+  {
+   "evidence": "tests/test_ms_pipeline.py",
+   "item": "Complete synthetic integration tests",
+   "n": 9,
+   "status": "done"
+  },
+  {
+   "evidence": "persistent quota state, resume tests, one live probe",
+   "item": "Verify quota-aware acquisition and recovery",
+   "n": 10,
+   "status": "done"
+  },
+  {
+   "evidence": "operational_commands.md; `run` stops safely and resumes",
+   "item": "Produce exact commands for the December 2 evaluation",
+   "n": 11,
+   "status": "done"
+  },
+  {
+   "evidence": "Vike quota resets 2026-12-02 00:00 UTC (provider header), then lookups need two days",
+   "item": "Real economic evaluation",
+   "n": 12,
+   "status": "BLOCKED"
+  },
+  {
+   "evidence": "data_source_assessment.md: coverage inside the protected window, upstream terms not stated, 52.9 GB total",
+   "item": "Hugging Face v2 source",
+   "n": 13,
+   "status": "assessed, not acquired"
+  },
+  {
+   "evidence": "fees stay an assumed schedule with 0x, 1x, 2x sensitivity",
+   "item": "Historical fee evidence",
+   "n": 14,
+   "status": "not obtainable"
+  }
+ ],
+ "kind": "implementation_checklist",
+ "tests": {
+  "baseline_before_this_campaign": "618 passed, 5 skipped",
+  "new_multi_strategy_tests": 68,
+  "returncode": 0,
+  "run_utc": "2026-12-01T03:54:41.080513+00:00",
+  "summary": "691 passed, 5 skipped in 84.16s (0:01:24)"
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "allocation": {
+  "archive_index_requests": 0,
+  "day_1_after_reset": {
+   "metadata_lookups": 375,
+   "reserve": 25,
+   "settlement_hints": 0
+  },
+  "day_2": {
+   "metadata_lookups": 134,
+   "reserve": 25,
+   "settlement_hints": 241
+  },
+  "later_days": {
+   "reserve": 25,
+   "settlement_hints_per_day": 375
+  },
+  "reason": "both partitions are already downloaded and hashed; no archive request is needed"
+ },
+ "alternative_without_hints": "a shared Polygon log cursor needs no Vike request (about 87,000 ten-block calls for the backlog since 2026-11-16, roughly six hours at 4 requests per second, extrapolated); available as a fallback, not enabled",
+ "kind": "vike_quota_plan",
+ "lookup_pool": {
+  "looked_up": 0,
+  "pool": 509,
+  "remaining": 509
+ },
+ "measured_consumption_this_session": {
+  "detail": "one archive-manifest request (served, body larger than the probe limit) and one market lookup (HTTP 429, quota 0). Both are recorded; no endpoint was polled repeatedly.",
+  "requests_that_reached_the_provider": 2
+ },
+ "on_exhaustion": "the stage stops before the next request, keeps its checkpoint and prints the provider reset; the same command resumes",
+ "order": "deterministic and outcome-blind: lookups follow data/archive/vike/_lookup_order.json (ascending sha256 of the condition id); hints follow ascending sha256(\"ms-economic-1:\" + condition id) within each tier",
+ "per_stage_reserve": 25,
+ "plan": "free plan only, zero expenditure; measured limit 400 requests per UTC day (header x-vike-quota-limit)",
+ "provider_reset": {
+  "epoch": 1796169600.0,
+  "limit": 400,
+  "parsed_as": "UTC midnight (date-only header, timezone not stated: assumption)",
+  "raw_header": "2026-12-02",
+  "remaining_at_observation": 0,
+  "verified_live_utc": "2026-12-01T03:43:24.899150+00:00"
+ },
+ "reserve_purpose": "failed requests, the single retry, probes and a safety margin; never spent on metadata or hints",
+ "settlement_days_needed_for_N_conditions_with_hints": {
+  "10": 1,
+  "100": 1,
+  "200": 1,
+  "375": 1,
+  "50": 1,
+  "500": 2
+ },
+ "why_hints_wait": "the universe is frozen only when every lookup is done; the replay then identifies the actual simulated positions; only then are hints requested, positions first (tier 1), in-cell replication conditions second (tier 2)",
+ "worst_case_days_to_complete_everything_if_N_hints_are_needed": {
+  "100": 2,
+  "200": 2,
+  "391": 3,
+  "50": 2
+ }
+}

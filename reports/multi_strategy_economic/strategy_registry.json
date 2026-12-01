@@ -1,0 +1,362 @@
+{
+ "controls": {
+  "B0": "predictive control: market-implied probability (Brier reference). Never trades.",
+  "B2": "no-trade cash benchmark: return exactly zero."
+ },
+ "excluded": [
+  {
+   "id": "LOW-PRICE",
+   "reason": "No original positive low-price hypothesis exists. V1 S13 favourite-longshot calibration: 7 FAILED, 1 INCONCLUSIVE. V2 longshot cells (C2, C4) have negative or interval-straddling gaps, so buying cheap contracts lost on the studied data. The recollection of \"promising small bets\" most plausibly comes from the V3 report sentence that the first-listed contract priced 30 to 40 percent \"wins more often than priced\", which is the reversed statement (V3.1 annotations): that cell wins LESS often. Registering a longshot rule would require inventing a hypothesis."
+  },
+  {
+   "id": "MIRROR-CELLS",
+   "reason": "The first-listed contract priced 25 to 45 percent (mirror of L1 to L3) is the same observations as the CAL leads seen from the other side; counted once."
+  },
+  {
+   "id": "C5-ISOTONIC-REGIME",
+   "reason": "Not among the V3 corrected-family discoveries (q below 0.10 only for C5 1h logistic and hierarchical)."
+  },
+  {
+   "id": "WALLET-STRATEGIES",
+   "reason": "Deferred by the owner: participant reconciliation and wallet histories are incomplete; in-sample persistence is accounting, not skill."
+  },
+  {
+   "id": "ARBITRAGE-BASKETS",
+   "reason": "Needs synchronized complete baskets; the archive provides top of book per token without cross-leg synchronization or basket depth."
+  },
+  {
+   "id": "V1-V2-REJECTED-VARIANTS",
+   "reason": "Hundreds of rejected variants are not reopened."
+  }
+ ],
+ "kind": "strategy_registry",
+ "registered_utc": "2026-12-01T03:40:45.807317+00:00",
+ "registration_hash": "b22d91ee78deefd9346f023e58ef5cc1f364baecacfede8f40bc3fb1de3ba6d8",
+ "strategies": [
+  {
+   "arms_first_row": [
+    "S1-P0-T600",
+    "S1-P0-T300",
+    "S1-P2R-T600",
+    "S1-PC-T600"
+   ],
+   "arms_state_in_force": [
+    "S1-P0-T300",
+    "S1-P0-T600"
+   ],
+   "config_hash": "afa083b2393195cac3e6ffecddc88a0fa8be54e79ef71efaa84e50921b128242",
+   "evidence_class": "benchmark (no statistical correction); not an established positive-EV strategy",
+   "family": "CONTROL",
+   "horizons": [
+    "72h"
+   ],
+   "parameters": {
+    "hi": 1.0,
+    "lo": 0.85,
+    "max_price": 0.99,
+    "regions": [
+     [
+      0.85,
+      0.95
+     ],
+     [
+      0.95,
+      1.0
+     ]
+    ],
+    "side_rule": "outcome with reference price >= 0.5",
+    "strategy_id": "B1-FAV-BENCH"
+   },
+   "status": "registered",
+   "strategy_id": "B1-FAV-BENCH"
+  },
+  {
+   "arms_first_row": [
+    "S1-P0-T600",
+    "S1-P0-T300",
+    "S1-P2R-T600",
+    "S1-PC-T600"
+   ],
+   "arms_state_in_force": [
+    "S1-P0-T300",
+    "S1-P0-T600"
+   ],
+   "config_hash": "730ed62247846ad39c64ba8fe86bf7e359b7d46aa6f25634665d83933cdff198",
+   "evidence_class": "recalibration model with a new economic acquisition rule",
+   "family": "C5",
+   "horizons": [
+    "1h"
+   ],
+   "parameters": {
+    "k": 1.0,
+    "kind": "hierarchical",
+    "original_object_reused": true,
+    "sigma_sha": "b8c721ef1dc127c588cad39d17a56871ff3d67f63927fa667997167a8eca0582",
+    "strategy_id": "C5-HIER-1H",
+    "training": {
+     "horizon": "1h",
+     "n_rows": 3312,
+     "original_source": "experiments/results/v2_calibration.json model_parameters",
+     "split": "development",
+     "weights": "event weights 1/(markets of the event at the horizon)",
+     "window": "2026-01-01 to 2026-06-30 (scheduled end)"
+    },
+    "valid_p_range": [
+     0.02,
+     0.98
+    ]
+   },
+   "status": "registered",
+   "strategy_id": "C5-HIER-1H"
+  },
+  {
+   "arms_first_row": [
+    "S1-P0-T600",
+    "S1-P0-T300",
+    "S1-P2R-T600",
+    "S1-PC-T600"
+   ],
+   "arms_state_in_force": [
+    "S1-P0-T300",
+    "S1-P0-T600"
+   ],
+   "config_hash": "c8ca86eefc6f3565eb4edb26c1521a5dbabf4d2ce4817e47b0dfb23691089b70",
+   "evidence_class": "recalibration model with a new economic acquisition rule",
+   "family": "C5",
+   "horizons": [
+    "1h"
+   ],
+   "parameters": {
+    "k": 1.0,
+    "kind": "logistic",
+    "original_object_reused": true,
+    "sigma_sha": "093d8cbe7826fd52b76811d9dd5577561882b441882b4e9e18c1287cf718a064",
+    "strategy_id": "C5-LOGISTIC-1H",
+    "training": {
+     "horizon": "1h",
+     "n_rows": 3312,
+     "original_source": "experiments/results/v2_calibration.json model_parameters",
+     "split": "development",
+     "weights": "event weights 1/(markets of the event at the horizon)",
+     "window": "2026-01-01 to 2026-06-30 (scheduled end)"
+    },
+    "valid_p_range": [
+     0.02,
+     0.98
+    ]
+   },
+   "status": "registered",
+   "strategy_id": "C5-LOGISTIC-1H"
+  },
+  {
+   "arms_first_row": [
+    "S1-P0-T600",
+    "S1-P0-T300",
+    "S1-P2R-T600",
+    "S1-PC-T600"
+   ],
+   "arms_state_in_force": [
+    "S1-P0-T300",
+    "S1-P0-T600"
+   ],
+   "config_hash": "7387896fd82b96b6326994ba783b191fc8df06b08b591fcf94f3356b697f7be5",
+   "evidence_class": "exploratory economic rule derived from a calibration lead",
+   "family": "CAL",
+   "horizons": [
+    "30d"
+   ],
+   "parameters": {
+    "frequency": 0.7765151515151515,
+    "frozen_from": "training pool known before 2026-10-01",
+    "hi": 0.65,
+    "horizon": "30d",
+    "k": 2.0,
+    "lead_id": "L1_sideB_60_30d",
+    "lo": 0.55,
+    "n_clusters": 75,
+    "region_rule": "lo <= q < hi, q = price of the named contract, rounded to 1e-9",
+    "se": 0.06211199275615292,
+    "side": "B",
+    "strategy_id": "CAL60-30D"
+   },
+   "status": "registered",
+   "strategy_id": "CAL60-30D"
+  },
+  {
+   "arms_first_row": [
+    "S1-P0-T600",
+    "S1-P0-T300",
+    "S1-P2R-T600",
+    "S1-PC-T600"
+   ],
+   "arms_state_in_force": [
+    "S1-P0-T300",
+    "S1-P0-T600"
+   ],
+   "config_hash": "314df0750c5d17d29551ce01a296f0f236389fa1234bd80cb249a11ac7006394",
+   "evidence_class": "exploratory economic rule derived from a calibration lead",
+   "family": "CAL",
+   "horizons": [
+    "24h"
+   ],
+   "parameters": {
+    "frequency": 0.828125,
+    "frozen_from": "training pool known before 2026-10-01",
+    "hi": 0.75,
+    "horizon": "24h",
+    "k": 2.0,
+    "lead_id": "L2_sideB_70_24h",
+    "lo": 0.65,
+    "n_clusters": 272,
+    "region_rule": "lo <= q < hi, q = price of the named contract, rounded to 1e-9",
+    "se": 0.029525147959402642,
+    "side": "B",
+    "strategy_id": "CAL70-24H"
+   },
+   "status": "registered",
+   "strategy_id": "CAL70-24H"
+  },
+  {
+   "arms_first_row": [
+    "S1-P0-T600",
+    "S1-P0-T300",
+    "S1-P2R-T600",
+    "S1-PC-T600"
+   ],
+   "arms_state_in_force": [
+    "S1-P0-T300",
+    "S1-P0-T600"
+   ],
+   "config_hash": "7e33eecc41f313538ee7a78e4a9d236300cf181672dfeda22602c2424e57041f",
+   "evidence_class": "exploratory economic rule derived from a calibration lead",
+   "family": "CAL",
+   "horizons": [
+    "6h"
+   ],
+   "parameters": {
+    "frequency": 0.83485401459854,
+    "frozen_from": "training pool known before 2026-10-01",
+    "hi": 0.75,
+    "horizon": "6h",
+    "k": 2.0,
+    "lead_id": "L3_sideB_70_6h",
+    "lo": 0.65,
+    "n_clusters": 229,
+    "region_rule": "lo <= q < hi, q = price of the named contract, rounded to 1e-9",
+    "se": 0.03175050867133111,
+    "side": "B",
+    "strategy_id": "CAL70-6H"
+   },
+   "status": "registered",
+   "strategy_id": "CAL70-6H"
+  },
+  {
+   "arms_first_row": [
+    "S1-P0-T300",
+    "S1-P0-T600",
+    "S1-P1-T300",
+    "S1-P1-T600",
+    "S1-P2R-T300",
+    "S1-P2R-T600",
+    "S1-P2-T300",
+    "S1-P2-T600",
+    "S1-PC-T600",
+    "S2-P2-T600",
+    "S5-P0-T600",
+    "S10-P0-T600"
+   ],
+   "arms_state_in_force": [
+    "S1-P0-T300",
+    "S1-P0-T600"
+   ],
+   "config_hash": "bound through the EM1 manifest hash below (the model is loaded from the frozen manifest at run time)",
+   "evidence_class": "primary candidate (frozen V3 model, recorded-midpoint reference R1)",
+   "family": "EM1",
+   "horizons": [
+    "30d",
+    "14d",
+    "7d",
+    "72h",
+    "24h",
+    "6h",
+    "1h"
+   ],
+   "parameters": {
+    "k": 1.0,
+    "manifest": "experiments/manifests/frozen_v3_candidates.json",
+    "manifest_sha256": "bfc51fbdc1ff072735aa168b8d4ab63e39c17d02ff9e2217dc2dd7382be9f8fc"
+   },
+   "status": "registered",
+   "strategy_id": "EM1"
+  },
+  {
+   "arms_first_row": [
+    "S1-P0-T600",
+    "S1-P0-T300",
+    "S1-P2R-T600",
+    "S1-PC-T600"
+   ],
+   "arms_state_in_force": [
+    "S1-P0-T300",
+    "S1-P0-T600"
+   ],
+   "config_hash": "5e05f1a89f8faa369a4b89cc8945957e9968c8d231eb688afc667b9f42d8cec5",
+   "evidence_class": "exploratory economic rule derived from a calibration lead",
+   "family": "FAV",
+   "horizons": [
+    "72h"
+   ],
+   "parameters": {
+    "frequency": 0.9323671497584543,
+    "frozen_from": "training pool known before 2026-10-01",
+    "hi": 0.925,
+    "horizon": "72h",
+    "k": 2.0,
+    "lead_id": "L4_sideA_90_72h",
+    "lo": 0.875,
+    "n_clusters": 68,
+    "region_rule": "lo <= q < hi, q = price of the named contract, rounded to 1e-9",
+    "se": 0.05576237493981756,
+    "side": "A",
+    "strategy_id": "FAV90"
+   },
+   "status": "registered",
+   "strategy_id": "FAV90"
+  },
+  {
+   "arms_first_row": [
+    "S1-P0-T600",
+    "S1-P0-T300",
+    "S1-P2R-T600",
+    "S1-PC-T600"
+   ],
+   "arms_state_in_force": [
+    "S1-P0-T300",
+    "S1-P0-T600"
+   ],
+   "config_hash": "0e0fbea5abb5f87d8ee3cfdcb947432f3a0c69567835598d3613884d30f9df2f",
+   "evidence_class": "exploratory economic rule derived from a calibration lead",
+   "family": "FAV",
+   "horizons": [
+    "72h"
+   ],
+   "parameters": {
+    "frequency": 1.0,
+    "frozen_from": "training pool known before 2026-10-01",
+    "hi": 0.985,
+    "horizon": "72h",
+    "k": 2.0,
+    "lead_id": "L5_sideA_98_72h",
+    "lo": 0.975,
+    "n_clusters": 64,
+    "region_rule": "lo <= q < hi, q = price of the named contract, rounded to 1e-9",
+    "se": 0.04238221447675755,
+    "side": "A",
+    "strategy_id": "FAV98"
+   },
+   "status": "registered",
+   "strategy_id": "FAV98"
+  }
+ ],
+ "unusable_at_freeze": []
+}

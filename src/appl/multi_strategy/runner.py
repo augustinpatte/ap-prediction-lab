@@ -114,7 +114,8 @@ def funnel(engine, counts, arm) -> dict:
     exec_reasons = {}
     for e in attempts:
         exec_reasons[e.get('reason')] = exec_reasons.get(e.get('reason'), 0) + 1
-    return {'arm': arm, 'scheduled_decisions': counts['scheduled'], 'decisions_recorded': len(decisions), 'decision_reasons': reasons,
+    return {'arm': arm, 'markets_observed': counts['admitted'], 'markets_without_data': counts['no_data'], 'relevant_horizons': sorted({d['horizon'] for d in decisions}),
+            'scheduled_decisions': counts['scheduled'], 'decisions_recorded': len(decisions), 'decision_reasons': reasons,
             'valid_rule_invocations': len(invoked),
             'eligible_signals': len(accepted), 'execution_attempts': len(attempts), 'execution_reasons': exec_reasons,
             'valid_first_quotes': sum(1 for e in attempts if e.get('observation_id')),

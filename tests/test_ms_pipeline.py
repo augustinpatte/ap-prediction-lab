@@ -279,3 +279,22 @@ def test_missing_event_identity_gives_one_cluster_per_condition(tmp_path):
     data = pl.DataFrame({'condition_id': [c, c], 'token_id': toks(7), 'category': ['politics', 'politics']})
     markets, excluded = build_markets(data, arch)
     assert len(markets) == 1 and markets[0]['event_id'].startswith('fam:0x') and not excluded
+
+
+def test_every_observation_age_and_the_full_funnel_are_reported(tmp_path):
+    markets = [mkt(1), mkt(2)]
+    rec, engines = build(tmp_path, markets, two_markets_rows(), {'CAL70-24H': cell24()})
+    e = engines[('CAL70-24H', 'first_row_in_window')]
+    m = compare.arm_metrics(e, 'S1-P0-T600', DAY0 + 300_000)
+    ages = m['observation_ages_seconds']
+    assert ages['decisions_with_a_recorded_age'] == 1 * 2 and 0 <= ages['decision_book_max'] <= 20
+    assert ages['executions_with_an_observation'] == 2 and ages['execution_observation_after_earliest_max'] <= 60
+    assert m['independent_units_among_positions'] == {'conditions': 2, 'slug_families': 2, 'event_identity': m['independent_units_among_positions']['event_identity']}
+    assert 'UNKNOWN' in m['independent_units_among_positions']['event_identity']
+    f = runner.funnel(e, rec['strategies']['CAL70-24H']['modes']['first_row_in_window']['counts'], 'S1-P0-T600')
+    for key in ('markets_observed', 'markets_without_data', 'relevant_horizons', 'scheduled_decisions', 'valid_rule_invocations', 'eligible_signals', 'execution_attempts',
+                'recorded_executable_size', 'simulated_acquisitions'):
+        assert key in f
+    assert f['markets_observed'] == 2 and f['relevant_horizons'] == ['24h']
+    for x in engines.values():
+        x.close()

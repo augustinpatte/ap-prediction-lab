@@ -182,8 +182,19 @@ def test_quota_state_blocks_until_the_provider_reset_and_never_guesses(tmp_path)
 
 
 def test_reset_header_formats_are_parsed_as_utc_without_local_timezone():
+    assert parse_reset('2026-12-02') == (1796169600.0, 'date_only_assumed_utc_midnight')       # the header the provider actually sends
     assert parse_reset('2026-12-02T00:00:00Z') == (1796169600.0, 'iso8601')
     assert parse_reset('2026-12-02T00:00:00') == (1796169600.0, 'iso8601')
     assert parse_reset('1796169600') == (1796169600.0, 'epoch_s')
     assert parse_reset('1796169600000') == (1796169600.0, 'epoch_ms')
     assert parse_reset(None)[0] is None
+
+
+def test_a_refusal_after_the_stated_reset_blocks_for_an_hour_not_a_loop(tmp_path):
+    clock = [1796169600.0 + 60]
+    q = QuotaState(tmp_path / 'q.json', clock=lambda: clock[0])
+    q.observe({'x-vike-quota-limit': '400', 'x-vike-quota-remaining': '0', 'x-vike-quota-reset': '2026-12-02'}, 'test')
+    ok, why = q.permit(25)
+    assert not ok and 'reset in 1.00 h' in why
+    clock[0] += 3601
+    assert q.permit(25)[0]

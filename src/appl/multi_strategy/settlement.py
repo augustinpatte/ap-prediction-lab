@@ -50,7 +50,7 @@ class ProofCache:
     def get(self, condition_id, tokens):
         return self.records.get(proof_key(condition_id, tokens))
 
-    def put(self, rec):
+    def store(self, rec):
         self.records[rec['key']] = rec
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with self.path.open('a') as f:
@@ -133,7 +133,7 @@ def settle_conditions(order, tokens_of, cache, engines, *, vike_get, rpc, latest
             except Stop as exc:
                 report['stopped'] = str(exc)
                 break
-            cache.put(rec)
+            cache.store(rec)
             report['fetched'] += 1
         else:
             report['cached_hits'] += 1

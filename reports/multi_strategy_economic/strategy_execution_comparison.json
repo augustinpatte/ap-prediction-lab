@@ -1,0 +1,7 @@
+{
+ "blocked_by": "Vike free-plan daily quota (400 requests) exhausted; provider reset header \"2026-12-02\", read as 2026-12-02T00:00:00Z (UTC midnight, an assumption until the first post-reset request)",
+ "label": "strategy execution funnel",
+ "reason": "the outcome-blind universe cannot be frozen until all market end dates are looked up; no replay, settlement or outcome exists",
+ "status": "PENDING",
+ "values": "none: no real result exists yet, and no placeholder return is shown"
+}
