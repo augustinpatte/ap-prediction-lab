@@ -1,0 +1,33 @@
+{
+ "profile": "research",
+ "profile_status": "proposed",
+ "max_download_gb": 50.0,
+ "max_storage_gb": 10.0,
+ "daily_cap_gb": 5.0,
+ "session_cap_gb": 2.0,
+ "cumulative_download_gb": 3.514,
+ "bytes_today": 30747973,
+ "active_storage_gb": 0.3257,
+ "additional_usd": 0,
+ "pilot_transferred_bytes": 30528668,
+ "pilot_files": [
+  {
+   "stream": "l1_quotes",
+   "date": "2026-11-16",
+   "category": "politics",
+   "file_bytes": 23778167,
+   "transferred_bytes": 23778167,
+   "sha256": "8eb1ec4e7236cf86b7900c8f892caf07c7cdaa5a61ce02c2aa8c9b397bfd51ff"
+  },
+  {
+   "stream": "l1_quotes",
+   "date": "2026-11-16",
+   "category": "tech",
+   "file_bytes": 6750501,
+   "transferred_bytes": 6750501,
+   "sha256": "a6880028e70b34f32f604ee6edacab3f883b4b03402ca6ac296ae1ff273d473c"
+  }
+ ],
+ "vike_metadata_requests_recorded": 0,
+ "ledger_note": "the cumulative ledger was not reset; reservations are reconciled to measured bytes"
+}

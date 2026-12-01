@@ -1,0 +1,14 @@
+{
+ "training_outcome_cutoff": "2026-10-01",
+ "decision_day": "2026-11-16",
+ "decision_day_after_cutoff": true,
+ "previously_studied_condition_ids_scanned": 231104,
+ "previously_studied_token_ids_scanned": 57234,
+ "pool_conditions": 509,
+ "condition_overlap": 0,
+ "token_overlap": 0,
+ "event_overlap": "UNKNOWN: Vike provides no event id; slug-family clusters are a heuristic",
+ "related_event_overlap": "UNKNOWN",
+ "prior_outcome_access": "none read for the new universe; overlap was checked by id only",
+ "status": "condition and token independence verified by exact id; event independence unknown"
+}

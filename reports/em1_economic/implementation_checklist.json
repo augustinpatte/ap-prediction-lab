@@ -1,0 +1,90 @@
+[
+ {
+  "item": "baseline tests reproduced",
+  "done": true
+ },
+ {
+  "item": "frozen model hashes verified",
+  "done": true
+ },
+ {
+  "item": "defect 1 confirmatory runner",
+  "done": true
+ },
+ {
+  "item": "defect 2 genuine frozen-model replay",
+  "done": true
+ },
+ {
+  "item": "defect 3 P2 drift explained and separated",
+  "done": true
+ },
+ {
+  "item": "defect 4 settlement arithmetic corrected and shared-cursor scan",
+  "done": true
+ },
+ {
+  "item": "strict L3 contract",
+  "done": true
+ },
+ {
+  "item": "research mode refuses injected decisions",
+  "done": true
+ },
+ {
+  "item": "cash-aware policy in the portfolio path",
+  "done": true
+ },
+ {
+  "item": "event-cap and partial-acquisition study",
+  "done": true
+ },
+ {
+  "item": "retention audit and fixes",
+  "done": true
+ },
+ {
+  "item": "daily and session byte caps with concurrency test",
+  "done": true
+ },
+ {
+  "item": "Vike key mechanism, host-scoped",
+  "done": true
+ },
+ {
+  "item": "outcome-blind universe and pre-registration frozen first",
+  "done": true
+ },
+ {
+  "item": "Vike archive bounded acquisition",
+  "done": true
+ },
+ {
+  "item": "market metadata for the universe",
+  "done": false
+ },
+ {
+  "item": "genuine model invocations on real archive data",
+  "done": false
+ },
+ {
+  "item": "simulated acquisitions on real archive data",
+  "done": false
+ },
+ {
+  "item": "settled positions and net result on real data",
+  "done": false
+ },
+ {
+  "item": "R0 versus R1 decision comparison",
+  "done": false
+ },
+ {
+  "item": "verified historical fees",
+  "done": false
+ },
+ {
+  "item": "independent prospective evidence",
+  "done": false
+ }
+]
