@@ -1,0 +1,115 @@
+{
+ "calibration_gap_win_frequency_minus_price": {
+  "clusters_needed": {
+   "1pct_gap": 16609,
+   "2pct_gap": 4153,
+   "3pct_gap": 1846
+  },
+  "minimum_detectable_gap_at_300_clusters": 0.07440481507241914,
+  "sd_of_one_binary_outcome_about_0.46": 0.46
+ },
+ "caveats": [
+  "The sd is measured on 46 sports-heavy clusters and is itself uncertain; the priority categories may differ.",
+  "Clusters are slug families, a proxy; true independent events are fewer, so these counts are lower bounds.",
+  "Several strategies on the same events are not independent; Holm is the conservative treatment.",
+  "Positions repeated at several horizons of one event are one cluster, not several."
+ ],
+ "clusters_needed": {
+  "high_0.80|Holm_over_9_strategies_0.05/9": {
+   "1pct_net_advantage": 83616,
+   "2pct_net_advantage": 20904,
+   "3pct_net_advantage": 9291
+  },
+  "high_0.80|single_test_0.05": {
+   "1pct_net_advantage": 50233,
+   "2pct_net_advantage": 12559,
+   "3pct_net_advantage": 5582
+  },
+  "low_0.30|Holm_over_9_strategies_0.05/9": {
+   "1pct_net_advantage": 11759,
+   "2pct_net_advantage": 2940,
+   "3pct_net_advantage": 1307
+  },
+  "low_0.30|single_test_0.05": {
+   "1pct_net_advantage": 7064,
+   "2pct_net_advantage": 1766,
+   "3pct_net_advantage": 785
+  },
+  "observed_EM1_cluster_return_sd|Holm_over_9_strategies_0.05/9": {
+   "1pct_net_advantage": 26867,
+   "2pct_net_advantage": 6717,
+   "3pct_net_advantage": 2986
+  },
+  "observed_EM1_cluster_return_sd|single_test_0.05": {
+   "1pct_net_advantage": 16141,
+   "2pct_net_advantage": 4036,
+   "3pct_net_advantage": 1794
+  }
+ },
+ "label": "Normal-approximation power for the mean net return per dollar over independent event clusters, 80 percent power, two-sided.",
+ "minimum_detectable_net_return": {
+  "1000_clusters": {
+   "high_0.80": {
+    "Holm_over_9_strategies": 0.0914414967087771,
+    "single_test_0.05": 0.07087512278637277
+   },
+   "low_0.30": {
+    "Holm_over_9_strategies": 0.03429056126579141,
+    "single_test_0.05": 0.026578171044889787
+   },
+   "observed_EM1_cluster_return_sd": {
+    "Holm_over_9_strategies": 0.05183314942706619,
+    "single_test_0.05": 0.04017520449985266
+   }
+  },
+  "100_clusters": {
+   "high_0.80": {
+    "Holm_over_9_strategies": 0.2891634022545262,
+    "single_test_0.05": 0.22412681744903748
+   },
+   "low_0.30": {
+    "Holm_over_9_strategies": 0.10843627584544731,
+    "single_test_0.05": 0.08404755654338905
+   },
+   "observed_EM1_cluster_return_sd": {
+    "Holm_over_9_strategies": 0.16391081048938083,
+    "single_test_0.05": 0.1270451516825802
+   }
+  },
+  "300_clusters": {
+   "high_0.80": {
+    "Holm_over_9_strategies": 0.1669485681314387,
+    "single_test_0.05": 0.1293996783868159
+   },
+   "low_0.30": {
+    "Holm_over_9_strategies": 0.06260571304928951,
+    "single_test_0.05": 0.04852487939505595
+   },
+   "observed_EM1_cluster_return_sd": {
+    "Holm_over_9_strategies": 0.09463395055913375,
+    "single_test_0.05": 0.07334955252317452
+   }
+  },
+  "46_clusters": {
+   "high_0.80": {
+    "Holm_over_9_strategies": 0.42634817676812736,
+    "single_test_0.05": 0.3304569639145762
+   },
+   "low_0.30": {
+    "Holm_over_9_strategies": 0.15988056628804773,
+    "single_test_0.05": 0.12392136146796605
+   },
+   "observed_EM1_cluster_return_sd": {
+    "Holm_over_9_strategies": 0.24167330533488943,
+    "single_test_0.05": 0.18731785684075247
+   }
+  }
+ },
+ "observed_inputs_experiment_2_EM1_reference": {
+  "cluster_return_sd": 0.45347594947746245,
+  "clusters": 46,
+  "position_return_sd": 0.56843473891437,
+  "positions": 101
+ },
+ "reading": "With the observed cluster sd, 300 independent event groups detect a net advantage of about 7.3% (single test) to 9.5% (Holm over 9 strategies) of capital deployed, not 1 to 3 percent. Detecting 1 to 3 percent needs the cluster counts in clusters_needed (thousands). A free-plan archive cannot supply that for politics or geopolitics; the project can estimate the size of a gap with a wide interval and can rule out large advantages, but cannot confirm a small one."
+}

@@ -1,0 +1,57 @@
+# DRAFT. NOT IN FORCE. Not hashed, not frozen. Owner review required before any data is acquired.
+# New dataset => new splits, new holdout, new registration. Written before any new quote is received.
+id: domain_specific_1_DRAFT
+status: DRAFT
+written_utc: 2026-12-05
+results_seen_when_written: >-
+  The experiment 2 category decomposition (POST-HOC EXPLORATORY) was seen before this draft. It motivates the exclusion of
+  sports, weather and short crypto; it is not used to set any parameter or threshold. No data of the new sample has been seen.
+question: >-
+  Does any frozen strategy earn a positive net return per dollar after assumed fees on recorded top-of-book quotes in
+  politics, geopolitics, technology and AI, economy, finance, and culture and media, on days it has never seen?
+strategies_unchanged:
+  ids: [EM1, CAL60-30D, CAL70-24H, CAL70-6H, C5-LOGISTIC-1H, C5-HIER-1H, FAV90, FAV98, B1-FAV-BENCH]
+  controls: [B0-market-probability, B2-cash]
+  rule: every coefficient, threshold, uncertainty margin and acquisition ceiling is the experiment 2 value; config hashes must match
+data:
+  source: Vike archive l1_quotes, category partitions, free plan only
+  prerequisite: written confirmation of the free-plan day allowance (open question 1)
+  days: distinct UTC days between 2026-07-25 and the last free day; 2026-11-16 excluded as consumed; day selection fixed by a seeded draw before download
+  minimum_days_for_confirmatory_claim: 30
+  sealed_window: markets with scheduled end 2026-10-01..2026-11-15 excluded (existing guard)
+  selection_caveat: days before 2026-11-06 contain only markets that later became large; reported as a limitation and analysed separately from days since 2026-11-06
+exclusions: [sports, esports, weather, crypto_updown_families, intraday_price_contracts, five_and_fifteen_minute_contracts, ambiguous_resolution_keyword_screen, experiment_1_families, studied_markets]
+horizons:
+  primary: [30d, 14d, 7d, 72h, 24h]
+  secondary: [6h, 1h]
+execution:
+  latency_seconds: [300, 600]
+  fill: first recorded row at or after decision plus latency; observed price and quantity required; no carried quote across a collection gap
+  freshness_policy: >-
+    Primary: the experiment 2 rule unchanged. Sensitivity (labelled, never merged): decision quote age at most 300 s and at most 3600 s.
+    Registered here so it exists before any outcome of the new sample is observed.
+  fees: assumed schedule, sensitivity 0x, 1x, 2x
+portfolios:
+  reference: {capital: 1000, sizing: existing registered rules}
+  TARGET50: {capital: 1000, target_committed: 0.50, per_position_max: 0.05, per_event_max: 0.05, related_event_max: 0.10, never_force_investment: true}
+  domain_only: separate $1,000 accounts per domain, reported only when the domain has at least 30 settled event clusters
+unit_of_inference: event cluster (slug family until verified event ids exist); never the trade or the quote
+hypotheses:
+  H1_primary:
+    statement: EM1 mean net return per dollar deployed is greater than 0 across priority-domain clusters
+    test: cluster bootstrap, 2000 draws, one sided, event weighted
+    claim_allowed_only_if: at least 300 settled clusters over at least 30 days AND Holm-adjusted p below 0.05 AND positive in both chronological halves
+    otherwise: report as estimation with interval, no discovery claim
+  H2_secondary:
+    statement: each other strategy, same test; Holm over the 9 strategies
+  H3_calibration:
+    statement: win frequency minus price, by domain and region, with cluster interval
+    note: descriptive, 9 regions listed in the executive report
+  domain_results: exploratory unless pre-specified here; best category is never presented as confirmation
+robustness_required_for_any_positive_result: [2x fees, removal of the 5 largest clusters, stale-quote sensitivity, second chronological half, drawdown and profit concentration]
+power_note: from statistical_power.json, 300 clusters detect about 7.3% net advantage; 1 to 3 percent needs thousands of clusters
+stop_rules:
+  - stop and report if the provider refuses a request; no retry, no workaround
+  - stop if fewer than 100 settled priority-domain clusters can be reached; report the bottleneck
+  - the protected V2 window and the consumed 2026-11-16 data are never used as evidence
+safety: read-only public data, simulated execution, no wallet, key, order or spend

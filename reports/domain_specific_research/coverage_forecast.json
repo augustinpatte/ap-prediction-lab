@@ -1,0 +1,224 @@
+{
+ "bottlenecks_in_order": [
+  "Free plan day allowance (literal reading: 2 days) is unverified and decisive.",
+  "Metadata: end dates cost one request per condition (about 9 days of quota per recorded day of priority markets).",
+  "Resolution: priority-category markets resolve late; on 2026-11-16 only 2 of 44 had a verified outcome 19 days later.",
+  "Independence: events are far fewer than decisions; power below shows what that allows."
+ ],
+ "conditions_known_on_2026-11-16_total_downloaded_tags": 3571,
+ "conditions_present_on_2026-11-16": {
+  "culture_media": 1078,
+  "economy": 528,
+  "finance": 682,
+  "geopolitics": 774,
+  "politics": 385,
+  "tech_ai": 124
+ },
+ "decision_yield_per_recorded_day_politics_tech": {
+  "14d": {
+   "conditions_in_window": 42,
+   "per_recorded_day": 6.0,
+   "window_days": 7
+  },
+  "24h": {
+   "conditions_in_window": 21,
+   "per_recorded_day": 7.0,
+   "window_days": 3
+  },
+  "30d": {
+   "conditions_in_window": 1,
+   "per_recorded_day": 0.14285714285714285,
+   "window_days": 7
+  },
+  "72h": {
+   "conditions_in_window": 24,
+   "per_recorded_day": 8.0,
+   "window_days": 3
+  },
+  "7d": {
+   "conditions_in_window": 19,
+   "per_recorded_day": 2.7142857142857144,
+   "window_days": 7
+  }
+ },
+ "eligible_day_window": {
+  "broad_coverage_from": "2026-11-06",
+  "consumed_by_experiment_2": "2026-11-16",
+  "days_before_broad_coverage": 104,
+  "days_with_broad_coverage_excluding_consumed": 15,
+  "first": "2026-07-25",
+  "last_free": "2026-11-21",
+  "note_selection": "Before 2026-11-05 18:30 UTC the recorder held only the ~2,100 markets with the largest LIFETIME volume. That selection uses information not known at the time (a market that later became large). Results on those days describe markets that later became large."
+ },
+ "end_date_density_source_conditions": 509,
+ "experiment_2_priority_admitted_conditions_one_day": {
+  "culture_media": 55,
+  "economy": 26,
+  "finance": 73,
+  "geopolitics": 7,
+  "politics": 9,
+  "tech_ai": 2
+ },
+ "experiment_2_priority_usable_decisions_one_day_by_horizon": {
+  "culture_media": {
+   "1h": 10,
+   "24h": 38,
+   "6h": 10
+  },
+  "economy": {
+   "7d": 26
+  },
+  "finance": {
+   "14d": 2,
+   "1h": 25,
+   "24h": 46,
+   "6h": 19
+  },
+  "geopolitics": {
+   "1h": 1,
+   "24h": 4,
+   "6h": 3,
+   "7d": 2
+  },
+  "politics": {
+   "14d": 1,
+   "1h": 3,
+   "6h": 1,
+   "72h": 1,
+   "7d": 3
+  },
+  "tech_ai": {
+   "72h": 2
+  }
+ },
+ "free_plan_assumptions": {
+  "ambiguity": "The page does not say whether \"2 days\" means two distinct days in total, two per period, or a 2-day-wide window. If it means two distinct days in total, only one more day than the consumed 2026-11-16 can ever be obtained on the free plan.",
+  "last_admissible_file_day": "2026-11-21",
+  "rule_text_on_pricing_page": "Free plan: 2 days in Parquet files older than 14 days",
+  "verification": "one ordinary request after the quota reset (2026-12-07 00:00 UTC) asking for a 2026-11-17 partition, or the written answer of the provider; NOT attempted"
+ },
+ "label": "FORECAST from one recorded day plus the public manifest. Not a measurement of other days.",
+ "long_horizon_resolution_constraint": "A 30d decision on day D needs a scheduled end near D+30 that has RESOLVED before evaluation (today 2026-12-05) and is outside the sealed window (end 2026-10-01..2026-11-15). Usable D for 30d: 2026-07-25..2026-08-31 and 2026-10-16..2026-11-05 (ends 2026-11-16..2026-12-05). Days after 2026-11-05 cannot yield resolved 30d decisions yet.",
+ "manifest_generated_at": "2026-12-05T07:12:50Z",
+ "request_arithmetic": {
+  "daily_quota": 400,
+  "days_of_quota_for_metadata_of_one_day_of_priority_conditions": 9.5,
+  "metadata_requests": "one request per condition through /markets/{id}; /markets accepts no category, event or end-date filter, only slug words, 100 rows per page. 3,571 conditions of the six downloaded priority tags were present on 2026-11-16; experiment 2 obtained end dates for 7 of 774 geopolitics conditions within its budget.",
+  "partition_url_requests_per_observation_day_if_all_tags": 12,
+  "settlement_requests": "bulk endpoint, up to 5,000 rows per request: cheap. Single lookups cost 1 request each."
+ },
+ "scenarios": {
+  "literal_two_day_plan": {
+   "basis": "smoothed end-date density of the 509 politics/tech conditions known on 2026-11-16; assumes other days look like that day (ASSUMPTION)",
+   "observation_days": 1,
+   "politics_and_tech_decision_instants_by_horizon": {
+    "14d": 6.0,
+    "24h": 7.0,
+    "30d": 0.1,
+    "72h": 8.0,
+    "7d": 2.7
+   },
+   "politics_and_tech_instants_total_5_registered_horizons": 23.9
+  },
+  "rolling_cutoff_10_days": {
+   "basis": "smoothed end-date density of the 509 politics/tech conditions known on 2026-11-16; assumes other days look like that day (ASSUMPTION)",
+   "observation_days": 10,
+   "politics_and_tech_decision_instants_by_horizon": {
+    "14d": 60.0,
+    "24h": 70.0,
+    "30d": 1.4,
+    "72h": 80.0,
+    "7d": 27.1
+   },
+   "politics_and_tech_instants_total_5_registered_horizons": 238.6
+  },
+  "rolling_cutoff_30_days": {
+   "basis": "smoothed end-date density of the 509 politics/tech conditions known on 2026-11-16; assumes other days look like that day (ASSUMPTION)",
+   "observation_days": 30,
+   "politics_and_tech_decision_instants_by_horizon": {
+    "14d": 180.0,
+    "24h": 210.0,
+    "30d": 4.3,
+    "72h": 240.0,
+    "7d": 81.4
+   },
+   "politics_and_tech_instants_total_5_registered_horizons": 715.7
+  }
+ },
+ "storage_by_domain_l1_quotes": {
+  "culture_media": {
+   "eligible_days": 119,
+   "l1_bytes_all_eligible_days": 2039494096,
+   "l1_bytes_mean_per_day_broad_period": 95304795.13333334,
+   "l1_bytes_mean_per_day_early_period": 5864636.240384615,
+   "l1_rows_mean_per_day_broad_period": 9625843.933333334,
+   "provider_tags": [
+    "pop-culture"
+   ]
+  },
+  "economy": {
+   "eligible_days": 119,
+   "l1_bytes_all_eligible_days": 1051112756,
+   "l1_bytes_mean_per_day_broad_period": 38809284.93333333,
+   "l1_bytes_mean_per_day_early_period": 4509360.403846154,
+   "l1_rows_mean_per_day_broad_period": 4045354.933333333,
+   "provider_tags": [
+    "economy"
+   ]
+  },
+  "finance": {
+   "eligible_days": 119,
+   "l1_bytes_all_eligible_days": 1906489796,
+   "l1_bytes_mean_per_day_broad_period": 82831073.46666667,
+   "l1_bytes_mean_per_day_early_period": 6384843.211538462,
+   "l1_rows_mean_per_day_broad_period": 8400230.333333334,
+   "provider_tags": [
+    "finance",
+    "earnings",
+    "business"
+   ]
+  },
+  "geopolitics": {
+   "eligible_days": 119,
+   "l1_bytes_all_eligible_days": 2281004658,
+   "l1_bytes_mean_per_day_broad_period": 41954645.4,
+   "l1_bytes_mean_per_day_early_period": 15881586.317307692,
+   "l1_rows_mean_per_day_broad_period": 4390653.266666667,
+   "provider_tags": [
+    "geopolitics",
+    "world"
+   ]
+  },
+  "politics": {
+   "eligible_days": 119,
+   "l1_bytes_all_eligible_days": 4349796443,
+   "l1_bytes_mean_per_day_broad_period": 135051251.4,
+   "l1_bytes_mean_per_day_early_period": 22346419.923076924,
+   "l1_rows_mean_per_day_broad_period": 15068011.0,
+   "provider_tags": [
+    "politics",
+    "elections"
+   ]
+  },
+  "tech_ai": {
+   "eligible_days": 119,
+   "l1_bytes_all_eligible_days": 1356937403,
+   "l1_bytes_mean_per_day_broad_period": 50648221.6,
+   "l1_bytes_mean_per_day_early_period": 5742443.067307692,
+   "l1_rows_mean_per_day_broad_period": 5482172.733333333,
+   "provider_tags": [
+    "tech",
+    "ai",
+    "science"
+   ]
+  }
+ },
+ "target_composition_share": {
+  "culture_media": 0.05,
+  "economy": 0.15,
+  "finance": 0.05,
+  "geopolitics": 0.25,
+  "politics": 0.3,
+  "tech_ai": 0.2
+ }
+}
