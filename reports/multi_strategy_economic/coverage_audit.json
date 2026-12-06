@@ -1,0 +1,66 @@
+{
+ "admitted_end_months": {
+  "2026-11": 8,
+  "2026-12": 2,
+  "2027-01": 29,
+  "2027-02": 2,
+  "2027-04": 2,
+  "2027-08": 2,
+  "2028-01": 5
+ },
+ "archive_first_receipt_utc": "2026-11-16 00:00:00",
+ "archive_last_receipt_utc": "2026-11-16 23:59:59",
+ "causes": [
+  "One UTC day of data: a condition has a decision at horizon h only if its scheduled end minus h falls on 16 November, and most politics and technology conditions end months later.",
+  "Universe: 459 of 509 conditions had been removed by the neg_risk rule before coverage was counted.",
+  "The experiment 1 manifest also required the decision to precede each token's last quote change, although a change-only archive covers the whole day.",
+  "Not causes: end dates are in milliseconds and parsed as such; both tokens are present for every condition."
+ ],
+ "decision_instants_inside_the_day": {
+  "admitted_50": 3,
+  "all_509": 19
+ },
+ "decision_instants_inside_the_day_by_horizon_all_509": {
+  "14d": 1,
+  "1h": 5,
+  "24h": 2,
+  "6h": 2,
+  "72h": 6,
+  "7d": 3
+ },
+ "end_dates": "retrieved after the event (limitation); the two settled conditions resolved after their scheduled end",
+ "kind": "coverage_audit",
+ "most_common_end_clock_times_utc": {
+  "00:00:00": 5,
+  "03:59:00": 43,
+  "04:59:00": 446,
+  "17:00:00": 3,
+  "23:59:00": 7
+ },
+ "per_condition_table": "data/multi_strategy/coverage_per_condition.json (local only)",
+ "recorded_day_utc": "2026-11-16",
+ "rows_per_token": {
+  "median": 854,
+  "min": 2,
+  "p10": 71
+ },
+ "slots": {
+  "admitted_50": {
+   "covered": 3,
+   "decision after the recorded day": 303,
+   "decision before the recorded day": 44,
+   "total": 350
+  },
+  "all_509": {
+   "covered": 13,
+   "decision after the recorded day": 3174,
+   "decision before the recorded day": 370,
+   "inside the day, after a token's last quote change (counted as uncovered by experiment 1)": 1,
+   "inside the day, before both tokens had a quote": 5,
+   "total": 3563
+  }
+ },
+ "tokens_by_day_of_last_quote": {
+  "2026-11-16": 1018
+ }
+}

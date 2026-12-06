@@ -24,3 +24,5 @@ reports/dashboard_*.html
 
 # Per-market provider metadata (Vike personal licence): never committed
 reports/multi_strategy_economic/candidate_manifest.json
+# Local dashboard: embeds per-market provider rows, so it is regenerated locally and not committed
+reports/multi_strategy_economic/dashboard.html

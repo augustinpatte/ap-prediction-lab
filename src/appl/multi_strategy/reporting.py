@@ -82,13 +82,13 @@ def archive_mapping_check(root: Path) -> dict:
             toks.setdefault(r['condition_id'].lower(), set()).add(r['token_id'])
     ok = sum(1 for c, t in toks.items() if t == {binary_position_id(c, i, USDC_E) for i in (1, 2)})
     unmatched = [c for c, t in toks.items() if t != {binary_position_id(c, i, USDC_E) for i in (1, 2)}]
-    # ASSUMPTION (unverified): the wrapped-collateral address used by neg-risk markets, recalled from public documentation, NOT checked on chain.
+    # Verified on chain 2026-12-06 (see recovery_report.md); the registered universe of experiment 1 is nevertheless unchanged.
     wrapped = sum(1 for c in unmatched if toks[c] == {binary_position_id(c, i, WRAPPED_COLLATERAL_CANDIDATE) for i in (1, 2)})
     return {'available': True, 'conditions': len(toks), 'match_derived_binary_ids': ok, 'not_match': len(toks) - ok,
             'unmatched_that_equal_ids_derived_from_the_wrapped_collateral_candidate': wrapped,
-            'finding': ('Every unmatched condition equals the position ids derived from a wrapped-collateral address, which is consistent with neg-risk markets (the Vike neg_risk flag decides). '
-                        'The exact matches show the ids are CTF position ids under that collateral, but the address provenance and the way neg-risk conditions resolve are UNVERIFIED and not part of the registered protocol, so these conditions stay excluded and counted. '
-                        'Covering them would need an on-chain check of the address and a new amendment BEFORE any outcome is read; nothing was changed.')}
+            'finding': ('Every unmatched condition equals the position ids derived from the wrapped collateral of neg-risk markets (address verified on chain 2026-12-06, '
+                        'after this universe was frozen). They stay excluded here; the separately registered experiment 2 supports them with its own settlement adapter. '
+                        'Most conditions the neg_risk rule excluded are NOT these: see recovery_report.md.')}
 
 
 def favourite_ceilings(frozen) -> dict:
@@ -389,6 +389,9 @@ def executive_report(f, tests) -> str:
             m = d['first_row_in_window'][runner.PRIMARY_ARM]
             lines.append(f"| {sid} | {m['acquisitions']} | {m['settled_positions']} | {m['pending_positions']} | {fmt(m['net_realized_pnl'])} | {fmt(m['return_on_deployed_capital_settled'], True)} | {m['screen'][0]} |")
         lines.append('')
+        lines += ['**These tables cover the registered first-row execution rule only.** Four further simulated positions exist in the exploratory state-in-force sensitivity; '
+                  'they were filled from a quote carried past the end of the archive and are not evidence. Both resolutions, the position table, the 459 exclusions and the '
+                  'three-window coverage are in `recovery_report.md`.', '']
     am = f.get('amendment')
     lines += ['## Portfolio allocation (amendment A1, registered before any outcome access)', '',
               f"Every executable strategy has two independent $1,000 hypothetical portfolios: the registered reference ({runner.REFERENCE_ARM}) and TARGET50 ({runner.TARGET_ARM}). "
@@ -426,7 +429,7 @@ def executive_report(f, tests) -> str:
               '## Not claimed', '',
               'No profitability, income or confirmation is claimed. One day of decisions supports no significance statement and no daily, monthly or annual extrapolation. Fees are an assumed schedule, tops of book are not complete order books, and event identity is unavailable. '
               'Provider-listed archive gaps are not available, so every book carries gap_status "no_gap_detected", which is not a verification that no gap exists. Market acceptance of orders is inferred from a two-sided quote, not observed.', '',
-              '## Next', '', f'After {RESET_UTC}: `.venv/bin/python scripts/multi_strategy_pilot.py run`, repeated until it reports completion (see `operational_commands.md`).',
+              '## Next', '', 'The experiment has reached outcome access and its journals are frozen. Larger samples belong to separately registered experiments (see `reports/multi_strategy_2/report.md`).',
               '', f'Tests: {tests.get("summary") if tests else "not run"}.']
     return '\n'.join(lines) + '\n'
 

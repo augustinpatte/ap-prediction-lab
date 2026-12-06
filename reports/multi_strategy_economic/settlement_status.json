@@ -1,0 +1,16 @@
+{
+ "applied": 4,
+ "cached_hits": 0,
+ "conditions_with_positions": 2,
+ "fetched": 0,
+ "in_cell_without_position": 0,
+ "pending": {},
+ "rejected": 0,
+ "reused_responses": 2,
+ "rpc_requests": 9,
+ "stopped": null,
+ "tiers": "positions first, then in-cell replication conditions",
+ "to_fetch_or_apply": 2,
+ "verified": 2,
+ "vike_requests": 0
+}

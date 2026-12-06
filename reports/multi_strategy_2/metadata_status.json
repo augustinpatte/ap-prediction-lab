@@ -1,0 +1,21 @@
+{
+ "conditions_in_partitions": 12417,
+ "list_queries_completed": [
+  "2026-11-16",
+  "november-16",
+  "november-17"
+ ],
+ "quota_last": {
+  "limit": 400,
+  "observed_utc": "2026-12-06T01:43:12.534113+00:00",
+  "remaining": 62,
+  "reset_epoch": 1796601600.0,
+  "reset_format": "date_only_assumed_utc_midnight",
+  "reset_raw": "2026-12-07",
+  "source": "metadata"
+ },
+ "requests_made": 210,
+ "stopped": "quota exhausted (62 remaining, reserve 65); provider reset in 22.28 h",
+ "with_metadata": 5519,
+ "without_metadata": 6898
+}

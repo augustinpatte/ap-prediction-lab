@@ -3,17 +3,38 @@
  "event_identity": "UNKNOWN. Clusters are reported two ways: per condition and per slug family (first four slug tokens, a heuristic lower bound on dependence). Related-event overlap stays UNKNOWN. Neither count may be described as confirmed independent events.",
  "kind": "independence_audit",
  "manifest": {
-  "blocked_by": "Vike free-plan daily quota (400 requests) exhausted; provider reset header \"2026-12-02\", read as 2026-12-02T00:00:00Z (UTC midnight, an assumption until the first post-reset request)",
-  "label": "universe counts",
-  "reason": "the outcome-blind universe is frozen only after all market lookups are complete",
-  "status": "PENDING",
-  "values": "none: no real result exists yet, and no placeholder return is shown"
+  "archive_day": "2026-11-16",
+  "archive_digests": {
+   "politics": "8eb1ec4e7236cf86b7900c8f892caf07c7cdaa5a61ce02c2aa8c9b397bfd51ff",
+   "tech": "a6880028e70b34f32f604ee6edacab3f883b4b03402ca6ac296ae1ff273d473c"
+  },
+  "by_horizon": {
+   "14d": 0,
+   "1h": 0,
+   "24h": 1,
+   "30d": 0,
+   "6h": 1,
+   "72h": 1,
+   "7d": 0
+  },
+  "candidate_decisions": 350,
+  "conditions": 50,
+  "decisions_with_data_at_decision_time": 3,
+  "exclusions": {
+   "neg_risk_or_unknown_unsupported_settlement": 459
+  },
+  "markets_eligible": 50,
+  "markets_in_pool": 509,
+  "markets_with_at_least_one_decision": 2,
+  "note": "built from timestamps and metadata only; no price, resolution status or outcome was read",
+  "registration_hash": "b22d91ee78deefd9346f023e58ef5cc1f364baecacfede8f40bc3fb1de3ba6d8",
+  "slug_families": 47
  },
  "mirrored_exposure_rule": "a condition counts once however many strategies or sides touch it; A and B positions on one condition are never independent evidence",
  "ordinary_binary_mapping_check_outcome_blind": {
   "available": true,
   "conditions": 509,
-  "finding": "Every unmatched condition equals the position ids derived from a wrapped-collateral address, which is consistent with neg-risk markets (the Vike neg_risk flag decides). The exact matches show the ids are CTF position ids under that collateral, but the address provenance and the way neg-risk conditions resolve are UNVERIFIED and not part of the registered protocol, so these conditions stay excluded and counted. Covering them would need an on-chain check of the address and a new amendment BEFORE any outcome is read; nothing was changed.",
+  "finding": "Every unmatched condition equals the position ids derived from the wrapped collateral of neg-risk markets (address verified on chain 2026-12-06, after this universe was frozen). They stay excluded here; the separately registered experiment 2 supports them with its own settlement adapter. Most conditions the neg_risk rule excluded are NOT these: see recovery_report.md.",
   "match_derived_binary_ids": 391,
   "not_match": 118,
   "note": "computed from archive token ids alone (no price, end date or outcome); the conditions that do not match are excluded as token_mapping_unverified or neg-risk and counted in the manifest",

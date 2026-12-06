@@ -2,14 +2,14 @@
  "allocation": {
   "archive_index_requests": 0,
   "day_1_after_reset": {
-   "metadata_lookups": 375,
-   "reserve": 25,
+   "metadata_lookups": 0,
+   "reserve": 400,
    "settlement_hints": 0
   },
   "day_2": {
-   "metadata_lookups": 134,
+   "metadata_lookups": 0,
    "reserve": 25,
-   "settlement_hints": 241
+   "settlement_hints": 375
   },
   "later_days": {
    "reserve": 25,
@@ -26,9 +26,9 @@
  },
  "kind": "vike_quota_plan",
  "lookup_pool": {
-  "looked_up": 0,
+  "looked_up": 509,
   "pool": 509,
-  "remaining": 509
+  "remaining": 0
  },
  "measured_consumption_this_session": {
   "detail": "one archive-manifest request (served, body larger than the probe limit) and one market lookup (HTTP 429, quota 0). Both are recorded; no endpoint was polled repeatedly.",
@@ -40,12 +40,12 @@
  "plan": "free plan only, zero expenditure; measured limit 400 requests per UTC day (header x-vike-quota-limit)",
  "portfolio_additions_cost_no_requests": "TARGET50 portfolios, the accounting ledger and the dashboard add ZERO provider and ZERO RPC requests: one verified proof per condition is cached once and applied to every portfolio of every strategy; the ledger reads the cache only; opening the dashboard reads local files only",
  "provider_reset": {
-  "epoch": 1796169600.0,
+  "epoch": 1796601600.0,
   "limit": 400,
   "parsed_as": "UTC midnight (date-only header, timezone not stated: assumption)",
-  "raw_header": "2026-12-02",
-  "remaining_at_observation": 0,
-  "verified_live_utc": "2026-12-01T03:43:24.899150+00:00"
+  "raw_header": "2026-12-07",
+  "remaining_at_observation": 62,
+  "verified_live_utc": "2026-12-06T01:43:12.534113+00:00"
  },
  "reserve_purpose": "failed requests, the single retry, probes and a safety margin; never spent on metadata or hints",
  "settlement_days_needed_for_N_conditions_with_hints": {
@@ -58,9 +58,9 @@
  },
  "why_hints_wait": "the universe is frozen only when every lookup is done; the replay then identifies the actual simulated positions; only then are hints requested, positions first (tier 1), in-cell replication conditions second (tier 2)",
  "worst_case_days_to_complete_everything_if_N_hints_are_needed": {
-  "100": 2,
-  "200": 2,
-  "391": 3,
-  "50": 2
+  "100": 1,
+  "200": 1,
+  "391": 2,
+  "50": 1
  }
 }

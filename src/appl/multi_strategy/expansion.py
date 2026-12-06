@@ -759,6 +759,20 @@ def end_date_stability(manifest, cache, tokens_of, order) -> dict:
 SLIM = ('positions', 'series', 'by_event_end', 'event_pnl')
 
 
+def ledger_rows(ledgers) -> list:
+    """Reference and TARGET50 portfolios on the historical-recycling basis, for the dashboard."""
+    out = []
+    for sid, arms in sorted(ledgers.items()):
+        for arm in (runner.REFERENCE_ARM, runner.TARGET_ARM):
+            m = arms.get(arm)
+            if m:
+                out.append({'strategy': sid, 'group': m['policy'], 'acquisitions': m['acquisitions'], 'settled': m['settled_positions'], 'pending': m['pending_positions'],
+                            'cash': m['available_cash'], 'committed': m['committed_acquisition_cost'], 'cost': m['total_acquisition_cost'], 'fees': m['fees_assumed'],
+                            'realized': m['net_realized_pnl'], 'return_initial': m['return_on_initial_capital'], 'win_rate': m['win_rate'],
+                            'breakeven': m['breakeven_win_frequency'], 'status': m['economic_results']})
+    return out
+
+
 def results(now=None):
     """Accounting replay (historical recycling), frozen-basis comparison, statistics and the dashboard payload."""
     doc = verify()
@@ -803,7 +817,7 @@ def results(now=None):
     jdump(OUT / 'inventory_summary.json', head | {k: v for k, v in inv.items() if k != 'positions'})
     jdump(STATE / 'dashboard_experiment.json', {'id': ID, 'label': 'Expanded experiment (separately registered; new days from 17 November)',
                                                 'warning': 'Retrospective screen on a few days. Settled results cover only resolved markets; pending ones are not counted as zero.',
-                                                'inventory': inv})
+                                                'inventory': inv, 'ledger': ledger_rows(ledgers)})
     registry({'stage': 'results', 'combined_journal_sha256': rec['combined_journal_sha256'],
               'totals': {k: {x: v[x] for x in ('acquisitions', 'settled', 'pending', 'realized_pnl_sum_over_portfolios')} for k, v in inv['totals'].items()},
               'primary': res['statistical_evaluation']['primary_H_EM1_NET']})

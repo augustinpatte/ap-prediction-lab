@@ -1,7 +1,1695 @@
 {
- "blocked_by": "Vike free-plan daily quota (400 requests) exhausted; provider reset header \"2026-12-02\", read as 2026-12-02T00:00:00Z (UTC midnight, an assumption until the first post-reset request)",
- "label": "strategy execution funnel",
- "reason": "the outcome-blind universe cannot be frozen until all market end dates are looked up; no replay, settlement or outcome exists",
- "status": "PENDING",
- "values": "none: no real result exists yet, and no placeholder return is shown"
+ "combined_journal_sha256": "2cda5752e6e33944257f8108d98270f689427daab84c998595937ad07725680f",
+ "label": "RETROSPECTIVE recorded top-of-book comparison; not prospective, not confirmation",
+ "registration_hash": "b22d91ee78deefd9346f023e58ef5cc1f364baecacfede8f40bc3fb1de3ba6d8",
+ "strategy_execution_comparison": {
+  "B1-FAV-BENCH": {
+   "first_row_in_window": {
+    "S1-P0-T300": {
+     "arm": "S1-P0-T300",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 42,
+      "reference_outside_region": 2
+     },
+     "decisions_recorded": 44,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "72h"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 2
+    },
+    "S1-P0-T600": {
+     "arm": "S1-P0-T600",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 42,
+      "reference_outside_region": 2
+     },
+     "decisions_recorded": 44,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "72h"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 2
+    },
+    "S1-P2R-T600": {
+     "arm": "S1-P2R-T600",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 42,
+      "reference_outside_region": 2
+     },
+     "decisions_recorded": 44,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "72h"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 2
+    },
+    "S1-PC-T600": {
+     "arm": "S1-PC-T600",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 42,
+      "reference_outside_region": 2
+     },
+     "decisions_recorded": 44,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "72h"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 2
+    },
+    "TARGET50-T600": {
+     "arm": "TARGET50-T600",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 42,
+      "reference_outside_region": 2
+     },
+     "decisions_recorded": 44,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "72h"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 2
+    }
+   },
+   "state_in_force": {
+    "S1-P0-T300": {
+     "arm": "S1-P0-T300",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 42,
+      "reference_outside_region": 2
+     },
+     "decisions_recorded": 44,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "72h"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 2
+    },
+    "S1-P0-T600": {
+     "arm": "S1-P0-T600",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 42,
+      "reference_outside_region": 2
+     },
+     "decisions_recorded": 44,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "72h"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 2
+    }
+   }
+  },
+  "C5-HIER-1H": {
+   "first_row_in_window": {
+    "S1-P0-T300": {
+     "arm": "S1-P0-T300",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 45,
+      "no_model_or_input_outside_valid_range": 1
+     },
+     "decisions_recorded": 46,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "1h"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 0
+    },
+    "S1-P0-T600": {
+     "arm": "S1-P0-T600",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 45,
+      "no_model_or_input_outside_valid_range": 1
+     },
+     "decisions_recorded": 46,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "1h"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 0
+    },
+    "S1-P2R-T600": {
+     "arm": "S1-P2R-T600",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 45,
+      "no_model_or_input_outside_valid_range": 1
+     },
+     "decisions_recorded": 46,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "1h"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 0
+    },
+    "S1-PC-T600": {
+     "arm": "S1-PC-T600",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 45,
+      "no_model_or_input_outside_valid_range": 1
+     },
+     "decisions_recorded": 46,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "1h"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 0
+    },
+    "TARGET50-T600": {
+     "arm": "TARGET50-T600",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 45,
+      "no_model_or_input_outside_valid_range": 1
+     },
+     "decisions_recorded": 46,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "1h"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 0
+    }
+   },
+   "state_in_force": {
+    "S1-P0-T300": {
+     "arm": "S1-P0-T300",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 45,
+      "no_model_or_input_outside_valid_range": 1
+     },
+     "decisions_recorded": 46,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "1h"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 0
+    },
+    "S1-P0-T600": {
+     "arm": "S1-P0-T600",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 45,
+      "no_model_or_input_outside_valid_range": 1
+     },
+     "decisions_recorded": 46,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "1h"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 0
+    }
+   }
+  },
+  "C5-LOGISTIC-1H": {
+   "first_row_in_window": {
+    "S1-P0-T300": {
+     "arm": "S1-P0-T300",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 45,
+      "no_model_or_input_outside_valid_range": 1
+     },
+     "decisions_recorded": 46,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "1h"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 0
+    },
+    "S1-P0-T600": {
+     "arm": "S1-P0-T600",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 45,
+      "no_model_or_input_outside_valid_range": 1
+     },
+     "decisions_recorded": 46,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "1h"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 0
+    },
+    "S1-P2R-T600": {
+     "arm": "S1-P2R-T600",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 45,
+      "no_model_or_input_outside_valid_range": 1
+     },
+     "decisions_recorded": 46,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "1h"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 0
+    },
+    "S1-PC-T600": {
+     "arm": "S1-PC-T600",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 45,
+      "no_model_or_input_outside_valid_range": 1
+     },
+     "decisions_recorded": 46,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "1h"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 0
+    },
+    "TARGET50-T600": {
+     "arm": "TARGET50-T600",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 45,
+      "no_model_or_input_outside_valid_range": 1
+     },
+     "decisions_recorded": 46,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "1h"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 0
+    }
+   },
+   "state_in_force": {
+    "S1-P0-T300": {
+     "arm": "S1-P0-T300",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 45,
+      "no_model_or_input_outside_valid_range": 1
+     },
+     "decisions_recorded": 46,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "1h"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 0
+    },
+    "S1-P0-T600": {
+     "arm": "S1-P0-T600",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 45,
+      "no_model_or_input_outside_valid_range": 1
+     },
+     "decisions_recorded": 46,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "1h"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 0
+    }
+   }
+  },
+  "CAL60-30D": {
+   "first_row_in_window": {
+    "S1-P0-T300": {
+     "arm": "S1-P0-T300",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 40
+     },
+     "decisions_recorded": 40,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "30d"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 0
+    },
+    "S1-P0-T600": {
+     "arm": "S1-P0-T600",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 40
+     },
+     "decisions_recorded": 40,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "30d"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 0
+    },
+    "S1-P2R-T600": {
+     "arm": "S1-P2R-T600",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 40
+     },
+     "decisions_recorded": 40,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "30d"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 0
+    },
+    "S1-PC-T600": {
+     "arm": "S1-PC-T600",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 40
+     },
+     "decisions_recorded": 40,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "30d"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 0
+    },
+    "TARGET50-T600": {
+     "arm": "TARGET50-T600",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 40
+     },
+     "decisions_recorded": 40,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "30d"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 0
+    }
+   },
+   "state_in_force": {
+    "S1-P0-T300": {
+     "arm": "S1-P0-T300",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 40
+     },
+     "decisions_recorded": 40,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "30d"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 0
+    },
+    "S1-P0-T600": {
+     "arm": "S1-P0-T600",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 40
+     },
+     "decisions_recorded": 40,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "30d"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 0
+    }
+   }
+  },
+  "CAL70-24H": {
+   "first_row_in_window": {
+    "S1-P0-T300": {
+     "arm": "S1-P0-T300",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 44,
+      "reference_outside_region": 2
+     },
+     "decisions_recorded": 46,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "24h"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 2
+    },
+    "S1-P0-T600": {
+     "arm": "S1-P0-T600",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 44,
+      "reference_outside_region": 2
+     },
+     "decisions_recorded": 46,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "24h"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 2
+    },
+    "S1-P2R-T600": {
+     "arm": "S1-P2R-T600",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 44,
+      "reference_outside_region": 2
+     },
+     "decisions_recorded": 46,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "24h"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 2
+    },
+    "S1-PC-T600": {
+     "arm": "S1-PC-T600",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 44,
+      "reference_outside_region": 2
+     },
+     "decisions_recorded": 46,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "24h"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 2
+    },
+    "TARGET50-T600": {
+     "arm": "TARGET50-T600",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 44,
+      "reference_outside_region": 2
+     },
+     "decisions_recorded": 46,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "24h"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 2
+    }
+   },
+   "state_in_force": {
+    "S1-P0-T300": {
+     "arm": "S1-P0-T300",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 44,
+      "reference_outside_region": 2
+     },
+     "decisions_recorded": 46,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "24h"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 2
+    },
+    "S1-P0-T600": {
+     "arm": "S1-P0-T600",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 44,
+      "reference_outside_region": 2
+     },
+     "decisions_recorded": 46,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "24h"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 2
+    }
+   }
+  },
+  "CAL70-6H": {
+   "first_row_in_window": {
+    "S1-P0-T300": {
+     "arm": "S1-P0-T300",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 44,
+      "reference_outside_region": 2
+     },
+     "decisions_recorded": 46,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "6h"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 2
+    },
+    "S1-P0-T600": {
+     "arm": "S1-P0-T600",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 44,
+      "reference_outside_region": 2
+     },
+     "decisions_recorded": 46,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "6h"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 2
+    },
+    "S1-P2R-T600": {
+     "arm": "S1-P2R-T600",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 44,
+      "reference_outside_region": 2
+     },
+     "decisions_recorded": 46,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "6h"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 2
+    },
+    "S1-PC-T600": {
+     "arm": "S1-PC-T600",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 44,
+      "reference_outside_region": 2
+     },
+     "decisions_recorded": 46,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "6h"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 2
+    },
+    "TARGET50-T600": {
+     "arm": "TARGET50-T600",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 44,
+      "reference_outside_region": 2
+     },
+     "decisions_recorded": 46,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "6h"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 2
+    }
+   },
+   "state_in_force": {
+    "S1-P0-T300": {
+     "arm": "S1-P0-T300",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 44,
+      "reference_outside_region": 2
+     },
+     "decisions_recorded": 46,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "6h"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 2
+    },
+    "S1-P0-T600": {
+     "arm": "S1-P0-T600",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 44,
+      "reference_outside_region": 2
+     },
+     "decisions_recorded": 46,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "6h"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 2
+    }
+   }
+  },
+  "EM1": {
+   "first_row_in_window": {
+    "S1-P0-T300": {
+     "arm": "S1-P0-T300",
+     "decision_reasons": {
+      "awaiting_post_latency_book": 2,
+      "missing_or_invalid_decision_book": 297,
+      "no_eligible_side": 6,
+      "no_model_or_input_outside_valid_range": 1
+     },
+     "decisions_recorded": 306,
+     "eligible_signals": 2,
+     "execution_attempts": 2,
+     "execution_reasons": {
+      "no_valid_post_latency_book": 2
+     },
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "14d",
+      "1h",
+      "24h",
+      "30d",
+      "6h",
+      "72h",
+      "7d"
+     ],
+     "scheduled_decisions": 350,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 8
+    },
+    "S1-P0-T600": {
+     "arm": "S1-P0-T600",
+     "decision_reasons": {
+      "awaiting_post_latency_book": 2,
+      "missing_or_invalid_decision_book": 297,
+      "no_eligible_side": 6,
+      "no_model_or_input_outside_valid_range": 1
+     },
+     "decisions_recorded": 306,
+     "eligible_signals": 2,
+     "execution_attempts": 2,
+     "execution_reasons": {
+      "no_valid_post_latency_book": 2
+     },
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "14d",
+      "1h",
+      "24h",
+      "30d",
+      "6h",
+      "72h",
+      "7d"
+     ],
+     "scheduled_decisions": 350,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 8
+    },
+    "S1-P1-T300": {
+     "arm": "S1-P1-T300",
+     "decision_reasons": {
+      "awaiting_post_latency_book": 2,
+      "missing_or_invalid_decision_book": 297,
+      "no_eligible_side": 6,
+      "no_model_or_input_outside_valid_range": 1
+     },
+     "decisions_recorded": 306,
+     "eligible_signals": 2,
+     "execution_attempts": 2,
+     "execution_reasons": {
+      "no_valid_post_latency_book": 2
+     },
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "14d",
+      "1h",
+      "24h",
+      "30d",
+      "6h",
+      "72h",
+      "7d"
+     ],
+     "scheduled_decisions": 350,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 8
+    },
+    "S1-P1-T600": {
+     "arm": "S1-P1-T600",
+     "decision_reasons": {
+      "awaiting_post_latency_book": 2,
+      "missing_or_invalid_decision_book": 297,
+      "no_eligible_side": 6,
+      "no_model_or_input_outside_valid_range": 1
+     },
+     "decisions_recorded": 306,
+     "eligible_signals": 2,
+     "execution_attempts": 2,
+     "execution_reasons": {
+      "no_valid_post_latency_book": 2
+     },
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "14d",
+      "1h",
+      "24h",
+      "30d",
+      "6h",
+      "72h",
+      "7d"
+     ],
+     "scheduled_decisions": 350,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 8
+    },
+    "S1-P2-T300": {
+     "arm": "S1-P2-T300",
+     "decision_reasons": {
+      "awaiting_post_latency_book": 2,
+      "missing_or_invalid_decision_book": 297,
+      "no_eligible_side": 6,
+      "no_model_or_input_outside_valid_range": 1
+     },
+     "decisions_recorded": 306,
+     "eligible_signals": 2,
+     "execution_attempts": 2,
+     "execution_reasons": {
+      "no_valid_post_latency_book": 2
+     },
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "14d",
+      "1h",
+      "24h",
+      "30d",
+      "6h",
+      "72h",
+      "7d"
+     ],
+     "scheduled_decisions": 350,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 8
+    },
+    "S1-P2-T600": {
+     "arm": "S1-P2-T600",
+     "decision_reasons": {
+      "awaiting_post_latency_book": 2,
+      "missing_or_invalid_decision_book": 297,
+      "no_eligible_side": 6,
+      "no_model_or_input_outside_valid_range": 1
+     },
+     "decisions_recorded": 306,
+     "eligible_signals": 2,
+     "execution_attempts": 2,
+     "execution_reasons": {
+      "no_valid_post_latency_book": 2
+     },
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "14d",
+      "1h",
+      "24h",
+      "30d",
+      "6h",
+      "72h",
+      "7d"
+     ],
+     "scheduled_decisions": 350,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 8
+    },
+    "S1-P2R-T300": {
+     "arm": "S1-P2R-T300",
+     "decision_reasons": {
+      "awaiting_post_latency_book": 2,
+      "missing_or_invalid_decision_book": 297,
+      "no_eligible_side": 6,
+      "no_model_or_input_outside_valid_range": 1
+     },
+     "decisions_recorded": 306,
+     "eligible_signals": 2,
+     "execution_attempts": 2,
+     "execution_reasons": {
+      "no_valid_post_latency_book": 2
+     },
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "14d",
+      "1h",
+      "24h",
+      "30d",
+      "6h",
+      "72h",
+      "7d"
+     ],
+     "scheduled_decisions": 350,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 8
+    },
+    "S1-P2R-T600": {
+     "arm": "S1-P2R-T600",
+     "decision_reasons": {
+      "awaiting_post_latency_book": 2,
+      "missing_or_invalid_decision_book": 297,
+      "no_eligible_side": 6,
+      "no_model_or_input_outside_valid_range": 1
+     },
+     "decisions_recorded": 306,
+     "eligible_signals": 2,
+     "execution_attempts": 2,
+     "execution_reasons": {
+      "no_valid_post_latency_book": 2
+     },
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "14d",
+      "1h",
+      "24h",
+      "30d",
+      "6h",
+      "72h",
+      "7d"
+     ],
+     "scheduled_decisions": 350,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 8
+    },
+    "S1-PC-T600": {
+     "arm": "S1-PC-T600",
+     "decision_reasons": {
+      "awaiting_post_latency_book": 2,
+      "missing_or_invalid_decision_book": 297,
+      "no_eligible_side": 6,
+      "no_model_or_input_outside_valid_range": 1
+     },
+     "decisions_recorded": 306,
+     "eligible_signals": 2,
+     "execution_attempts": 2,
+     "execution_reasons": {
+      "no_valid_post_latency_book": 2
+     },
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "14d",
+      "1h",
+      "24h",
+      "30d",
+      "6h",
+      "72h",
+      "7d"
+     ],
+     "scheduled_decisions": 350,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 8
+    },
+    "S10-P0-T600": {
+     "arm": "S10-P0-T600",
+     "decision_reasons": {
+      "awaiting_post_latency_book": 2,
+      "missing_or_invalid_decision_book": 297,
+      "no_eligible_side": 6,
+      "no_model_or_input_outside_valid_range": 1
+     },
+     "decisions_recorded": 306,
+     "eligible_signals": 2,
+     "execution_attempts": 2,
+     "execution_reasons": {
+      "no_valid_post_latency_book": 2
+     },
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "14d",
+      "1h",
+      "24h",
+      "30d",
+      "6h",
+      "72h",
+      "7d"
+     ],
+     "scheduled_decisions": 350,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 8
+    },
+    "S2-P2-T600": {
+     "arm": "S2-P2-T600",
+     "decision_reasons": {
+      "awaiting_post_latency_book": 2,
+      "missing_or_invalid_decision_book": 297,
+      "no_eligible_side": 6,
+      "no_model_or_input_outside_valid_range": 1
+     },
+     "decisions_recorded": 306,
+     "eligible_signals": 2,
+     "execution_attempts": 2,
+     "execution_reasons": {
+      "no_valid_post_latency_book": 2
+     },
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "14d",
+      "1h",
+      "24h",
+      "30d",
+      "6h",
+      "72h",
+      "7d"
+     ],
+     "scheduled_decisions": 350,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 8
+    },
+    "S5-P0-T600": {
+     "arm": "S5-P0-T600",
+     "decision_reasons": {
+      "awaiting_post_latency_book": 2,
+      "missing_or_invalid_decision_book": 297,
+      "no_eligible_side": 6,
+      "no_model_or_input_outside_valid_range": 1
+     },
+     "decisions_recorded": 306,
+     "eligible_signals": 2,
+     "execution_attempts": 2,
+     "execution_reasons": {
+      "no_valid_post_latency_book": 2
+     },
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "14d",
+      "1h",
+      "24h",
+      "30d",
+      "6h",
+      "72h",
+      "7d"
+     ],
+     "scheduled_decisions": 350,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 8
+    },
+    "TARGET50-T600": {
+     "arm": "TARGET50-T600",
+     "decision_reasons": {
+      "awaiting_post_latency_book": 2,
+      "missing_or_invalid_decision_book": 297,
+      "no_eligible_side": 6,
+      "no_model_or_input_outside_valid_range": 1
+     },
+     "decisions_recorded": 306,
+     "eligible_signals": 2,
+     "execution_attempts": 2,
+     "execution_reasons": {
+      "no_valid_post_latency_book": 2
+     },
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "14d",
+      "1h",
+      "24h",
+      "30d",
+      "6h",
+      "72h",
+      "7d"
+     ],
+     "scheduled_decisions": 350,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 8
+    }
+   },
+   "state_in_force": {
+    "S1-P0-T300": {
+     "arm": "S1-P0-T300",
+     "decision_reasons": {
+      "awaiting_post_latency_book": 2,
+      "missing_or_invalid_decision_book": 297,
+      "no_eligible_side": 6,
+      "no_model_or_input_outside_valid_range": 1
+     },
+     "decisions_recorded": 306,
+     "eligible_signals": 2,
+     "execution_attempts": 2,
+     "execution_reasons": {
+      "recorded_depth_fill": 2
+     },
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 2,
+     "relevant_horizons": [
+      "14d",
+      "1h",
+      "24h",
+      "30d",
+      "6h",
+      "72h",
+      "7d"
+     ],
+     "scheduled_decisions": 350,
+     "simulated_acquisitions": 2,
+     "valid_first_quotes": 2,
+     "valid_rule_invocations": 8
+    },
+    "S1-P0-T600": {
+     "arm": "S1-P0-T600",
+     "decision_reasons": {
+      "awaiting_post_latency_book": 2,
+      "missing_or_invalid_decision_book": 297,
+      "no_eligible_side": 6,
+      "no_model_or_input_outside_valid_range": 1
+     },
+     "decisions_recorded": 306,
+     "eligible_signals": 2,
+     "execution_attempts": 2,
+     "execution_reasons": {
+      "recorded_depth_fill": 2
+     },
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 2,
+     "relevant_horizons": [
+      "14d",
+      "1h",
+      "24h",
+      "30d",
+      "6h",
+      "72h",
+      "7d"
+     ],
+     "scheduled_decisions": 350,
+     "simulated_acquisitions": 2,
+     "valid_first_quotes": 2,
+     "valid_rule_invocations": 8
+    }
+   }
+  },
+  "FAV90": {
+   "first_row_in_window": {
+    "S1-P0-T300": {
+     "arm": "S1-P0-T300",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 42,
+      "reference_outside_region": 2
+     },
+     "decisions_recorded": 44,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "72h"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 2
+    },
+    "S1-P0-T600": {
+     "arm": "S1-P0-T600",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 42,
+      "reference_outside_region": 2
+     },
+     "decisions_recorded": 44,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "72h"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 2
+    },
+    "S1-P2R-T600": {
+     "arm": "S1-P2R-T600",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 42,
+      "reference_outside_region": 2
+     },
+     "decisions_recorded": 44,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "72h"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 2
+    },
+    "S1-PC-T600": {
+     "arm": "S1-PC-T600",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 42,
+      "reference_outside_region": 2
+     },
+     "decisions_recorded": 44,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "72h"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 2
+    },
+    "TARGET50-T600": {
+     "arm": "TARGET50-T600",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 42,
+      "reference_outside_region": 2
+     },
+     "decisions_recorded": 44,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "72h"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 2
+    }
+   },
+   "state_in_force": {
+    "S1-P0-T300": {
+     "arm": "S1-P0-T300",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 42,
+      "reference_outside_region": 2
+     },
+     "decisions_recorded": 44,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "72h"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 2
+    },
+    "S1-P0-T600": {
+     "arm": "S1-P0-T600",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 42,
+      "reference_outside_region": 2
+     },
+     "decisions_recorded": 44,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "72h"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 2
+    }
+   }
+  },
+  "FAV98": {
+   "first_row_in_window": {
+    "S1-P0-T300": {
+     "arm": "S1-P0-T300",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 42,
+      "reference_outside_region": 2
+     },
+     "decisions_recorded": 44,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "72h"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 2
+    },
+    "S1-P0-T600": {
+     "arm": "S1-P0-T600",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 42,
+      "reference_outside_region": 2
+     },
+     "decisions_recorded": 44,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "72h"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 2
+    },
+    "S1-P2R-T600": {
+     "arm": "S1-P2R-T600",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 42,
+      "reference_outside_region": 2
+     },
+     "decisions_recorded": 44,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "72h"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 2
+    },
+    "S1-PC-T600": {
+     "arm": "S1-PC-T600",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 42,
+      "reference_outside_region": 2
+     },
+     "decisions_recorded": 44,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "72h"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 2
+    },
+    "TARGET50-T600": {
+     "arm": "TARGET50-T600",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 42,
+      "reference_outside_region": 2
+     },
+     "decisions_recorded": 44,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "72h"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 2
+    }
+   },
+   "state_in_force": {
+    "S1-P0-T300": {
+     "arm": "S1-P0-T300",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 42,
+      "reference_outside_region": 2
+     },
+     "decisions_recorded": 44,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "72h"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 2
+    },
+    "S1-P0-T600": {
+     "arm": "S1-P0-T600",
+     "decision_reasons": {
+      "missing_or_invalid_decision_book": 42,
+      "reference_outside_region": 2
+     },
+     "decisions_recorded": 44,
+     "eligible_signals": 0,
+     "execution_attempts": 0,
+     "execution_reasons": {},
+     "markets_observed": 50,
+     "markets_without_data": 0,
+     "recorded_executable_size": 0,
+     "relevant_horizons": [
+      "72h"
+     ],
+     "scheduled_decisions": 50,
+     "simulated_acquisitions": 0,
+     "valid_first_quotes": 0,
+     "valid_rule_invocations": 2
+    }
+   }
+  }
+ }
 }

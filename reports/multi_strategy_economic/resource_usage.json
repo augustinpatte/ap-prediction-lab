@@ -1,19 +1,19 @@
 {
  "active_profile_record": {
-  "activated_utc": "2026-12-01T01:28:41.387058+00:00",
+  "activated_utc": "2026-12-05T15:29:30.586534+00:00",
   "additional_usd": 0,
   "explicit_confirmation": true,
   "max_download_gb": 50.0,
   "max_storage_gb": 10.0,
   "note": "Activation records a maximum allowance. It does not authorize a download or spend.",
   "profile": "research",
-  "record_sha256": "a58f80531045d5a21126c2bfd8bdecc7848a629b8127b4dd39271607456c04bc",
+  "record_sha256": "1c97fc56afc6621cb90688c9cd80e495fb46ec9e6fc07757b374d70120c7d336",
   "temporary_raw_retention_days": 30
  },
  "active_storage_bytes": {
-  "data/archive": 51422529,
-  "data/multi_strategy": 463,
-  "reports/multi_strategy_economic": 187159
+  "data/archive": 1557366595,
+  "data/multi_strategy": 26516015,
+  "reports/multi_strategy_economic": 1198292
  },
  "configured_profile": {
   "additional_usd": 0,
@@ -24,7 +24,7 @@
   "session_download_cap_gb": 2.0,
   "temporary_raw_retention_days": 30
  },
- "cumulative_download_bytes_ledger": 3514910708,
+ "cumulative_download_bytes_ledger": 5051720639,
  "deletions_performed": 0,
  "duplicated_downloads": 0,
  "expenditure_usd": 0,
@@ -34,7 +34,7 @@
   "the Polygon RPC audit and the single quota probe were reserved in and reconciled against the same ledger",
   "the multi-strategy replay databases hold one journal per strategy and mode (about 0.1 GB measured in an invented-end-date mechanics check that was discarded)"
  ],
- "this_campaign_download_bytes": 92000000,
+ "this_campaign_download_bytes": 1958294289,
  "this_campaign_ledger_entries": [
   {
    "bytes": 30000000,
@@ -59,6 +59,96 @@
   {
    "bytes": 1000000,
    "label": "multi-strategy: single Vike quota-header probe (one metadata lookup)",
+   "note": "conservative in-flight reservation"
+  },
+  {
+   "bytes": 8000000,
+   "label": "multi-strategy: Vike market metadata lookups (outcome-blind fields only)",
+   "note": "conservative in-flight reservation"
+  },
+  {
+   "bytes": 8000000,
+   "label": "multi-strategy: Vike market metadata lookups (outcome-blind fields only)",
+   "note": "conservative in-flight reservation"
+  },
+  {
+   "bytes": 4000000,
+   "label": "multi-strategy: settlement block hints (after the journals were frozen)",
+   "note": "conservative in-flight reservation"
+  },
+  {
+   "bytes": 1000000,
+   "label": "multi-strategy: settlement response recovery (2 positions, after frozen journals)",
+   "note": "conservative in-flight reservation"
+  },
+  {
+   "bytes": 4000000,
+   "label": "multi-strategy: settlement block hints (after the journals were frozen)",
+   "note": "conservative in-flight reservation"
+  },
+  {
+   "bytes": 60000000,
+   "label": "multi-strategy 2: public archive manifest (no outcome data)",
+   "note": "conservative in-flight reservation"
+  },
+  {
+   "bytes": 8000000,
+   "label": "multi-strategy 2: archive listing and market list probes (metadata only)",
+   "note": "conservative in-flight reservation"
+  },
+  {
+   "bytes": 120000000,
+   "label": "multi-strategy 2: exchange routing sample (outcome-blind trade logs)",
+   "note": "conservative in-flight reservation"
+  },
+  {
+   "bytes": 20000000,
+   "label": "multi-strategy 2: neg-risk collateral verification (chain reads)",
+   "note": "conservative in-flight reservation"
+  },
+  {
+   "bytes": 19904703,
+   "label": "multi-strategy 2: partition politics 2026-11-17",
+   "note": "conservative in-flight reservation"
+  },
+  {
+   "bytes": 189178058,
+   "label": "multi-strategy 2: partition weather 2026-11-16",
+   "note": "conservative in-flight reservation"
+  },
+  {
+   "bytes": 78562969,
+   "label": "multi-strategy 2: partition finance 2026-11-16",
+   "note": "conservative in-flight reservation"
+  },
+  {
+   "bytes": 73339507,
+   "label": "multi-strategy 2: partition economy 2026-11-16",
+   "note": "conservative in-flight reservation"
+  },
+  {
+   "bytes": 73640062,
+   "label": "multi-strategy 2: partition geopolitics 2026-11-16",
+   "note": "conservative in-flight reservation"
+  },
+  {
+   "bytes": 121399214,
+   "label": "multi-strategy 2: partition pop-culture 2026-11-16",
+   "note": "conservative in-flight reservation"
+  },
+  {
+   "bytes": 408514994,
+   "label": "multi-strategy 2: partition crypto 2026-11-16",
+   "note": "conservative in-flight reservation"
+  },
+  {
+   "bytes": 608754782,
+   "label": "multi-strategy 2: partition sports 2026-11-16",
+   "note": "conservative in-flight reservation"
+  },
+  {
+   "bytes": 60000000,
+   "label": "multi-strategy 2: market metadata (outcome-blind fields only)",
    "note": "conservative in-flight reservation"
   }
  ]

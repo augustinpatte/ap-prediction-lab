@@ -1,0 +1,91 @@
+{
+ "attribution": {
+  "different_settlement_structure_wrapped_collateral": 118,
+  "flagged_true_but_ordinary_token_structure": 341,
+  "incomplete_metadata": 0
+ },
+ "conclusion": "Every exclusion carried an explicit neg_risk flag of 1; none was missing metadata. For the flagged conditions whose token ids are ordinary USDC.e positions, the token id is a hash that includes the collateral, and the sampled fills went to the ordinary exchange: the flag does not describe their settlement structure. Why the provider sets it is unknown. The original universe is unchanged; experiment 2 admits structures by token ids.",
+ "conditions": 509,
+ "cross_tabulation": [
+  {
+   "conditions": 50,
+   "experiment_1": "admitted",
+   "mapping": "ordinary USDC.e binary",
+   "neg_risk": "explicitly false or 0"
+  },
+  {
+   "conditions": 118,
+   "experiment_1": "excluded",
+   "mapping": "alternative (wrapped) collateral",
+   "neg_risk": "explicitly true or 1"
+  },
+  {
+   "conditions": 341,
+   "experiment_1": "excluded",
+   "mapping": "ordinary USDC.e binary",
+   "neg_risk": "explicitly true or 1"
+  }
+ ],
+ "excluded_by_experiment_1": 459,
+ "kind": "exclusion_audit",
+ "neg_risk_collateral_evidence": {
+  "adapter": "0xd91e80cf2e7be2e162c6513ced06f1dd0da35296",
+  "condition_id": "0x36036a9ad60fed446bc805bb01509d97566886c2d8018b9c8dfc38529e691a5a",
+  "payout_units": 10410000,
+  "transaction_hash": "0x37ac3101f8e5216bd85e18821755ae43c02e1348f9764150c524ff6dcf443a7c",
+  "underlying": "0x2791bca1f2de4661ed88a30c99a7a9449aa84174",
+  "wrapped_collateral": "0x3a3bd7bb9528e159577f7c2e685cc81a765002e2"
+ },
+ "neg_risk_field": {
+  "explicitly false or 0": 50,
+  "explicitly true or 1": 459,
+  "missing field": 0,
+  "null": 0,
+  "unexpected type": 0
+ },
+ "on_chain_routing_sample": {
+  "blocks_per_window": 10,
+  "bytes": 23657448,
+  "conditions_observed": 31,
+  "day": "2026-11-16",
+  "exchanges": {
+   "ctf": "0xe111180000d2663c0091e4f400237545b87b996b",
+   "negrisk": "0xe2222d279d744050d28e00520010520000310f59"
+  },
+  "fills_decoded": {
+   "ctf": 17632,
+   "negrisk": 4001
+  },
+  "kind": "exchange_routing_sample",
+  "outcomes_read": false,
+  "rpc_requests": 96,
+  "table": [
+   {
+    "collateral_from_token_ids": "usdce",
+    "conditions": 4,
+    "exchange": "ctf",
+    "vike_neg_risk": 0
+   },
+   {
+    "collateral_from_token_ids": "usdce",
+    "conditions": 22,
+    "exchange": "ctf",
+    "vike_neg_risk": 1
+   },
+   {
+    "collateral_from_token_ids": "wcol",
+    "conditions": 5,
+    "exchange": "negrisk",
+    "vike_neg_risk": 1
+   }
+  ],
+  "windows": 40
+ },
+ "source": "data/archive/vike/_market_lookup.jsonl (already local; no new request)",
+ "token_mapping": {
+  "alternative (wrapped) collateral": 118,
+  "neither structure": 0,
+  "ordinary USDC.e binary": 391,
+  "token identity mismatch": 0
+ }
+}

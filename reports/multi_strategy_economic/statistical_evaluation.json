@@ -1,7 +1,114 @@
 {
- "blocked_by": "Vike free-plan daily quota (400 requests) exhausted; provider reset header \"2026-12-02\", read as 2026-12-02T00:00:00Z (UTC midnight, an assumption until the first post-reset request)",
- "label": "statistical evaluation",
- "reason": "the outcome-blind universe cannot be frozen until all market end dates are looked up; no replay, settlement or outcome exists",
- "status": "PENDING",
- "values": "none: no real result exists yet, and no placeholder return is shown"
+ "combined_journal_sha256": "2cda5752e6e33944257f8108d98270f689427daab84c998595937ad07725680f",
+ "label": "RETROSPECTIVE recorded top-of-book comparison; not prospective, not confirmation",
+ "registration_hash": "b22d91ee78deefd9346f023e58ef5cc1f364baecacfede8f40bc3fb1de3ba6d8",
+ "statistical_evaluation": {
+  "c5_predictive": {
+   "C5-HIER-1H": {
+    "clusters": 0,
+    "n": 0,
+    "status": "UNAVAILABLE: no resolved invoked decision"
+   },
+   "C5-LOGISTIC-1H": {
+    "clusters": 0,
+    "n": 0,
+    "status": "UNAVAILABLE: no resolved invoked decision"
+   }
+  },
+  "controls": {
+   "B0_market_implied": "predictive control: Brier of the market-implied probability is reported beside each C5 model above",
+   "B1_favourite_benchmark": "UNAVAILABLE: no simulated acquisition",
+   "B2_cash": {
+    "net_return_on_initial_capital": 0.0,
+    "note": "no-trade benchmark, exactly zero by construction"
+   }
+  },
+  "holm_adjusted_p_secondary_family": {
+   "REP-C5-HIER-1H": null,
+   "REP-C5-LOGISTIC-1H": null,
+   "REP-CAL60-30D": null,
+   "REP-CAL70-24H": null,
+   "REP-CAL70-6H": null,
+   "REP-FAV90": null,
+   "REP-FAV98": null
+  },
+  "primary_H_EM1_NET": {
+   "arm": "S1-P0-T600",
+   "estimate": null,
+   "event_weighted_slug_family": {
+    "ci95": null,
+    "clusters": 0,
+    "estimate": null
+   },
+   "inference": "none claimed: a single UTC day cannot support a significance claim",
+   "metric": "net return per dollar deployed, settled positions",
+   "status": "UNAVAILABLE: no simulated acquisition"
+  },
+  "replication": {
+   "CAL60-30D": {
+    "ci95": null,
+    "clusters": 0,
+    "direction": "positive gap = the named side B wins more often than priced",
+    "gap": null,
+    "hypothesis": "REP-CAL60-30D",
+    "n": 0,
+    "p": null,
+    "status": "UNAVAILABLE: no resolved in-cell decision"
+   },
+   "CAL70-24H": {
+    "ci95": null,
+    "clusters": 0,
+    "direction": "positive gap = the named side B wins more often than priced",
+    "gap": null,
+    "hypothesis": "REP-CAL70-24H",
+    "n": 0,
+    "p": null,
+    "status": "UNAVAILABLE: no resolved in-cell decision"
+   },
+   "CAL70-6H": {
+    "ci95": null,
+    "clusters": 0,
+    "direction": "positive gap = the named side B wins more often than priced",
+    "gap": null,
+    "hypothesis": "REP-CAL70-6H",
+    "n": 0,
+    "p": null,
+    "status": "UNAVAILABLE: no resolved in-cell decision"
+   },
+   "FAV90": {
+    "ci95": null,
+    "clusters": 0,
+    "direction": "positive gap = the named side A wins more often than priced",
+    "gap": null,
+    "hypothesis": "REP-FAV90",
+    "n": 0,
+    "p": null,
+    "status": "UNAVAILABLE: no resolved in-cell decision"
+   },
+   "FAV98": {
+    "ci95": null,
+    "clusters": 0,
+    "direction": "positive gap = the named side A wins more often than priced",
+    "gap": null,
+    "hypothesis": "REP-FAV98",
+    "n": 0,
+    "p": null,
+    "status": "UNAVAILABLE: no resolved in-cell decision"
+   }
+  },
+  "secondary_family": {
+   "correction": "Holm-Bonferroni",
+   "note": "a hypothesis with fewer than 30 clusters has no p-value and is descriptive only",
+   "raw_p": {
+    "REP-C5-HIER-1H": null,
+    "REP-C5-LOGISTIC-1H": null,
+    "REP-CAL60-30D": null,
+    "REP-CAL70-24H": null,
+    "REP-CAL70-6H": null,
+    "REP-FAV90": null,
+    "REP-FAV98": null
+   },
+   "size": 7
+  }
+ }
 }

@@ -1,0 +1,6041 @@
+{
+ "amendment_hash": "3420d39b5d626234df677d277d7787e79b0340928515f94d3678758a3bbc8e41",
+ "as_of_epoch": 1796519833.2106838,
+ "combined_journal_sha256": "2cda5752e6e33944257f8108d98270f689427daab84c998595937ad07725680f",
+ "data_kind": "RECORDED",
+ "journals_verified_unchanged_utc": "2026-12-06T01:17:16.444296+00:00",
+ "label": "RETROSPECTIVE recorded top-of-book accounting replay (historical capital recycling); hypothetical paper simulation; not prospective, not confirmation",
+ "portfolios": {
+  "B1-FAV-BENCH": {
+   "S1-P0-T300": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "S1-P0-T300",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1794805140.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "STAGE-B",
+    "positions": [],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": null,
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 0,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 0,
+     "decisions": 44,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 0,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {},
+     "rule_not_invoked_or_region_not_met": 44,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 19.845986234766464
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   },
+   "S1-P0-T600": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "S1-P0-T600",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1794805140.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "REFERENCE",
+    "positions": [],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": null,
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 0,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 0,
+     "decisions": 44,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 0,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {},
+     "rule_not_invoked_or_region_not_met": 44,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 19.845986234766464
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   },
+   "S1-P2R-T600": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "S1-P2R-T600",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1794805140.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "STAGE-B",
+    "positions": [],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": null,
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 0,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 0,
+     "decisions": 44,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 0,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {},
+     "rule_not_invoked_or_region_not_met": 44,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 19.845986234766464
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   },
+   "S1-PC-T600": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "S1-PC-T600",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1794805140.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "STAGE-B",
+    "positions": [],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": null,
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 0,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 0,
+     "decisions": 44,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 0,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {},
+     "rule_not_invoked_or_region_not_met": 44,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 19.845986234766464
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   },
+   "TARGET50-T600": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "TARGET50-T600",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1794805140.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "TARGET50",
+    "positions": [],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": {
+     "attempts_limited_by_event_or_group_cap": 0,
+     "attempts_with_allocation_record": 0,
+     "blocked_by_reason": {},
+     "dollars_not_acquired_because_of_exposure_caps": 0.0,
+     "executed_by_binding_constraint": {},
+     "related_group_cap_active_attempts": 0,
+     "share_of_attempts_limited_by_exposure_caps": null
+    },
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 0,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 0,
+     "decisions": 44,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 0,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {},
+     "rule_not_invoked_or_region_not_met": 44,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 19.845986234766464
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   }
+  },
+  "C5-HIER-1H": {
+   "S1-P0-T300": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "S1-P0-T300",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1794887940.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "STAGE-B",
+    "positions": [],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": null,
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 0,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 0,
+     "decisions": 46,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 0,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {},
+     "rule_not_invoked_or_region_not_met": 46,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 18.887652901433132
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   },
+   "S1-P0-T600": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "S1-P0-T600",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1794887940.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "REFERENCE",
+    "positions": [],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": null,
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 0,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 0,
+     "decisions": 46,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 0,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {},
+     "rule_not_invoked_or_region_not_met": 46,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 18.887652901433132
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   },
+   "S1-P2R-T600": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "S1-P2R-T600",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1794887940.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "STAGE-B",
+    "positions": [],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": null,
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 0,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 0,
+     "decisions": 46,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 0,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {},
+     "rule_not_invoked_or_region_not_met": 46,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 18.887652901433132
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   },
+   "S1-PC-T600": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "S1-PC-T600",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1794887940.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "STAGE-B",
+    "positions": [],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": null,
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 0,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 0,
+     "decisions": 46,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 0,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {},
+     "rule_not_invoked_or_region_not_met": 46,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 18.887652901433132
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   },
+   "TARGET50-T600": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "TARGET50-T600",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1794887940.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "TARGET50",
+    "positions": [],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": {
+     "attempts_limited_by_event_or_group_cap": 0,
+     "attempts_with_allocation_record": 0,
+     "blocked_by_reason": {},
+     "dollars_not_acquired_because_of_exposure_caps": 0.0,
+     "executed_by_binding_constraint": {},
+     "related_group_cap_active_attempts": 0,
+     "share_of_attempts_limited_by_exposure_caps": null
+    },
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 0,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 0,
+     "decisions": 46,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 0,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {},
+     "rule_not_invoked_or_region_not_met": 46,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 18.887652901433132
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   }
+  },
+  "C5-LOGISTIC-1H": {
+   "S1-P0-T300": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "S1-P0-T300",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1794887940.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "STAGE-B",
+    "positions": [],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": null,
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 0,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 0,
+     "decisions": 46,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 0,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {},
+     "rule_not_invoked_or_region_not_met": 46,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 18.887652901433132
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   },
+   "S1-P0-T600": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "S1-P0-T600",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1794887940.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "REFERENCE",
+    "positions": [],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": null,
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 0,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 0,
+     "decisions": 46,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 0,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {},
+     "rule_not_invoked_or_region_not_met": 46,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 18.887652901433132
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   },
+   "S1-P2R-T600": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "S1-P2R-T600",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1794887940.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "STAGE-B",
+    "positions": [],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": null,
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 0,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 0,
+     "decisions": 46,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 0,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {},
+     "rule_not_invoked_or_region_not_met": 46,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 18.887652901433132
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   },
+   "S1-PC-T600": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "S1-PC-T600",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1794887940.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "STAGE-B",
+    "positions": [],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": null,
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 0,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 0,
+     "decisions": 46,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 0,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {},
+     "rule_not_invoked_or_region_not_met": 46,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 18.887652901433132
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   },
+   "TARGET50-T600": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "TARGET50-T600",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1794887940.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "TARGET50",
+    "positions": [],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": {
+     "attempts_limited_by_event_or_group_cap": 0,
+     "attempts_with_allocation_record": 0,
+     "blocked_by_reason": {},
+     "dollars_not_acquired_because_of_exposure_caps": 0.0,
+     "executed_by_binding_constraint": {},
+     "related_group_cap_active_attempts": 0,
+     "share_of_attempts_limited_by_exposure_caps": null
+    },
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 0,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 0,
+     "decisions": 46,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 0,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {},
+     "rule_not_invoked_or_region_not_met": 46,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 18.887652901433132
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   }
+  },
+  "CAL60-30D": {
+   "S1-P0-T300": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "S1-P0-T300",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1796187540.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "STAGE-B",
+    "positions": [],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": null,
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 0,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 0,
+     "decisions": 40,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 0,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {},
+     "rule_not_invoked_or_region_not_met": 40,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 3.8459862347664657
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   },
+   "S1-P0-T600": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "S1-P0-T600",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1796187540.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "REFERENCE",
+    "positions": [],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": null,
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 0,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 0,
+     "decisions": 40,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 0,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {},
+     "rule_not_invoked_or_region_not_met": 40,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 3.8459862347664657
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   },
+   "S1-P2R-T600": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "S1-P2R-T600",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1796187540.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "STAGE-B",
+    "positions": [],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": null,
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 0,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 0,
+     "decisions": 40,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 0,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {},
+     "rule_not_invoked_or_region_not_met": 40,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 3.8459862347664657
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   },
+   "S1-PC-T600": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "S1-PC-T600",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1796187540.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "STAGE-B",
+    "positions": [],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": null,
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 0,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 0,
+     "decisions": 40,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 0,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {},
+     "rule_not_invoked_or_region_not_met": 40,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 3.8459862347664657
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   },
+   "TARGET50-T600": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "TARGET50-T600",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1796187540.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "TARGET50",
+    "positions": [],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": {
+     "attempts_limited_by_event_or_group_cap": 0,
+     "attempts_with_allocation_record": 0,
+     "blocked_by_reason": {},
+     "dollars_not_acquired_because_of_exposure_caps": 0.0,
+     "executed_by_binding_constraint": {},
+     "related_group_cap_active_attempts": 0,
+     "share_of_attempts_limited_by_exposure_caps": null
+    },
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 0,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 0,
+     "decisions": 40,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 0,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {},
+     "rule_not_invoked_or_region_not_met": 40,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 3.8459862347664657
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   }
+  },
+  "CAL70-24H": {
+   "S1-P0-T300": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "S1-P0-T300",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1794805140.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "STAGE-B",
+    "positions": [],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": null,
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 0,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 0,
+     "decisions": 46,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 0,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {},
+     "rule_not_invoked_or_region_not_met": 46,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 19.845986234766464
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   },
+   "S1-P0-T600": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "S1-P0-T600",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1794805140.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "REFERENCE",
+    "positions": [],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": null,
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 0,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 0,
+     "decisions": 46,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 0,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {},
+     "rule_not_invoked_or_region_not_met": 46,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 19.845986234766464
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   },
+   "S1-P2R-T600": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "S1-P2R-T600",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1794805140.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "STAGE-B",
+    "positions": [],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": null,
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 0,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 0,
+     "decisions": 46,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 0,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {},
+     "rule_not_invoked_or_region_not_met": 46,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 19.845986234766464
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   },
+   "S1-PC-T600": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "S1-PC-T600",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1794805140.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "STAGE-B",
+    "positions": [],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": null,
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 0,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 0,
+     "decisions": 46,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 0,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {},
+     "rule_not_invoked_or_region_not_met": 46,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 19.845986234766464
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   },
+   "TARGET50-T600": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "TARGET50-T600",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1794805140.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "TARGET50",
+    "positions": [],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": {
+     "attempts_limited_by_event_or_group_cap": 0,
+     "attempts_with_allocation_record": 0,
+     "blocked_by_reason": {},
+     "dollars_not_acquired_because_of_exposure_caps": 0.0,
+     "executed_by_binding_constraint": {},
+     "related_group_cap_active_attempts": 0,
+     "share_of_attempts_limited_by_exposure_caps": null
+    },
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 0,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 0,
+     "decisions": 46,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 0,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {},
+     "rule_not_invoked_or_region_not_met": 46,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 19.845986234766464
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   }
+  },
+  "CAL70-6H": {
+   "S1-P0-T300": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "S1-P0-T300",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1794869940.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "STAGE-B",
+    "positions": [],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": null,
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 0,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 0,
+     "decisions": 46,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 0,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {},
+     "rule_not_invoked_or_region_not_met": 46,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 19.095986234766464
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   },
+   "S1-P0-T600": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "S1-P0-T600",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1794869940.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "REFERENCE",
+    "positions": [],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": null,
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 0,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 0,
+     "decisions": 46,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 0,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {},
+     "rule_not_invoked_or_region_not_met": 46,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 19.095986234766464
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   },
+   "S1-P2R-T600": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "S1-P2R-T600",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1794869940.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "STAGE-B",
+    "positions": [],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": null,
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 0,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 0,
+     "decisions": 46,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 0,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {},
+     "rule_not_invoked_or_region_not_met": 46,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 19.095986234766464
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   },
+   "S1-PC-T600": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "S1-PC-T600",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1794869940.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "STAGE-B",
+    "positions": [],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": null,
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 0,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 0,
+     "decisions": 46,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 0,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {},
+     "rule_not_invoked_or_region_not_met": 46,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 19.095986234766464
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   },
+   "TARGET50-T600": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "TARGET50-T600",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1794869940.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "TARGET50",
+    "positions": [],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": {
+     "attempts_limited_by_event_or_group_cap": 0,
+     "attempts_with_allocation_record": 0,
+     "blocked_by_reason": {},
+     "dollars_not_acquired_because_of_exposure_caps": 0.0,
+     "executed_by_binding_constraint": {},
+     "related_group_cap_active_attempts": 0,
+     "share_of_attempts_limited_by_exposure_caps": null
+    },
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 0,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 0,
+     "decisions": 46,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 0,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {},
+     "rule_not_invoked_or_region_not_met": 46,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 19.095986234766464
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   }
+  },
+  "EM1": {
+   "S1-P0-T300": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "S1-P0-T300",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1794805140.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "EM1-RESEARCH",
+    "positions": [
+     {
+      "allocation": null,
+      "condition_id": "0x9be71d8e1d8c958e1868b6cbe0d028bc4e17e6737066b805c7dbbd8abffedff7",
+      "decision_ask": 0.96,
+      "decision_ts": 1794891540.0,
+      "event_id": "fam:faa-outage-attributed-to",
+      "horizon": "14d",
+      "id": "S1-P0-T300:0x9be71d8e1d8c958e1868b6cbe0d028bc4e17e6737066b805c7dbbd8abffedff7:14d",
+      "outcome_label": "outcome_1",
+      "predicted_probability": 0.9812814253383998,
+      "price_ceiling": 0.9713047961397527,
+      "question": null,
+      "reference_probability": 0.043,
+      "rejection_reason": "no_valid_post_latency_book",
+      "status": "REJECTED",
+      "strategy_rule": "EM1",
+      "token_id": "14197529218852474250639298440635390467096339327971750369830424551195477016596"
+     },
+     {
+      "allocation": null,
+      "condition_id": "0xca1e85ca4d0aef640f05810e7b4adf20c9d4a4fe6b9ea24f4f4d087c72ce7bf3",
+      "decision_ask": 0.971,
+      "decision_ts": 1794891540.0,
+      "event_id": "fam:france-accuses-foreign-country",
+      "horizon": "14d",
+      "id": "S1-P0-T300:0xca1e85ca4d0aef640f05810e7b4adf20c9d4a4fe6b9ea24f4f4d087c72ce7bf3:14d",
+      "outcome_label": "outcome_1",
+      "predicted_probability": 0.9831425422821547,
+      "price_ceiling": 0.9758137735189201,
+      "question": null,
+      "reference_probability": 0.033,
+      "rejection_reason": "no_valid_post_latency_book",
+      "status": "REJECTED",
+      "strategy_rule": "EM1",
+      "token_id": "109040482806843893133381309085900950372517809874908620313241782533477671052571"
+     }
+    ],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": null,
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 2,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 6,
+     "decisions": 306,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 2,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {
+      "no_valid_post_latency_book": 2
+     },
+     "rule_not_invoked_or_region_not_met": 298,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 19.845986234766464
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   },
+   "S1-P0-T600": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "S1-P0-T600",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1794805140.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "REFERENCE",
+    "positions": [
+     {
+      "allocation": null,
+      "condition_id": "0x9be71d8e1d8c958e1868b6cbe0d028bc4e17e6737066b805c7dbbd8abffedff7",
+      "decision_ask": 0.96,
+      "decision_ts": 1794891540.0,
+      "event_id": "fam:faa-outage-attributed-to",
+      "horizon": "14d",
+      "id": "S1-P0-T600:0x9be71d8e1d8c958e1868b6cbe0d028bc4e17e6737066b805c7dbbd8abffedff7:14d",
+      "outcome_label": "outcome_1",
+      "predicted_probability": 0.9812814253383998,
+      "price_ceiling": 0.9713047961397527,
+      "question": null,
+      "reference_probability": 0.043,
+      "rejection_reason": "no_valid_post_latency_book",
+      "status": "REJECTED",
+      "strategy_rule": "EM1",
+      "token_id": "14197529218852474250639298440635390467096339327971750369830424551195477016596"
+     },
+     {
+      "allocation": null,
+      "condition_id": "0xca1e85ca4d0aef640f05810e7b4adf20c9d4a4fe6b9ea24f4f4d087c72ce7bf3",
+      "decision_ask": 0.971,
+      "decision_ts": 1794891540.0,
+      "event_id": "fam:france-accuses-foreign-country",
+      "horizon": "14d",
+      "id": "S1-P0-T600:0xca1e85ca4d0aef640f05810e7b4adf20c9d4a4fe6b9ea24f4f4d087c72ce7bf3:14d",
+      "outcome_label": "outcome_1",
+      "predicted_probability": 0.9831425422821547,
+      "price_ceiling": 0.9758137735189201,
+      "question": null,
+      "reference_probability": 0.033,
+      "rejection_reason": "no_valid_post_latency_book",
+      "status": "REJECTED",
+      "strategy_rule": "EM1",
+      "token_id": "109040482806843893133381309085900950372517809874908620313241782533477671052571"
+     }
+    ],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": null,
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 2,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 6,
+     "decisions": 306,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 2,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {
+      "no_valid_post_latency_book": 2
+     },
+     "rule_not_invoked_or_region_not_met": 298,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 19.845986234766464
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   },
+   "S1-P1-T300": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "S1-P1-T300",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1794805140.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "EM1-RESEARCH",
+    "positions": [
+     {
+      "allocation": null,
+      "condition_id": "0x9be71d8e1d8c958e1868b6cbe0d028bc4e17e6737066b805c7dbbd8abffedff7",
+      "decision_ask": 0.96,
+      "decision_ts": 1794891540.0,
+      "event_id": "fam:faa-outage-attributed-to",
+      "horizon": "14d",
+      "id": "S1-P1-T300:0x9be71d8e1d8c958e1868b6cbe0d028bc4e17e6737066b805c7dbbd8abffedff7:14d",
+      "outcome_label": "outcome_1",
+      "predicted_probability": 0.9812814253383998,
+      "price_ceiling": 0.9713047961397527,
+      "question": null,
+      "reference_probability": 0.043,
+      "rejection_reason": "no_valid_post_latency_book",
+      "status": "REJECTED",
+      "strategy_rule": "EM1",
+      "token_id": "14197529218852474250639298440635390467096339327971750369830424551195477016596"
+     },
+     {
+      "allocation": null,
+      "condition_id": "0xca1e85ca4d0aef640f05810e7b4adf20c9d4a4fe6b9ea24f4f4d087c72ce7bf3",
+      "decision_ask": 0.971,
+      "decision_ts": 1794891540.0,
+      "event_id": "fam:france-accuses-foreign-country",
+      "horizon": "14d",
+      "id": "S1-P1-T300:0xca1e85ca4d0aef640f05810e7b4adf20c9d4a4fe6b9ea24f4f4d087c72ce7bf3:14d",
+      "outcome_label": "outcome_1",
+      "predicted_probability": 0.9831425422821547,
+      "price_ceiling": 0.9758137735189201,
+      "question": null,
+      "reference_probability": 0.033,
+      "rejection_reason": "no_valid_post_latency_book",
+      "status": "REJECTED",
+      "strategy_rule": "EM1",
+      "token_id": "109040482806843893133381309085900950372517809874908620313241782533477671052571"
+     }
+    ],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": null,
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 2,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 6,
+     "decisions": 306,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 2,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {
+      "no_valid_post_latency_book": 2
+     },
+     "rule_not_invoked_or_region_not_met": 298,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 19.845986234766464
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   },
+   "S1-P1-T600": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "S1-P1-T600",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1794805140.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "EM1-RESEARCH",
+    "positions": [
+     {
+      "allocation": null,
+      "condition_id": "0x9be71d8e1d8c958e1868b6cbe0d028bc4e17e6737066b805c7dbbd8abffedff7",
+      "decision_ask": 0.96,
+      "decision_ts": 1794891540.0,
+      "event_id": "fam:faa-outage-attributed-to",
+      "horizon": "14d",
+      "id": "S1-P1-T600:0x9be71d8e1d8c958e1868b6cbe0d028bc4e17e6737066b805c7dbbd8abffedff7:14d",
+      "outcome_label": "outcome_1",
+      "predicted_probability": 0.9812814253383998,
+      "price_ceiling": 0.9713047961397527,
+      "question": null,
+      "reference_probability": 0.043,
+      "rejection_reason": "no_valid_post_latency_book",
+      "status": "REJECTED",
+      "strategy_rule": "EM1",
+      "token_id": "14197529218852474250639298440635390467096339327971750369830424551195477016596"
+     },
+     {
+      "allocation": null,
+      "condition_id": "0xca1e85ca4d0aef640f05810e7b4adf20c9d4a4fe6b9ea24f4f4d087c72ce7bf3",
+      "decision_ask": 0.971,
+      "decision_ts": 1794891540.0,
+      "event_id": "fam:france-accuses-foreign-country",
+      "horizon": "14d",
+      "id": "S1-P1-T600:0xca1e85ca4d0aef640f05810e7b4adf20c9d4a4fe6b9ea24f4f4d087c72ce7bf3:14d",
+      "outcome_label": "outcome_1",
+      "predicted_probability": 0.9831425422821547,
+      "price_ceiling": 0.9758137735189201,
+      "question": null,
+      "reference_probability": 0.033,
+      "rejection_reason": "no_valid_post_latency_book",
+      "status": "REJECTED",
+      "strategy_rule": "EM1",
+      "token_id": "109040482806843893133381309085900950372517809874908620313241782533477671052571"
+     }
+    ],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": null,
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 2,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 6,
+     "decisions": 306,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 2,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {
+      "no_valid_post_latency_book": 2
+     },
+     "rule_not_invoked_or_region_not_met": 298,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 19.845986234766464
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   },
+   "S1-P2-T300": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "S1-P2-T300",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1794805140.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "EM1-RESEARCH",
+    "positions": [
+     {
+      "allocation": null,
+      "condition_id": "0x9be71d8e1d8c958e1868b6cbe0d028bc4e17e6737066b805c7dbbd8abffedff7",
+      "decision_ask": 0.96,
+      "decision_ts": 1794891540.0,
+      "event_id": "fam:faa-outage-attributed-to",
+      "horizon": "14d",
+      "id": "S1-P2-T300:0x9be71d8e1d8c958e1868b6cbe0d028bc4e17e6737066b805c7dbbd8abffedff7:14d",
+      "outcome_label": "outcome_1",
+      "predicted_probability": 0.9812814253383998,
+      "price_ceiling": 0.9713047961397527,
+      "question": null,
+      "reference_probability": 0.043,
+      "rejection_reason": "no_valid_post_latency_book",
+      "status": "REJECTED",
+      "strategy_rule": "EM1",
+      "token_id": "14197529218852474250639298440635390467096339327971750369830424551195477016596"
+     },
+     {
+      "allocation": null,
+      "condition_id": "0xca1e85ca4d0aef640f05810e7b4adf20c9d4a4fe6b9ea24f4f4d087c72ce7bf3",
+      "decision_ask": 0.971,
+      "decision_ts": 1794891540.0,
+      "event_id": "fam:france-accuses-foreign-country",
+      "horizon": "14d",
+      "id": "S1-P2-T300:0xca1e85ca4d0aef640f05810e7b4adf20c9d4a4fe6b9ea24f4f4d087c72ce7bf3:14d",
+      "outcome_label": "outcome_1",
+      "predicted_probability": 0.9831425422821547,
+      "price_ceiling": 0.9758137735189201,
+      "question": null,
+      "reference_probability": 0.033,
+      "rejection_reason": "no_valid_post_latency_book",
+      "status": "REJECTED",
+      "strategy_rule": "EM1",
+      "token_id": "109040482806843893133381309085900950372517809874908620313241782533477671052571"
+     }
+    ],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": null,
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 2,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 6,
+     "decisions": 306,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 2,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {
+      "no_valid_post_latency_book": 2
+     },
+     "rule_not_invoked_or_region_not_met": 298,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 19.845986234766464
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   },
+   "S1-P2-T600": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "S1-P2-T600",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1794805140.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "EM1-RESEARCH",
+    "positions": [
+     {
+      "allocation": null,
+      "condition_id": "0x9be71d8e1d8c958e1868b6cbe0d028bc4e17e6737066b805c7dbbd8abffedff7",
+      "decision_ask": 0.96,
+      "decision_ts": 1794891540.0,
+      "event_id": "fam:faa-outage-attributed-to",
+      "horizon": "14d",
+      "id": "S1-P2-T600:0x9be71d8e1d8c958e1868b6cbe0d028bc4e17e6737066b805c7dbbd8abffedff7:14d",
+      "outcome_label": "outcome_1",
+      "predicted_probability": 0.9812814253383998,
+      "price_ceiling": 0.9713047961397527,
+      "question": null,
+      "reference_probability": 0.043,
+      "rejection_reason": "no_valid_post_latency_book",
+      "status": "REJECTED",
+      "strategy_rule": "EM1",
+      "token_id": "14197529218852474250639298440635390467096339327971750369830424551195477016596"
+     },
+     {
+      "allocation": null,
+      "condition_id": "0xca1e85ca4d0aef640f05810e7b4adf20c9d4a4fe6b9ea24f4f4d087c72ce7bf3",
+      "decision_ask": 0.971,
+      "decision_ts": 1794891540.0,
+      "event_id": "fam:france-accuses-foreign-country",
+      "horizon": "14d",
+      "id": "S1-P2-T600:0xca1e85ca4d0aef640f05810e7b4adf20c9d4a4fe6b9ea24f4f4d087c72ce7bf3:14d",
+      "outcome_label": "outcome_1",
+      "predicted_probability": 0.9831425422821547,
+      "price_ceiling": 0.9758137735189201,
+      "question": null,
+      "reference_probability": 0.033,
+      "rejection_reason": "no_valid_post_latency_book",
+      "status": "REJECTED",
+      "strategy_rule": "EM1",
+      "token_id": "109040482806843893133381309085900950372517809874908620313241782533477671052571"
+     }
+    ],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": null,
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 2,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 6,
+     "decisions": 306,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 2,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {
+      "no_valid_post_latency_book": 2
+     },
+     "rule_not_invoked_or_region_not_met": 298,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 19.845986234766464
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   },
+   "S1-P2R-T300": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "S1-P2R-T300",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1794805140.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "EM1-RESEARCH",
+    "positions": [
+     {
+      "allocation": null,
+      "condition_id": "0x9be71d8e1d8c958e1868b6cbe0d028bc4e17e6737066b805c7dbbd8abffedff7",
+      "decision_ask": 0.96,
+      "decision_ts": 1794891540.0,
+      "event_id": "fam:faa-outage-attributed-to",
+      "horizon": "14d",
+      "id": "S1-P2R-T300:0x9be71d8e1d8c958e1868b6cbe0d028bc4e17e6737066b805c7dbbd8abffedff7:14d",
+      "outcome_label": "outcome_1",
+      "predicted_probability": 0.9812814253383998,
+      "price_ceiling": 0.9713047961397527,
+      "question": null,
+      "reference_probability": 0.043,
+      "rejection_reason": "no_valid_post_latency_book",
+      "status": "REJECTED",
+      "strategy_rule": "EM1",
+      "token_id": "14197529218852474250639298440635390467096339327971750369830424551195477016596"
+     },
+     {
+      "allocation": null,
+      "condition_id": "0xca1e85ca4d0aef640f05810e7b4adf20c9d4a4fe6b9ea24f4f4d087c72ce7bf3",
+      "decision_ask": 0.971,
+      "decision_ts": 1794891540.0,
+      "event_id": "fam:france-accuses-foreign-country",
+      "horizon": "14d",
+      "id": "S1-P2R-T300:0xca1e85ca4d0aef640f05810e7b4adf20c9d4a4fe6b9ea24f4f4d087c72ce7bf3:14d",
+      "outcome_label": "outcome_1",
+      "predicted_probability": 0.9831425422821547,
+      "price_ceiling": 0.9758137735189201,
+      "question": null,
+      "reference_probability": 0.033,
+      "rejection_reason": "no_valid_post_latency_book",
+      "status": "REJECTED",
+      "strategy_rule": "EM1",
+      "token_id": "109040482806843893133381309085900950372517809874908620313241782533477671052571"
+     }
+    ],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": null,
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 2,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 6,
+     "decisions": 306,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 2,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {
+      "no_valid_post_latency_book": 2
+     },
+     "rule_not_invoked_or_region_not_met": 298,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 19.845986234766464
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   },
+   "S1-P2R-T600": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "S1-P2R-T600",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1794805140.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "EM1-RESEARCH",
+    "positions": [
+     {
+      "allocation": null,
+      "condition_id": "0x9be71d8e1d8c958e1868b6cbe0d028bc4e17e6737066b805c7dbbd8abffedff7",
+      "decision_ask": 0.96,
+      "decision_ts": 1794891540.0,
+      "event_id": "fam:faa-outage-attributed-to",
+      "horizon": "14d",
+      "id": "S1-P2R-T600:0x9be71d8e1d8c958e1868b6cbe0d028bc4e17e6737066b805c7dbbd8abffedff7:14d",
+      "outcome_label": "outcome_1",
+      "predicted_probability": 0.9812814253383998,
+      "price_ceiling": 0.9713047961397527,
+      "question": null,
+      "reference_probability": 0.043,
+      "rejection_reason": "no_valid_post_latency_book",
+      "status": "REJECTED",
+      "strategy_rule": "EM1",
+      "token_id": "14197529218852474250639298440635390467096339327971750369830424551195477016596"
+     },
+     {
+      "allocation": null,
+      "condition_id": "0xca1e85ca4d0aef640f05810e7b4adf20c9d4a4fe6b9ea24f4f4d087c72ce7bf3",
+      "decision_ask": 0.971,
+      "decision_ts": 1794891540.0,
+      "event_id": "fam:france-accuses-foreign-country",
+      "horizon": "14d",
+      "id": "S1-P2R-T600:0xca1e85ca4d0aef640f05810e7b4adf20c9d4a4fe6b9ea24f4f4d087c72ce7bf3:14d",
+      "outcome_label": "outcome_1",
+      "predicted_probability": 0.9831425422821547,
+      "price_ceiling": 0.9758137735189201,
+      "question": null,
+      "reference_probability": 0.033,
+      "rejection_reason": "no_valid_post_latency_book",
+      "status": "REJECTED",
+      "strategy_rule": "EM1",
+      "token_id": "109040482806843893133381309085900950372517809874908620313241782533477671052571"
+     }
+    ],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": null,
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 2,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 6,
+     "decisions": 306,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 2,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {
+      "no_valid_post_latency_book": 2
+     },
+     "rule_not_invoked_or_region_not_met": 298,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 19.845986234766464
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   },
+   "S1-PC-T600": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "S1-PC-T600",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1794805140.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "EM1-RESEARCH",
+    "positions": [
+     {
+      "allocation": null,
+      "condition_id": "0x9be71d8e1d8c958e1868b6cbe0d028bc4e17e6737066b805c7dbbd8abffedff7",
+      "decision_ask": 0.96,
+      "decision_ts": 1794891540.0,
+      "event_id": "fam:faa-outage-attributed-to",
+      "horizon": "14d",
+      "id": "S1-PC-T600:0x9be71d8e1d8c958e1868b6cbe0d028bc4e17e6737066b805c7dbbd8abffedff7:14d",
+      "outcome_label": "outcome_1",
+      "predicted_probability": 0.9812814253383998,
+      "price_ceiling": 0.9713047961397527,
+      "question": null,
+      "reference_probability": 0.043,
+      "rejection_reason": "no_valid_post_latency_book",
+      "status": "REJECTED",
+      "strategy_rule": "EM1",
+      "token_id": "14197529218852474250639298440635390467096339327971750369830424551195477016596"
+     },
+     {
+      "allocation": null,
+      "condition_id": "0xca1e85ca4d0aef640f05810e7b4adf20c9d4a4fe6b9ea24f4f4d087c72ce7bf3",
+      "decision_ask": 0.971,
+      "decision_ts": 1794891540.0,
+      "event_id": "fam:france-accuses-foreign-country",
+      "horizon": "14d",
+      "id": "S1-PC-T600:0xca1e85ca4d0aef640f05810e7b4adf20c9d4a4fe6b9ea24f4f4d087c72ce7bf3:14d",
+      "outcome_label": "outcome_1",
+      "predicted_probability": 0.9831425422821547,
+      "price_ceiling": 0.9758137735189201,
+      "question": null,
+      "reference_probability": 0.033,
+      "rejection_reason": "no_valid_post_latency_book",
+      "status": "REJECTED",
+      "strategy_rule": "EM1",
+      "token_id": "109040482806843893133381309085900950372517809874908620313241782533477671052571"
+     }
+    ],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": null,
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 2,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 6,
+     "decisions": 306,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 2,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {
+      "no_valid_post_latency_book": 2
+     },
+     "rule_not_invoked_or_region_not_met": 298,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 19.845986234766464
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   },
+   "S10-P0-T600": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "S10-P0-T600",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1794805140.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "EM1-RESEARCH",
+    "positions": [
+     {
+      "allocation": null,
+      "condition_id": "0x9be71d8e1d8c958e1868b6cbe0d028bc4e17e6737066b805c7dbbd8abffedff7",
+      "decision_ask": 0.96,
+      "decision_ts": 1794891540.0,
+      "event_id": "fam:faa-outage-attributed-to",
+      "horizon": "14d",
+      "id": "S10-P0-T600:0x9be71d8e1d8c958e1868b6cbe0d028bc4e17e6737066b805c7dbbd8abffedff7:14d",
+      "outcome_label": "outcome_1",
+      "predicted_probability": 0.9812814253383998,
+      "price_ceiling": 0.9713047961397527,
+      "question": null,
+      "reference_probability": 0.043,
+      "rejection_reason": "no_valid_post_latency_book",
+      "status": "REJECTED",
+      "strategy_rule": "EM1",
+      "token_id": "14197529218852474250639298440635390467096339327971750369830424551195477016596"
+     },
+     {
+      "allocation": null,
+      "condition_id": "0xca1e85ca4d0aef640f05810e7b4adf20c9d4a4fe6b9ea24f4f4d087c72ce7bf3",
+      "decision_ask": 0.971,
+      "decision_ts": 1794891540.0,
+      "event_id": "fam:france-accuses-foreign-country",
+      "horizon": "14d",
+      "id": "S10-P0-T600:0xca1e85ca4d0aef640f05810e7b4adf20c9d4a4fe6b9ea24f4f4d087c72ce7bf3:14d",
+      "outcome_label": "outcome_1",
+      "predicted_probability": 0.9831425422821547,
+      "price_ceiling": 0.9758137735189201,
+      "question": null,
+      "reference_probability": 0.033,
+      "rejection_reason": "no_valid_post_latency_book",
+      "status": "REJECTED",
+      "strategy_rule": "EM1",
+      "token_id": "109040482806843893133381309085900950372517809874908620313241782533477671052571"
+     }
+    ],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": null,
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 2,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 6,
+     "decisions": 306,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 2,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {
+      "no_valid_post_latency_book": 2
+     },
+     "rule_not_invoked_or_region_not_met": 298,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 19.845986234766464
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   },
+   "S2-P2-T600": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "S2-P2-T600",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1794805140.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "EM1-RESEARCH",
+    "positions": [
+     {
+      "allocation": null,
+      "condition_id": "0x9be71d8e1d8c958e1868b6cbe0d028bc4e17e6737066b805c7dbbd8abffedff7",
+      "decision_ask": 0.96,
+      "decision_ts": 1794891540.0,
+      "event_id": "fam:faa-outage-attributed-to",
+      "horizon": "14d",
+      "id": "S2-P2-T600:0x9be71d8e1d8c958e1868b6cbe0d028bc4e17e6737066b805c7dbbd8abffedff7:14d",
+      "outcome_label": "outcome_1",
+      "predicted_probability": 0.9812814253383998,
+      "price_ceiling": 0.9713047961397527,
+      "question": null,
+      "reference_probability": 0.043,
+      "rejection_reason": "no_valid_post_latency_book",
+      "status": "REJECTED",
+      "strategy_rule": "EM1",
+      "token_id": "14197529218852474250639298440635390467096339327971750369830424551195477016596"
+     },
+     {
+      "allocation": null,
+      "condition_id": "0xca1e85ca4d0aef640f05810e7b4adf20c9d4a4fe6b9ea24f4f4d087c72ce7bf3",
+      "decision_ask": 0.971,
+      "decision_ts": 1794891540.0,
+      "event_id": "fam:france-accuses-foreign-country",
+      "horizon": "14d",
+      "id": "S2-P2-T600:0xca1e85ca4d0aef640f05810e7b4adf20c9d4a4fe6b9ea24f4f4d087c72ce7bf3:14d",
+      "outcome_label": "outcome_1",
+      "predicted_probability": 0.9831425422821547,
+      "price_ceiling": 0.9758137735189201,
+      "question": null,
+      "reference_probability": 0.033,
+      "rejection_reason": "no_valid_post_latency_book",
+      "status": "REJECTED",
+      "strategy_rule": "EM1",
+      "token_id": "109040482806843893133381309085900950372517809874908620313241782533477671052571"
+     }
+    ],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": null,
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 2,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 6,
+     "decisions": 306,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 2,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {
+      "no_valid_post_latency_book": 2
+     },
+     "rule_not_invoked_or_region_not_met": 298,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 19.845986234766464
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   },
+   "S5-P0-T600": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "S5-P0-T600",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1794805140.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "EM1-RESEARCH",
+    "positions": [
+     {
+      "allocation": null,
+      "condition_id": "0x9be71d8e1d8c958e1868b6cbe0d028bc4e17e6737066b805c7dbbd8abffedff7",
+      "decision_ask": 0.96,
+      "decision_ts": 1794891540.0,
+      "event_id": "fam:faa-outage-attributed-to",
+      "horizon": "14d",
+      "id": "S5-P0-T600:0x9be71d8e1d8c958e1868b6cbe0d028bc4e17e6737066b805c7dbbd8abffedff7:14d",
+      "outcome_label": "outcome_1",
+      "predicted_probability": 0.9812814253383998,
+      "price_ceiling": 0.9713047961397527,
+      "question": null,
+      "reference_probability": 0.043,
+      "rejection_reason": "no_valid_post_latency_book",
+      "status": "REJECTED",
+      "strategy_rule": "EM1",
+      "token_id": "14197529218852474250639298440635390467096339327971750369830424551195477016596"
+     },
+     {
+      "allocation": null,
+      "condition_id": "0xca1e85ca4d0aef640f05810e7b4adf20c9d4a4fe6b9ea24f4f4d087c72ce7bf3",
+      "decision_ask": 0.971,
+      "decision_ts": 1794891540.0,
+      "event_id": "fam:france-accuses-foreign-country",
+      "horizon": "14d",
+      "id": "S5-P0-T600:0xca1e85ca4d0aef640f05810e7b4adf20c9d4a4fe6b9ea24f4f4d087c72ce7bf3:14d",
+      "outcome_label": "outcome_1",
+      "predicted_probability": 0.9831425422821547,
+      "price_ceiling": 0.9758137735189201,
+      "question": null,
+      "reference_probability": 0.033,
+      "rejection_reason": "no_valid_post_latency_book",
+      "status": "REJECTED",
+      "strategy_rule": "EM1",
+      "token_id": "109040482806843893133381309085900950372517809874908620313241782533477671052571"
+     }
+    ],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": null,
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 2,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 6,
+     "decisions": 306,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 2,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {
+      "no_valid_post_latency_book": 2
+     },
+     "rule_not_invoked_or_region_not_met": 298,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 19.845986234766464
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   },
+   "TARGET50-T600": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "TARGET50-T600",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1794805140.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "TARGET50",
+    "positions": [
+     {
+      "allocation": {
+       "blocked_reason": "no_valid_post_latency_book"
+      },
+      "condition_id": "0x9be71d8e1d8c958e1868b6cbe0d028bc4e17e6737066b805c7dbbd8abffedff7",
+      "decision_ask": 0.96,
+      "decision_ts": 1794891540.0,
+      "event_id": "fam:faa-outage-attributed-to",
+      "horizon": "14d",
+      "id": "TARGET50-T600:0x9be71d8e1d8c958e1868b6cbe0d028bc4e17e6737066b805c7dbbd8abffedff7:14d",
+      "outcome_label": "outcome_1",
+      "predicted_probability": 0.9812814253383998,
+      "price_ceiling": 0.9713047961397527,
+      "question": null,
+      "reference_probability": 0.043,
+      "rejection_reason": "no_valid_post_latency_book",
+      "status": "REJECTED",
+      "strategy_rule": "EM1",
+      "token_id": "14197529218852474250639298440635390467096339327971750369830424551195477016596"
+     },
+     {
+      "allocation": {
+       "blocked_reason": "no_valid_post_latency_book"
+      },
+      "condition_id": "0xca1e85ca4d0aef640f05810e7b4adf20c9d4a4fe6b9ea24f4f4d087c72ce7bf3",
+      "decision_ask": 0.971,
+      "decision_ts": 1794891540.0,
+      "event_id": "fam:france-accuses-foreign-country",
+      "horizon": "14d",
+      "id": "TARGET50-T600:0xca1e85ca4d0aef640f05810e7b4adf20c9d4a4fe6b9ea24f4f4d087c72ce7bf3:14d",
+      "outcome_label": "outcome_1",
+      "predicted_probability": 0.9831425422821547,
+      "price_ceiling": 0.9758137735189201,
+      "question": null,
+      "reference_probability": 0.033,
+      "rejection_reason": "no_valid_post_latency_book",
+      "status": "REJECTED",
+      "strategy_rule": "EM1",
+      "token_id": "109040482806843893133381309085900950372517809874908620313241782533477671052571"
+     }
+    ],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": {
+     "attempts_limited_by_event_or_group_cap": 0,
+     "attempts_with_allocation_record": 2,
+     "blocked_by_reason": {
+      "no_valid_post_latency_book": 2
+     },
+     "dollars_not_acquired_because_of_exposure_caps": 0.0,
+     "executed_by_binding_constraint": {},
+     "related_group_cap_active_attempts": 0,
+     "share_of_attempts_limited_by_exposure_caps": 0.0
+    },
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 2,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 6,
+     "decisions": 306,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 2,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {
+      "no_valid_post_latency_book": 2
+     },
+     "rule_not_invoked_or_region_not_met": 298,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 19.845986234766464
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   }
+  },
+  "FAV90": {
+   "S1-P0-T300": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "S1-P0-T300",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1794805140.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "STAGE-B",
+    "positions": [],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": null,
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 0,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 0,
+     "decisions": 44,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 0,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {},
+     "rule_not_invoked_or_region_not_met": 44,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 19.845986234766464
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   },
+   "S1-P0-T600": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "S1-P0-T600",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1794805140.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "REFERENCE",
+    "positions": [],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": null,
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 0,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 0,
+     "decisions": 44,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 0,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {},
+     "rule_not_invoked_or_region_not_met": 44,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 19.845986234766464
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   },
+   "S1-P2R-T600": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "S1-P2R-T600",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1794805140.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "STAGE-B",
+    "positions": [],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": null,
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 0,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 0,
+     "decisions": 44,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 0,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {},
+     "rule_not_invoked_or_region_not_met": 44,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 19.845986234766464
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   },
+   "S1-PC-T600": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "S1-PC-T600",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1794805140.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "STAGE-B",
+    "positions": [],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": null,
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 0,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 0,
+     "decisions": 44,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 0,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {},
+     "rule_not_invoked_or_region_not_met": 44,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 19.845986234766464
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   },
+   "TARGET50-T600": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "TARGET50-T600",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1794805140.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "TARGET50",
+    "positions": [],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": {
+     "attempts_limited_by_event_or_group_cap": 0,
+     "attempts_with_allocation_record": 0,
+     "blocked_by_reason": {},
+     "dollars_not_acquired_because_of_exposure_caps": 0.0,
+     "executed_by_binding_constraint": {},
+     "related_group_cap_active_attempts": 0,
+     "share_of_attempts_limited_by_exposure_caps": null
+    },
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 0,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 0,
+     "decisions": 44,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 0,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {},
+     "rule_not_invoked_or_region_not_met": 44,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 19.845986234766464
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   }
+  },
+  "FAV98": {
+   "S1-P0-T300": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "S1-P0-T300",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1794805140.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "STAGE-B",
+    "positions": [],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": null,
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 0,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 0,
+     "decisions": 44,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 0,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {},
+     "rule_not_invoked_or_region_not_met": 44,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 19.845986234766464
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   },
+   "S1-P0-T600": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "S1-P0-T600",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1794805140.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "REFERENCE",
+    "positions": [],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": null,
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 0,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 0,
+     "decisions": 44,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 0,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {},
+     "rule_not_invoked_or_region_not_met": 44,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 19.845986234766464
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   },
+   "S1-P2R-T600": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "S1-P2R-T600",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1794805140.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "STAGE-B",
+    "positions": [],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": null,
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 0,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 0,
+     "decisions": 44,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 0,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {},
+     "rule_not_invoked_or_region_not_met": 44,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 19.845986234766464
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   },
+   "S1-PC-T600": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "S1-PC-T600",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1794805140.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "STAGE-B",
+    "positions": [],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": null,
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 0,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 0,
+     "decisions": 44,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 0,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {},
+     "rule_not_invoked_or_region_not_met": 44,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 19.845986234766464
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   },
+   "TARGET50-T600": {
+    "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
+    "accounting_identity_ok": true,
+    "acquisitions": 0,
+    "arm": "TARGET50-T600",
+    "available_cash": 1000.0,
+    "average_profit_over_average_loss": null,
+    "best_settled_position": null,
+    "breakeven_win_frequency": null,
+    "by_event_end": {},
+    "capital_turnover": 0.0,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 1000.0,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 0.0,
+    "drawdown": null,
+    "economic_results": "UNAVAILABLE: no simulated acquisition",
+    "event_pnl": {},
+    "fees_assumed": 0,
+    "gross_pnl_before_fees": null,
+    "holding_period_seconds": {
+     "mean": null
+    },
+    "initial_capital": 1000.0,
+    "largest_single_event_loss": null,
+    "largest_single_event_profit": null,
+    "losses": 0,
+    "max_exposure": {
+     "condition_simultaneous": null,
+     "event_simultaneous": null,
+     "position": null,
+     "related_group": null,
+     "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
+    },
+    "mean_losing_position": null,
+    "mean_winning_position": null,
+    "net_realized_pnl": null,
+    "pending_acquisition_attempts": 0,
+    "pending_positions": 0,
+    "periods": {
+     "decision_cohort_utc": [
+      1794805140.0,
+      null
+     ],
+     "settlement_release_utc": [
+      null,
+      null
+     ]
+    },
+    "policy": "TARGET50",
+    "positions": [],
+    "profit_concentration": {
+     "clusters_settled": 0,
+     "net_excluding_top5_clusters": null,
+     "note": "clusters are slug families, not verified independent events",
+     "share_of_net_profit": null,
+     "top5_cluster_pnl": null
+    },
+    "realized_return_dispersion_std": null,
+    "return_on_deployed_capital_settled": null,
+    "return_on_initial_capital": null,
+    "series": [],
+    "settled_positions": 0,
+    "target": {
+     "attempts_limited_by_event_or_group_cap": 0,
+     "attempts_with_allocation_record": 0,
+     "blocked_by_reason": {},
+     "dollars_not_acquired_because_of_exposure_caps": 0.0,
+     "executed_by_binding_constraint": {},
+     "related_group_cap_active_attempts": 0,
+     "share_of_attempts_limited_by_exposure_caps": null
+    },
+    "total_acquisition_cost": 0,
+    "unused_capital": {
+     "accepted_by_rule": 0,
+     "accepted_without_execution_row": 0,
+     "ask_above_price_ceiling": 0,
+     "decisions": 44,
+     "execution_attempts": {
+      "event_or_group_cap": 0,
+      "executed": 0,
+      "insufficient_cash": 0,
+      "insufficient_depth": 0,
+      "missing_execution_evidence": 0,
+      "other": 0,
+      "target_reached_or_sizing": 0
+     },
+     "execution_rejection_reasons": {},
+     "rule_not_invoked_or_region_not_met": 44,
+     "spread_gate": 0
+    },
+    "utilization_acquisition_window": null,
+    "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
+    "utilization_through_observation_end": {
+     "dollar_days_deployed": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "peak": 0.0,
+     "time_above_25pct": 0.0,
+     "time_above_50pct": 0.0,
+     "time_above_75pct": 0.0,
+     "time_above_90pct": 0.0,
+     "window_days": 19.845986234766464
+    },
+    "win_rate": null,
+    "winners_needed_to_offset_one_loser": null,
+    "wins": 0,
+    "worst_settled_position": null
+   }
+  }
+ },
+ "registration_hash": "b22d91ee78deefd9346f023e58ef5cc1f364baecacfede8f40bc3fb1de3ba6d8",
+ "replay_info": {
+  "B1-FAV-BENCH": {
+   "applied": 0,
+   "decisions_sha256": "230f5d8fea5b102135fd51eae667ef73ded7496f0078480a397ce742ad8929a5",
+   "executions_differing_from_frozen_basis": 0,
+   "opened_after_availability": 0,
+   "settlement_records_available": 2,
+   "without_availability_time": 0
+  },
+  "C5-HIER-1H": {
+   "applied": 0,
+   "decisions_sha256": "209a5df8747872671eaa8c08dc605a89ba1bae86285e2808c8ba4058bde563e2",
+   "executions_differing_from_frozen_basis": 0,
+   "opened_after_availability": 0,
+   "settlement_records_available": 2,
+   "without_availability_time": 0
+  },
+  "C5-LOGISTIC-1H": {
+   "applied": 0,
+   "decisions_sha256": "ea721b459e470bc4ee262da03d80f4eefddfbe69613f19269d9624fe99dcbd6e",
+   "executions_differing_from_frozen_basis": 0,
+   "opened_after_availability": 0,
+   "settlement_records_available": 2,
+   "without_availability_time": 0
+  },
+  "CAL60-30D": {
+   "applied": 0,
+   "decisions_sha256": "844d993528151a112487c943bfdd6287121a41e42c9c125342f615f6da2712a4",
+   "executions_differing_from_frozen_basis": 0,
+   "opened_after_availability": 0,
+   "settlement_records_available": 2,
+   "without_availability_time": 0
+  },
+  "CAL70-24H": {
+   "applied": 0,
+   "decisions_sha256": "c803e4ae8753ddb235beb051950cf04d6a8ad176b2e3769a41a2e01dc11bf831",
+   "executions_differing_from_frozen_basis": 0,
+   "opened_after_availability": 0,
+   "settlement_records_available": 2,
+   "without_availability_time": 0
+  },
+  "CAL70-6H": {
+   "applied": 0,
+   "decisions_sha256": "5aa1a36d1476d8411e6c4400cbd4c1b7cc4ebde61e7da5a1da1990ef284b9d39",
+   "executions_differing_from_frozen_basis": 0,
+   "opened_after_availability": 0,
+   "settlement_records_available": 2,
+   "without_availability_time": 0
+  },
+  "EM1": {
+   "applied": 0,
+   "decisions_sha256": "a1c75b8cacbdf657283a4f4b4f12ce41b8447e21f634f7e62c5c4b1ffcdaccc9",
+   "executions_differing_from_frozen_basis": 0,
+   "opened_after_availability": 0,
+   "settlement_records_available": 2,
+   "without_availability_time": 0
+  },
+  "FAV90": {
+   "applied": 0,
+   "decisions_sha256": "c0177f87ae4fc36450b13f5f6da2f316f9027ac813451362b9ba86d883a55c66",
+   "executions_differing_from_frozen_basis": 0,
+   "opened_after_availability": 0,
+   "settlement_records_available": 2,
+   "without_availability_time": 0
+  },
+  "FAV98": {
+   "applied": 0,
+   "decisions_sha256": "f7e9caca1a84ea944b88e80c2973d29babe3d3b0e9c9f804cdfdc6205677e1e1",
+   "executions_differing_from_frozen_basis": 0,
+   "opened_after_availability": 0,
+   "settlement_records_available": 2,
+   "without_availability_time": 0
+  }
+ }
+}

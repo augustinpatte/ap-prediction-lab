@@ -1,0 +1,153 @@
+{
+ "admitted_by_category": {
+  "crypto": 459,
+  "economy": 26,
+  "finance": 73,
+  "geopolitics": 7,
+  "politics": 9,
+  "pop-culture": 55,
+  "sports": 1652,
+  "tech": 2,
+  "weather": 646
+ },
+ "admitted_by_metadata_route": {
+  "experiment_1_lookup": 11,
+  "list": 2918
+ },
+ "admitted_by_structure": {
+  "ctf_usdce_binary": 1961,
+  "negrisk_wcol": 968
+ },
+ "amendment_hash": "c1174ca9b82e43a3c2e224bd40c40ef9666569657586897723a04bc00a2ea2e7",
+ "conditions_admitted": 2929,
+ "conditions_in_partitions": 12417,
+ "coverage_utc": {
+  "crypto": [
+   "2026-11-16T00:00:00+00:00",
+   "2026-11-17T00:00:00+00:00"
+  ],
+  "economy": [
+   "2026-11-16T00:00:00+00:00",
+   "2026-11-17T00:00:00+00:00"
+  ],
+  "finance": [
+   "2026-11-16T00:00:00+00:00",
+   "2026-11-17T00:00:00+00:00"
+  ],
+  "geopolitics": [
+   "2026-11-16T00:00:00+00:00",
+   "2026-11-17T00:00:00+00:00"
+  ],
+  "politics": [
+   "2026-11-16T00:00:00+00:00",
+   "2026-11-17T00:00:00+00:00"
+  ],
+  "pop-culture": [
+   "2026-11-16T00:00:00+00:00",
+   "2026-11-17T00:00:00+00:00"
+  ],
+  "sports": [
+   "2026-11-16T00:00:00+00:00",
+   "2026-11-17T00:00:00+00:00"
+  ],
+  "tech": [
+   "2026-11-16T00:00:00+00:00",
+   "2026-11-17T00:00:00+00:00"
+  ],
+  "weather": [
+   "2026-11-16T00:00:00+00:00",
+   "2026-11-17T00:00:00+00:00"
+  ]
+ },
+ "dataset_sha256": "380cc131ff5c817986b3d4311873a69fec17a97d5329b9163f99d93f90f9d6ca",
+ "decision_instants_inside_recorded_days": 3790,
+ "decision_instants_usable": 3634,
+ "exclusions": {
+  "admitted_by_experiment_1": 50,
+  "end_inside_sealed_window": 30,
+  "no_decision_instant_inside_recorded_days": 2490,
+  "no_metadata_within_request_budget": 6886,
+  "not_two_tokens_in_archive": 1,
+  "previously_studied": 12,
+  "slug_family_of_experiment_1": 19
+ },
+ "markets_with_a_usable_decision": 2853,
+ "neg_risk_flag_by_structure": {
+  "ctf_usdce_binary flag=0": 3,
+  "ctf_usdce_binary flag=1": 1958,
+  "negrisk_wcol flag=1": 968
+ },
+ "note": "identifiers, timestamps, quote validity and metadata only; no resolution status or outcome was read",
+ "partitions": [
+  {
+   "category": "crypto",
+   "date": "2026-11-16",
+   "sha256": "7da0b17afc4bb317d0955d23e6d7619bfe126a5a677fcf071166a5aa4adafd59"
+  },
+  {
+   "category": "economy",
+   "date": "2026-11-16",
+   "sha256": "ddc04412cffe17aca8b40488578517a14d662fccc1fb50c63159ec4efbec364b"
+  },
+  {
+   "category": "finance",
+   "date": "2026-11-16",
+   "sha256": "87b2ae5a63bc9126db5ba6cd523cfa1b608891a174fe059e60a8a0b01366a0e3"
+  },
+  {
+   "category": "geopolitics",
+   "date": "2026-11-16",
+   "sha256": "3d62fa36d0d6f5db260722ec4800f7ecd9199db0520636d40f82e8cd780ccfca"
+  },
+  {
+   "category": "politics",
+   "date": "2026-11-16",
+   "sha256": "8eb1ec4e7236cf86b7900c8f892caf07c7cdaa5a61ce02c2aa8c9b397bfd51ff"
+  },
+  {
+   "category": "pop-culture",
+   "date": "2026-11-16",
+   "sha256": "97ee7620c8d87c1e2480b41b674ef271494aff91e996a7830d75a58327046935"
+  },
+  {
+   "category": "sports",
+   "date": "2026-11-16",
+   "sha256": "d00ee1ae124930c70e88cebecf7aac434ad8c630fc83634619830a2693727952"
+  },
+  {
+   "category": "tech",
+   "date": "2026-11-16",
+   "sha256": "a6880028e70b34f32f604ee6edacab3f883b4b03402ca6ac296ae1ff273d473c"
+  },
+  {
+   "category": "weather",
+   "date": "2026-11-16",
+   "sha256": "f6011e618b6556100cd91ddc43d837b47168e1b33cfab22f18dbae2a61aa03fc"
+  }
+ ],
+ "registration_hash": "37de911cc272e298807866f8fe19ccff68e37bdece4b98a33890b90f5e1e09a3",
+ "slug_families": 1088,
+ "usable_by_category": {
+  "crypto": 480,
+  "economy": 26,
+  "finance": 92,
+  "geopolitics": 10,
+  "politics": 9,
+  "pop-culture": 58,
+  "sports": 2090,
+  "tech": 2,
+  "weather": 867
+ },
+ "usable_by_horizon": {
+  "14d": 3,
+  "1h": 1414,
+  "24h": 422,
+  "6h": 972,
+  "72h": 6,
+  "7d": 817
+ },
+ "usable_with_fresh_row_after_latency": {
+  "300": 1578,
+  "600": 1631
+ }
+}
