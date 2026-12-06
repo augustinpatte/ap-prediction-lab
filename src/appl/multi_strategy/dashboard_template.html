@@ -57,7 +57,7 @@ details.row>summary{cursor:pointer;color:var(--accent)}pre{white-space:pre-wrap;
 'use strict';
 var D=JSON.parse(document.getElementById('data').textContent);
 var COLORS={'EM1':'var(--s1)','CAL60-30D':'var(--s2)','CAL70-24H':'var(--s3)','CAL70-6H':'var(--s4)','FAV90':'var(--s5)','FAV98':'var(--s6)','C5-LOGISTIC-1H':'var(--s7)','C5-HIER-1H':'var(--s8)','B1-FAV-BENCH':'var(--s9)'};
-var state={group:'REFERENCE',sort:'strategy',dir:1,strategy:null,detailArm:null,filter:'ALL',hidden:{},open:{}};
+var state={dcat:'PRIORITY_CATEGORIES',darm:'S1-P0-T600',dbasis:'frozen',group:'REFERENCE',sort:'strategy',dir:1,strategy:null,detailArm:null,filter:'ALL',hidden:{},open:{}};
 var $=function(h){var t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild;};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 var NA='<span class="na">N/A</span>',PEND='<span class="pend">PENDING</span>';
@@ -374,10 +374,24 @@ function allVariants(){
   h+='<div class="banner">Everything below this line describes the ORIGINAL experiment only. The expanded experiment is shown above and in reports/multi_strategy_2/report.md.</div>';
   return h;
 }
+// ---- domain filter (experiment 2 by category, post-hoc exploratory; absent when the domain report was not generated)
+var DLABEL={ALL:'All categories',PRIORITY_CATEGORIES:'All authorised research categories',EXCLUDED_CATEGORIES:'Excluded from the new primary experiment (historical only)',politics:'Politics',geopolitics:'Geopolitics',tech:'Technology and AI',economy:'Economy',finance:'Finance','pop-culture':'Culture and media',sports:'Sports (historical only)',weather:'Weather (historical only)',crypto:'Crypto (historical only)'};
+var DORDER=['PRIORITY_CATEGORIES','politics','geopolitics','tech','economy','finance','pop-culture','EXCLUDED_CATEGORIES','sports','weather','crypto','ALL'];
+function domain(){
+  var X=D.domain;if(!X)return '';
+  var h='<h2 id="domain">Results by category (historical comparison, experiment 2)</h2><div class="banner">'+esc(X.label)+' Unavailable values are N/A. This is the previous experiment, kept apart from any new evaluation.</div>';
+  h+='<div class="ctl"><span class="mut">Category</span><select id="dcat">'+DORDER.map(function(c){return '<option value="'+c+'"'+(c===state.dcat?' selected':'')+'>'+esc(DLABEL[c])+'</option>';}).join('')+'</select><span class="mut">Portfolio</span><select id="darm"><option'+(state.darm==='S1-P0-T600'?' selected':'')+'>S1-P0-T600</option><option'+(state.darm==='TARGET50-T600'?' selected':'')+'>TARGET50-T600</option></select><span class="mut">Basis</span><select id="dbasis"><option'+(state.dbasis==='frozen'?' selected':'')+'>frozen</option><option'+(state.dbasis==='replay'?' selected':'')+'>replay</option></select></div>';
+  var c=((X.cells[state.dcat]||{})[state.darm+'|'+state.dbasis])||{};
+  h+=tbl(['Strategy','Usable decisions','Invocations','Accepted','Acquired','Settled','Capital','Net P&L','Net per dollar','95% interval','Win rate','Breakeven','Families'],Object.keys(c).sort(function(a,b){return (a!=='EM1')-(b!=='EM1')||(a<b?-1:1);}).map(function(s){var r=c[s],ci=r.net_return_interval_95_cluster_bootstrap;return '<tr>'+td(esc(s))+td(r.usable_decision_instants,'n')+td(r.model_invocations,'n')+td(r.accepted_signals,'n')+td(r.acquisitions,'n')+td(r.settled_positions,'n')+td(m$(r.capital_deployed_settled),'n')+td(m$(r.net_pnl),'n '+sign(r.net_pnl))+td(r.net_return_per_dollar==null?NA:esc(pct(r.net_return_per_dollar,1)),'n')+td(ci?esc(pct(ci[0],1)+' to '+pct(ci[1],1)):NA,'n')+td(r.win_rate==null?NA:esc(pct(r.win_rate,1)),'n')+td(r.breakeven_win_rate==null?NA:esc(pct(r.breakeven_win_rate,1)),'n')+td(r.settled_clusters,'n')+'</tr>';}));
+  var cv=X.verified_outcome_coverage;
+  h+='<h3>Coverage before any new evaluation</h3>'+tbl(['Category (2026-11-16)','Usable decisions','Usable conditions','With a verified outcome'],Object.keys(cv).map(function(k){return '<tr>'+td(esc(k))+td((X.availability[k]||{}).usable_decisions,'n')+td(cv[k].usable_conditions,'n')+td(cv[k].with_verified_outcome,'n')+'</tr>';}));
+  if(X.coverage){h+='<div class="banner">Free plan: '+esc(X.coverage.free_plan.rule_text_on_pricing_page)+'. '+esc(X.coverage.free_plan.ambiguity)+'</div><ul>'+X.coverage.bottlenecks.map(function(b){return '<li>'+esc(b)+'</li>';}).join('')+'</ul>';}
+  return h;
+}
 // ---- wiring
 function render(){
   var app=document.getElementById('app'),y=window.scrollY;
-  app.innerHTML=header()+allVariants()+overview()+progress()+leaderboard()+detail()+charts()+capital()+risk()+limits();
+  app.innerHTML=header()+domain()+allVariants()+overview()+progress()+leaderboard()+detail()+charts()+capital()+risk()+limits();
   drawCharts();bind();window.scrollTo(0,y);
 }
 function bind(){
@@ -386,6 +400,7 @@ function bind(){
   document.getElementById('dirbtn').onclick=function(){state.dir*=-1;render();};
   document.querySelectorAll('th.s').forEach(function(t){t.onclick=function(){if(state.sort===t.dataset.s)state.dir*=-1;else state.sort=t.dataset.s;render();};});
   document.querySelectorAll('tr.pick').forEach(function(t){t.onclick=function(){var r=D.portfolios.filter(function(x){return x.key===t.dataset.k;})[0];state.strategy=r.strategy;state.detailArm=r.arm;render();document.getElementById('detail').scrollIntoView();};});
+  ['dcat','darm','dbasis'].forEach(function(i){var e=document.getElementById(i);if(e)e.onchange=function(){state[i]=e.value;render();};});
   document.getElementById('stsel').onchange=function(e){state.strategy=e.target.value;state.detailArm=null;render();};
   document.getElementById('armsel').onchange=function(e){state.detailArm=e.target.value;render();};
   document.querySelectorAll('#pf button').forEach(function(b){b.onclick=function(){state.filter=b.dataset.f;render();};});

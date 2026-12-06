@@ -223,6 +223,7 @@ def build(root, *, data_kind='RECORDED', now=None) -> dict:
            'registration_frozen_utc': reg['frozen_utc'], 'amendment_frozen_utc': am['frozen_utc'] if am else None}
     ex = (manifest_sum or {}).get('exclusions') or {}
     return {
+        'domain': domain_view(root),
         'experiments': experiments(root, data_kind),
         'meta': {'data_kind': data_kind, 'generated_utc': (now or datetime.now(timezone.utc)).isoformat(), 'evidence_label': EVIDENCE,
                  'last_update_utc': datetime.fromtimestamp(max(updated), timezone.utc).isoformat() if updated else None,
@@ -253,6 +254,29 @@ def build(root, *, data_kind='RECORDED', now=None) -> dict:
                         'Settlement releases capital at block time + 127 (128 confirmations); redemption latency is not modelled.',
                         'Conditions with unsupported token mappings are excluded and counted; no payout is fabricated.',
                         'TARGET50 limits (50, 5, 5, 10 percent) are new experimental parameters, not proven optimal.']}
+
+
+DOMAIN_DIR = 'reports/domain_specific_research'
+DOMAIN_KEYS = ('usable_decision_instants', 'model_invocations', 'accepted_signals', 'acquisitions', 'settled_positions', 'capital_deployed_settled', 'gross_pnl_before_fees',
+               'fees', 'net_pnl', 'net_return_per_dollar', 'net_return_interval_95_cluster_bootstrap', 'win_rate', 'breakeven_win_rate', 'settled_clusters',
+               'mean_holding_hours', 'event_weighted_net_return')
+
+
+def domain_view(root):
+    """Aggregate category results of experiment 2 (post-hoc exploratory) plus the coverage forecast, for the category filter.
+    Aggregates only; None when the domain report has not been generated."""
+    res = _j(Path(root) / DOMAIN_DIR / 'existing_results_by_category.json')
+    cov = _j(Path(root) / DOMAIN_DIR / 'coverage_forecast.json')
+    if not res:
+        return None
+    cats = {}
+    for sid, arms in res['strategies'].items():
+        for arm, bases in arms.items():
+            for basis, body in bases.items():
+                for cat, cell in body['by_category'].items():
+                    cats.setdefault(cat, {}).setdefault(f'{arm}|{basis}', {})[sid] = {k: cell.get(k) for k in DOMAIN_KEYS}
+    return {'label': res['label'], 'cells': cats, 'availability': res['availability_of_usable_decisions'], 'verified_outcome_coverage': res['verified_outcome_coverage'],
+            'coverage': ({'free_plan': cov['free_plan_assumptions'], 'bottlenecks': cov['bottlenecks_in_order'], 'scenarios': cov['scenarios']} if cov else None)}
 
 
 def _mapping(root):
