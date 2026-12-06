@@ -154,7 +154,10 @@ def experiments(root, data_kind) -> list:
     manifest = _j(root / OUT_NAME / 'candidate_manifest.json') or {}
     inv = inventory.build(root / 'data/multi_strategy', manifest.get('markets') or (), FIRST_DAY_END if data_kind == 'RECORDED' else None)
     if inv['portfolios']:
-        out.append({'id': 'MULTI-STRATEGY-ECONOMIC-1', 'label': 'Original experiment (one archive day, 16 November)', 'inventory': inv})
+        bad = sum(v['positions_not_supported_by_data'] for v in inv['totals'].values())
+        out.append({'id': 'MULTI-STRATEGY-ECONOMIC-1', 'label': 'Original experiment (one archive day, 16 November)', 'inventory': inv,
+                    'warning': (f'{bad} positions below were filled from a quote carried past the end of the recorded data. Their payout is verified; the fill itself is not '
+                                'supported, so their profit is not evidence.') if bad else None})
     second = _j(root / 'data/multi_strategy2/dashboard_experiment.json')
     if second:
         out.append(second)

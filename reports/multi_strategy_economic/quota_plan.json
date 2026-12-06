@@ -44,8 +44,8 @@
   "limit": 400,
   "parsed_as": "UTC midnight (date-only header, timezone not stated: assumption)",
   "raw_header": "2026-12-07",
-  "remaining_at_observation": 62,
-  "verified_live_utc": "2026-12-06T01:43:12.534113+00:00"
+  "remaining_at_observation": 3,
+  "verified_live_utc": "2026-12-06T01:48:08.852471+00:00"
  },
  "reserve_purpose": "failed requests, the single retry, probes and a safety margin; never spent on metadata or hints",
  "settlement_days_needed_for_N_conditions_with_hints": {

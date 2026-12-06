@@ -633,21 +633,37 @@ def replay():
 
 # --- settlement ------------------------------------------------------------------------------------------------------------
 def needed(engines):
-    held, cells = pipeline.priority_order(engines)
-    c5 = set()
+    """(held, in-cell, C5-invoked, other accepted) conditions. The first three are the registered order. The fourth was added
+    after the first results: the accounting replay reuses settled cash and can therefore acquire an accepted signal that
+    the frozen run could not fund; its proof is needed too. It follows the registered tiers, depends on no outcome and
+    changes no decision. Held means any position, settled or not, so that a rerun reports the same sets."""
+    key = lambda c: sha(pipeline.ORDER_KEY + c)
+    held, cells, c5, accepted = set(), set(), set(), set()
     for (sid, mode), e in engines.items():
-        if mode == 'first_row_in_window' and sid.startswith('C5'):
-            for r in e.db.execute('SELECT payload FROM decisions WHERE arm=?', (runner.PRIMARY_ARM,)):
-                d = json.loads(r[0])
-                if d.get('strategy_invoked'):
-                    c5.add(d['market'])
-    return held, cells, sorted(c5 - set(held) - set(cells), key=lambda c: sha(ORDER_KEY + c))
+        held |= {r[0] for r in e.db.execute('SELECT DISTINCT market FROM positions')}
+        if mode == 'first_row_in_window':
+            accepted |= {r[0] for r in e.db.execute("SELECT DISTINCT market FROM decisions WHERE json_extract(payload,'$.accepted')=1")}
+        if mode != 'first_row_in_window' or not sid.startswith(('CAL', 'FAV', 'C5')):
+            continue
+        for r in e.db.execute('SELECT payload FROM decisions WHERE arm=?', (runner.PRIMARY_ARM,)):
+            d = json.loads(r[0])
+            if not d.get('strategy_invoked'):
+                continue
+            if sid.startswith('C5'):
+                c5.add(d['market'])
+            elif any(a.get('note') is None for a in (d.get('strategy_decision') or {}).get('assessments', [])):
+                cells.add(d['market'])
+    return sorted(held, key=key), sorted(cells - held, key=key), sorted(c5 - held - cells, key=key), sorted(accepted - held - cells - c5, key=key)
 
 
 def bulk_pages(get, from_ms, to_ms, wanted, cache_path):
-    """Page the provider's bulk settlements (oldest first). Only rows of wanted conditions are kept. Returns
-    (rows by condition, complete). Progress is persisted, so a stop resumes at the cursor."""
-    state = json.loads(cache_path.read_text()) if cache_path.exists() else {'rows': {}, 'cursor': None, 'complete': False, 'pages': 0, 'from_ms': from_ms}
+    """Page the provider's bulk settlements (oldest first). Only rows of the conditions wanted when the scan BEGAN are
+    kept, so the scan can only ever answer for those; a condition added later is looked up on its own (the pages already
+    read are gone). Progress is persisted, so a stop resumes at the cursor."""
+    state = json.loads(cache_path.read_text()) if cache_path.exists() else {'rows': {}, 'cursor': None, 'complete': False, 'pages': 0, 'from_ms': from_ms,
+                                                                          'wanted': sorted(wanted)}
+    state.setdefault('wanted', sorted(state['rows']))          # a scan saved before this field existed answers only for what it found
+    wanted = set(state['wanted'])
     if state['complete'] and to_ms - state['to_ms'] >= S.RETRY_COOLDOWN * 1000 and wanted - set(state['rows']):
         state.update(complete=False, cursor=state.get('resume'))            # later resolutions: continue from the last page
     stopped = None
@@ -674,7 +690,14 @@ def bulk_pages(get, from_ms, to_ms, wanted, cache_path):
             state['complete'] = True
         state['to_ms'] = to_ms
         jdump(cache_path, state)
-    return state['rows'], state['complete'], stopped, state['pages']
+    return state['rows'], state['complete'], stopped, state['pages'], wanted
+
+
+def answered_first(order, rows, complete, scanned, cache, tokens_of) -> list:
+    """The same conditions, those that need no further request first, so that an exhausted quota on one lookup cannot
+    stop the ones already answered."""
+    free = {c for c in order if c in rows or (complete and c in scanned) or (cache.get(c, tokens_of[c]) or {}).get('status') == 'verified'}
+    return [c for c in order if c in free] + [c for c in order if c not in free]
 
 
 def settle(clock=time.time):
@@ -683,8 +706,8 @@ def settle(clock=time.time):
     verify_journals(engines)                                     # nothing outcome-bearing happens before this line succeeds
     manifest = load_manifest()
     tokens_of = {m['id']: m['tokens'] for m in manifest['markets']}
-    held, cells, c5 = needed(engines)
-    order = held + cells + c5
+    held, cells, c5, other = needed(engines)
+    order = held + cells + c5 + other
     cache = S.ProofCache(STATE / 'proof_cache.jsonl')
     todo = {c for c in order if (cache.get(c, tokens_of[c]) or {}).get('status') != 'verified'}
     quota = QuotaState(pipeline.STATE / 'quota_state.json', clock=clock)
@@ -701,26 +724,38 @@ def settle(clock=time.time):
                 raise S.Stop(f'request failed, stopping safely: {type(exc).__name__}')
             quota.observe(client.last_quota, 'bulk settlements')
             return out
-        rows, complete, stopped, pages = bulk_pages(get, int(ts(plan()[2]) * 1000), int(clock() * 1000), todo, STATE / 'bulk_settlements.json')
+        rows, complete, stopped, pages, scanned = bulk_pages(get, int(ts(plan()[2]) * 1000), int(clock() * 1000), todo, STATE / 'bulk_settlements.json')
 
-    def provider(path):
-        cid = path.rsplit('/', 1)[1].lower()
-        if cid in rows:
-            return [rows[cid]]
-        if complete:
-            return []
-        raise S.Stop('the bulk pages are incomplete; this condition has not been looked at yet')
     from appl.ingestion.rpc import RpcClient
     rpc = RpcClient(requests_per_second=5, max_download_bytes=400_000_000)
     from appl.ingestion.storage import DownloadLedger
     book = DownloadLedger(cfg.path('data', 'download_ledger.json'))
     ident = book.reserve('multi-strategy 2: settlement proofs (chain reads)', 150_000_000, cfg.budgets.max_download_gb, daily_cap_bytes=5_000_000_000)
+    single = vike.accounted_client(cfg, 'multi-strategy 2: single settlement lookups (after the journals were frozen)', 5_000_000, requests_per_second=0.8)
     try:
         latest = int(rpc.call('eth_blockNumber'), 16)
         rpc.max_download_bytes = 150_000_000
-        report = S.settle_conditions(order, tokens_of, cache, list(engines.values()), vike_get=provider, rpc=rpc, latest_block=latest,
-                                     permit=lambda r: (True, ''), retry_pending=True,
-                                     stored_hints={c: [r] for c, r in rows.items()})
+        with single as one:
+            def provider(path):
+                cid = path.rsplit('/', 1)[1].lower()
+                if cid in rows:
+                    return [rows[cid]]
+                if complete and cid in scanned:
+                    return []
+                ok, why = quota.permit(RESERVE)
+                if not ok:
+                    raise S.Stop(why)
+                try:
+                    out = one.get_json(vike.BASE + path)
+                except Exception as exc:
+                    quota.observe(one.last_quota, 'single settlement (error)')
+                    raise S.Stop(f'request failed, stopping safely: {type(exc).__name__}')
+                quota.observe(one.last_quota, 'single settlement')
+                return out
+            ready = answered_first(order, rows, complete, scanned, cache, tokens_of)
+            report = S.settle_conditions(ready, tokens_of, cache, list(engines.values()), vike_get=provider, rpc=rpc, latest_block=latest,
+                                         permit=lambda r: (True, ''), retry_pending=True,
+                                         stored_hints={c: [r] for c, r in rows.items()})
     finally:
         book.finalize_reservation(ident, rpc.bytes_downloaded)
         rpc.close()
@@ -730,6 +765,8 @@ def settle(clock=time.time):
     for r in report['pending'].values():
         reasons[r] = reasons.get(r, 0) + 1
     out = {'conditions_with_positions': len(held), 'in_cell_without_position': len(cells), 'c5_invoked_only': len(c5), 'needed': len(order),
+           'other_accepted_signals_only': len(other),
+           'not_yet_looked_up': sum(1 for c in order if (cache.get(c, tokens_of[c]) is None)), 'held_not_yet_looked_up': sum(1 for c in held if cache.get(c, tokens_of[c]) is None),
            'verified': report['verified'], 'pending': len(report['pending']), 'pending_reasons': reasons,
            'held_pending': sum(1 for c in held if c in report['pending']), 'positions_settled_this_run': report['applied'], 'rejected': report['rejected'],
            'bulk_pages': pages, 'bulk_complete': complete, 'stopped': report['stopped'] or stopped, 'rpc_requests': rpc.requests_made,
@@ -808,15 +845,17 @@ def results(now=None):
         e.close()
     cover = {m['id']: m['coverage'][1] for m in markets}
     inv = inventory.build(STATE, markets, cover.get)
+    one_day = bool(amended())
     head = {'registration_hash': doc['registration_hash'], 'combined_journal_sha256': rec['combined_journal_sha256'],
-            'label': doc['evidence_label'], 'as_of_utc': datetime.fromtimestamp(now, timezone.utc).isoformat()}
+            'label': 'RETROSPECTIVE recorded top-of-book comparison on one UTC day (amendment A1). Hypothetical paper simulation.' if one_day else doc['evidence_label'], 'as_of_utc': datetime.fromtimestamp(now, timezone.utc).isoformat()}
     jdump(OUT / 'portfolio_ledgers.json', head | {'portfolios': ledgers})
     jdump(OUT / 'portfolio_comparison.json', head | {'portfolio_comparison': res['portfolio_comparison']})
     jdump(OUT / 'execution_funnel.json', head | {'strategy_execution_comparison': res['strategy_execution_comparison']})
     jdump(OUT / 'statistical_evaluation.json', head | {'statistical_evaluation': res['statistical_evaluation']})
     jdump(OUT / 'inventory_summary.json', head | {k: v for k, v in inv.items() if k != 'positions'})
-    jdump(STATE / 'dashboard_experiment.json', {'id': ID, 'label': 'Expanded experiment (separately registered; new days from 17 November)',
-                                                'warning': 'Retrospective screen on a few days. Settled results cover only resolved markets; pending ones are not counted as zero.',
+    jdump(STATE / 'dashboard_experiment.json', {'id': ID, 'label': 'Expanded experiment (separately registered; 16 November, markets the original never admitted)' if one_day else 'Expanded experiment',
+                                                'warning': ('Retrospective screen on ONE day of decisions, mostly sports, crypto and weather. Not confirmation and not an income estimate. '
+                                                            'Pending positions are never counted as zero.'),
                                                 'inventory': inv, 'ledger': ledger_rows(ledgers)})
     registry({'stage': 'results', 'combined_journal_sha256': rec['combined_journal_sha256'],
               'totals': {k: {x: v[x] for x in ('acquisitions', 'settled', 'pending', 'realized_pnl_sum_over_portfolios')} for k, v in inv['totals'].items()},

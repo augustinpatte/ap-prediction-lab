@@ -1,0 +1,26 @@
+{
+ "bulk_complete": false,
+ "bulk_pages": 60,
+ "c5_invoked_only": 882,
+ "conditions_with_positions": 309,
+ "end_date_stability": {
+  "max_hours": 34.784444444444446,
+  "median_hours_after_end": 2.2094444444444443,
+  "min_hours": -166.11527777777778,
+  "n": 1240,
+  "resolved_before_scheduled_end": 21
+ },
+ "held_not_yet_looked_up": 0,
+ "held_pending": 0,
+ "in_cell_without_position": 51,
+ "needed": 1386,
+ "not_yet_looked_up": 146,
+ "other_accepted_signals_only": 144,
+ "pending": 0,
+ "pending_reasons": {},
+ "positions_settled_this_run": 0,
+ "rejected": 0,
+ "rpc_requests": 1,
+ "stopped": "quota exhausted (3 remaining, reserve 25); provider reset in 21.83 h",
+ "verified": 1240
+}

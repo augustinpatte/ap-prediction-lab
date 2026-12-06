@@ -35,25 +35,37 @@ def table(head, rows):
     return ['| ' + ' | '.join(head) + ' |', '|' + '|'.join(align) + '|'] + ['| ' + ' | '.join(str(c) for c in r) + ' |' for r in rows] + ['']
 
 
-def portfolio_rows(ledgers, comparison, arm, mode='first_row_in_window'):
+def portfolio_rows(comparison, arm, mode='first_row_in_window', ledgers=None):
+    """One accounting basis per table: the frozen journal, or (when `ledgers` is given) the replay that reuses settled cash."""
     rows = []
     for sid in sorted(comparison):
         c = comparison[sid][mode].get(arm)
-        if c is None:
+        s = c if ledgers is None else ledgers.get(sid, {}).get(arm)
+        if s is None:
             continue
-        m = ledgers.get(sid, {}).get(arm) if mode == 'first_row_in_window' else None
-        s = m or c
-        sens = c['cost_sensitivity_net_pnl_settled'] or {}
-        cost = s.get('total_acquisition_cost')
-        rows.append([sid, s['acquisitions'], s['settled_positions'], s['pending_positions'], money(cost if s['acquisitions'] else None), money(s['net_realized_pnl']),
-                     pct(s.get('return_on_deployed_capital_settled')), pct(s.get('win_rate'), 1), pct(s.get('breakeven_win_frequency'), 1),
-                     money(sens.get('fees_x2') if s['settled_positions'] else None),
+        net, gross = s['net_realized_pnl'], s['gross_pnl_before_fees']
+        double = None if net is None or gross is None else 2 * net - gross          # fees = gross - net on settled positions
+        rows.append([sid, s['acquisitions'], s['settled_positions'], s['pending_positions'], money(s.get('total_acquisition_cost') if s['acquisitions'] else None), money(net),
+                     pct(s.get('return_on_deployed_capital_settled')), pct(s.get('win_rate'), 1), pct(s.get('breakeven_win_frequency'), 1), money(double),
                      money((s.get('profit_concentration') or {}).get('net_excluding_top5_clusters')), (s.get('profit_concentration') or {}).get('clusters_settled', 0),
-                     c['screen'][0] if mode == 'first_row_in_window' else 'sensitivity only'])
+                     c['screen'][0] if ledgers is None and mode == 'first_row_in_window' else ('sensitivity only' if mode != 'first_row_in_window' else s['economic_results'].split(':')[0])])
     return rows
 
 
 HEAD = ['Strategy', 'Acquired', 'Settled', 'Pending', 'Cost', 'Net P&L (settled)', 'Net / deployed', 'Win rate', 'Break-even', 'Net at 2x fees', 'Net without top 5 clusters', 'Clusters', 'Screen']
+
+
+CAMPAIGN_START = 1796519000     # first request of the recovery campaign (2026-12-06 01:03 UTC)
+
+
+def resources() -> dict:
+    entries = json.loads((ROOT / 'data/download_ledger.json').read_text())['entries']
+    last = json.loads((ROOT / 'data/multi_strategy/quota_state.json').read_text())['last']
+    use = {'campaign_bytes': sum(e['bytes'] for e in entries if e['unix'] >= CAMPAIGN_START), 'cumulative_bytes': sum(e['bytes'] for e in entries),
+           'storage_bytes': sum(p.stat().st_size for p in (ROOT / 'data').rglob('*') if p.is_file()), 'vike_remaining': last['remaining'], 'vike_limit': last['limit'],
+           'vike_reset': last['reset_raw'], 'expenditure_usd': 0}
+    (OUT / 'resource_usage.json').write_text(json.dumps(use, indent=1, sort_keys=True) + '\n')
+    return use
 
 
 def build() -> str:
@@ -85,8 +97,10 @@ def build() -> str:
         lines += [f"Metadata: {meta['with_metadata']:,} of {meta['conditions_in_partitions']:,} conditions obtained before the request reserve was reached; completed list queries: "
                   f"{', '.join(meta['list_queries_completed'])}. The sample over-represents markets whose title names these dates. It is an inclusion rule, not a random sample.", '']
     lines += ['## Settlement', '',
-              f"Needed: {settle['needed']:,} conditions ({settle['conditions_with_positions']:,} holding a position). Verified on chain: {settle['verified']:,}. Pending: {settle['pending']:,} "
-              f"({settle['held_pending']:,} of them holding positions). Bulk provider pages: {settle['bulk_pages']} (complete: {settle['bulk_complete']}). Stopped early: {settle['stopped'] or 'no'}.", '']
+              f"Needed: {settle['needed']:,} conditions ({settle['conditions_with_positions']:,} holding a position in a frozen journal, {settle['other_accepted_signals_only']:,} only needed "
+              f"by the accounting replay, a tier added after the first results that changes no decision). Verified on chain: {settle['verified']:,}. Not yet looked up: "
+              f"{settle['not_yet_looked_up']:,} ({settle['held_not_yet_looked_up']:,} holding a frozen-journal position). Bulk provider pages: {settle['bulk_pages']}. "
+              f"Stopped early: {settle['stopped'] or 'no'}.", '']
     if settle['pending_reasons']:
         lines += table(['Reason pending', 'Conditions'], [[k, v] for k, v in sorted(settle['pending_reasons'].items(), key=lambda kv: -kv[1])])
     e = settle['end_date_stability']
@@ -94,11 +108,13 @@ def build() -> str:
         lines += [f"End-date check on {e['n']:,} verified conditions: resolution came {num(e['median_hours_after_end'], 1)} h after the scheduled end at the median "
                   f"(range {num(e['min_hours'], 1)} to {num(e['max_hours'], 1)} h); {e['resolved_before_scheduled_end']:,} resolved before it. Where the end is not the moment the "
                   'event happens (many sports markets), a horizon label such as 7d does not mean seven days before the event.', '']
-    lines += ['## Registered reference portfolios ($1,000 each, first recorded row after 600 s)', '',
-              'Accounting basis: settled cash is reused from its historical availability time. Pending positions are not counted as zero.', '']
-    lines += table(HEAD, portfolio_rows(led['portfolios'], cmpn['portfolio_comparison'], runner.REFERENCE_ARM))
-    lines += ['## TARGET50 portfolios', '']
-    lines += table(HEAD, portfolio_rows(led['portfolios'], cmpn['portfolio_comparison'], runner.TARGET_ARM))
+    comp = cmpn['portfolio_comparison']
+    for arm, title in ((runner.REFERENCE_ARM, 'Registered reference portfolios ($1,000 each, first recorded row after 600 s)'), (runner.TARGET_ARM, 'TARGET50 portfolios ($1,000 each)')):
+        lines += [f'## {title}', '', '### A. Frozen journal (registered basis: no payout is reused)', '']
+        lines += table(HEAD, portfolio_rows(comp, arm))
+        lines += ['### B. Accounting replay (settled cash reused from its historical availability time)', '',
+                  'Same frozen decisions; reused cash can fund more of them. Pending positions are not counted as zero.', '']
+        lines += table(HEAD[:-1] + ['Status'], portfolio_rows(comp, arm, ledgers=led['portfolios']))
     lines += ['## Why accepted signals did or did not become positions (reference arm)', '']
     rows = []
     for sid, d in sorted(funnel['strategy_execution_comparison'].items()):
@@ -111,11 +127,13 @@ def build() -> str:
                    [[k, v['accepted_signals'], v['acquisitions'], v['distinct_conditions'], v['settled'], v['pending'], money(v['realized_pnl_sum_over_portfolios'])] for k, v in inv['totals'].items()])
     lines += ['## State-in-force sensitivity (exploratory, S1-P0-T600)', '',
               'The quote in force at decision plus latency is assumed still available. In a change-only archive that assumption cannot be checked, so these results are reported apart and never merged.', '']
-    lines += table(HEAD, portfolio_rows({}, cmpn['portfolio_comparison'], runner.REFERENCE_ARM, 'state_in_force'))
+    lines += table(HEAD, portfolio_rows(comp, runner.REFERENCE_ARM, 'state_in_force'))
     s = stats['statistical_evaluation']
     p = s['primary_H_EM1_NET']
-    lines += ['## Registered tests', '', f"Primary (EM1 {p['arm']}, net per dollar deployed on settled positions): {pct(p['estimate'])}; slug-family weighted: "
-              f"{num(p['event_weighted_slug_family'], 4) if not isinstance(p['event_weighted_slug_family'], dict) else json.dumps(p['event_weighted_slug_family'])}. Status: {p['status']}.", '']
+    w = p['event_weighted_slug_family'] or {}
+    lines += ['## Registered tests', '', f"Primary (EM1 {p['arm']}, frozen basis, net per dollar deployed on settled positions): **{pct(p['estimate'])}**. Weighted by slug family: "
+              f"{pct(w.get('estimate'))}, 95% cluster-bootstrap interval {pct((w.get('ci95') or [None, None])[0])} to {pct((w.get('ci95') or [None, None])[1])}, {w.get('clusters')} families. "
+              f"Status: {p['status']}. The registration claims no significance for a single day.", '']
     adj = s['holm_adjusted_p_secondary_family']
     lines += table(['Calibration replication', 'Decisions', 'Clusters', 'Mean price', 'Win frequency', 'Gap', '95% interval', 'Holm p', 'Status'],
                    [[k, r.get('n', 0), r.get('clusters', 0), num(r.get('mean_price')), num(r.get('frequency')), num(r.get('gap')),
@@ -123,6 +141,13 @@ def build() -> str:
     lines += table(['C5 model against the market price', 'Decisions', 'Clusters', 'Brier model', 'Brier market', 'Difference (negative favours model)', '95% interval', 'Holm p', 'Status'],
                    [[k, r.get('n', 0), r.get('clusters', 0), num(r.get('brier_model'), 5), num(r.get('brier_market_B0'), 5), num(r.get('difference_model_minus_market'), 5),
                      'N/A' if not r.get('ci95') else f"{r['ci95'][0]:.5f} to {r['ci95'][1]:.5f}", num(adj.get(f'REP-{k}')), r['status']] for k, r in s['c5_predictive'].items()])
+    use = resources()
+    lines += ['## Resources used', '']
+    lines += table(['Measure', 'Value'], [['Downloaded in this campaign', f"{use['campaign_bytes'] / 1e9:.2f} GB (session cap 2 GB)"],
+                                          ['Downloaded cumulatively', f"{use['cumulative_bytes'] / 1e9:.2f} GB of 50 GB"],
+                                          ['Local data directory', f"{use['storage_bytes'] / 1e9:.2f} GB of 10 GB"],
+                                          ['Provider requests left at last observation', f"{use['vike_remaining']} of {use['vike_limit']} (reset header {use['vike_reset']})"],
+                                          ['Money spent', '$0']])
     lines += ['## Limits', '',
               '* One UTC day. No weekly, monthly or annual statement is possible.',
               '* Top of book only; depth beyond the best level is never assumed. Fees are an assumed schedule.',

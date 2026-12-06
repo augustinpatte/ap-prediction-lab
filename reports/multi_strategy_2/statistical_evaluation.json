@@ -1,0 +1,147 @@
+{
+ "as_of_utc": "2026-12-06T02:13:36.326665+00:00",
+ "combined_journal_sha256": "8e3d060417171f5cd302f6c7a15807cecc44f9a87f86556e2dbe229b1f6c1915",
+ "label": "RETROSPECTIVE recorded top-of-book comparison on one UTC day (amendment A1). Hypothetical paper simulation.",
+ "registration_hash": "37de911cc272e298807866f8fe19ccff68e37bdece4b98a33890b90f5e1e09a3",
+ "statistical_evaluation": {
+  "c5_predictive": {
+   "C5-HIER-1H": {
+    "brier_market_B0": 0.17019017081151833,
+    "brier_model": 0.17310281471436434,
+    "ci95": [
+     -0.0009436668783300543,
+     0.006384310092702109
+    ],
+    "clusters": 151,
+    "difference_model_minus_market": 0.002912643902846003,
+    "n": 1146,
+    "negative_means_model_better": true,
+    "p": 0.12940240281454496,
+    "status": "TESTED (cluster-robust normal and bootstrap)"
+   },
+   "C5-LOGISTIC-1H": {
+    "brier_market_B0": 0.17019017081151833,
+    "brier_model": 0.1733278194231817,
+    "ci95": [
+     -0.000821204817302028,
+     0.006709091532251287
+    ],
+    "clusters": 151,
+    "difference_model_minus_market": 0.003137648611663368,
+    "n": 1146,
+    "negative_means_model_better": true,
+    "p": 0.10930845051617354,
+    "status": "TESTED (cluster-robust normal and bootstrap)"
+   }
+  },
+  "controls": {
+   "B0_market_implied": "predictive control: Brier of the market-implied probability is reported beside each C5 model above",
+   "B1_favourite_benchmark": "UNAVAILABLE: no simulated acquisition",
+   "B2_cash": {
+    "net_return_on_initial_capital": 0.0,
+    "note": "no-trade benchmark, exactly zero by construction"
+   }
+  },
+  "holm_adjusted_p_secondary_family": {
+   "REP-C5-HIER-1H": 0.43723380206469414,
+   "REP-C5-LOGISTIC-1H": 0.43723380206469414,
+   "REP-CAL60-30D": null,
+   "REP-CAL70-24H": 1.0,
+   "REP-CAL70-6H": 1.0,
+   "REP-FAV90": null,
+   "REP-FAV98": null
+  },
+  "primary_H_EM1_NET": {
+   "arm": "S1-P0-T600",
+   "estimate": -0.09947008207105139,
+   "event_weighted_slug_family": {
+    "ci95": [
+     -0.18363781504963472,
+     0.04261156737104877
+    ],
+    "clusters": 46,
+    "estimate": -0.07797259403592033,
+    "method": "2000-rep cluster bootstrap, seed 20261201"
+   },
+   "inference": "none claimed: a single UTC day cannot support a significance claim",
+   "metric": "net return per dollar deployed, settled positions",
+   "status": "COMPLETE for this cohort"
+  },
+  "replication": {
+   "CAL60-30D": {
+    "ci95": null,
+    "clusters": 0,
+    "direction": "positive gap = the named side B wins more often than priced",
+    "gap": null,
+    "hypothesis": "REP-CAL60-30D",
+    "n": 0,
+    "p": null,
+    "status": "UNAVAILABLE: no resolved in-cell decision"
+   },
+   "CAL70-24H": {
+    "ci95": [
+     -0.16200000000000003,
+     0.15565117187499997
+    ],
+    "clusters": 32,
+    "direction": "positive gap = the named side B wins more often than priced",
+    "frequency": 0.71875,
+    "gap": 0.010070312500000018,
+    "hypothesis": "REP-CAL70-24H",
+    "mean_price": 0.7086796875,
+    "n": 36,
+    "p": 0.9890027493126718,
+    "status": "TESTED (event-level binary inference, conservative)"
+   },
+   "CAL70-6H": {
+    "ci95": [
+     -0.118,
+     0.1191363381410256
+    ],
+    "clusters": 52,
+    "direction": "positive gap = the named side B wins more often than priced",
+    "frequency": 0.717628205128205,
+    "gap": 0.01541346153846155,
+    "hypothesis": "REP-CAL70-6H",
+    "mean_price": 0.7022147435897435,
+    "n": 73,
+    "p": 0.7918020494876281,
+    "status": "TESTED (event-level binary inference, conservative)"
+   },
+   "FAV90": {
+    "ci95": null,
+    "clusters": 0,
+    "direction": "positive gap = the named side A wins more often than priced",
+    "gap": null,
+    "hypothesis": "REP-FAV90",
+    "n": 0,
+    "p": null,
+    "status": "UNAVAILABLE: no resolved in-cell decision"
+   },
+   "FAV98": {
+    "ci95": null,
+    "clusters": 0,
+    "direction": "positive gap = the named side A wins more often than priced",
+    "gap": null,
+    "hypothesis": "REP-FAV98",
+    "n": 0,
+    "p": null,
+    "status": "UNAVAILABLE: no resolved in-cell decision"
+   }
+  },
+  "secondary_family": {
+   "correction": "Holm-Bonferroni",
+   "note": "a hypothesis with fewer than 30 clusters has no p-value and is descriptive only",
+   "raw_p": {
+    "REP-C5-HIER-1H": 0.12940240281454496,
+    "REP-C5-LOGISTIC-1H": 0.10930845051617354,
+    "REP-CAL60-30D": null,
+    "REP-CAL70-24H": 0.9890027493126718,
+    "REP-CAL70-6H": 0.7918020494876281,
+    "REP-FAV90": null,
+    "REP-FAV98": null
+   },
+   "size": 7
+  }
+ }
+}

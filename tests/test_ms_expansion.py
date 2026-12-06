@@ -110,11 +110,28 @@ def test_bulk_paging_keeps_only_wanted_rows_and_resumes(tmp_path):
         if len(seen) == 2:
             raise S.Stop('quota')
         return pages[0 if params.get('cursor') is None else 1]
-    rows, complete, stopped, _ = X.bulk_pages(get, 0, 10, {cid(1), cid(2)}, tmp_path / 'b.json')
+    rows, complete, stopped, _, _ = X.bulk_pages(get, 0, 10, {cid(1), cid(2)}, tmp_path / 'b.json')
     assert set(rows) == {cid(1)} and not complete and stopped == 'quota'
-    rows, complete, stopped, n = X.bulk_pages(get, 0, 10, {cid(1), cid(2)}, tmp_path / 'b.json')
+    rows, complete, stopped, n, _ = X.bulk_pages(get, 0, 10, {cid(1), cid(2)}, tmp_path / 'b.json')
     assert set(rows) == {cid(1), cid(2)} and complete and stopped is None and seen == [None, 'c1', 'c1'] and n == 2
-    assert X.bulk_pages(get, 0, 10, {cid(1)}, tmp_path / 'c.json')[2] is None
+
+
+def test_a_condition_added_after_the_scan_is_never_declared_unresolved_by_it(tmp_path):
+    page = {'settlements': [{'condition_id': cid(1)}, {'condition_id': cid(3)}], 'has_more': False, 'next_cursor': None}
+    asked = []
+    X.bulk_pages(lambda p, q: (asked.append(1) or page), 0, 10, {cid(1)}, tmp_path / 'b.json')
+    rows, complete, _, _, scanned = X.bulk_pages(lambda p, q: (asked.append(1) or page), 0, 10, {cid(1), cid(3)}, tmp_path / 'b.json')
+    assert complete and cid(3) not in rows and cid(3) not in scanned and len(asked) == 1      # no re-paging, no false 'no resolution'
+    old = {'rows': {cid(1): {}}, 'cursor': 'x', 'complete': False, 'pages': 1, 'from_ms': 0}
+    (tmp_path / 'old.json').write_text(json.dumps(old))
+    assert X.bulk_pages(lambda p, q: pytest.fail('request'), 0, 10, {cid(1), cid(2)}, tmp_path / 'old.json')[4] == {cid(1)}
+
+
+def test_a_condition_needing_a_request_does_not_block_those_already_answered(tmp_path):
+    cache = S.ProofCache(tmp_path / 'p.jsonl')
+    tokens = {cid(i): toks(i) for i in (1, 2, 3)}
+    assert X.answered_first([cid(1), cid(2), cid(3)], {cid(3): {}}, False, set(), cache, tokens) == [cid(3), cid(1), cid(2)]
+    assert X.answered_first([cid(1), cid(2)], {}, True, {cid(2)}, cache, tokens) == [cid(2), cid(1)]
 
 
 def test_bulk_route_is_allowed_and_only_that_route():

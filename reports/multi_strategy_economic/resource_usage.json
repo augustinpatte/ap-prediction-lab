@@ -12,8 +12,8 @@
  },
  "active_storage_bytes": {
   "data/archive": 1557366595,
-  "data/multi_strategy": 26516015,
-  "reports/multi_strategy_economic": 1198292
+  "data/multi_strategy": 26530901,
+  "reports/multi_strategy_economic": 2581388
  },
  "configured_profile": {
   "additional_usd": 0,
@@ -24,7 +24,7 @@
   "session_download_cap_gb": 2.0,
   "temporary_raw_retention_days": 30
  },
- "cumulative_download_bytes_ledger": 5051720639,
+ "cumulative_download_bytes_ledger": 5279116477,
  "deletions_performed": 0,
  "duplicated_downloads": 0,
  "expenditure_usd": 0,
@@ -34,7 +34,7 @@
   "the Polygon RPC audit and the single quota probe were reserved in and reconciled against the same ledger",
   "the multi-strategy replay databases hold one journal per strategy and mode (about 0.1 GB measured in an invented-end-date mechanics check that was discarded)"
  ],
- "this_campaign_download_bytes": 1958294289,
+ "this_campaign_download_bytes": 3363294289,
  "this_campaign_ledger_entries": [
   {
    "bytes": 30000000,
@@ -149,6 +149,51 @@
   {
    "bytes": 60000000,
    "label": "multi-strategy 2: market metadata (outcome-blind fields only)",
+   "note": "conservative in-flight reservation"
+  },
+  {
+   "bytes": 200000000,
+   "label": "multi-strategy 2: bulk settlements (after the journals were frozen)",
+   "note": "conservative in-flight reservation"
+  },
+  {
+   "bytes": 150000000,
+   "label": "multi-strategy 2: settlement proofs (chain reads)",
+   "note": "conservative in-flight reservation"
+  },
+  {
+   "bytes": 200000000,
+   "label": "multi-strategy 2: bulk settlements (after the journals were frozen)",
+   "note": "conservative in-flight reservation"
+  },
+  {
+   "bytes": 150000000,
+   "label": "multi-strategy 2: settlement proofs (chain reads)",
+   "note": "conservative in-flight reservation"
+  },
+  {
+   "bytes": 200000000,
+   "label": "multi-strategy 2: bulk settlements (after the journals were frozen)",
+   "note": "conservative in-flight reservation"
+  },
+  {
+   "bytes": 150000000,
+   "label": "multi-strategy 2: settlement proofs (chain reads)",
+   "note": "conservative in-flight reservation"
+  },
+  {
+   "bytes": 200000000,
+   "label": "multi-strategy 2: bulk settlements (after the journals were frozen)",
+   "note": "conservative in-flight reservation"
+  },
+  {
+   "bytes": 150000000,
+   "label": "multi-strategy 2: settlement proofs (chain reads)",
+   "note": "conservative in-flight reservation"
+  },
+  {
+   "bytes": 5000000,
+   "label": "multi-strategy 2: single settlement lookups (after the journals were frozen)",
    "note": "conservative in-flight reservation"
   }
  ]
