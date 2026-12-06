@@ -92,3 +92,11 @@ Access research from public pages (Vike pricing, terms and API docs; Polymarket 
 experiments 1 and 2 against the sealed V2 final holdout, and resource estimates. No provider request was made and no message was sent.
 Institute page unreadable (HTTP 403, not retried). Proposed, not yet in force: `holdout_identity.py` guard with a 2 day end-date margin
 (needs an owner decision and a dated amendment before use on new data). Outputs: `reports/data_access_resolution/`.
+
+## 2026-12-06 Prospective research preparation (no data collected)
+Owner accepted the data-access report and authorized preparation: holdout end-date margin fixed at 2 days (`config/amendment_holdout_identity_1.yaml`,
+guard in `holdout_identity.py`), huggingface.co allowlisted for metadata endpoints of five named datasets only (no file content, no redirects, no request made),
+and a scheduled-snapshot collector built on the existing engine (`src/appl/prospective/`, `docs/prospective_collector.md`). Draft registration
+`config/preregistration_prospective_1.yaml` (not frozen). Offline simulation passes (`reports/prospective/offline_simulation.json`, synthetic, never evidence).
+The collector refuses to run: the provider-permission gate stays closed; the Polymarket Institute guide is relevant evidence of intended research use but
+does not by itself settle the automated-collection terms. Experiment 2 settlement completion waits for the Vike reset (00:00 UTC on 2026-12-07).

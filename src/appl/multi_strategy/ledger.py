@@ -67,7 +67,7 @@ def decisions_digest(db) -> str:
     return hashlib.sha256(json.dumps(rows, sort_keys=True).encode()).hexdigest()
 
 
-def build_ledger(frozen_db, ledger_db, markets, table, arms, cache, tokens_of, *, initial_capital=1000., exec_mode='first_row_in_window'):
+def build_ledger(frozen_db, ledger_db, markets, table, arms, cache, tokens_of, *, initial_capital=1000., exec_mode='first_row_in_window', until=math.inf):
     """Rebuild one strategy's ledger database from its frozen journal and the shared proof cache. Derived data: always
     rebuilt from scratch, deterministic, never a source of decisions. Returns (engine, info); the caller closes the engine."""
     frozen_db, ledger_db = Path(frozen_db), Path(ledger_db)
@@ -83,7 +83,7 @@ def build_ledger(frozen_db, ledger_db, markets, table, arms, cache, tokens_of, *
         if rec and rec.get('status') == 'verified':
             proofs[m['id'].lower()] = rec
     replay = genuine.Replay(engine, markets, table, exec_mode=exec_mode, settlements=proofs)
-    replay.step()
+    replay.step(until)       # `until` stays infinite for a finished archive; a live prospective run passes its frontier
     return engine, {'settlement_records_available': len(proofs), **replay.settle_stats,
                     'decisions_sha256': decisions_digest(engine.db)}
 

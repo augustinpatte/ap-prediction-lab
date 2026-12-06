@@ -1,0 +1,70 @@
+# Settings of the prospective scheduled-snapshot collector (PROSPECTIVE-SNAPSHOTS-1).
+# Operational parameters only. Hypotheses and thresholds live in config/preregistration_prospective_1.yaml.
+# Nothing here starts collection: the collector also needs a valid provider permission record AND a frozen registration.
+run_id: snap1
+registration_file: config/preregistration_prospective_1.yaml
+state_dir: data/prospective/snap1            # gitignored (/data/). Raw observations never leave this folder.
+protected_registry: data/protected/identity_registry.json
+consumed_ids: data/prospective/snap1/consumed_ids.json   # identifiers studied in experiments 1 and 2 (built by scripts/prospective.py setup)
+
+universe:                                     # owner decision 2026-12-06
+  primary: [politics, geopolitics, tech, economy]
+  secondary: [finance, pop-culture]
+  exploratory: [weather]                      # separate cohort: never pooled with the primary categories
+  excluded: [sports, esports, crypto]         # historical results are preserved; they are simply not collected here
+  # ASSUMPTION (unverified until the first real listing): Gamma event tag slugs. Order matters inside a tier only for reporting.
+  # An event carrying ANY excluded tag is excluded. Otherwise the best tier wins (primary, secondary, exploratory); within a tier the
+  # first category in the order listed in `tag_map` wins. A market with no mapped tag is out of the universe and is counted.
+  tag_map:
+    politics: [politics, elections, us-politics, global-elections, trump, congress]
+    geopolitics: [geopolitics, world, middle-east, ukraine, russia, china, war]
+    tech: [tech, technology, ai, artificial-intelligence, science]
+    economy: [economy, economics, fed, inflation, jobs, gdp, recession, fed-rates]
+    finance: [finance, stocks, earnings, commodities, equities]
+    pop-culture: [pop-culture, culture, movies, music, awards, tv, celebrities, media]
+    weather: [weather]
+  excluded_tags: [sports, esports, crypto, bitcoin, ethereum, nfl, nba, mlb, nhl, soccer, tennis, ufc, cs2, dota, league-of-legends, valorant]
+
+strategies:
+  priority: [EM1, CAL60-30D]                  # reported first; shed last under quota pressure
+  secondary: [CAL70-24H, CAL70-6H, FAV90, FAV98, C5-LOGISTIC-1H, C5-HIER-1H, B1-FAV-BENCH]
+portfolios:
+  initial_capital: 1000.0                     # every strategy keeps its own, independent 1000 dollar paper portfolios
+  arms: [S1-P0-T600, TARGET50-T600]           # reference portfolio and TARGET50 (existing limits, unchanged). No real orders ever.
+
+observation:
+  decision_lead_seconds: 15                   # decision poll window is [due - lead, due]; the book must be received by `due`
+  exec_poll_interval_seconds: 5               # inside [due + latency, due + latency + 60] until the first valid book is recorded
+  exec_window_seconds: 60                     # the registered window (engine constant)
+  max_book_age_seconds: 60                    # engine rule: a stale quote is never assumed executable
+  task_grace_seconds: 2                       # a task whose window closed more than this ago is MISSED, never run late
+  metadata_refresh_seconds: 21600             # Gamma re-listing every 6 h (cost per listing is UNMEASURED: the first run reports it); a changed end date or rule text is versioned with its timestamp
+  min_lead_seconds: 120                       # horizons whose decision instant is closer than this at first sight are not scheduled
+  max_decision_attempts: 3
+  keep_book_levels: 10                        # levels per side kept in the compressed observation record
+
+discovery:
+  events_per_page: 20                         # ASSUMPTION: /events/keyset accepts `limit`; the client's body cap (32 MB) bounds a page regardless
+  max_pages_per_tag: 8
+
+reliability:
+  heartbeat_seconds: 30
+  restart_gap_seconds: 90                     # no heartbeat for longer than this counts as a collection gap
+  network_failures_to_interrupt: 5
+  network_probe_seconds: [30, 60, 120, 300]
+  clock_max_offset_seconds: 2.0
+  clock_resample_seconds: 600
+  max_wall_jump_seconds: 0.5
+
+quota:                                        # self-imposed. Polymarket publishes no rate limit for these endpoints (assumption).
+  requests_per_second: 5
+  max_requests_per_day: 40000
+  max_requests_per_hour: 4000
+  max_download_mb_per_day: 1000
+  shed_tier2_at_fraction: 0.80                # exploratory (weather) shed first
+  shed_tier1_at_fraction: 0.90                # then secondary categories
+  # primary categories are never shed before the hard cap
+
+retention:
+  compress_after_days: 1                      # plain daily .jsonl files are gzipped once the UTC day is over
+  raw_keep_days: 400                          # compressed observations are kept for the whole study

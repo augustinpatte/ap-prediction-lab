@@ -1,0 +1,134 @@
+{
+ "assumptions": [
+  "the high case is an upper bound, not a prediction: two accepted tokens at every instant and four polls each (a window can need up to 12)",
+  "decision instants per day is a forecast scaled from one archive day (ASSUMPTION that one day is typical)",
+  "the byte cost of one metadata listing under this selector is UNMEASURED: central uses the earlier measured listing, high uses ten times that",
+  "book responses are priced at the measured 66,841 bytes per request, which is an upper-leaning figure for short-dated markets",
+  "Polymarket publishes no rate limit for these endpoints (ASSUMPTION: the self-imposed caps in config/prospective.yaml are conservative)"
+ ],
+ "caps": {
+  "active_storage_gb_now": 2.92,
+  "collector_mb_per_day": 1000,
+  "collector_requests_per_day": 40000,
+  "project_cumulative_gb_left": 44.72,
+  "project_daily_gb": 5.0,
+  "project_session_gb": 2.0,
+  "project_storage_gb_cap": 10.0
+ },
+ "cases": {
+  "central": {
+   "horizon": {
+    "30": {
+     "download_gb": 1.0940077273885527,
+     "fits_collector_daily_limits": true,
+     "fits_cumulative_download": true,
+     "fits_daily_download_cap": true,
+     "fits_storage": true,
+     "requests": 7763.602091359384,
+     "storage_gb_gzip": 0.0018039048693553935
+    },
+    "60": {
+     "download_gb": 2.1880154547771054,
+     "fits_collector_daily_limits": true,
+     "fits_cumulative_download": true,
+     "fits_daily_download_cap": true,
+     "fits_storage": true,
+     "requests": 15527.204182718768,
+     "storage_gb_gzip": 0.003607809738710787
+    },
+    "90": {
+     "download_gb": 3.282023182165658,
+     "fits_collector_daily_limits": true,
+     "fits_cumulative_download": true,
+     "fits_daily_download_cap": true,
+     "fits_storage": true,
+     "requests": 23290.806274078153,
+     "storage_gb_gzip": 0.0054117146080661805
+    }
+   },
+   "per_day": {
+    "download_gb_per_day": 0.03646692424628509,
+    "requests_per_day": 258.78673637864614,
+    "storage_gb_per_day_gzip": 6.0130162311846454e-05,
+    "storage_gb_per_day_plain": 0.00021281790542067972,
+    "stored_rows_per_day": 214.8507154650523
+   }
+  },
+  "high": {
+   "horizon": {
+    "30": {
+     "download_gb": 8.13101601,
+     "fits_collector_daily_limits": true,
+     "fits_cumulative_download": true,
+     "fits_daily_download_cap": true,
+     "fits_storage": true,
+     "requests": 26970.0,
+     "storage_gb_gzip": 0.0027119354550000003
+    },
+    "60": {
+     "download_gb": 16.26203202,
+     "fits_collector_daily_limits": true,
+     "fits_cumulative_download": true,
+     "fits_daily_download_cap": true,
+     "fits_storage": true,
+     "requests": 53940.0,
+     "storage_gb_gzip": 0.005423870910000001
+    },
+    "90": {
+     "download_gb": 24.39304803,
+     "fits_collector_daily_limits": true,
+     "fits_cumulative_download": true,
+     "fits_daily_download_cap": true,
+     "fits_storage": true,
+     "requests": 80910.0,
+     "storage_gb_gzip": 0.008135806365000001
+    }
+   },
+   "per_day": {
+    "download_gb_per_day": 0.271033867,
+    "requests_per_day": 899.0,
+    "storage_gb_per_day_gzip": 9.03978485e-05,
+    "storage_gb_per_day_plain": 0.0003199439355,
+    "stored_rows_per_day": 323.0
+   }
+  }
+ },
+ "clusters": {
+  "30": [
+   189,
+   948
+  ],
+  "60": [
+   378,
+   1896
+  ],
+  "90": [
+   567,
+   2844
+  ]
+ },
+ "clusters_note": "long horizons (30 d, 14 d) need lead time, so early-cohort cluster counts are optimistic; settlement of long-dated markets can also fall outside the window",
+ "expenditure_usd": 0,
+ "inputs": {
+  "acceptance_rate_experiment2_signals_per_instant": 0.3120528343423225,
+  "basis": "23.9 instants per day for politics+tech (forecast file) scaled by conditions 1811/509; FORECAST, ASSUMPTION that one day is typical",
+  "bytes_per_book_request_measured": 66841,
+  "decision_instants_per_day": 85.0,
+  "exec_polls_per_instant": {
+   "central": 0.46807925151348373,
+   "high": 8.0,
+   "low": 0.0
+  },
+  "independent_clusters_per_day_range": [
+   6.3,
+   31.6
+  ],
+  "metadata_listing_bytes_measured_earlier": 5327068,
+  "metadata_refreshes_per_day": 4.0,
+  "row_bytes": {
+   "gzip": 279.8695,
+   "plain": 990.5385
+  }
+ },
+ "label": "FORECAST from result files. Not a measurement of the selector; the first real session reports measured values in reports/prospective/status.json."
+}

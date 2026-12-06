@@ -9,7 +9,7 @@ is a noisy marker of when an event is decided. This module therefore refuses a m
 
 1. identity: its event id, condition id or a token id is one of the protected identities;
 2. date: its scheduled end lies inside the window widened by END_MARGIN_DAYS on both sides (a TIGHTENING of the registered rule,
-   to be recorded as an amendment before it is used on new data);
+   recorded as config/amendment_holdout_identity_1.yaml, owner decision 2026-12-06, before any new data);
 3. relation: its slug family key or recurring-series stem equals one of a protected event (a related-event exclusion: such a
    series may not be used as fresh validation of a candidate that will later meet the holdout);
 4. observation: any observation date lies inside the window (the existing registered rule, unchanged: refused for outcome access).
@@ -25,7 +25,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 PROTECTED = (date(2026, 10, 1), date(2026, 11, 15))
-END_MARGIN_DAYS = 2   # ASSUMPTION: covers the measured provider end-date drift (max 34.8 h) with room; amendment required before use
+END_MARGIN_DAYS = 2   # owner decision 2026-12-06 (config/amendment_holdout_identity_1.yaml); covers the measured drift (max 34.8 h) with room
 
 _MONTHS = r'(january|february|march|april|may|june|july|august|september|october|november|december)'
 

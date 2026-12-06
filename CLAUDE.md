@@ -14,6 +14,12 @@ reproducible, economically meaningful advantage? A negative answer is a valid re
   `wss://ws-subscriptions-clob.polymarket.com/ws/market`, for public market subscriptions only. It may send only
   public subscribe, unsubscribe and PING messages. No credentials, user channels, signing or financial operations.
   Run foreground only. REST requests remain restricted to `ingestion/http.py`.
+- Owner decision 2026-12-06: `huggingface.co` is allowlisted in `ingestion/http.py` for METADATA endpoints of five named datasets only (repository info and
+  file tree; no `resolve/` path, redirects never followed, no credential). Any download is a separate owner decision.
+- Owner decision 2026-12-06: the scheduled-snapshot collector (`src/appl/prospective/`, run via `scripts/prospective.py`) may poll public Gamma and CLOB read
+  endpoints through `ReadOnlyClient` ONLY while all three gates are open: provider-permission record valid, registration FROZEN, no refusal latch. It is
+  foreground and started by hand. A launchd template exists but is NOT installed; installing it conflicts with "No background daemons" and needs an explicit
+  owner exception recorded here first.
 - Never route around a block (403/451, geoblock, terms, rate limit). No VPN or proxy tricks.
 - No paid services. Storage and download budget: 5 GB unless the owner raises it explicitly.
 - No background daemons. Paper observation runs in the foreground and is started by hand.

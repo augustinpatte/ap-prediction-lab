@@ -1,0 +1,49 @@
+{
+ "all_passed": true,
+ "checks": {
+  "accounting_identity_after_settlement": true,
+  "downtime_recorded_as_gap_and_affected_tasks_missed": true,
+  "network_outage_detected_and_recovered": true,
+  "nine_registered_frozen_strategies_load_with_registered_hashes": true,
+  "restart_reproduces_uninterrupted_journals_exactly": true,
+  "settlement_verified_once_and_cached": true
+ },
+ "gaps_recorded_in_downtime_scenario": [
+  {
+   "reason": "collector_not_running",
+   "seconds": 1800.0
+  }
+ ],
+ "journal_digests": {
+  "B1-FAV-BENCH": "51e85c507ba08df665a477565853483f0bbade961ad2b859c5347c4a1cfbea38",
+  "CAL70-24H": "7c11ed83e7ebcd5cdfe11aa6bf025d9d671f955f728cb51679e5fa48efabca65"
+ },
+ "label": "SYNTHETIC OFFLINE SIMULATION. Invented markets, prices and chain. Proves mechanics only. Never evidence about any market or strategy.",
+ "network_connection_attempts_blocked": 0,
+ "no_network_attempt_was_made": true,
+ "portfolio_balances": {
+  "B1-FAV-BENCH": {
+   "S1-P0-T600": 989.994,
+   "TARGET50-T600": 950.0
+  },
+  "CAL70-24H": {
+   "S1-P0-T600": 995.8909991057458,
+   "TARGET50-T600": 1037.7361883329788
+  }
+ },
+ "requests_made_to_synthetic_exchange": 564,
+ "scheduled_decision_tasks": {
+  "decision:done": 22,
+  "decision:superseded:scheduled_end_changed": 3,
+  "exec:done": 7
+ },
+ "settlement": {
+  "applied": 10,
+  "conditions_considered": 7,
+  "stopped": null,
+  "verified": 7
+ },
+ "simulated_span_hours": 84,
+ "tasks_missed_in_downtime_scenario": 1,
+ "wall_seconds": 12.6
+}

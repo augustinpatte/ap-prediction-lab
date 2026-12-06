@@ -158,9 +158,10 @@ def experiments(root, data_kind) -> list:
         out.append({'id': 'MULTI-STRATEGY-ECONOMIC-1', 'label': 'Original experiment (one archive day, 16 November)', 'inventory': inv,
                     'warning': (f'{bad} positions below were filled from a quote carried past the end of the recorded data. Their payout is verified; the fill itself is not '
                                 'supported, so their profit is not evidence.') if bad else None})
-    second = _j(root / 'data/multi_strategy2/dashboard_experiment.json')
-    if second:
-        out.append(second)
+    for rel in ('data/multi_strategy2/dashboard_experiment.json', 'data/prospective/snap1/dashboard_experiment.json'):   # experiment 2, then the prospective run
+        extra = _j(root / rel)
+        if extra:
+            out.append(extra)
     return out
 
 

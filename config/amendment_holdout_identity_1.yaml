@@ -1,0 +1,29 @@
+# Appended dated amendment. Written before any new data. See also reports/data_access_resolution/protected_admissibility.json.
+id: AMENDMENT-HOLDOUT-IDENTITY-1
+date_utc: '2026-12-06'
+decided_by: owner (instruction of 2026-12-06, accepting the data-access feasibility report of commit 7bd0743)
+amends:
+  registration_file: config/preregistration_v2.yaml
+  section: 'splits_A.final (sealed final holdout: whole events with scheduled end 2026-10-01..2026-11-15)'
+results_seen:
+  statement: No outcome of the sealed holdout has been read or opened. Experiments 1 and 2 results (retrospective, not the holdout) had been seen
+    when this amendment was written. The amendment tightens protection only; it cannot make any result pass.
+  holdout_opened: false
+change:
+  identity_exclusion: 'A market is refused when its event id, condition id or any token id is one of the protected identities (data/protected/identity_registry.json:
+    ids, slugs and tokens only, no outcome field).'
+  temporal_margin_days: 2
+  temporal_margin_rule: 'A market is refused when its scheduled end lies inside 2026-10-01..2026-11-15 widened by 2 days on both sides. Basis:
+    measured provider end-date drift up to 34.8 hours (experiment 2, n=1240).'
+  related_events: A market is refused when its slug family or recurring-series stem equals one of a protected event.
+  observation_dates: 'unchanged: any observation date inside the window is refused for outcome access.'
+  code: src/appl/multi_strategy/holdout_identity.py (END_MARGIN_DAYS = 2)
+effect_on_registered_rules:
+  loosens_anything: false
+  tightens:
+  - identity
+  - end-date margin
+  - related series
+  audit_criteria_edited: false
+applies_to: every new dataset from this date, starting with PROSPECTIVE-SNAPSHOTS-1
+amendment_hash: 48e4e03e9423d172d0fb7b967535c3f6f5d1ee8e3ccaccbf650302394606562e

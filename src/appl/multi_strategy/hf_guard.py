@@ -1,5 +1,6 @@
-"""Pure validation helpers prepared for a possible Hugging Face source. NOT wired into ingestion/http.py: the HTTP allowlist is
-not expanded, nothing is downloaded, and any use is blocked by the protected-holdout guard when coverage overlaps 2026-10-01..2026-11-15.
+"""Pure validation helpers prepared for a possible Hugging Face source. NOT used for downloads: since 2026-12-06 ingestion/http.py allows huggingface.co for
+METADATA endpoints only (repository info and file tree of the five registered datasets, redirects never followed, no `resolve/` path).
+Nothing is downloaded, and any file use would be blocked by the protected-holdout guard when coverage overlaps 2026-10-01..2026-11-15.
 
 Rules prepared (to be enabled only after the owner decides, the upstream terms are confirmed and coverage outside the protected window
 is demonstrated): https only, no credentials in the URL, the dataset repository host exactly `huggingface.co`, download redirects only to

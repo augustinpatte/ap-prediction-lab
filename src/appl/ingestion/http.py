@@ -43,6 +43,15 @@ ALLOWED: dict[str, tuple[str, ...]] = {
                      r"/v1/polymarket/settlements/0x[0-9a-fA-F]{64}",
                      # documented bulk route (outcome-bearing; used only after journals are frozen)
                      r"/v1/polymarket/settlements/bulk"),
+    # Hugging Face, METADATA ONLY (owner decision 2026-12-06). The five dataset repositories of the source register, the JSON
+    # endpoints that describe them (repository info with licence card data, and the file tree with sizes). There is deliberately NO
+    # `resolve/` path, so no file content can be requested; redirects are never followed (a 3xx is an error), so storage hosts are never
+    # contacted; no credential is attached to this host. Any download needs a separate owner decision, size verification and the
+    # holdout identity filter (see appl.multi_strategy.hf_guard).
+    "huggingface.co": tuple(
+        pattern for repo in (r"trentmkelly/polymarket_historical_data", r"SII-WANGZJ/Polymarket_data", r"TimeSeventeen/Polymarket-v1",
+                             r"moose-code/polymarket-onchain-v1", r"marketlens/polymarket-resolved-markets")
+        for pattern in (rf"/api/datasets/{repo}", rf"/api/datasets/{repo}/tree/main(?:/(?!\.\.?(?:/|$))[A-Za-z0-9_.\-]+)*")),
 }
 
 # host -> (header name, environment variable). The ONLY place a credential can come from.

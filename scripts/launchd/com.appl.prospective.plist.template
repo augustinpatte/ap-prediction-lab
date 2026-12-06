@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- OPTIONAL. NOT INSTALLED. NOT ENABLED. Do not install before the owner has approved the actual authorized collection.
+     Installing it makes the collector run without a terminal, which conflicts with the project rule "No background daemons" in CLAUDE.md:
+     the owner must first record an explicit exception there. The collector itself refuses to touch the network unless (1) a valid provider
+     permission record exists, (2) config/preregistration_prospective_1.yaml is FROZEN and (3) no provider refusal is latched, so a loaded job
+     with a closed gate does nothing and exits with status 0 (launchd does not restart it).
+     It places no order, holds no key and spends nothing. Replace __PROJECT_DIR__ with the absolute project folder before use. -->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.appl.prospective</string>
+  <key>WorkingDirectory</key><string>__PROJECT_DIR__</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>__PROJECT_DIR__/.venv/bin/python</string>
+    <string>__PROJECT_DIR__/scripts/prospective.py</string>
+    <string>run</string>
+    <string>--hours</string><string>0</string>
+  </array>
+  <!-- restart only after a crash (non-zero exit). A clean stop, a closed gate or a latched refusal exits 0 and stays stopped. -->
+  <key>KeepAlive</key><dict><key>SuccessfulExit</key><false/></dict>
+  <key>ThrottleInterval</key><integer>60</integer>
+  <key>RunAtLoad</key><true/>
+  <key>ProcessType</key><string>Background</string>
+  <key>StandardOutPath</key><string>__PROJECT_DIR__/logs/prospective.out.log</string>
+  <key>StandardErrorPath</key><string>__PROJECT_DIR__/logs/prospective.err.log</string>
+</dict>
+</plist>
