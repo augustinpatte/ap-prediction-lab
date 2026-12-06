@@ -7,6 +7,7 @@ from appl.em1_paper.engine import Engine
 from appl.em1_paper.settlement import CTF, TOPIC, USDC_E, binary_position_id
 from appl.multi_strategy import settlement as S
 from appl.multi_strategy.quota import QuotaState, parse_reset
+from vike_doc import response
 
 CID = '0x' + '11' * 32
 TOKENS = [binary_position_id(CID, i, USDC_E) for i in (1, 2)]
@@ -43,10 +44,10 @@ def engine(tmp_path, name, arm='S1-P0-T600', token=TOKENS[0], cost=6.0, shares=1
     return e
 
 
-def vike_ok(calls):
+def vike_ok(calls, ts=1_700_000_500):
     def get(path):
         calls.append(path)
-        return [{'block_number': 100}]
+        return response(path.rsplit('/', 1)[1], 100, ts)
     return get
 
 
@@ -88,7 +89,7 @@ def test_historical_availability_is_the_block_time_not_the_verification_time(tmp
 
 
 def test_scheduled_end_is_never_used_as_availability(tmp_path):
-    rec = S.fetch_record(CID, TOKENS, vike_get=vike_ok([]), rpc=FakeRpc(block_ts=1_700_000_777), latest_block=1000)
+    rec = S.fetch_record(CID, TOKENS, vike_get=vike_ok([], 1_700_000_777), rpc=FakeRpc(block_ts=1_700_000_777), latest_block=1000)
     assert rec['historical_available_at'] == 1_700_000_777
     src = open(S.__file__).read()
     assert "'end'" not in src and 'end_date' not in src
@@ -143,7 +144,7 @@ def test_interrupted_lookup_resumes_without_repeating_requests(tmp_path):
         seen.append(path)
         if len(seen) == 2:
             raise S.Stop('quota reserve reached')
-        return [{'block_number': 100}]
+        return response(path.rsplit('/', 1)[1], 100, 1_700_000_500)
     logs = {c: [res_log(cid=c)] for c in cids}
 
     class R(FakeRpc):
@@ -154,7 +155,7 @@ def test_interrupted_lookup_resumes_without_repeating_requests(tmp_path):
     rep1 = S.settle_conditions(cids, toks, cache, [], vike_get=get, rpc=R(), latest_block=1000, permit=lambda r: (True, ''))
     assert rep1['stopped'] and rep1['fetched'] == 1
     seen.clear()
-    rep2 = S.settle_conditions(cids, toks, S.ProofCache(tmp_path / 'p.jsonl'), [], vike_get=lambda p: (seen.append(p) or [{'block_number': 100}]), rpc=R(),
+    rep2 = S.settle_conditions(cids, toks, S.ProofCache(tmp_path / 'p.jsonl'), [], vike_get=lambda p: (seen.append(p) or response(p.rsplit('/', 1)[1], 100, 1_700_000_500)), rpc=R(),
                                latest_block=1000, permit=lambda r: (True, ''))
     assert rep2['cached_hits'] == 1 and rep2['fetched'] == 2 and len(seen) == 2    # the first condition was not requested again
 

@@ -120,7 +120,7 @@ def polygon():
         bs = res['mean_block_seconds_over_1000_blocks'] or 2.1
         blocks_back = int((head_ts - datetime(2026, 11, 16, tzinfo=timezone.utc).timestamp()) / bs)
         res['resolution_lookup_feasibility'] = {
-            'with_provider_block_hint': {'rpc_calls_per_condition': 3, 'calls': 'getLogs (10-block window), getTransactionReceipt, getBlockByNumber (block+127)',
+            'with_provider_block_hint': {'rpc_calls_per_condition': 4, 'calls': 'getLogs (10-block window), getTransactionReceipt, getBlockByNumber (resolution block and block+127)',
                                          'vike_requests_per_condition': 1},
             'without_hint_shared_cursor': {'backlog_blocks_from_2026-11-16': blocks_back, 'ten_block_calls': blocks_back // 10,
                                            'hours_at_4rps': round(blocks_back / 10 / 4 / 3600, 2), 'measured_block_seconds': bs,

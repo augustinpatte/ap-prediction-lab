@@ -260,6 +260,18 @@ def priority_order(engines):
     return held, second
 
 
+def stored_hints(path):
+    """Last provider response per condition, so a response already paid for is never requested again."""
+    out = {}
+    for line in Path(path).read_text().splitlines() if Path(path).exists() else []:
+        try:
+            row = json.loads(line)
+        except ValueError:
+            continue
+        out[row['condition_id'].lower()] = row['response']
+    return out
+
+
 def stage_settle(max_requests=None, clock=time.time):
     registration.verify(ROOT)
     amendment.verify(ROOT)
@@ -289,12 +301,15 @@ def stage_settle(max_requests=None, clock=time.time):
                     raise S.Stop(f'request failed, stopping safely: {type(exc).__name__}')
                 made[0] += 1
                 state.observe(client.last_quota, 'settle')
+                with (STATE / 'hint_responses.jsonl').open('a') as handle:
+                    handle.write(json.dumps({'condition_id': path.rsplit('/', 1)[1], 'fetched_at': time.time(), 'response': out}, sort_keys=True) + '\n')
                 return out
 
             def permit(reserve):
                 return state.permit(reserve)
             rep = S.settle_conditions(held + second, tokens_of, cache, [e for e in engines.values() if True], vike_get=vike_get, rpc=rpc,
-                                      latest_block=latest, permit=permit, reserve=RESERVE)
+                                      latest_block=latest, permit=permit, reserve=RESERVE, retry_pending=True,
+                                      stored_hints=stored_hints(STATE / 'hint_responses.jsonl'))
     finally:
         rpc.close()
     for e in engines.values():

@@ -41,7 +41,7 @@ def build_fixture_root(tmp: Path, *, settle=True, zero_strategy=True) -> Path:
         available = {i: DAY0 + 95_000 for i in range(1, 11)} | {i: DAY0 + 195_000 for i in range(11, 15)}
         rpc = TimedRpc(winners, available)
         S.settle_conditions([m['id'] for m in markets], tokens, cache, list(engines.values()),
-                            vike_get=lambda p: [{'block_number': rpc.block_of[p.rsplit('/', 1)[1]]}], rpc=rpc, latest_block=900_000, permit=lambda r: (True, ''))
+                            vike_get=rpc.vike, rpc=rpc, latest_block=900_000, permit=lambda r: (True, ''))
     now = DAY0 + 400_000.
     result = {}
     for sid, e in engines.items():

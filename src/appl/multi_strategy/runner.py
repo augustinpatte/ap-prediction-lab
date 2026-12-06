@@ -58,7 +58,7 @@ def db_name(strategy_id, mode):
     return f'{strategy_id}__{mode}.db'
 
 
-def run_all(markets, table, strategies: dict, state_dir, *, initial_capital=INITIAL_CAPITAL, modes=MODES) -> dict:
+def run_all(markets, table, strategies: dict, state_dir, *, initial_capital=INITIAL_CAPITAL, modes=MODES, window=None) -> dict:
     """Replay every strategy in every execution-observation mode. Resumable; never overwrites a recorded journal."""
     state_dir = Path(state_dir)
     state_dir.mkdir(parents=True, exist_ok=True)
@@ -72,7 +72,7 @@ def run_all(markets, table, strategies: dict, state_dir, *, initial_capital=INIT
             path = state_dir / db_name(sid, mode)
             arms = arms_for(sid, mode)
             engine, counts = genuine.run(markets, table, None, arms=arms, initial_capital=initial_capital, db_path=str(path),
-                                         exec_mode=mode, strategy=strat, horizons=list(strat.horizons),
+                                         exec_mode=mode, strategy=strat, horizons=list(strat.horizons), window=window,
                                          configuration=f'{sid}:{strat.config_hash[:12]}:R1')
             digest = genuine.journal_digest(engine)
             record['strategies'][sid]['modes'][mode] = {'db': path.name, 'journal_sha256': digest, 'arms': list(arms),

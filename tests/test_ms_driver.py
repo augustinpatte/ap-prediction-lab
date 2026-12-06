@@ -12,6 +12,7 @@ import pytest
 from appl.em1_paper.settlement import CTF, TOPIC, USDC_E, binary_position_id
 from appl.multi_strategy import pipeline as P
 from appl.multi_strategy import amendment, registration, reporting, runner
+from vike_doc import response
 
 REAL = Path(__file__).resolve().parents[1]
 DAY0 = 1_700_000_000
@@ -34,7 +35,7 @@ class FakeClient:
 
     def get_json(self, url):
         self.paths.append(url)
-        return [{'block_number': 100}]
+        return response(url.rsplit('/', 1)[1], 100, DAY0 + 200_000)
 
 
 class FakeRpc:

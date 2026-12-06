@@ -7,6 +7,7 @@ import pytest
 from appl.em1_paper import allocation as A
 from appl.em1_paper.engine import Engine
 from appl.em1_paper.settlement import CTF, binary_position_id, USDC_E
+from vike_doc import response
 from appl.multi_strategy import compare, ledger, runner
 from appl.multi_strategy import settlement as S
 from appl.multi_strategy.strategies import FavouriteBenchmark
@@ -221,6 +222,10 @@ class TimedRpc:
         self.block_of = {cid(i): 100 + 1000 * k for k, i in enumerate(sorted(available))}
         self.by_block = {hex(b): c for c, b in self.block_of.items()}
 
+    def vike(self, path):
+        c = path.rsplit('/', 1)[1]
+        return response(c, self.block_of[c], self.available[int(c[2:4], 16)] - 254)
+
     def call(self, method, params=None):
         self.calls.append(method)
         if method == 'eth_getLogs':
@@ -230,9 +235,10 @@ class TimedRpc:
             c = '0x' + params[0][2:10] * 8
             return {'status': '0x1', 'logs': [res_log(c, *((1, 0) if self.winners[c] == 0 else (0, 1)), block=self.block_of[c])]}
         if method == 'eth_getBlockByNumber':
-            final = int(params[0], 16) - (S.CONFIRMATIONS - 1)
-            c = next(k for k, v in self.block_of.items() if v == final)
-            return {'timestamp': hex(self.available[int(c[2:4], 16)])}
+            number = int(params[0], 16)
+            for c, block in self.block_of.items():
+                if number in (block, block + S.CONFIRMATIONS - 1):
+                    return {'timestamp': hex(self.available[int(c[2:4], 16)] - (254 if number == block else 0))}
         raise AssertionError(method)
 
 
@@ -241,7 +247,7 @@ def settle_all(tmp_path, markets, winners, available, engines):
     tokens = {m['id']: m['tokens'] for m in markets}
     rpc = TimedRpc(winners, available)
     S.settle_conditions([m['id'] for m in markets], tokens, cache, list(engines.values()),
-                        vike_get=lambda p: [{'block_number': rpc.block_of[p.rsplit('/', 1)[1]]}], rpc=rpc, latest_block=900_000, permit=lambda r: (True, ''))
+                        vike_get=rpc.vike, rpc=rpc, latest_block=900_000, permit=lambda r: (True, ''))
     return cache, rpc
 
 

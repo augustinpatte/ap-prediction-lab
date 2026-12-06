@@ -72,12 +72,21 @@ class QuoteTable:
         return (r['local_ts'][0], r['local_ts'][-1]) if r and r['local_ts'] else None
 
     def state_index(self, token, at_ms):
-        """Index of the last row received at or before `at_ms` (the state in force), or None."""
+        """Index of the last row received at or before `at_ms` (the state in force), or None.
+
+        When the token carries a `coverage` span (start_ms, end_ms) of contiguous recorded days, a state exists only if the
+        instant and the row both lie inside it: past the end of the data a missing row means "not recorded", never
+        "unchanged"."""
         r = self.rows.get(token)
         if not r:
             return None
         i = bisect.bisect_right(r['local_ts'], at_ms) - 1
-        return i if i >= 0 else None
+        if i < 0:
+            return None
+        cover = r.get('coverage')
+        if cover and not (cover[0] <= at_ms < cover[1] and r['local_ts'][i] >= cover[0]):
+            return None
+        return i
 
     def first_valid_index(self, token, lo_ms, hi_ms):
         """First valid row with lo_ms <= local_ts <= hi_ms. Invalid rows inside the window are skipped."""
@@ -148,7 +157,7 @@ class Replay:
     """
 
     def __init__(self, engine, markets, table, horizons=None, exec_mode='first_row_in_window', configuration=CONFIGURATION_R1,
-                 settlements=None):
+                 settlements=None, window=None):
         # `settlements` ({condition_id: verified proof record}) is used ONLY by the post-outcome accounting replay
         # (appl.multi_strategy.ledger). Each record is merged into the chronological event stream at its historical
         # availability time so released capital is usable by later acquisitions. It never changes which decisions exist.
@@ -161,6 +170,7 @@ class Replay:
         self.engine, self.table = engine, table
         self.markets = {m['id']: m for m in markets}
         self.horizons = set(horizons or HORIZONS)
+        self.window = window          # optional (start_s, end_s) decision cohort; decisions due outside it are never evaluated
         self.counts = {'markets': len(markets), 'scheduled': 0, 'no_data': 0, 'admitted': 0,
                        'books_rejected_by_contract': {}}
         self.processed = 0
@@ -205,6 +215,8 @@ class Replay:
         db, heap = self.engine.db, []
         for r in db.execute("SELECT market,horizon,due FROM schedules WHERE status='pending'"):
             if r['market'] in self.markets and r['horizon'] in self.horizons and r['due'] > 0:
+                if self.window and not self.window[0] <= r['due'] < self.window[1]:
+                    continue
                 heap.append((r['due'], 0, f"{r['market']}:{r['horizon']}", 'eval', None))
         done = {r[0] for r in db.execute('SELECT id FROM executions')}
         for r in db.execute('SELECT id,payload FROM decisions'):
@@ -285,7 +297,7 @@ class Replay:
 
 
 def run(markets, table, bundle, *, arms, initial_capital=1000., db_path=':memory:', max_decision_age=86400,
-        horizons=None, exec_mode='first_row_in_window', strategy=None, configuration=CONFIGURATION_R1):
+        horizons=None, exec_mode='first_row_in_window', strategy=None, configuration=CONFIGURATION_R1, window=None):
     """Run the genuine frozen-model replay to completion. Returns (engine, counts); the caller closes the engine.
 
     markets: dicts with id, event_id, end (epoch s), category, tokens [A, B], outcomes.
@@ -294,7 +306,7 @@ def run(markets, table, bundle, *, arms, initial_capital=1000., db_path=':memory
     engine = Engine(db_path, bundle, arms=arms, initial_capital=initial_capital, decision_book_max_age=max_decision_age,
                     research_mode=True, execution_book_max_age=max_decision_age if exec_mode == 'state_in_force' else 60,
                     strategy=strategy)
-    replay = Replay(engine, markets, table, horizons, exec_mode, configuration)
+    replay = Replay(engine, markets, table, horizons, exec_mode, configuration, window=window)
     replay.admit_all()
     replay.step()
     return engine, replay.counts

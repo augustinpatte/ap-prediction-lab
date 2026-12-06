@@ -222,6 +222,8 @@ class Engine:
         CREATE TABLE IF NOT EXISTS market_tokens (token TEXT PRIMARY KEY, market TEXT NOT NULL REFERENCES markets(id));
         CREATE TABLE IF NOT EXISTS schedules (market TEXT NOT NULL, horizon TEXT NOT NULL, due REAL NOT NULL, end REAL NOT NULL, observed REAL NOT NULL, status TEXT NOT NULL, PRIMARY KEY(market,horizon));
         CREATE TABLE IF NOT EXISTS decisions (id TEXT PRIMARY KEY, market TEXT NOT NULL, horizon TEXT NOT NULL, arm TEXT NOT NULL, payload TEXT NOT NULL);
+        CREATE INDEX IF NOT EXISTS decisions_by_market ON decisions(market, arm);
+        CREATE INDEX IF NOT EXISTS markets_by_event ON markets(event_id);
         CREATE TABLE IF NOT EXISTS executions (id TEXT PRIMARY KEY, payload TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS positions (id TEXT PRIMARY KEY, arm TEXT NOT NULL, market TEXT NOT NULL, event_id TEXT NOT NULL, payload TEXT NOT NULL, settled INTEGER NOT NULL DEFAULT 0);
         CREATE TABLE IF NOT EXISTS settlements (id TEXT PRIMARY KEY, payload TEXT NOT NULL);
@@ -420,7 +422,8 @@ class Engine:
     def _persist_decision(self, base, market_id, market, horizon, due):
         earlier = []
         immediate = horizon.startswith('diagnostic:')
-        for previous in self.db.execute('SELECT horizon,payload FROM decisions WHERE arm=?',(self.arms[0],)):
+        for previous in self.db.execute('SELECT d.horizon,d.payload FROM markets m CROSS JOIN decisions d ON d.market=m.id WHERE m.event_id=? AND d.arm=?',
+                                        (market['event_id'], self.arms[0])):
             item=json.loads(previous['payload'])
             if item.get('event_id') != market['event_id'] or not item.get('accepted') or previous['horizon'].startswith('diagnostic:') != immediate:
                 continue
@@ -721,7 +724,8 @@ class Engine:
 
     def _settle_onchain_locked(self, position_id, proof):
         import hashlib
-        from appl.em1_paper.settlement import verify_onchain_binary, CTF
+        from appl.em1_paper.settlement import CTF
+        from appl.multi_strategy.negrisk import verifier_for
         row = self.db.execute('SELECT * FROM positions WHERE id=?', (position_id,)).fetchone()
         if not row:
             raise KeyError(position_id)
@@ -732,7 +736,7 @@ class Engine:
         if receipt.get('status') != '0x1' or len(matches) != 1 or any(matches[0].get(k) != log.get(k) for k in ('data', 'topics', 'transactionHash', 'blockNumber')):
             return False
         try:
-            verified = verify_onchain_binary(log, proof['latest_block'], proof['condition_id'], proof['tokens'], proof['received_at'])
+            verified = verifier_for(proof.get('structure'))(log, proof['latest_block'], proof['condition_id'], proof['tokens'], proof['received_at'])
         except (KeyError, TypeError, ValueError):
             return False
         p = json.loads(row['payload'])

@@ -13,7 +13,7 @@ import yaml
 
 from appl.em1_paper.engine import RATES
 from appl.entry_models.pricing import price_ceiling
-from appl.multi_strategy import amendment, registration, runner
+from appl.multi_strategy import amendment, inventory, registration, runner
 
 OUT_NAME = 'reports/multi_strategy_economic'
 ARCHIVE_DAY = '2026-11-16'     # the registered archive day (config/preregistration_multi_strategy.yaml, data.archive.layout)
@@ -145,6 +145,22 @@ def slim_positions(rows):
     return out
 
 
+FIRST_DAY_END = datetime(2026, 11, 17, tzinfo=timezone.utc).timestamp()      # end of the only archive day of experiment 1
+
+
+def experiments(root, data_kind) -> list:
+    """The original experiment and, separately, the expanded one: every variant and every position."""
+    root, out = Path(root), []
+    manifest = _j(root / OUT_NAME / 'candidate_manifest.json') or {}
+    inv = inventory.build(root / 'data/multi_strategy', manifest.get('markets') or (), FIRST_DAY_END if data_kind == 'RECORDED' else None)
+    if inv['portfolios']:
+        out.append({'id': 'MULTI-STRATEGY-ECONOMIC-1', 'label': 'Original experiment (one archive day, 16 November)', 'inventory': inv})
+    second = _j(root / 'reports/multi_strategy_2/summary.json')
+    if second:
+        out.append(second['dashboard'])
+    return out
+
+
 def build(root, *, data_kind='RECORDED', now=None) -> dict:
     root = Path(root)
     out = root / OUT_NAME
@@ -204,6 +220,7 @@ def build(root, *, data_kind='RECORDED', now=None) -> dict:
            'registration_frozen_utc': reg['frozen_utc'], 'amendment_frozen_utc': am['frozen_utc'] if am else None}
     ex = (manifest_sum or {}).get('exclusions') or {}
     return {
+        'experiments': experiments(root, data_kind),
         'meta': {'data_kind': data_kind, 'generated_utc': (now or datetime.now(timezone.utc)).isoformat(), 'evidence_label': EVIDENCE,
                  'last_update_utc': datetime.fromtimestamp(max(updated), timezone.utc).isoformat() if updated else None,
                  'experiment': exp, 'status': 'COMPLETE' if complete else 'INCOMPLETE', 'current_stage': current,

@@ -348,10 +348,33 @@ function limits(){
   h+='<h3>Strategies not run</h3><div class="box">'+D.exclusions.strategies_excluded.map(function(x){return '<p><b>'+esc(x.id)+'.</b> <span class="mut">'+esc(x.reason)+'</span></p>';}).join('')+'</div>';
   return h;
 }
+// ---- every variant, every position (read from the engine databases)
+function tbl(head,rows){return '<div class="scroll"><table><thead><tr>'+head.map(function(c){return '<th style="white-space:normal">'+esc(c)+'</th>';}).join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>';}
+function td(v,cls){return '<td class="'+(cls||'')+'">'+v+'</td>';}
+function m$(v){return v==null?NA:esc(money(v,2));}
+function allVariants(){
+  var h='<h2 id="variants">Positions across all portfolio variants</h2><p class="sub">A position is shown as soon as it exists, before any payout is verified. Each experiment is listed on its own and the four portfolio groups are never merged. Paper simulation only.</p>';
+  (D.experiments||[]).forEach(function(x){
+    var v=x.inventory;h+='<h3>'+esc(x.label)+'</h3>';
+    if(x.warning)h+='<div class="banner">'+esc(x.warning)+'</div>';
+    h+='<div class="cards">'+card('Decision instants scheduled',v.scheduled_decision_instants,'market and horizon pairs evaluated')+card('Eligible (with recorded data)',v.decision_instants_with_data,'usable observation at decision time'+(v.decision_instants_using_data_past_its_end?'; '+v.decision_instants_using_data_past_its_end+' more relied on quotes past the end of the data':''))+card('Model invocations',v.strategy_model_invocations,'strategy by decision instant')+card('Acquisitions, all variants',v.acquisitions_all_variants,v.distinct_conditions_with_positions+' distinct markets')+'</div>';
+    h+=tbl(['Portfolio group','Portfolios holding positions','Accepted signals','Acquisitions','Distinct markets','Pending','Settled','Committed (pending)','Realized P&L, summed over accounts','Positions the data does not support'],
+      Object.keys(v.totals).map(function(k){var t=v.totals[k];return '<tr>'+td('<b>'+esc(k)+'</b><br><small class="mut">'+esc(t.label)+'</small>','wrap')+td(t.portfolios_with_positions+' of '+t.portfolios,'n')+td(t.accepted_signals,'n')+td(t.acquisitions,'n')+td(t.distinct_conditions,'n')+td(t.pending,'n')+td(t.settled,'n')+td(m$(t.committed_pending),'n')+td(m$(t.realized_pnl_sum_over_portfolios),'n '+sign(t.realized_pnl_sum_over_portfolios))+td(t.positions_not_supported_by_data,'n')+'</tr>';}));
+    var held=v.portfolios.filter(function(r){return r.acquisitions>0;});
+    h+='<h3>Portfolios with at least one acquisition ('+held.length+')</h3>';
+    h+=held.length?tbl(['Strategy','Group','Arm','Acquisitions','Pending','Settled','Cash','Committed','Realized P&L','Why incomplete'],held.map(function(r){return '<tr>'+td(esc(r.strategy))+td(esc(r.group))+td(esc(r.arm))+td(r.acquisitions,'n')+td(r.pending_positions,'n')+td(r.settled_positions,'n')+td(m$(r.cash),'n')+td(m$(r.committed_pending),'n')+td(m$(r.realized_pnl),'n '+sign(r.realized_pnl))+td(esc(r.reason||''),'wrap')+'</tr>';})):'<p>No portfolio in this experiment acquired anything. That is not the same as zero profit.</p>';
+    var shown=v.positions.slice(0,400);
+    if(shown.length)h+='<h3>Simulated positions'+(v.positions.length>shown.length?' (first '+shown.length+' of '+v.positions.length+')':'')+'</h3>'+tbl(['Strategy','Group','Arm','Market','Side','Decision (UTC)','Price','Shares','Cost','Fees','Status','Payout','Net P&L','Data support'],shown.map(function(p){return '<tr>'+td(esc(p.strategy))+td(esc(p.group))+td(esc(p.arm))+td(esc(p.market||p.condition_id.slice(0,14)),'wrap')+td(esc(p.side+' ('+p.outcome+')'))+td(esc(utc(p.decision_ts)))+td(num(p.acquisition_price,3),'n')+td(num(p.shares,2),'n')+td(m$(p.cost),'n')+td(m$(p.fees),'n')+td(p.settlement_status==='PENDING'?PEND:esc(p.settlement_status))+td(m$(p.payout),'n')+td(m$(p.net_pnl),'n '+sign(p.net_pnl))+td(esc(p.data_support||'N/A'),'wrap')+'</tr>';}));
+    var none=v.portfolios.filter(function(r){return !r.acquisitions&&(r.group==='REFERENCE'||r.group==='TARGET50');});
+    if(none.length)h+='<h3>Reference and TARGET50 portfolios without an acquisition</h3>'+tbl(['Strategy','Group','Cash','Reason no financial figure exists'],none.map(function(r){return '<tr>'+td(esc(r.strategy))+td(esc(r.group))+td(m$(r.cash),'n')+td(esc(r.reason),'wrap')+'</tr>';}));
+    h+='<p class="mut">'+esc(v.note)+'</p>';
+  });
+  return h;
+}
 // ---- wiring
 function render(){
   var app=document.getElementById('app'),y=window.scrollY;
-  app.innerHTML=header()+overview()+progress()+leaderboard()+detail()+charts()+capital()+risk()+limits();
+  app.innerHTML=header()+allVariants()+overview()+progress()+leaderboard()+detail()+charts()+capital()+risk()+limits();
   drawCharts();bind();window.scrollTo(0,y);
 }
 function bind(){

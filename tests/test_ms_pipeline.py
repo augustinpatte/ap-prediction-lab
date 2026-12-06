@@ -12,6 +12,7 @@ from appl.em1_paper.settlement import CTF, TOPIC, USDC_E, binary_position_id
 from appl.multi_strategy import compare, holdout_guard, runner
 from appl.multi_strategy import settlement as S
 from appl.multi_strategy.strategies import CellStrategy, FavouriteBenchmark, RecalStrategy
+from vike_doc import response
 
 DAY0 = 1_700_000_000
 END = DAY0 + 90_000
@@ -78,7 +79,7 @@ def build(tmp_path, markets, rows, strategies):
 def settle(engines, markets, winners, tmp_path):
     cache = S.ProofCache(tmp_path / 'proofs.jsonl')
     tokens = {m['id']: m['tokens'] for m in markets}
-    S.settle_conditions([m['id'] for m in markets], tokens, cache, list(engines.values()), vike_get=lambda p: [{'block_number': 100}], rpc=Rpc(winners),
+    S.settle_conditions([m['id'] for m in markets], tokens, cache, list(engines.values()), vike_get=lambda p: response(p.rsplit('/', 1)[1], 100, DAY0 + 200_000), rpc=Rpc(winners),
                         latest_block=10_000, permit=lambda r: (True, ''))
     return cache
 

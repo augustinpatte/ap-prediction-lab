@@ -21,3 +21,6 @@ reports/dashboard_*.html
 /data/
 .env.*
 !.env.example
+
+# Per-market provider metadata (Vike personal licence): never committed
+reports/multi_strategy_economic/candidate_manifest.json
