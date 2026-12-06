@@ -155,9 +155,9 @@ def experiments(root, data_kind) -> list:
     inv = inventory.build(root / 'data/multi_strategy', manifest.get('markets') or (), FIRST_DAY_END if data_kind == 'RECORDED' else None)
     if inv['portfolios']:
         out.append({'id': 'MULTI-STRATEGY-ECONOMIC-1', 'label': 'Original experiment (one archive day, 16 November)', 'inventory': inv})
-    second = _j(root / 'reports/multi_strategy_2/summary.json')
+    second = _j(root / 'data/multi_strategy2/dashboard_experiment.json')
     if second:
-        out.append(second['dashboard'])
+        out.append(second)
     return out
 
 

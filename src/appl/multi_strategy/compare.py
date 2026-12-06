@@ -91,8 +91,9 @@ def arm_metrics(engine, arm, now, funnel_counts=None, *, window=None):
     holds = [s['historical_available_at'] - p['opened_at'] for p, s in settled.values()
              if s.get('historical_available_at') is not None and s['historical_available_at'] >= p['opened_at']]
     cap_days = sum(p['total_acquisition_cost'] * h / 86400. for (p, s), h in zip(settled.values(), holds)) if holds and len(holds) == len(settled) else None
+    by_id = {f"{x['arm']}:{x['market']}:{x['horizon']}": x for x in decisions}
     spread = sum(((c['ask'] - c['bid']) / 2) * positions[pid]['shares'] for pid in positions
-                 for d in [next((x for x in decisions if f"{x['arm']}:{x['market']}:{x['horizon']}" == pid), None)] if d
+                 for d in [by_id.get(pid)] if d
                  for c in d.get('candidates', []) if c['side'] == d['side'])
     pnls = [s['realized_pnl'] for _, s in settled.values()]
     by_cluster = {}

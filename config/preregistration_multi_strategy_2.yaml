@@ -1,0 +1,135 @@
+amendments: []
+cohort:
+  coverage_bound: a quote in force exists only if both the instant and the row lie inside the contiguous recorded days; applies to decisions and
+    to the state-in-force sensitivity
+  decision_end: end of the last contiguous recorded day of the market's category
+  decision_start_utc: '2026-11-17T00:00:00Z'
+data:
+  byte_cap: 1850000000
+  category_rule: categories the frozen models and fee table cover; elections, esports, ai, sports and crypto are not taken (not covered, or over
+    the byte cap)
+  layout: category partitions
+  lookback_only:
+    politics: '2026-11-16'
+    tech: '2026-11-16'
+  order: date ascending, then category in the listed order
+  plan:
+    economy:
+    - '2026-11-17'
+    - '2026-11-18'
+    - '2026-11-19'
+    - '2026-11-20'
+    - '2026-11-21'
+    finance:
+    - '2026-11-17'
+    - '2026-11-18'
+    - '2026-11-19'
+    - '2026-11-20'
+    - '2026-11-21'
+    geopolitics:
+    - '2026-11-17'
+    - '2026-11-18'
+    - '2026-11-19'
+    - '2026-11-20'
+    - '2026-11-21'
+    politics:
+    - '2026-11-17'
+    - '2026-11-18'
+    - '2026-11-19'
+    - '2026-11-20'
+    - '2026-11-21'
+    - '2026-11-22'
+    tech:
+    - '2026-11-17'
+    - '2026-11-18'
+    - '2026-11-19'
+    - '2026-11-20'
+    - '2026-11-21'
+    - '2026-11-22'
+    weather:
+    - '2026-11-17'
+    - '2026-11-18'
+  provider: Vike Polymarket archive, personal non-commercial research licence
+  refusal: the first refusal ends acquisition; it is recorded and never retried or routed around
+  stream: l1_quotes
+evidence_label: RETROSPECTIVE recorded top-of-book comparison on several UTC days. Hypothetical paper simulation.
+frozen_utc: '2026-12-06T01:33:46.707184+00:00'
+id: MULTI-STRATEGY-ECONOMIC-2
+inherits:
+  amendment_hash: 3420d39b5d626234df677d277d7787e79b0340928515f94d3678758a3bbc8e41
+  frozen_parameters_sha256: d857d4c65096557c232ddc3a1f1f3b382230a3a82f6264a7c0e72eb012c639db
+  registration_hash: b22d91ee78deefd9346f023e58ef5cc1f364baecacfede8f40bc3fb1de3ba6d8
+  strategies:
+    B1-FAV-BENCH: afa083b2393195cac3e6ffecddc88a0fa8be54e79ef71efaa84e50921b128242
+    C5-HIER-1H: 730ed62247846ad39c64ba8fe86bf7e359b7d46aa6f25634665d83933cdff198
+    C5-LOGISTIC-1H: c8ca86eefc6f3565eb4edb26c1521a5dbabf4d2ce4817e47b0dfb23691089b70
+    CAL60-30D: 7387896fd82b96b6326994ba783b191fc8df06b08b591fcf94f3356b697f7be5
+    CAL70-24H: 314df0750c5d17d29551ce01a296f0f236389fa1234bd80cb249a11ac7006394
+    CAL70-6H: 7e33eecc41f313538ee7a78e4a9d236300cf181672dfeda22602c2424e57041f
+    EM1: bound through the EM1 manifest hash below (the model is loaded from the frozen manifest at run time)
+    FAV90: 5e05f1a89f8faa369a4b89cc8945957e9968c8d231eb688afc667b9f42d8cec5
+    FAV98: 0e0fbea5abb5f87d8ee3cfdcb947432f3a0c69567835598d3613884d30f9df2f
+  unchanged:
+  - strategy rules and parameters
+  - reference R1
+  - horizons
+  - price ceilings
+  - latencies 300 s and 600 s
+  - first-row-in-60-seconds primary execution
+  - half-spread gate
+  - minimum shares
+  - assumed fees and sensitivities
+  - $1000 reference portfolios
+  - TARGET50 portfolios and limits
+  - statistics, Holm family and screen
+known_limits:
+- end dates are retrieved after the event; their stability at resolution is checked and reported, not assumed
+- top of book only
+- fees assumed
+- slug families are a proxy for events
+- a few days of decisions support no income statement
+primary: 'EM1 S1-P0-T600, first_row_in_window: net return per dollar deployed on settled positions, cluster = slug family'
+purpose: 'A larger outcome-blind sample for the unchanged registered strategies. A shortlist screen only: not confirmation, not income.'
+registration_hash: 37de911cc272e298807866f8fe19ccff68e37bdece4b98a33890b90f5e1e09a3
+results_seen: 'Experiment 1 only: two conditions, both resolved for the acquired side, held by two state-in-force EM1 arms. Those fills used a
+  quote carried past the end of the archive and support no conclusion. No outcome of any condition admissible here had been read, and no quote
+  of any day from 2026-11-17 had been downloaded or opened.'
+settlement:
+  access: only after the journals are frozen and re-verified
+  order:
+  - held positions
+  - in-cell calibration conditions
+  - C5 invoked conditions
+  source: provider bulk settlements as a block pointer only; proof from the Polygon log, receipt, block time and 128 confirmations
+  structures:
+    ctf_usdce_binary: USDC.e binary positions
+    negrisk_wcol:
+      adapter: '0xd91e80cf2e7be2e162c6513ced06f1dd0da35296'
+      wrapped_collateral: '0x3a3bd7bb9528e159577f7c2e685cc81a765002e2'
+status: FROZEN
+universe:
+  dropped_fields:
+  - active
+  - closed
+  excluded:
+  - previously studied conditions or tokens
+  - every condition admitted by experiment 1 and every condition in its slug families
+  - the condition touched by the collateral verification
+  - scheduled end inside the sealed V2 window
+  - token ids matching neither verified structure
+  metadata_fields:
+  - condition_id
+  - end_date
+  - token_ids
+  - neg_risk
+  - tick_size
+  - slug
+  metadata_order:
+  - experiment 1 lookups already held
+  - market list queries (words in the slug) november-17, november-18, november-19, november-20, november-21, november-22, november-23, november-24,
+    november-25, november-26, november-27, november-28, november-29, december-1, december-2, december-3, december-4, december-5, december-6
+  - one lookup per remaining condition in ascending sha256("ms-economic-2:" + condition_id)
+  neg_risk_flag: 'recorded, not used: on chain, flagged conditions with ordinary token ids trade on the ordinary exchange'
+  rule: every condition of the acquired partitions with exactly two tokens, provider metadata obtained within the registered request budget, a
+    verified settlement structure and at least one decision instant inside its recorded days with both tokens already quoted
+  selection_bias_note: the list queries over-sample markets whose title names a date; this is an inclusion rule, not a representative sample
