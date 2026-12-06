@@ -1,7 +1,8 @@
 """Experiment 2 driver (registration config/preregistration_multi_strategy_2.yaml, hash-checked). Foreground, by hand.
 
   register  write the registration once (refused if data or journals already exist)
-  verify    check the registration and what it inherits
+  amend     append amendment A1 (the served day) once, before any data
+  verify    check the registration, amendment and what they inherit
   download  acquire the registered partitions (stops at the byte cap, the quota reserve or the first refusal)
   metadata  outcome-blind market metadata, checkpointed and quota-aware
   universe  build the universe, the reduced quote table and the candidate manifest
@@ -24,7 +25,7 @@ from appl.multi_strategy import dashboard, expansion as X   # noqa: E402
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('stage', choices=['register', 'verify', 'download', 'metadata', 'universe', 'replay', 'settle', 'results'])
+    ap.add_argument('stage', choices=['register', 'amend', 'verify', 'download', 'metadata', 'universe', 'replay', 'settle', 'results'])
     ap.add_argument('--max-requests', type=int, default=None)
     args = ap.parse_args()
     if args.stage == 'verify':

@@ -1,0 +1,58 @@
+amendment_hash: c1174ca9b82e43a3c2e224bd40c40ef9666569657586897723a04bc00a2ea2e7
+amends: 37de911cc272e298807866f8fe19ccff68e37bdece4b98a33890b90f5e1e09a3
+change:
+  also_admissible: politics and technology conditions of that day that experiment 1 did not admit (their quotes were never scored and no outcome
+    was read)
+  cohort: decision instants from 2026-11-16T00:00:00Z to the end of that day
+  list_queries:
+  - november-16
+  - '2026-11-16'
+  - november-17
+  - '2026-11-17'
+  - november-19
+  - '2026-11-19'
+  - november-23
+  - '2026-11-23'
+  - november-30
+  - '2026-11-30'
+  - december-16
+  - '2026-12-16'
+  plan:
+    crypto:
+    - '2026-11-16'
+    economy:
+    - '2026-11-16'
+    finance:
+    - '2026-11-16'
+    geopolitics:
+    - '2026-11-16'
+    pop-culture:
+    - '2026-11-16'
+    sports:
+    - '2026-11-16'
+    weather:
+    - '2026-11-16'
+  replaces:
+  - data.plan
+  - data.lookback_only
+  - cohort.decision_start_utc
+  - universe.metadata_order list queries
+  why_this_day: the provider has already served category files of this day to this key; these categories were never downloaded or opened
+frozen_utc: '2026-12-06T01:38:01.277936+00:00'
+id: MULTI-STRATEGY-ECONOMIC-2-A1
+limitation: 'one UTC day again: more categories and conditions, not more days'
+new_quotes_seen: false
+outcomes_seen: false
+respecting_the_refusal:
+- no file dated 2026-11-17 or later is requested again
+- nothing is retried, no other account, route or host is used, nothing is paid
+- any further refusal ends acquisition completely
+results_seen: false
+status: FROZEN
+trigger:
+  effect: the first registered request (a 17 November file) was refused; no file was received
+  refused:
+    category: politics
+    date: '2026-11-17'
+    reason: HTTP 403 for https://data.vike.io/v1/polymarket/archive/url. Not retried, not bypassed.
+unchanged: strategies, thresholds, execution, fees, portfolios, exclusions, settlement, statistics, screens and byte cap

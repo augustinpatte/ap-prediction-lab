@@ -55,6 +55,10 @@ LIST_QUERIES = tuple(f'november-{d}' for d in range(17, 30)) + tuple(f'december-
 ORDER_KEY = 'ms-economic-2:'
 RESERVE = 25                    # requests never spent
 SETTLE_RESERVE = 40             # kept back from metadata so settlement can start the same day
+AMENDMENT_FILE = 'config/amendment_multi_strategy_2_A1_served_day.yaml'
+SERVED_DAY = '2026-11-16'
+A1_CATEGORIES = ('weather', 'finance', 'economy', 'geopolitics', 'pop-culture', 'crypto', 'sports')    # acquisition order
+A1_QUERIES = tuple(f'{stem}{d}' for d in ('16', '17', '19', '23', '30') for stem in ('november-', '2026-11-')) + ('december-16', '2026-12-16')
 LATENCIES = tuple(sorted({arm_latency(a) for a in runner.EM1_ARMS + runner.OTHER_ARMS + runner.STATE_ARMS + (runner.TARGET_ARM,)}))
 
 
@@ -137,6 +141,14 @@ def register(root=ROOT):
 
 
 def verify(root=ROOT) -> dict:
+    doc = verify_base(root)
+    am = amended(root)
+    if am and am['amends'] != doc['registration_hash']:
+        raise SystemExit('amendment A1 belongs to another registration; refusing to run')
+    return doc
+
+
+def verify_base(root=ROOT) -> dict:
     doc = yaml.safe_load((root / PREREG_FILE).read_text())
     if doc.get('status') != 'FROZEN' or doc.get('registration_hash') != _hash(doc):
         raise SystemExit('experiment 2 registration is not frozen or its hash does not match; refusing to run')
@@ -148,9 +160,58 @@ def verify(root=ROOT) -> dict:
     return doc
 
 
+def build_amendment(root=ROOT, now=None) -> dict:
+    doc = verify_base(root)
+    refusal = json.loads((root / 'data/archive/vike2/refusal.json').read_text())
+    if (root / 'data/multi_strategy2/journal_record.json').exists() or records(root):
+        raise SystemExit('this amendment must precede any experiment 2 data and journal')
+    return {'id': ID + '-A1', 'status': 'FROZEN', 'frozen_utc': (now or datetime.now(timezone.utc)).isoformat(),
+            'amends': doc['registration_hash'], 'results_seen': False, 'outcomes_seen': False, 'new_quotes_seen': False,
+            'trigger': {'refused': refusal, 'effect': 'the first registered request (a 17 November file) was refused; no file was received'},
+            'respecting_the_refusal': ['no file dated 2026-11-17 or later is requested again', 'nothing is retried, no other account, route or host is used, nothing is paid',
+                                       'any further refusal ends acquisition completely'],
+            'change': {'plan': {c: [SERVED_DAY] for c in A1_CATEGORIES},
+                       'why_this_day': 'the provider has already served category files of this day to this key; these categories were never downloaded or opened',
+                       'cohort': 'decision instants from 2026-11-16T00:00:00Z to the end of that day',
+                       'also_admissible': 'politics and technology conditions of that day that experiment 1 did not admit (their quotes were never scored and no outcome was read)',
+                       'list_queries': list(A1_QUERIES), 'replaces': ['data.plan', 'data.lookback_only', 'cohort.decision_start_utc', 'universe.metadata_order list queries']},
+            'unchanged': 'strategies, thresholds, execution, fees, portfolios, exclusions, settlement, statistics, screens and byte cap',
+            'limitation': 'one UTC day again: more categories and conditions, not more days'}
+
+
+def amend(root=ROOT):
+    path = root / AMENDMENT_FILE
+    if path.exists():
+        raise SystemExit('amendment A1 already exists')
+    doc = build_amendment(root)
+    doc['amendment_hash'] = sha(json.dumps(doc, sort_keys=True, default=str))
+    path.write_text(yaml.safe_dump(doc, sort_keys=True, width=140, allow_unicode=True))
+    registry({'stage': 'amend', 'amendment_hash': doc['amendment_hash'], 'reason': doc['trigger']['effect']})
+    return {'amendment_hash': doc['amendment_hash']}
+
+
+def amended(root=ROOT):
+    path = root / AMENDMENT_FILE
+    if not path.exists():
+        return None
+    doc = yaml.safe_load(path.read_text())
+    if doc.get('amendment_hash') != sha(json.dumps({k: v for k, v in doc.items() if k != 'amendment_hash'}, sort_keys=True, default=str)):
+        raise SystemExit('experiment 2 amendment A1 does not match its hash; refusing to run')
+    if doc['change']['plan'] != {c: [SERVED_DAY] for c in A1_CATEGORIES} or doc['change']['list_queries'] != list(A1_QUERIES):
+        raise SystemExit('amendment A1 differs from the code; refusing to run')
+    return doc
+
+
+def plan(root=ROOT) -> tuple[dict, tuple, date, tuple]:
+    """Effective (plan, category order, cohort start, list queries)."""
+    if amended(root):
+        return {c: [SERVED_DAY] for c in A1_CATEGORIES}, A1_CATEGORIES, date.fromisoformat(SERVED_DAY), A1_QUERIES
+    return PLAN, CATEGORIES, COHORT_START, LIST_QUERIES
+
+
 # --- acquisition ---------------------------------------------------------------------------------------------------------
-def records() -> list:
-    path = ARCHIVE / 'records.json'
+def records(root=ROOT) -> list:
+    path = root / 'data/archive/vike2/records.json'
     return json.loads(path.read_text()) if path.exists() else []
 
 
@@ -161,16 +222,22 @@ def manifest_sizes() -> dict:
 
 def download(clock=time.time):
     verify()
+    wanted, order, _, _ = plan()
     sizes, held = manifest_sizes(), records()
     have = {(r['category'], r['date']) for r in held}
-    refused = ARCHIVE / 'refusal.json'
-    if refused.exists():
-        return {'acquired': len(held), 'stopped': 'an earlier refusal ended acquisition: ' + json.loads(refused.read_text())['reason']}
-    todo = sorted(((d, c) for c, ds in PLAN.items() for d in ds if (c, d) not in have), key=lambda x: (x[0], CATEGORIES.index(x[1])))
+    first_refusal = ARCHIVE / 'refusal.json'
+    final_refusal = ARCHIVE / 'refusal_final.json'
+    if final_refusal.exists() or (first_refusal.exists() and not amended()):
+        path = final_refusal if final_refusal.exists() else first_refusal
+        return {'acquired': len(held), 'stopped': 'an earlier refusal ended acquisition: ' + json.loads(path.read_text())['reason']}
+    barred = json.loads(first_refusal.read_text())['date'] if first_refusal.exists() else None
+    todo = sorted(((d, c) for c, ds in wanted.items() for d in ds if (c, d) not in have), key=lambda x: (x[0], order.index(x[1])))
     total = sum(r['file_bytes'] for r in held)
     cfg, state, stopped = Config(), QuotaState(pipeline.STATE / 'quota_state.json', clock=clock), None
     for day, category in todo:
         require_admissible_for_evaluation(day, day)
+        if barred is not None and day >= barred:
+            raise SystemExit(f'{day} is on or after a refused date; it is never requested')
         size = sizes.get((category, day))
         if size is None:
             continue
@@ -191,7 +258,7 @@ def download(clock=time.time):
                 client.download_file(url, dest, max_bytes=int(meta.get('bytes', size) * 1.01) + 1_000_000)
         except (AccessRefused, BudgetExceeded) as exc:
             if isinstance(exc, AccessRefused):
-                jdump(refused, {'category': category, 'date': day, 'reason': str(exc)[:200]})
+                jdump(final_refusal if barred else first_refusal, {'category': category, 'date': day, 'reason': str(exc)[:200]})
             stopped = f'{type(exc).__name__} at {category} {day}: {str(exc)[:160]}'
             break
         total += dest.stat().st_size
@@ -208,7 +275,7 @@ def partitions() -> list:
     """(category, date, path, sha256) of every acquired file plus the lookback files of experiment 1, digest-checked."""
     out = [(r['category'], r['date'], ARCHIVE / r['file'], r['sha256']) for r in records()]
     em1 = yaml.safe_load((ROOT / 'config/preregistration_em1_economic.yaml').read_text())
-    for category, day in LOOKBACK.items():
+    for category, day in LOOKBACK.items():          # after amendment A1 these two files are the cohort day itself
         out.append((category, day, FIRST / f'{STREAM}__{day}__{category}.parquet', em1['data']['sha256'][category]))
     for category, day, path, digest in out:
         if vike._digest_streaming(path) != digest:
@@ -261,6 +328,7 @@ def project(row, via) -> dict:
 
 def metadata(clock=time.time, max_requests=None):
     verify()
+    _, _, cohort_start, queries = plan()
     parts = partitions()
     conditions = inventory_of_conditions(parts)
     cfg, state = Config(), QuotaState(pipeline.STATE / 'quota_state.json', clock=clock)
@@ -292,7 +360,7 @@ def metadata(clock=time.time, max_requests=None):
             state.observe(client.last_quota, 'metadata')
             return out
         try:
-            for query in LIST_QUERIES:
+            for query in queries:
                 p = progress.get(query) or {'offset': 0, 'done': False, 'rows': 0}
                 while not p['done']:
                     ok, why = allowed()
@@ -305,7 +373,7 @@ def metadata(clock=time.time, max_requests=None):
                     p['offset'] += 100
                     ends = [r.get('end_date') for r in rows if r.get('end_date')]
                     # newest end first: once a page ends before the cohort nothing later in the list can have a decision window
-                    p['done'] = len(rows) < 100 or p['offset'] > 10000 or bool(ends and ends[-1] / 1000. < ts(COHORT_START))
+                    p['done'] = len(rows) < 100 or p['offset'] > 10000 or bool(ends and ends[-1] / 1000. < ts(cohort_start))
                     progress[query] = p
                     jdump(progress_path, progress)
                 print(f"  list {query}: {p['rows']} rows read", flush=True)
@@ -350,7 +418,7 @@ def consumed():
     return {'prior_conditions': conditions, 'prior_tokens': set(prior['tokens']), 'exp1': exp1, 'exp1_families': families, 'chain': chain}
 
 
-def build_universe(conditions, known, cover, used, horizons=HORIZONS):
+def build_universe(conditions, known, cover, used, horizons=HORIZONS, cohort_start=COHORT_START, order=CATEGORIES + ('pop-culture', 'crypto', 'sports')):
     """Outcome-blind. Returns (markets, exclusions). Reads identifiers, timestamps and metadata only."""
     markets, excluded = [], {}
 
@@ -383,11 +451,11 @@ def build_universe(conditions, known, cover, used, horizons=HORIZONS):
         end = row['end_date'] / 1000.
         if ts(date(2026, 10, 1)) <= end < ts(date(2026, 11, 16)):
             drop(cid, 'end_inside_sealed_window'); continue
-        category = min(c['categories'], key=CATEGORIES.index)
+        category = min(c['categories'], key=order.index)
         span = (min(cover[k][0] for k in c['categories']), max(cover[k][1] for k in c['categories']))
         admitted = max(c['tokens'].values()) / 1000.
         due = {h: end - s for h, s in horizons.items()}
-        covered = sorted(h for h, d in due.items() if max(ts(COHORT_START), admitted) <= d < span[1])
+        covered = sorted(h for h, d in due.items() if max(ts(cohort_start), admitted) <= d < span[1])
         if not covered:
             drop(cid, 'no_decision_instant_inside_recorded_days'); continue
         markets.append({'id': cid, 'event_id': family, 'condition_cluster': cid, 'end': end, 'category': category, 'tokens': tokens,
@@ -461,7 +529,7 @@ def universe():
     parts = partitions()
     cover = coverage_by_category(parts)
     conditions = inventory_of_conditions(parts)
-    markets, excluded = build_universe(conditions, lookups(), cover, consumed())
+    markets, excluded = build_universe(conditions, lookups(), cover, consumed(), cohort_start=plan()[2])
     STATE.mkdir(parents=True, exist_ok=True)
     frame = reduce_quotes([p for _, _, p, _ in parts], markets)
     frame.write_parquet(STATE / 'quotes_reduced.parquet')
@@ -489,7 +557,7 @@ def universe():
         for r in seq:
             out[r[key]] = out.get(r[key], 0) + 1
         return dict(sorted(out.items()))
-    summary = {'registration_hash': doc['registration_hash'], 'partitions': [{'category': c, 'date': d, 'sha256': h} for c, d, _, h in parts],
+    summary = {'registration_hash': doc['registration_hash'], 'amendment_hash': (amended() or {}).get('amendment_hash'), 'partitions': [{'category': c, 'date': d, 'sha256': h} for c, d, _, h in parts],
                'dataset_sha256': dataset, 'coverage_utc': {c: [datetime.fromtimestamp(x, timezone.utc).isoformat() for x in v] for c, v in sorted(cover.items())},
                'conditions_in_partitions': len(conditions), 'conditions_admitted': len(markets), 'exclusions': {k: len(v) for k, v in sorted(excluded.items())},
                'admitted_by_structure': count('structure', markets), 'admitted_by_category': count('category', markets),
@@ -541,7 +609,7 @@ def replay():
         if sid != 'EM1' and s.config_hash != doc['inherits']['strategies'][sid]:
             raise SystemExit(f'strategy {sid} differs from its registered configuration')
     end = max(m['coverage'][1] for m in manifest['markets'])
-    record = runner.run_all(manifest['markets'], table, strategies, STATE, window=(ts(COHORT_START), end))
+    record = runner.run_all(manifest['markets'], table, strategies, STATE, window=(ts(plan()[2]), end))
     journals = {}
     for sid in strategies:
         for mode in runner.MODES:
@@ -633,7 +701,7 @@ def settle(clock=time.time):
                 raise S.Stop(f'request failed, stopping safely: {type(exc).__name__}')
             quota.observe(client.last_quota, 'bulk settlements')
             return out
-        rows, complete, stopped, pages = bulk_pages(get, int(ts(COHORT_START) * 1000), int(clock() * 1000), todo, STATE / 'bulk_settlements.json')
+        rows, complete, stopped, pages = bulk_pages(get, int(ts(plan()[2]) * 1000), int(clock() * 1000), todo, STATE / 'bulk_settlements.json')
 
     def provider(path):
         cid = path.rsplit('/', 1)[1].lower()
