@@ -1,0 +1,47 @@
+{
+ "experiment_1": {
+  "markets": 50,
+  "protected_identity_hits": 0
+ },
+ "experiment_2": {
+  "admissible_under_proposed_rule": 835,
+  "ends_inside_window_widened_by_margin_days": {
+   "0": 0,
+   "1": 1271,
+   "2": 2094
+  },
+  "markets": 2929,
+  "reading": "No condition or token of experiment 2 is a protected identity. The sealed outcomes were never opened by it. Under the proposed margin, markets ending on 16 and 17 November would be refused: this is the cost of the rule and is the owner decision. Related recurring series are flagged, not removed, because the experiment is finished and the holdout stayed sealed.",
+  "refusal_counts": {
+   "date:scheduled_end_in_window_or_margin": 2094,
+   "related:recurring_series": 66,
+   "related:slug_family": 57
+  },
+  "refused_by_identity": 0
+ },
+ "proposed_tightening": {
+  "end_margin_days": 2,
+  "reason": "the V2 listing keeps only the latest scheduled end, and in experiment 2 resolution times ranged from 166 hours before to 34.8 hours after the provider end date (n=1240)",
+  "status": "PROPOSED, needs an amendment written before any new data is read"
+ },
+ "registered_observation_rule": "config/preregistration_multi_strategy.yaml protected_holdout: any candidate observation date inside the window is refused for outcome access (unchanged)",
+ "registry": {
+  "conditions": 3548,
+  "events": 457,
+  "local_file": "data/protected/identity_registry.json (not committed)",
+  "recurring_series_stems": 303,
+  "sha256": "efde721c728a6f97b1eafdba3b8fa6b64d990701bf5a56d1a45692f3e3facfa0",
+  "slug_families": 288,
+  "tokens": 7096
+ },
+ "source_rule": {
+  "file": "config/preregistration_v2.yaml",
+  "keys": [
+   "splits_A.final",
+   "final_holdout",
+   "sampling_A.window_scheduled_end"
+  ],
+  "listing_is_a_sample": "the listing took the first K events per (tag, day), so the listed identities are a SAMPLE of the sealed set; the date rule is needed for the rest, and the date rule alone misses identities, edited end dates and related series",
+  "text": "events are assigned by the scheduled end of the event; a market never changes split; final = scheduled end 2026-10-01 to 2026-11-15, sealed, outcomes stored apart, opened once and only for frozen candidates"
+ }
+}

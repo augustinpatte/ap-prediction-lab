@@ -86,3 +86,9 @@ prices, could be tested only with a new pre-registration on new days.
 
 ## 2026-11-27 V3.1 data integrity campaign (no strategy research)
 Baseline e43dc84. Criteria written first (`config/data_readiness_criteria.yaml`), then probes, fixes and tests; 16 audit findings classified (15 confirmed, 1 partially confirmed) plus 2 more found. A2 marked consumed. Results: `reports/v3_1_quality/executive_report.md`. Rebuild offline with `.venv/bin/python -m appl v31-report`.
+
+## 2026-12-06 Data access resolution
+Access research from public pages (Vike pricing, terms and API docs; Polymarket docs and terms; free dataset cards), identity-level audit of
+experiments 1 and 2 against the sealed V2 final holdout, and resource estimates. No provider request was made and no message was sent.
+Institute page unreadable (HTTP 403, not retried). Proposed, not yet in force: `holdout_identity.py` guard with a 2 day end-date margin
+(needs an owner decision and a dated amendment before use on new data). Outputs: `reports/data_access_resolution/`.

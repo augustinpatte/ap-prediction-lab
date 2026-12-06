@@ -1,0 +1,252 @@
+{
+ "power_reference": {
+  "clusters_needed_single_test_observed_sd": {
+   "1pct_net_advantage": 16141,
+   "2pct_net_advantage": 4036,
+   "3pct_net_advantage": 1794
+  },
+  "status": "PROVISIONAL: the sd comes from 46 sports-heavy clusters; recompute when priority-category clusters exist"
+ },
+ "prospective_recording": {
+  "assumed_metadata_listings_per_day": 8,
+  "assumed_polls_per_token_per_instant": 2,
+  "cluster_range_basis": "instants x family ratio, divided by 1 (every instant a different cluster) to 5 (one cluster seen at all five horizons)",
+  "conditions_present_one_day": 1811,
+  "decision_instants_per_day_forecast": 85.0,
+  "designs": {
+   "A_scheduled_snapshots": {
+    "compressed_storage_gb_per_day": 0.008,
+    "days": {
+     "30": {
+      "clusters_range": [
+       189,
+       948
+      ],
+      "download_gb": 1.96,
+      "fits_cumulative_allowance_left": true,
+      "fits_storage_cap_with_current_data": true,
+      "storage_gb": 0.25
+     },
+     "60": {
+      "clusters_range": [
+       378,
+       1896
+      ],
+      "download_gb": 3.92,
+      "fits_cumulative_allowance_left": true,
+      "fits_storage_cap_with_current_data": true,
+      "storage_gb": 0.5
+     },
+     "90": {
+      "clusters_range": [
+       567,
+       2844
+      ],
+      "download_gb": 5.88,
+      "fits_cumulative_allowance_left": true,
+      "fits_storage_cap_with_current_data": true,
+      "storage_gb": 0.75
+     }
+    },
+    "download_gb_per_day": 0.065,
+    "within_daily_cap": true
+   },
+   "B_continuous_stream_factor1": {
+    "compressed_storage_gb_per_day": 3.87,
+    "days": {
+     "30": {
+      "clusters_range": [
+       189,
+       948
+      ],
+      "download_gb": 912.5,
+      "fits_cumulative_allowance_left": false,
+      "fits_storage_cap_with_current_data": false,
+      "storage_gb": 116.1
+     },
+     "60": {
+      "clusters_range": [
+       378,
+       1896
+      ],
+      "download_gb": 1825.0,
+      "fits_cumulative_allowance_left": false,
+      "fits_storage_cap_with_current_data": false,
+      "storage_gb": 232.19
+     },
+     "90": {
+      "clusters_range": [
+       567,
+       2844
+      ],
+      "download_gb": 2737.5,
+      "fits_cumulative_allowance_left": false,
+      "fits_storage_cap_with_current_data": false,
+      "storage_gb": 348.29
+     }
+    },
+    "download_gb_per_day": 30.417,
+    "within_daily_cap": false
+   },
+   "B_continuous_stream_factor3": {
+    "compressed_storage_gb_per_day": 11.61,
+    "days": {
+     "30": {
+      "clusters_range": [
+       189,
+       948
+      ],
+      "download_gb": 2737.5,
+      "fits_cumulative_allowance_left": false,
+      "fits_storage_cap_with_current_data": false,
+      "storage_gb": 348.29
+     },
+     "60": {
+      "clusters_range": [
+       378,
+       1896
+      ],
+      "download_gb": 5475.0,
+      "fits_cumulative_allowance_left": false,
+      "fits_storage_cap_with_current_data": false,
+      "storage_gb": 696.58
+     },
+     "90": {
+      "clusters_range": [
+       567,
+       2844
+      ],
+      "download_gb": 8212.5,
+      "fits_cumulative_allowance_left": false,
+      "fits_storage_cap_with_current_data": false,
+      "storage_gb": 1044.87
+     }
+    },
+    "download_gb_per_day": 91.25,
+    "within_daily_cap": false
+   }
+  },
+  "gap_detection": "the stream has no documented sequence numbers (reports/data_completion/websocket_integration.json), so gaps cannot be proven absent; scheduled snapshots make a gap a missed scheduled poll",
+  "independent_clusters_per_day_range": [
+   6.3,
+   31.6
+  ],
+  "instants_basis": "23.9 instants per day for politics+tech (forecast file) scaled by conditions 1811/509; FORECAST, ASSUMPTION that one day is typical",
+  "measured_bytes_per_book_request": 66841,
+  "measured_source": "ledger entry V3.1 orderbook sample s1 (bytes / requests)",
+  "metadata_listing_bytes_each": 5327068,
+  "primary_categories": [
+   "politics",
+   "geopolitics",
+   "tech_ai",
+   "economy"
+  ],
+  "stream_measure": {
+   "events": 2064,
+   "file": "data/market_ws/market_1795883536149570000.jsonl",
+   "gzip_bytes_per_event": 134,
+   "l1_rows_per_day_primary_categories": 28986192,
+   "note": "the stream capture includes initial full-book dumps, so bytes per event are an upper-ish bound; the l1 row count proxies top-of-book changes",
+   "raw_bytes_per_event": 1049
+  }
+ },
+ "resources": {
+  "active_storage_gb_now": 2.92,
+  "cumulative_cap_gb": 50.0,
+  "cumulative_left_gb": 44.72,
+  "cumulative_used_gb": 5.279,
+  "daily_gb_cap": 5.0,
+  "session_gb_cap": 2.0,
+  "storage_gb_cap": 10.0
+ },
+ "vike_free_day_evidence": {
+  "reading": "The refusal came when the file was 19 days old, so the \"older than 14 days\" part is not what refused it. A plain rolling cutoff would have served it. The remaining readings are a fixed or lifetime allowance of days already used, or a published list we cannot see. Not distinguishable without the provider.",
+  "refused": [
+   "2026-11-17 politics, HTTP 403, requested 2026-12-06 01:33 UTC, 19 days after the file date"
+  ],
+  "served": [
+   "2026-11-16 (8 category files, experiment 2; politics and tech earlier)"
+  ]
+ },
+ "vike_rest_route": {
+  "assumptions": [
+   "/events accepts up to 100 token ids and a window up to 24 hours, so one call can serve several markets only if they share a decision instant (ASSUMPTION about end-time clustering; 1 is the pessimistic case)",
+   "metadata_requests_per_market 1.0 = single lookups; 0.25 = list sweeps where a quarter of the rows are useful (ASSUMPTION)",
+   "no category field exists in the REST routes: category would come from slug words or from outside the provider, which is unsolved",
+   "plan rights to /events and /orderbook are NOT stated by the provider and have NOT been tested"
+  ],
+  "cluster_per_condition_ratio": 0.371,
+  "daily_quota": 400,
+  "ratio_source": "experiment 2 candidate manifest, ALL categories (slug families / admitted conditions); priority categories may differ (ASSUMPTION)",
+  "registered_horizons": 5,
+  "reserve_kept_by_existing_code": 25,
+  "routes": {
+   "events_batched|markets_sharing_a_decision_instant=1|metadata_requests_per_market=0.25": {
+    "clusters_30_quota_days": 796,
+    "clusters_60_quota_days": 1592,
+    "clusters_90_quota_days": 2388,
+    "clusters_per_quota_day": 26.5,
+    "markets_per_quota_day": 71.4,
+    "requests_per_market": 5.25
+   },
+   "events_batched|markets_sharing_a_decision_instant=1|metadata_requests_per_market=1.0": {
+    "clusters_30_quota_days": 696,
+    "clusters_60_quota_days": 1393,
+    "clusters_90_quota_days": 2089,
+    "clusters_per_quota_day": 23.2,
+    "markets_per_quota_day": 62.5,
+    "requests_per_market": 6.0
+   },
+   "events_batched|markets_sharing_a_decision_instant=20|metadata_requests_per_market=0.25": {
+    "clusters_30_quota_days": 8358,
+    "clusters_60_quota_days": 16716,
+    "clusters_90_quota_days": 25073,
+    "clusters_per_quota_day": 278.6,
+    "markets_per_quota_day": 750.0,
+    "requests_per_market": 0.5
+   },
+   "events_batched|markets_sharing_a_decision_instant=20|metadata_requests_per_market=1.0": {
+    "clusters_30_quota_days": 3343,
+    "clusters_60_quota_days": 6686,
+    "clusters_90_quota_days": 10029,
+    "clusters_per_quota_day": 111.4,
+    "markets_per_quota_day": 300.0,
+    "requests_per_market": 1.25
+   },
+   "events_batched|markets_sharing_a_decision_instant=5|metadata_requests_per_market=0.25": {
+    "clusters_30_quota_days": 3343,
+    "clusters_60_quota_days": 6686,
+    "clusters_90_quota_days": 10029,
+    "clusters_per_quota_day": 111.4,
+    "markets_per_quota_day": 300.0,
+    "requests_per_market": 1.25
+   },
+   "events_batched|markets_sharing_a_decision_instant=5|metadata_requests_per_market=1.0": {
+    "clusters_30_quota_days": 2089,
+    "clusters_60_quota_days": 4179,
+    "clusters_90_quota_days": 6268,
+    "clusters_per_quota_day": 69.6,
+    "markets_per_quota_day": 187.5,
+    "requests_per_market": 2.0
+   },
+   "orderbook_one_token_per_call|markets_sharing_a_decision_instant=1|metadata_requests_per_market=0.25": {
+    "clusters_30_quota_days": 408,
+    "clusters_60_quota_days": 815,
+    "clusters_90_quota_days": 1223,
+    "clusters_per_quota_day": 13.6,
+    "markets_per_quota_day": 36.6,
+    "requests_per_market": 10.25
+   },
+   "orderbook_one_token_per_call|markets_sharing_a_decision_instant=1|metadata_requests_per_market=1.0": {
+    "clusters_30_quota_days": 380,
+    "clusters_60_quota_days": 760,
+    "clusters_90_quota_days": 1140,
+    "clusters_per_quota_day": 12.7,
+    "markets_per_quota_day": 34.1,
+    "requests_per_market": 11.0
+   }
+  },
+  "tokens_per_market": 2,
+  "usable_per_day": 375
+ }
+}

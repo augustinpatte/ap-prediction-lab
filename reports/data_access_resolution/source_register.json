@@ -1,0 +1,245 @@
+{
+ "read_on": "2026-12-06",
+ "sources": [
+  {
+   "evidence": "pricing page: \"Free plan: 2 days in Parquet files older than 14 days\"; served 2026-11-16 only; 2026-11-17 refused with HTTP 403 on 2026-12-06",
+   "executable_quotes": "yes (l1_quotes best bid/ask with sizes; book_events full depth)",
+   "id": "vike_parquet_free",
+   "licence": "personal non-commercial; research is personal use; files not for passing on; aggregates, charts, tables and up to 100 rows per publication with \"(c) Vike (vike.io)\"",
+   "name": "Vike archive Parquet files, free plan",
+   "next": "written clarification from Vike; no further file requests",
+   "protected_window": "files dated 2026-10-01..2026-11-15 would be refused by the registered rule",
+   "status": "AVAILABLE BUT LIMITED"
+  },
+  {
+   "evidence": "docs state cost 1 request per call and history from 2026-07-25; no plan or age restriction is printed for these two routes; the same page says full history is the Parquet archive",
+   "executable_quotes": "yes (best_bid/best_ask since 2026-11-05 18:02 UTC, depth arrays; sizes of best level only inside the depth arrays)",
+   "id": "vike_rest_events_orderbook",
+   "licence": "same Terms section 7",
+   "name": "Vike REST /events (24 h windows, up to 100 tokens) and /orderbook (book at or before an instant, 25 levels)",
+   "next": "ask Vike in writing whether free-plan REST history is permitted for research; do not use it to get around the Parquet limit before the answer",
+   "protected_window": "dates inside the window refused by rule",
+   "status": "AUTHORIZATION REQUIRED"
+  },
+  {
+   "evidence": "used in experiments 1 and 2; 400 requests a day; 146 lookups remain",
+   "executable_quotes": "no (metadata and settlement block pointers)",
+   "id": "vike_markets_settlements",
+   "licence": "same Terms",
+   "name": "Vike /markets, single lookups and /settlements/bulk",
+   "next": "finish 146 lookups after the 2026-12-07 00:00 UTC reset",
+   "protected_window": "bulk settlements are outcome-bearing: used only after journals are frozen",
+   "status": "VERIFIED AVAILABLE"
+  },
+  {
+   "evidence": "pricing page: \"Opens soon\"; costs money; not authorised",
+   "executable_quotes": "yes",
+   "id": "vike_files_addon",
+   "licence": "n/a",
+   "name": "Vike Files add-on ($25 a month)",
+   "next": "none unless the owner raises the no-spend rule",
+   "protected_window": "n/a",
+   "status": "UNAVAILABLE"
+  },
+  {
+   "evidence": "docs: \"Public market data is available without credentials\"; ToS silent on research; section 4.2 bars robots and scrapers \"from the Site, any other Interface\" and treats API use as use of an Interface",
+   "executable_quotes": "no",
+   "id": "polymarket_gamma_metadata",
+   "licence": "ToS personal licence in 5.1; no data or research clause",
+   "name": "Polymarket Gamma API: event ids, tags, end dates",
+   "next": "written permission request (see inquiries); project gate stays closed until then",
+   "protected_window": "identity and end date checks need it",
+   "status": "AUTHORIZATION REQUIRED",
+   "tos_risk": "low to medium"
+  },
+  {
+   "evidence": "docs: explicit windows up to 15 days; one-minute data kept at least 7 days, five-minute at least 60 days, three and twelve hour permanent. Used in V2 under an earlier owner decision",
+   "executable_quotes": "no (trade-derived price line)",
+   "id": "polymarket_prices_history",
+   "licence": "as above",
+   "name": "Polymarket CLOB /prices-history (price line, no bid or ask)",
+   "next": "covered by the same permission request",
+   "protected_window": "protected events stay sealed",
+   "status": "AUTHORIZATION REQUIRED",
+   "tos_risk": "low to medium"
+  },
+  {
+   "evidence": "documented without credentials; no rate limit numbers published; no rule on storing what you record",
+   "executable_quotes": "yes (actual bid, ask, sizes)",
+   "id": "polymarket_book_poll",
+   "licence": "as above",
+   "name": "Polymarket CLOB /book scheduled snapshots (current books only)",
+   "next": "permission request; existing foreground collector `appl v3-collect` is the base",
+   "protected_window": "prospective, so outside the sealed window by construction (after 2026-11-15)",
+   "status": "AUTHORIZATION REQUIRED",
+   "tos_risk": "medium"
+  },
+  {
+   "evidence": "public channel, no authentication stated, no connection limit stated; no sequence numbers, so gaps cannot be proven absent",
+   "executable_quotes": "yes (every change)",
+   "id": "polymarket_ws_market",
+   "licence": "as above",
+   "name": "Polymarket market WebSocket (continuous)",
+   "next": "permission request; not needed if scheduled snapshots suffice",
+   "protected_window": "prospective",
+   "status": "AUTHORIZATION REQUIRED",
+   "tos_risk": "medium to higher (automated, continuous)"
+  },
+  {
+   "evidence": "geoblock doc: United States is close-only; ToS: trading not permitted for US residents, \"THERE ARE NO EXCEPTIONS\"",
+   "executable_quotes": "n/a",
+   "id": "polymarket_orders",
+   "licence": "n/a",
+   "name": "Placing orders from the United States",
+   "next": "never; outside the project",
+   "protected_window": "n/a",
+   "status": "UNAVAILABLE"
+  },
+  {
+   "evidence": "the page answered HTTP 403 to our reader on 2026-12-06 and was not retried or worked around; its content is UNREAD. No Institute text or contact appears in the docs or Terms",
+   "executable_quotes": "unknown",
+   "id": "polymarket_institute",
+   "licence": "unknown",
+   "name": "Polymarket Institute researcher guide (institute.polymarket.com/data)",
+   "next": "owner opens the page in a browser and pastes what it says about researcher access and the contact",
+   "protected_window": "unknown",
+   "status": "AUTHORIZATION REQUIRED"
+  },
+  {
+   "evidence": "CC BY 4.0 \"applies to rights the maintainer is authorized to license\"; card: \"does not establish complete upstream coverage\"; legacy pause from 2026-11-13T14:01:23Z; huggingface.co is not on the allowlist",
+   "executable_quotes": "yes (v2_quotes, book snapshots, deltas)",
+   "id": "hf_trentmkelly",
+   "licence": "CC BY 4.0, upstream terms not stated",
+   "name": "Hugging Face trentmkelly/polymarket_historical_data (52.9 GB)",
+   "next": "metadata-only pilot after the owner approves a new allowlist host; not before",
+   "protected_window": "v2 products start 2026-11-13 and run into the protected window: refused; v1 market_snapshots are sparse and filtered",
+   "status": "AVAILABLE BUT LIMITED"
+  },
+  {
+   "evidence": "MIT; event_id present; no category column; trades.parquet 45.8 GB exceeds the 2 GB session cap unless column and row-group reads work (not verified)",
+   "executable_quotes": "no (fills only)",
+   "id": "hf_sii_wangzj",
+   "licence": "MIT, upstream Polymarket terms not checked",
+   "name": "Hugging Face SII-WANGZJ/Polymarket_data (279 GB, per-file)",
+   "next": "calibration research only; a new dataset means new splits, holdout and registration",
+   "protected_window": "ends 2026-10-04, so almost entirely before the window; markets.parquet carries outcome columns: project them out",
+   "status": "AVAILABLE BUT LIMITED"
+  },
+  {
+   "evidence": "CC BY 4.0; category and category_refined fields (values not read); neg_risk_market_id; resolutions in CTF/",
+   "executable_quotes": "no (\"None of the layers include order-book snapshots\")",
+   "id": "hf_timeseventeen",
+   "licence": "CC BY 4.0",
+   "name": "Hugging Face TimeSeventeen/Polymarket-v1 (about 49 to 53 GB)",
+   "next": "calibration research only; check category values before any download",
+   "protected_window": "ends 2026-04-28: outside the window",
+   "status": "AVAILABLE BUT LIMITED"
+  },
+  {
+   "evidence": "CC BY 4.0 with attribution to Envio; Polymarket v1 exchange only",
+   "executable_quotes": "no (fills and per-token aggregates)",
+   "id": "hf_envio_onchain",
+   "licence": "CC BY 4.0",
+   "name": "Hugging Face moose-code/polymarket-onchain-v1 (127 GB)",
+   "next": "calibration research only; not a priority",
+   "protected_window": "ends April 2026",
+   "status": "AVAILABLE BUT LIMITED"
+  },
+  {
+   "evidence": "CC BY 4.0; category, series, outcome columns; no prices",
+   "executable_quotes": "no",
+   "id": "hf_marketlens_resolved",
+   "licence": "CC BY 4.0",
+   "name": "Hugging Face marketlens/polymarket-resolved-markets (635k rows)",
+   "next": "metadata and category reference only",
+   "protected_window": "sample rows resolve 2026-02; full range unconfirmed",
+   "status": "AVAILABLE BUT LIMITED"
+  },
+  {
+   "evidence": "seven events, about 231 MB, none political; already evaluated in the first campaign; full archive is a metered API",
+   "executable_quotes": "yes",
+   "id": "marketlens_github_sample",
+   "licence": "CC BY 4.0",
+   "name": "Marketlens GitHub sample",
+   "next": "none",
+   "protected_window": "dates 2026-06-12..2026-09-10",
+   "status": "AVAILABLE BUT LIMITED"
+  },
+  {
+   "evidence": "README: \"we no longer offer unconditional free downloads\"; access by application with a testable hypothesis and a commitment to share findings; hourly files of about 2 to 3 GB, which exceeds the 2 GB session cap; no per-market extraction",
+   "executable_quotes": "yes (book and price_change with best_bid/best_ask)",
+   "id": "rocklabs",
+   "licence": "\"academic and research purposes\", LICENSE file unread",
+   "name": "rocklabs-io polymarket-dataset (book snapshots, price changes)",
+   "next": "ask whether per-market extraction exists before applying; otherwise unusable under our caps",
+   "protected_window": "covers the window: needs identity filtering before any read",
+   "status": "AUTHORIZATION REQUIRED"
+  },
+  {
+   "evidence": "free trial: \"5 file downloads total\"; free market and tag datasets; proprietary terms allow personal research, bar redistribution; schema unread; host not allowlisted",
+   "executable_quotes": "yes (quotes and order book channels listed, from 2025-10-11)",
+   "id": "telonex",
+   "licence": "proprietary, personal research allowed",
+   "name": "Telonex historical data",
+   "next": "read the schema and the file granularity before spending any of the 5 downloads",
+   "protected_window": "covers the window",
+   "status": "AVAILABLE BUT LIMITED"
+  },
+  {
+   "evidence": "crypto only; politics \"not covered yet\"; free tier has 3 days of history",
+   "executable_quotes": "yes",
+   "id": "polyorderbooks",
+   "licence": "unread",
+   "name": "PolyOrderbooks hosted API",
+   "next": "none",
+   "protected_window": "n/a",
+   "status": "UNAVAILABLE"
+  },
+  {
+   "evidence": "one data.tar.zst of 36 GiB: cannot be taken in 2 GB sessions; no quotes",
+   "executable_quotes": "no (trades)",
+   "id": "jon_becker",
+   "licence": "MIT code, data licence unstated",
+   "name": "Jon-Becker/prediction-market-analysis (36 GiB archive)",
+   "next": "none under the current resource profile",
+   "protected_window": "unknown",
+   "status": "UNAVAILABLE"
+  },
+  {
+   "evidence": "archive.pmxt.dev timed out twice on 2026-12-06; contents unverified",
+   "executable_quotes": "unknown",
+   "id": "pmxt",
+   "licence": "unknown",
+   "name": "PMXT archive",
+   "next": "none",
+   "protected_window": "unknown",
+   "status": "UNAVAILABLE"
+  },
+  {
+   "evidence": "docs list /historical/markets, /trades, candlesticks; terms not stated on the page",
+   "executable_quotes": "no (candlesticks and trades; no historical order book listed)",
+   "id": "kalshi_historical",
+   "licence": "unread",
+   "name": "Kalshi historical API",
+   "next": "a different venue is a new hypothesis, not this campaign",
+   "protected_window": "n/a (different venue)",
+   "status": "AVAILABLE BUT LIMITED"
+  },
+  {
+   "evidence": "used in experiments 1 and 2",
+   "executable_quotes": "no",
+   "id": "polygon_rpc",
+   "licence": "endpoint terms",
+   "name": "Polygon JSON-RPC (settlement proofs)",
+   "next": "none",
+   "protected_window": "outcome-bearing, used after journals are frozen",
+   "status": "VERIFIED AVAILABLE"
+  }
+ ],
+ "status_labels": [
+  "VERIFIED AVAILABLE",
+  "AVAILABLE BUT LIMITED",
+  "AUTHORIZATION REQUIRED",
+  "UNAVAILABLE"
+ ]
+}
