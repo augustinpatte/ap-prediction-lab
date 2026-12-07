@@ -103,8 +103,9 @@ def select_market(raw: dict, event: dict, settings: dict, *, observed: float, re
     return {'market': market, 'rule': fp, 'instants': instants}, None
 
 
-def select_universe(events: list[dict], settings: dict, *, observed: float, registry=None, consumed=None):
-    """Select from Gamma-shaped events (each with embedded `markets`). Returns (records, exclusion counts)."""
+def select_universe(events: list[dict], settings: dict, *, observed: float, registry=None, consumed=None, rejected: dict | None = None):
+    """Select from Gamma-shaped events (each with embedded `markets`). Returns (records, exclusion counts); `rejected`, if given, is
+    filled with {condition_id: reason} so a market admitted earlier can be disabled."""
     records, counts, seen = [], {}, set()
     for event in events:
         for raw in event.get('markets') or []:
@@ -114,6 +115,8 @@ def select_universe(events: list[dict], settings: dict, *, observed: float, regi
                 continue
             rec, why = select_market(raw, event, settings, observed=observed, registry=registry, consumed=consumed)
             if why:
+                if rejected is not None and cid:
+                    rejected[cid] = why
                 key = re.sub(r'[0-9]+', '#', why)
                 counts[key] = counts.get(key, 0) + 1
                 continue

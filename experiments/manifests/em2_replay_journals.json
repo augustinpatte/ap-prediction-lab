@@ -1,0 +1,994 @@
+{
+ "dataset_sha256": "380cc131ff5c817986b3d4311873a69fec17a97d5329b9163f99d93f90f9d6ca",
+ "frozen_model_sha256": "8a28a10e65f45f647455f3702b169ded6f55eb14f3ec87052c6e4f88895d5c39",
+ "journals": {
+  "ALL_NONSPORT:B1-FAV-BENCH": {
+   "counts": {
+    "admitted": 1277,
+    "books_rejected_by_contract": {},
+    "markets": 1277,
+    "no_data": 0,
+    "scheduled": 1277
+   },
+   "journal_sha256": "7aafe34b500cac1cdc6b00b881f9268d16565b6ebc94b08286631373d6af1437"
+  },
+  "ALL_NONSPORT:C5-HIER-1H": {
+   "counts": {
+    "admitted": 1277,
+    "books_rejected_by_contract": {
+     "row is not a valid two-sided quote": 165
+    },
+    "markets": 1277,
+    "no_data": 0,
+    "scheduled": 1277
+   },
+   "journal_sha256": "f7dd13e019f9a34a0aae7ac19ff4547ce3be7c231bc115e883894395b9ecd234"
+  },
+  "ALL_NONSPORT:C5-LOGISTIC-1H": {
+   "counts": {
+    "admitted": 1277,
+    "books_rejected_by_contract": {
+     "row is not a valid two-sided quote": 165
+    },
+    "markets": 1277,
+    "no_data": 0,
+    "scheduled": 1277
+   },
+   "journal_sha256": "3e99a0eaf960ff19ec41f61c96b74cc6946e8b36fd55136457894f47079e2700"
+  },
+  "ALL_NONSPORT:CAL60-30D": {
+   "counts": {
+    "admitted": 1277,
+    "books_rejected_by_contract": {},
+    "markets": 1277,
+    "no_data": 0,
+    "scheduled": 1277
+   },
+   "journal_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "ALL_NONSPORT:CAL70-24H": {
+   "counts": {
+    "admitted": 1277,
+    "books_rejected_by_contract": {
+     "row is not a valid two-sided quote": 32
+    },
+    "markets": 1277,
+    "no_data": 0,
+    "scheduled": 1277
+   },
+   "journal_sha256": "36ad61ba623dea408db6b94235d3ba129904101d66bce7b69e1f9f31845bbcb7"
+  },
+  "ALL_NONSPORT:CAL70-6H": {
+   "counts": {
+    "admitted": 1277,
+    "books_rejected_by_contract": {
+     "row is not a valid two-sided quote": 78
+    },
+    "markets": 1277,
+    "no_data": 0,
+    "scheduled": 1277
+   },
+   "journal_sha256": "6013480213ae95f0306fe4eddfa48c14c7686729dafa9ccb5fa86573e7ee0041"
+  },
+  "ALL_NONSPORT:EM1": {
+   "counts": {
+    "admitted": 1277,
+    "books_rejected_by_contract": {
+     "row is not a valid two-sided quote": 275
+    },
+    "markets": 1277,
+    "no_data": 0,
+    "scheduled": 8939
+   },
+   "journal_sha256": "d5197538578b99c35c2dd9dc03ad4d1ca2810010cd26664fecca24f64b70c4b7"
+  },
+  "ALL_NONSPORT:EM2-MF-0": {
+   "counts": {
+    "admitted": 1277,
+    "books_rejected_by_contract": {
+     "row is not a valid two-sided quote": 275
+    },
+    "markets": 1277,
+    "no_data": 0,
+    "scheduled": 8939
+   },
+   "journal_sha256": "8da92e5de476c2316ff045c4a865638c54bdf2dc9ce8f7af0ae86b20553d8d5d"
+  },
+  "ALL_NONSPORT:EM2-MF-A": {
+   "counts": {
+    "admitted": 1277,
+    "books_rejected_by_contract": {
+     "row is not a valid two-sided quote": 275
+    },
+    "markets": 1277,
+    "no_data": 0,
+    "scheduled": 8939
+   },
+   "journal_sha256": "98f202269924127cfb79fcf6ef38d9013e4c8ce71023ee7f030febfa177628e5"
+  },
+  "ALL_NONSPORT:EM2-MF-AX": {
+   "counts": {
+    "admitted": 1277,
+    "books_rejected_by_contract": {
+     "row is not a valid two-sided quote": 275
+    },
+    "markets": 1277,
+    "no_data": 0,
+    "scheduled": 8939
+   },
+   "journal_sha256": "981e1419174a001b0b4e7ef13a22e4d62d74b3926721bf62ecdd023326f5aad3"
+  },
+  "crypto_short:B1-FAV-BENCH": {
+   "counts": {
+    "admitted": 459,
+    "books_rejected_by_contract": {},
+    "markets": 459,
+    "no_data": 0,
+    "scheduled": 459
+   },
+   "journal_sha256": "b4430722fdd3b401613a2001b643bd6e3bd13beb0f6d429d60a720b6a3bbe463"
+  },
+  "crypto_short:C5-HIER-1H": {
+   "counts": {
+    "admitted": 459,
+    "books_rejected_by_contract": {
+     "row is not a valid two-sided quote": 17
+    },
+    "markets": 459,
+    "no_data": 0,
+    "scheduled": 459
+   },
+   "journal_sha256": "02dd951caa2ccbcf546e58644e6d15673d3f0a66419925d14e106d2444996b06"
+  },
+  "crypto_short:C5-LOGISTIC-1H": {
+   "counts": {
+    "admitted": 459,
+    "books_rejected_by_contract": {
+     "row is not a valid two-sided quote": 17
+    },
+    "markets": 459,
+    "no_data": 0,
+    "scheduled": 459
+   },
+   "journal_sha256": "2121ba371ea3d5a64c28e675c3aa549e4024fbd503d7fa0ab2505ade389859b0"
+  },
+  "crypto_short:CAL60-30D": {
+   "counts": {
+    "admitted": 459,
+    "books_rejected_by_contract": {},
+    "markets": 459,
+    "no_data": 0,
+    "scheduled": 459
+   },
+   "journal_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "crypto_short:CAL70-24H": {
+   "counts": {
+    "admitted": 459,
+    "books_rejected_by_contract": {
+     "row is not a valid two-sided quote": 6
+    },
+    "markets": 459,
+    "no_data": 0,
+    "scheduled": 459
+   },
+   "journal_sha256": "509bc115694a38ac1f86e7b03e21ae2fa8d69eee7d663da531b3a7ee4c67bd14"
+  },
+  "crypto_short:CAL70-6H": {
+   "counts": {
+    "admitted": 459,
+    "books_rejected_by_contract": {
+     "row is not a valid two-sided quote": 10
+    },
+    "markets": 459,
+    "no_data": 0,
+    "scheduled": 459
+   },
+   "journal_sha256": "879ccb49db086347675cb07956ed4077d07cdcdc481692859658237a61ab42d2"
+  },
+  "crypto_short:EM1": {
+   "counts": {
+    "admitted": 459,
+    "books_rejected_by_contract": {
+     "row is not a valid two-sided quote": 33
+    },
+    "markets": 459,
+    "no_data": 0,
+    "scheduled": 3213
+   },
+   "journal_sha256": "1d4fed30df024200a69428d01ab2d5d37edc05e5cdd70701dec81aa8f6ed00ca"
+  },
+  "crypto_short:EM2-MF-0": {
+   "counts": {
+    "admitted": 459,
+    "books_rejected_by_contract": {
+     "row is not a valid two-sided quote": 33
+    },
+    "markets": 459,
+    "no_data": 0,
+    "scheduled": 3213
+   },
+   "journal_sha256": "1e4628283edd43c7952abb728eee5f3ea52294720d086f0ebcc6a9a3ba375e73"
+  },
+  "crypto_short:EM2-MF-A": {
+   "counts": {
+    "admitted": 459,
+    "books_rejected_by_contract": {
+     "row is not a valid two-sided quote": 33
+    },
+    "markets": 459,
+    "no_data": 0,
+    "scheduled": 3213
+   },
+   "journal_sha256": "9e4fcf4d379940637727da878c8b5edad4c7da364ea104c5b80b13e14ad5ec89"
+  },
+  "crypto_short:EM2-MF-AX": {
+   "counts": {
+    "admitted": 459,
+    "books_rejected_by_contract": {
+     "row is not a valid two-sided quote": 33
+    },
+    "markets": 459,
+    "no_data": 0,
+    "scheduled": 3213
+   },
+   "journal_sha256": "d24cb441cf4fb8f7933168a9fdbb13a46ba5e50ba6b5eae1d69a2a2bfb4f93d1"
+  },
+  "economy:B1-FAV-BENCH": {
+   "counts": {
+    "admitted": 26,
+    "books_rejected_by_contract": {},
+    "markets": 26,
+    "no_data": 0,
+    "scheduled": 26
+   },
+   "journal_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "economy:C5-HIER-1H": {
+   "counts": {
+    "admitted": 26,
+    "books_rejected_by_contract": {},
+    "markets": 26,
+    "no_data": 0,
+    "scheduled": 26
+   },
+   "journal_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "economy:C5-LOGISTIC-1H": {
+   "counts": {
+    "admitted": 26,
+    "books_rejected_by_contract": {},
+    "markets": 26,
+    "no_data": 0,
+    "scheduled": 26
+   },
+   "journal_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "economy:CAL60-30D": {
+   "counts": {
+    "admitted": 26,
+    "books_rejected_by_contract": {},
+    "markets": 26,
+    "no_data": 0,
+    "scheduled": 26
+   },
+   "journal_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "economy:CAL70-24H": {
+   "counts": {
+    "admitted": 26,
+    "books_rejected_by_contract": {},
+    "markets": 26,
+    "no_data": 0,
+    "scheduled": 26
+   },
+   "journal_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "economy:CAL70-6H": {
+   "counts": {
+    "admitted": 26,
+    "books_rejected_by_contract": {},
+    "markets": 26,
+    "no_data": 0,
+    "scheduled": 26
+   },
+   "journal_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "economy:EM1": {
+   "counts": {
+    "admitted": 26,
+    "books_rejected_by_contract": {},
+    "markets": 26,
+    "no_data": 0,
+    "scheduled": 182
+   },
+   "journal_sha256": "5df6e7107cae57eb61f926b79441ede018fb8f005b9ff55158dce7ff2dbf7642"
+  },
+  "economy:EM2-MF-0": {
+   "counts": {
+    "admitted": 26,
+    "books_rejected_by_contract": {},
+    "markets": 26,
+    "no_data": 0,
+    "scheduled": 182
+   },
+   "journal_sha256": "6d47871be928ee3456bedef4875b408ec366512257124f1d714f8a5da2104e58"
+  },
+  "economy:EM2-MF-A": {
+   "counts": {
+    "admitted": 26,
+    "books_rejected_by_contract": {},
+    "markets": 26,
+    "no_data": 0,
+    "scheduled": 182
+   },
+   "journal_sha256": "18f4277b436ffb506bfd75ec184e840a6b1d01ca7bd604feee3a33fe56e5d92d"
+  },
+  "economy:EM2-MF-AX": {
+   "counts": {
+    "admitted": 26,
+    "books_rejected_by_contract": {},
+    "markets": 26,
+    "no_data": 0,
+    "scheduled": 182
+   },
+   "journal_sha256": "3b7aabfd9e690c14079232b4bc9f0132d1e6beaa705e732456e1795b545de318"
+  },
+  "finance:B1-FAV-BENCH": {
+   "counts": {
+    "admitted": 73,
+    "books_rejected_by_contract": {},
+    "markets": 73,
+    "no_data": 0,
+    "scheduled": 73
+   },
+   "journal_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "finance:C5-HIER-1H": {
+   "counts": {
+    "admitted": 73,
+    "books_rejected_by_contract": {},
+    "markets": 73,
+    "no_data": 0,
+    "scheduled": 73
+   },
+   "journal_sha256": "e28eb1fc40bf850433fb6618f206529c55281b4737ed2614618f3de0d4c0741d"
+  },
+  "finance:C5-LOGISTIC-1H": {
+   "counts": {
+    "admitted": 73,
+    "books_rejected_by_contract": {},
+    "markets": 73,
+    "no_data": 0,
+    "scheduled": 73
+   },
+   "journal_sha256": "0b41d1741df75cf4ec74049275ccd447b635d1c6284d8214416dad72fba03b88"
+  },
+  "finance:CAL60-30D": {
+   "counts": {
+    "admitted": 73,
+    "books_rejected_by_contract": {},
+    "markets": 73,
+    "no_data": 0,
+    "scheduled": 73
+   },
+   "journal_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "finance:CAL70-24H": {
+   "counts": {
+    "admitted": 73,
+    "books_rejected_by_contract": {},
+    "markets": 73,
+    "no_data": 0,
+    "scheduled": 73
+   },
+   "journal_sha256": "faccc9b56c719e1f0abc2176d1f9b54355ede0d48e6dd4dc64ec6650a7206b30"
+  },
+  "finance:CAL70-6H": {
+   "counts": {
+    "admitted": 73,
+    "books_rejected_by_contract": {},
+    "markets": 73,
+    "no_data": 0,
+    "scheduled": 73
+   },
+   "journal_sha256": "f06d2b4e2d87498b7f88262edda042d2cf4263b801299541bf81ac380b304cac"
+  },
+  "finance:EM1": {
+   "counts": {
+    "admitted": 73,
+    "books_rejected_by_contract": {},
+    "markets": 73,
+    "no_data": 0,
+    "scheduled": 511
+   },
+   "journal_sha256": "ec9197fa458f86679070fb6e6b58223a10ebf3ed05cad596ec8c4f6cf1672939"
+  },
+  "finance:EM2-MF-0": {
+   "counts": {
+    "admitted": 73,
+    "books_rejected_by_contract": {},
+    "markets": 73,
+    "no_data": 0,
+    "scheduled": 511
+   },
+   "journal_sha256": "a005812b431c2b5fb8846f8255e23d71c8aa0ea41f5a14ab9a5a9db7856a7df6"
+  },
+  "finance:EM2-MF-A": {
+   "counts": {
+    "admitted": 73,
+    "books_rejected_by_contract": {},
+    "markets": 73,
+    "no_data": 0,
+    "scheduled": 511
+   },
+   "journal_sha256": "3352dcb5791d05710bf020f21855b5736ce3ef2ad729ea6585b325054e7f3465"
+  },
+  "finance:EM2-MF-AX": {
+   "counts": {
+    "admitted": 73,
+    "books_rejected_by_contract": {},
+    "markets": 73,
+    "no_data": 0,
+    "scheduled": 511
+   },
+   "journal_sha256": "c38599d2ed7ea44662965e02c46a9c39c99cfe31fd7acc02fda224acbe395c0c"
+  },
+  "geopolitics:B1-FAV-BENCH": {
+   "counts": {
+    "admitted": 7,
+    "books_rejected_by_contract": {},
+    "markets": 7,
+    "no_data": 0,
+    "scheduled": 7
+   },
+   "journal_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "geopolitics:C5-HIER-1H": {
+   "counts": {
+    "admitted": 7,
+    "books_rejected_by_contract": {},
+    "markets": 7,
+    "no_data": 0,
+    "scheduled": 7
+   },
+   "journal_sha256": "e9c4afb1a101369dbf8e14d081a5a9a33636f740cef5387617c433e60358fc0c"
+  },
+  "geopolitics:C5-LOGISTIC-1H": {
+   "counts": {
+    "admitted": 7,
+    "books_rejected_by_contract": {},
+    "markets": 7,
+    "no_data": 0,
+    "scheduled": 7
+   },
+   "journal_sha256": "bbda595e2622c8a4c1520d4d865e92ff4485c4ab84df5bf527a5c4647b635df5"
+  },
+  "geopolitics:CAL60-30D": {
+   "counts": {
+    "admitted": 7,
+    "books_rejected_by_contract": {},
+    "markets": 7,
+    "no_data": 0,
+    "scheduled": 7
+   },
+   "journal_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "geopolitics:CAL70-24H": {
+   "counts": {
+    "admitted": 7,
+    "books_rejected_by_contract": {},
+    "markets": 7,
+    "no_data": 0,
+    "scheduled": 7
+   },
+   "journal_sha256": "04541b97d3dd66254f7a87fa0a59e2916914bef5460fa57bcb3bbdd216052b8d"
+  },
+  "geopolitics:CAL70-6H": {
+   "counts": {
+    "admitted": 7,
+    "books_rejected_by_contract": {
+     "row is not a valid two-sided quote": 2
+    },
+    "markets": 7,
+    "no_data": 0,
+    "scheduled": 7
+   },
+   "journal_sha256": "97075f1fc3d62f54b956699a3e8863b816408b2079d9008dd0c5dba0eebb4108"
+  },
+  "geopolitics:EM1": {
+   "counts": {
+    "admitted": 7,
+    "books_rejected_by_contract": {
+     "row is not a valid two-sided quote": 2
+    },
+    "markets": 7,
+    "no_data": 0,
+    "scheduled": 49
+   },
+   "journal_sha256": "2e474516b857f7788f006ebc64ed6fcf32e3cd9e920659c4d2ddaf36a31e7f94"
+  },
+  "geopolitics:EM2-MF-0": {
+   "counts": {
+    "admitted": 7,
+    "books_rejected_by_contract": {
+     "row is not a valid two-sided quote": 2
+    },
+    "markets": 7,
+    "no_data": 0,
+    "scheduled": 49
+   },
+   "journal_sha256": "19f936634d3589e7f11661942c0e49bc933df4f0775a9774e87a368b94845a7f"
+  },
+  "geopolitics:EM2-MF-A": {
+   "counts": {
+    "admitted": 7,
+    "books_rejected_by_contract": {
+     "row is not a valid two-sided quote": 2
+    },
+    "markets": 7,
+    "no_data": 0,
+    "scheduled": 49
+   },
+   "journal_sha256": "aa0ccf971d5380b89d2eed6301fd822536edf4759c13bf943b401ab0bdd7f18b"
+  },
+  "geopolitics:EM2-MF-AX": {
+   "counts": {
+    "admitted": 7,
+    "books_rejected_by_contract": {
+     "row is not a valid two-sided quote": 2
+    },
+    "markets": 7,
+    "no_data": 0,
+    "scheduled": 49
+   },
+   "journal_sha256": "22be0b049f81cd57691cd243c34b13929ecbfc736b6fd90732d7906df95f716e"
+  },
+  "politics:B1-FAV-BENCH": {
+   "counts": {
+    "admitted": 9,
+    "books_rejected_by_contract": {},
+    "markets": 9,
+    "no_data": 0,
+    "scheduled": 9
+   },
+   "journal_sha256": "cd8d0686c4f20f74f541f1476c77c3ff658ee152bb3ce9d210eb4928b5aada74"
+  },
+  "politics:C5-HIER-1H": {
+   "counts": {
+    "admitted": 9,
+    "books_rejected_by_contract": {},
+    "markets": 9,
+    "no_data": 0,
+    "scheduled": 9
+   },
+   "journal_sha256": "8e55366a684f54514d6878aa6de6be0a8a9f4eff96611fcf7fd4b7a4aa3749d7"
+  },
+  "politics:C5-LOGISTIC-1H": {
+   "counts": {
+    "admitted": 9,
+    "books_rejected_by_contract": {},
+    "markets": 9,
+    "no_data": 0,
+    "scheduled": 9
+   },
+   "journal_sha256": "c8999d5a99d1e58a1fb92f0cee032e2b8682bdce958b67f2d5c446f0b6d3272c"
+  },
+  "politics:CAL60-30D": {
+   "counts": {
+    "admitted": 9,
+    "books_rejected_by_contract": {},
+    "markets": 9,
+    "no_data": 0,
+    "scheduled": 9
+   },
+   "journal_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "politics:CAL70-24H": {
+   "counts": {
+    "admitted": 9,
+    "books_rejected_by_contract": {},
+    "markets": 9,
+    "no_data": 0,
+    "scheduled": 9
+   },
+   "journal_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "politics:CAL70-6H": {
+   "counts": {
+    "admitted": 9,
+    "books_rejected_by_contract": {},
+    "markets": 9,
+    "no_data": 0,
+    "scheduled": 9
+   },
+   "journal_sha256": "8904d0e159b9d2903de33200a1183a666ed40f6798ce52ed56bd34ca990d45c8"
+  },
+  "politics:EM1": {
+   "counts": {
+    "admitted": 9,
+    "books_rejected_by_contract": {},
+    "markets": 9,
+    "no_data": 0,
+    "scheduled": 63
+   },
+   "journal_sha256": "4bb7c5e04bb8fb5e9a9fc02b3ba84b4faa9be5a5ab09ffa8a73908b39c0caa72"
+  },
+  "politics:EM2-MF-0": {
+   "counts": {
+    "admitted": 9,
+    "books_rejected_by_contract": {},
+    "markets": 9,
+    "no_data": 0,
+    "scheduled": 63
+   },
+   "journal_sha256": "7663b12c10c4ec8d942d17efec4d47446e3b2d0b8fc7a8a8e1c3bbb0a39eb3f0"
+  },
+  "politics:EM2-MF-A": {
+   "counts": {
+    "admitted": 9,
+    "books_rejected_by_contract": {},
+    "markets": 9,
+    "no_data": 0,
+    "scheduled": 63
+   },
+   "journal_sha256": "9599e17e75acfc3d7cc416388e4a749a060895346574cda929118c57619cf3fa"
+  },
+  "politics:EM2-MF-AX": {
+   "counts": {
+    "admitted": 9,
+    "books_rejected_by_contract": {},
+    "markets": 9,
+    "no_data": 0,
+    "scheduled": 63
+   },
+   "journal_sha256": "23859ce56934e86399c08d9910b0da6253af3af51ed2d5587dd9f81b2fba6fe9"
+  },
+  "pop-culture:B1-FAV-BENCH": {
+   "counts": {
+    "admitted": 55,
+    "books_rejected_by_contract": {},
+    "markets": 55,
+    "no_data": 0,
+    "scheduled": 55
+   },
+   "journal_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "pop-culture:C5-HIER-1H": {
+   "counts": {
+    "admitted": 55,
+    "books_rejected_by_contract": {
+     "row is not a valid two-sided quote": 6
+    },
+    "markets": 55,
+    "no_data": 0,
+    "scheduled": 55
+   },
+   "journal_sha256": "767fc1e9b289cf4dd1b3758c24cfe7e787eedd655c844cec7be804886d8568c4"
+  },
+  "pop-culture:C5-LOGISTIC-1H": {
+   "counts": {
+    "admitted": 55,
+    "books_rejected_by_contract": {
+     "row is not a valid two-sided quote": 6
+    },
+    "markets": 55,
+    "no_data": 0,
+    "scheduled": 55
+   },
+   "journal_sha256": "1485110ea3695533c8a1c03a165f05a3a658a47e21f9120d41ae45857862a5b3"
+  },
+  "pop-culture:CAL60-30D": {
+   "counts": {
+    "admitted": 55,
+    "books_rejected_by_contract": {},
+    "markets": 55,
+    "no_data": 0,
+    "scheduled": 55
+   },
+   "journal_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "pop-culture:CAL70-24H": {
+   "counts": {
+    "admitted": 55,
+    "books_rejected_by_contract": {
+     "row is not a valid two-sided quote": 8
+    },
+    "markets": 55,
+    "no_data": 0,
+    "scheduled": 55
+   },
+   "journal_sha256": "9b34fb22dddd3cb785f9bc69dedb38d517ce44e4d91ea38571a90255fb934c46"
+  },
+  "pop-culture:CAL70-6H": {
+   "counts": {
+    "admitted": 55,
+    "books_rejected_by_contract": {
+     "row is not a valid two-sided quote": 6
+    },
+    "markets": 55,
+    "no_data": 0,
+    "scheduled": 55
+   },
+   "journal_sha256": "46b58b2a00f54f9734ba8234a91ac0763074b8df706a17aeb4a28f8858890ab9"
+  },
+  "pop-culture:EM1": {
+   "counts": {
+    "admitted": 55,
+    "books_rejected_by_contract": {
+     "row is not a valid two-sided quote": 20
+    },
+    "markets": 55,
+    "no_data": 0,
+    "scheduled": 385
+   },
+   "journal_sha256": "c0ae36f79ac7a2fa3ac2a0bfa61b366e7594faad195ade49fd994904eeb24ace"
+  },
+  "pop-culture:EM2-MF-0": {
+   "counts": {
+    "admitted": 55,
+    "books_rejected_by_contract": {
+     "row is not a valid two-sided quote": 20
+    },
+    "markets": 55,
+    "no_data": 0,
+    "scheduled": 385
+   },
+   "journal_sha256": "9538818e77a98982d6b019a0d43036a98834d9d917cf2b61e55dfdf3296309e2"
+  },
+  "pop-culture:EM2-MF-A": {
+   "counts": {
+    "admitted": 55,
+    "books_rejected_by_contract": {
+     "row is not a valid two-sided quote": 20
+    },
+    "markets": 55,
+    "no_data": 0,
+    "scheduled": 385
+   },
+   "journal_sha256": "572011a2509e4c8b3ffd552c2a1802b169a7d41030a9346771c0aba2006409e3"
+  },
+  "pop-culture:EM2-MF-AX": {
+   "counts": {
+    "admitted": 55,
+    "books_rejected_by_contract": {
+     "row is not a valid two-sided quote": 20
+    },
+    "markets": 55,
+    "no_data": 0,
+    "scheduled": 385
+   },
+   "journal_sha256": "8179bfe573c46a7775095555b1c3ffd3a6fe51abc41afc8ace5fedff532f6087"
+  },
+  "tech:B1-FAV-BENCH": {
+   "counts": {
+    "admitted": 2,
+    "books_rejected_by_contract": {},
+    "markets": 2,
+    "no_data": 0,
+    "scheduled": 2
+   },
+   "journal_sha256": "45785616595549592dc25efc14f54e16b8424e147c28e64620a8dc9f21c1dc3b"
+  },
+  "tech:C5-HIER-1H": {
+   "counts": {
+    "admitted": 2,
+    "books_rejected_by_contract": {},
+    "markets": 2,
+    "no_data": 0,
+    "scheduled": 2
+   },
+   "journal_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "tech:C5-LOGISTIC-1H": {
+   "counts": {
+    "admitted": 2,
+    "books_rejected_by_contract": {},
+    "markets": 2,
+    "no_data": 0,
+    "scheduled": 2
+   },
+   "journal_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "tech:CAL60-30D": {
+   "counts": {
+    "admitted": 2,
+    "books_rejected_by_contract": {},
+    "markets": 2,
+    "no_data": 0,
+    "scheduled": 2
+   },
+   "journal_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "tech:CAL70-24H": {
+   "counts": {
+    "admitted": 2,
+    "books_rejected_by_contract": {},
+    "markets": 2,
+    "no_data": 0,
+    "scheduled": 2
+   },
+   "journal_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "tech:CAL70-6H": {
+   "counts": {
+    "admitted": 2,
+    "books_rejected_by_contract": {},
+    "markets": 2,
+    "no_data": 0,
+    "scheduled": 2
+   },
+   "journal_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "tech:EM1": {
+   "counts": {
+    "admitted": 2,
+    "books_rejected_by_contract": {},
+    "markets": 2,
+    "no_data": 0,
+    "scheduled": 14
+   },
+   "journal_sha256": "ea252ba8f035cdafbd6880f90dfa8e820d80c4e1500cf47b714d8a278aed6b74"
+  },
+  "tech:EM2-MF-0": {
+   "counts": {
+    "admitted": 2,
+    "books_rejected_by_contract": {},
+    "markets": 2,
+    "no_data": 0,
+    "scheduled": 14
+   },
+   "journal_sha256": "b202e31e9f9deaaa9381fbe3dcc39a3908cf6cfe0189d0913f593eead84ad390"
+  },
+  "tech:EM2-MF-A": {
+   "counts": {
+    "admitted": 2,
+    "books_rejected_by_contract": {},
+    "markets": 2,
+    "no_data": 0,
+    "scheduled": 14
+   },
+   "journal_sha256": "37762cdbdb10148eeb3d9faa8904e0edc4f1120238aec87e02faed06f506d55f"
+  },
+  "tech:EM2-MF-AX": {
+   "counts": {
+    "admitted": 2,
+    "books_rejected_by_contract": {},
+    "markets": 2,
+    "no_data": 0,
+    "scheduled": 14
+   },
+   "journal_sha256": "5a1c59ae3576fec1dc445c788871ac9d1806f677463d8d1c047a61b0ae1c2d23"
+  },
+  "weather:B1-FAV-BENCH": {
+   "counts": {
+    "admitted": 646,
+    "books_rejected_by_contract": {},
+    "markets": 646,
+    "no_data": 0,
+    "scheduled": 646
+   },
+   "journal_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "weather:C5-HIER-1H": {
+   "counts": {
+    "admitted": 646,
+    "books_rejected_by_contract": {
+     "row is not a valid two-sided quote": 142
+    },
+    "markets": 646,
+    "no_data": 0,
+    "scheduled": 646
+   },
+   "journal_sha256": "b6fe697cd6364a20db141ff7b5c5dcc34499d79f928148b9d715359368c16b28"
+  },
+  "weather:C5-LOGISTIC-1H": {
+   "counts": {
+    "admitted": 646,
+    "books_rejected_by_contract": {
+     "row is not a valid two-sided quote": 142
+    },
+    "markets": 646,
+    "no_data": 0,
+    "scheduled": 646
+   },
+   "journal_sha256": "6d8fb29dfd8205bdfb302b8374479f2290a6b6ea6d7b0cd6f0b3c39054a37ea6"
+  },
+  "weather:CAL60-30D": {
+   "counts": {
+    "admitted": 646,
+    "books_rejected_by_contract": {},
+    "markets": 646,
+    "no_data": 0,
+    "scheduled": 646
+   },
+   "journal_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "weather:CAL70-24H": {
+   "counts": {
+    "admitted": 646,
+    "books_rejected_by_contract": {
+     "row is not a valid two-sided quote": 18
+    },
+    "markets": 646,
+    "no_data": 0,
+    "scheduled": 646
+   },
+   "journal_sha256": "cd76c88ea059b6eff4104670072b08190275fe9085da215ae46967d4da9390a3"
+  },
+  "weather:CAL70-6H": {
+   "counts": {
+    "admitted": 646,
+    "books_rejected_by_contract": {
+     "row is not a valid two-sided quote": 60
+    },
+    "markets": 646,
+    "no_data": 0,
+    "scheduled": 646
+   },
+   "journal_sha256": "03222612bf977adc56df2a340c0987518ae1e431f08fc283747118137f9254ff"
+  },
+  "weather:EM1": {
+   "counts": {
+    "admitted": 646,
+    "books_rejected_by_contract": {
+     "row is not a valid two-sided quote": 220
+    },
+    "markets": 646,
+    "no_data": 0,
+    "scheduled": 4522
+   },
+   "journal_sha256": "df4d1fb70f614850704b6175568a8fc1f842efcadf581fa8edd760a69dcf7f6f"
+  },
+  "weather:EM2-MF-0": {
+   "counts": {
+    "admitted": 646,
+    "books_rejected_by_contract": {
+     "row is not a valid two-sided quote": 220
+    },
+    "markets": 646,
+    "no_data": 0,
+    "scheduled": 4522
+   },
+   "journal_sha256": "c28a8e794c74ca1bc73c5aa14c3e07761d075e42adf1f0d298cfce6d5b703fc1"
+  },
+  "weather:EM2-MF-A": {
+   "counts": {
+    "admitted": 646,
+    "books_rejected_by_contract": {
+     "row is not a valid two-sided quote": 220
+    },
+    "markets": 646,
+    "no_data": 0,
+    "scheduled": 4522
+   },
+   "journal_sha256": "90c053f77f091a0a6016faa55abaa54671570a49df5df85b3af34f9a5b12a570"
+  },
+  "weather:EM2-MF-AX": {
+   "counts": {
+    "admitted": 646,
+    "books_rejected_by_contract": {
+     "row is not a valid two-sided quote": 220
+    },
+    "markets": 646,
+    "no_data": 0,
+    "scheduled": 4522
+   },
+   "journal_sha256": "dc4aff03cf3bce8c2f8112c0ab67bae5a0608b24e745397d9b0050e44d0c9579"
+  }
+ },
+ "outcomes_read_before_this_record_by_this_run": false,
+ "strategy_config_hashes": {
+  "B1-FAV-BENCH": "afa083b2393195cac3e6ffecddc88a0fa8be54e79ef71efaa84e50921b128242",
+  "C5-HIER-1H": "730ed62247846ad39c64ba8fe86bf7e359b7d46aa6f25634665d83933cdff198",
+  "C5-LOGISTIC-1H": "c8ca86eefc6f3565eb4edb26c1521a5dbabf4d2ce4817e47b0dfb23691089b70",
+  "CAL60-30D": "7387896fd82b96b6326994ba783b191fc8df06b08b591fcf94f3356b697f7be5",
+  "CAL70-24H": "314df0750c5d17d29551ce01a296f0f236389fa1234bd80cb249a11ac7006394",
+  "CAL70-6H": "7e33eecc41f313538ee7a78e4a9d236300cf181672dfeda22602c2424e57041f",
+  "EM1": "72ded11b60681c5a26ef0c26d8edcf0427276bca9c917e72ac0c8775277a73a3",
+  "EM2-MF-0": "20ec3ec7a5e6d8e0cd00c1560d9ecbd048d80f2d4f979f431cf91f2f0e62b8e9",
+  "EM2-MF-A": "71e4f9ccccff4ad4d3d744782c7cc2c468e98dca03c04c6330f04269ae490206",
+  "EM2-MF-AX": "01eaac0fcc8907806d42dc422ec88f43ecd6c7835e059d8d061a2f647da62453"
+ },
+ "written_utc": "2026-12-07T16:52:44.437379+00:00"
+}

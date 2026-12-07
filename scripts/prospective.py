@@ -7,6 +7,7 @@
   run       the collector. REFUSES unless the provider-permission record is valid AND the registration is frozen AND no refusal is latched.
   settle    verify and apply on-chain settlements of open positions (Vike pointers within quota, Polygon read-only RPC).
   report    descriptive aggregate report and dashboard refresh from local files only.
+  maintain  settle, then report, once, in the foreground, by hand. No scheduler, no collection.
   forecast  resource forecast from result files.
 """
 from __future__ import annotations
@@ -301,7 +302,14 @@ def cmd_forecast(s, args):
     return {'written': 'reports/prospective/resource_forecast.{json,md}'}
 
 
-COMMANDS = {'status': cmd_status, 'setup': cmd_setup, 'freeze': cmd_freeze, 'simulate': cmd_simulate, 'run': cmd_run, 'settle': cmd_settle,
+def cmd_maintain(s, args):
+    """Settle then report, once. Settlement uses its existing quota and RPC rules; nothing is scheduled and nothing is collected."""
+    if not (s['_state_dir'] / 'state.db').exists():
+        return {'maintain': 'no collection state exists yet; nothing to settle or report'}
+    return {'settle': cmd_settle(s, args), 'report': cmd_report(s, args)}
+
+
+COMMANDS = {'maintain': cmd_maintain, 'status': cmd_status, 'setup': cmd_setup, 'freeze': cmd_freeze, 'simulate': cmd_simulate, 'run': cmd_run, 'settle': cmd_settle,
             'report': cmd_report, 'forecast': cmd_forecast}
 
 

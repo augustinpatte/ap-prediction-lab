@@ -116,6 +116,7 @@ def run() -> dict:
     frozen = json.loads((ROOT / 'experiments/manifests/frozen_v3_candidates.json').read_text())['body']['entry_model']
     summary = {
         'label': 'DIAGNOSTIC on the consumed experiment 2 journal. Not tuned on, not independent evidence.',
+        'attribution': 'Quote data © Vike (vike.io).',
         'journal': {'file': db_path.name, 'sha256': sha_file(db_path), 'arm': ARM},
         'primary_domains': list(PRIMARY_DOMAINS),
         'usable_decisions': len(domain), 'model_evaluations': len(evaluated), 'not_evaluated': len(skipped),

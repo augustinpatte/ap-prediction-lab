@@ -181,10 +181,11 @@ def time_weighted_utilization(marks, now, initial_capital):
 
 
 class Engine:
-    def __init__(self, path, bundle, *, strict_observations=False, arms=None, initial_capital=1000., decision_book_max_age=60, research_mode=False, execution_book_max_age=60, strategy=None):
+    def __init__(self, path, bundle, *, strict_observations=False, arms=None, initial_capital=1000., decision_book_max_age=60, research_mode=False, execution_book_max_age=60, strategy=None, context_provider=None):
         self.db = sqlite3.connect(str(path))
         # A multi-strategy run supplies a frozen appl.multi_strategy Strategy; without one the legacy EM1 model path below is unchanged.
         self.strategy = strategy
+        self.context_provider = context_provider        # (market_id, decision_ts) -> dict, only for strategies that need history
         self.db.row_factory = sqlite3.Row
         try:
             check = [row[0] for row in self.db.execute('PRAGMA quick_check')]
@@ -391,7 +392,7 @@ class Engine:
             parsed[side] = (bids[0][0], asks[0][0])
             quotes[side] = QuoteView(bids[0][0], asks[0][0], float(bids[0][1]), float(asks[0][1]), books[side].get('received_at'))
         inp = PointInTimeInput(market_id, market['event_id'], market['category'], horizon, due, float(reference['value']),
-                               quotes, tuple(market['tokens']))
+                               quotes, tuple(market['tokens']), self.context_provider(market_id, due) if self.context_provider else {})
         dec = self.strategy.decide(inp)
         base.update(strategy_id=dec.strategy_id, strategy_config_hash=dec.config_hash, strategy_invoked=dec.invoked,
                     strategy_decision=dec.to_record(),

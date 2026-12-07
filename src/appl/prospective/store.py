@@ -124,6 +124,10 @@ class Store:
             created += self.add_task(key, 'decision', m['id'], h, None, due - lead, due, m['tier'])
         return {'created': created, 'superseded': superseded}
 
+    def supersede_market(self, market, reason, now):
+        self.db.execute("UPDATE tasks SET status='superseded', reason=?, finished=? WHERE market=? AND kind='decision' AND status='pending'",
+                        (reason[:80], now, market))
+
     def due_tasks(self, now: float, limit: int = 50) -> list[sqlite3.Row]:
         return self.db.execute("SELECT * FROM tasks WHERE status='pending' AND next_at<=? ORDER BY next_at, tier, key LIMIT ?", (now, limit)).fetchall()
 
@@ -215,6 +219,9 @@ class Store:
 
     def add_closed_gap(self, start, end, reason):
         self.db.execute('INSERT INTO gaps (start_ts,end_ts,reason) VALUES (?,?,?)', (start, end, reason))
+
+    def all_gaps(self) -> list[tuple]:
+        return [(r['start_ts'], r['end_ts']) for r in self.db.execute('SELECT start_ts,end_ts FROM gaps ORDER BY id')]
 
     def gap_overlapping(self, a, b):
         r = self.db.execute('SELECT reason FROM gaps WHERE start_ts<=? AND (end_ts IS NULL OR end_ts>=?) ORDER BY id LIMIT 1', (b, a)).fetchone()

@@ -347,7 +347,7 @@ def test_all_nine_registered_strategies_run_unchanged_through_the_same_pipeline(
     real = registered.load(ROOT, cfg.load(ROOT))
     life, *_ = sim.simulate(ROOT, tmp_path / 'all', real, hours=50)
     try:
-        assert set(life.engines.engines) == set(real) and len(real) == 9
+        assert set(life.engines.engines) == {sid + c for sid in real for c in ('', '@secondary', '@exploratory')} and len(real) == 9
         em1 = decisions(life, 'EM1')
         horizons = {k.rsplit(':', 1)[1] for k in em1}
         assert {'24h', '6h', '1h'} <= horizons

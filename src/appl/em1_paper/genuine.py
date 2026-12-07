@@ -86,6 +86,9 @@ class QuoteTable:
         cover = r.get('coverage')
         if cover and not (cover[0] <= at_ms < cover[1] and r['local_ts'][i] >= cover[0]):
             return None
+        # A recording gap between the row and the instant means the book may have changed unseen: no state exists.
+        if any(a <= at_ms and b > r['local_ts'][i] for a, b in self.source.gaps_ms):
+            return None
         return i
 
     def first_valid_index(self, token, lo_ms, hi_ms):
@@ -297,7 +300,7 @@ class Replay:
 
 
 def run(markets, table, bundle, *, arms, initial_capital=1000., db_path=':memory:', max_decision_age=86400,
-        horizons=None, exec_mode='first_row_in_window', strategy=None, configuration=CONFIGURATION_R1, window=None):
+        horizons=None, exec_mode='first_row_in_window', strategy=None, configuration=CONFIGURATION_R1, window=None, context_provider=None):
     """Run the genuine frozen-model replay to completion. Returns (engine, counts); the caller closes the engine.
 
     markets: dicts with id, event_id, end (epoch s), category, tokens [A, B], outcomes.
@@ -305,7 +308,7 @@ def run(markets, table, bundle, *, arms, initial_capital=1000., db_path=':memory
     """
     engine = Engine(db_path, bundle, arms=arms, initial_capital=initial_capital, decision_book_max_age=max_decision_age,
                     research_mode=True, execution_book_max_age=max_decision_age if exec_mode == 'state_in_force' else 60,
-                    strategy=strategy)
+                    strategy=strategy, context_provider=context_provider)
     replay = Replay(engine, markets, table, horizons, exec_mode, configuration, window=window)
     replay.admit_all()
     replay.step()

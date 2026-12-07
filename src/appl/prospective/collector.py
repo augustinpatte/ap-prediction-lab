@@ -84,7 +84,6 @@ class Collector:
         self._last_advance = -1e18
         self._last_frontier = None
         self._last_sync = {}
-        self._bytes_accounted = 0
         self.stopped = None
         self.log = []
 
@@ -249,9 +248,15 @@ class Collector:
             self._note_failure(now, str(exc))
             return None
         self._account_listing(now)
-        records, counts = selector.select_universe(events, self.s, observed=now, registry=self.registry, consumed=self.consumed)
+        now = self.clock.now()          # metadata is known from its RECEIPT, not from when the listing was requested
+        rejected = {}
+        records, counts = selector.select_universe(events, self.s, observed=now, registry=self.registry, consumed=self.consumed, rejected=rejected)
+        self._disable(rejected, now)
+        disabled = self.store.get('disabled_markets') or {}
         changes = {}
         for rec in records:
+            if rec['market']['id'] in disabled:          # once inadmissible it stays out: no silent re-entry
+                continue
             kind = self.store.upsert_market(rec, now)
             changes[kind] = changes.get(kind, 0) + 1
             if kind != 'unchanged':
@@ -264,6 +269,19 @@ class Collector:
         self.store.save('last_refresh', now)
         self.store.save('last_selection', {'at': now, 'admitted': len(records), 'excluded': counts, 'changes': changes})
         return {'admitted': len(records), 'excluded': counts, 'changes': changes}
+
+    def _disable(self, rejected: dict, now):
+        """Markets admitted earlier that the same rules now refuse. `no_future_decision_instant` only means every instant has passed.
+        A market missing from a listing is NOT disabled: listings are capped, so absence proves nothing."""
+        disabled = self.store.get('disabled_markets') or {}
+        for cid, why in sorted(rejected.items()):
+            if why == 'no_future_decision_instant' or cid in disabled or self.store.first_seen(cid) is None:
+                continue
+            disabled[cid] = {'reason': why, 'at': now}
+            self.store.supersede_market(cid, 'inadmissible:' + why, now)
+            self.engines.disable(cid)
+            self.store.note_quality(now, 'disabled', why)
+        self.store.save('disabled_markets', disabled)
 
     # ---- tasks -------------------------------------------------------------------------------------------------------------------------
     def expire(self, now):
@@ -327,6 +345,7 @@ class Collector:
         if not force and now - self._last_advance < 5:
             return None
         markets = self.store.latest_markets()
+        self.engines.set_gaps(self.store.all_gaps())
         result = self.engines.advance(markets, frontier)
         self._last_advance, self._last_frontier = now, frontier
         window = self.o['exec_window_seconds']
@@ -369,9 +388,10 @@ class Collector:
             self.store.save('compacted_day', day)
         if self.ledger is not None:
             total = sum(r['bytes'] for r in self.store.db.execute('SELECT bytes FROM usage'))
-            if total > self._bytes_accounted:
-                self.ledger.add('prospective collector', total - self._bytes_accounted, f"run {self.s['run_id']}")
-                self._bytes_accounted = total
+            accounted = self.store.get('ledger_bytes_accounted') or 0          # persisted: a restart must not count earlier bytes again
+            if total > accounted:
+                self.ledger.add('prospective collector', total - accounted, f"run {self.s['run_id']}")
+                self.store.save('ledger_bytes_accounted', total)
             if self.max_download_gb is not None and self.ledger.remaining(self.max_download_gb) <= 0:
                 self.stop('project_download_budget_exhausted')
                 raise StopCollector('the project download budget is exhausted')

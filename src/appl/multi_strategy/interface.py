@@ -47,6 +47,9 @@ class PointInTimeInput:
     reference_probability_A: float          # R1: midpoint of the first-outcome token quote in force at decision_ts
     quotes: dict = field(default_factory=dict)   # {'A': QuoteView, 'B': QuoteView}
     tokens: tuple = ()
+    # Optional extra point-in-time information supplied by the caller of the engine (EM2-MF: {'history': {grid: (t, p)},
+    # 'domain': str}). Every timestamp in it must be at or before decision_ts. Empty for strategies that need none.
+    context: dict = field(default_factory=dict)
 
 
 @dataclass(frozen=True)

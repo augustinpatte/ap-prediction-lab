@@ -1,0 +1,245 @@
+{
+ "datasets": [
+  {
+   "categories_markets": {
+    "crypto": 5026,
+    "economy": 623,
+    "finance": 696,
+    "geopolitics": 206,
+    "politics": 3953,
+    "pop-culture": 998,
+    "sports": 3054,
+    "tech": 994,
+    "weather": 1910
+   },
+   "continuity": "provider-filled grids (five-minute: last 2 days of a market, hourly: last 14, daily: whole life); a recording gap cannot be detected",
+   "date_coverage_scheduled_end": [
+    "2025-05-18T12:00:00Z",
+    "2026-12-31T23:59:00Z"
+   ],
+   "depth": "none",
+   "distinct_conditions": 17460,
+   "distinct_event_groups": 2229,
+   "feature_families": [
+    "price_dynamics",
+    "cross_market (complete neg-risk events)"
+   ],
+   "independence_and_leakage_risks": "consumed; events can share a real-world cause; latest-metadata end dates",
+   "licence_and_access": "public Polymarket Gamma and CLOB history, collected under earlier owner decisions; new collection needs written permission (project gate closed)",
+   "location": "data/processed/priceset",
+   "name": "Dataset A (V2 development and validation)",
+   "point_in_time_metadata": "NO: scheduled end and close time are the latest values, not historical snapshots",
+   "price_points": {
+    "daily": {
+     "first": "2024-12-31T00:00:04Z",
+     "last": "2026-11-17T00:00:30Z",
+     "rows": 397208
+    },
+    "five": {
+     "first": "2025-05-16T12:00:06Z",
+     "last": "2026-10-04T03:55:13Z",
+     "rows": 3189332
+    },
+    "hourly": {
+     "first": "2025-05-04T12:00:05Z",
+     "last": "2026-10-04T03:00:21Z",
+     "rows": 1213496
+    }
+   },
+   "prior_use": "V2 calibration, V3 training of EM1, C5 and CAL cells, experiment 2 strategies",
+   "quote_count": 0,
+   "resolution_evidence": "Gamma outcomePrices exactly [1,0] or [0,1]; not verified on chain",
+   "transaction_count": 0,
+   "used_by_EM2": "training and walk-forward evaluation (sports excluded from EM2)"
+  },
+  {
+   "categories_markets": {
+    "crypto": 2271,
+    "economy": 167,
+    "finance": 168,
+    "geopolitics": 37,
+    "politics": 1577,
+    "pop-culture": 415,
+    "sports": 1442,
+    "tech": 207,
+    "weather": 1150
+   },
+   "continuity": "provider-filled grids (five-minute: last 2 days of a market, hourly: last 14, daily: whole life); a recording gap cannot be detected",
+   "date_coverage_scheduled_end": [
+    "2024-12-08T12:00:00Z",
+    "2026-03-06T00:00:00Z"
+   ],
+   "depth": "none",
+   "distinct_conditions": 7434,
+   "distinct_event_groups": 1260,
+   "feature_families": [
+    "price_dynamics",
+    "cross_market (complete neg-risk events)"
+   ],
+   "independence_and_leakage_risks": "consumed; events can share a real-world cause; latest-metadata end dates",
+   "licence_and_access": "public Polymarket Gamma and CLOB history, collected under earlier owner decisions; new collection needs written permission (project gate closed)",
+   "location": "data/processed/priceset_a2",
+   "name": "Dataset A2",
+   "point_in_time_metadata": "NO: scheduled end and close time are the latest values, not historical snapshots",
+   "price_points": {
+    "daily": {
+     "first": "2024-11-11T00:00:02Z",
+     "last": "2026-02-23T00:00:47Z",
+     "rows": 150929
+    },
+    "five": {
+     "first": "2024-12-06T12:00:03Z",
+     "last": "2025-12-31T11:55:12Z",
+     "rows": 1574728
+    },
+    "hourly": {
+     "first": "2024-12-05T01:00:03Z",
+     "last": "2025-12-31T11:00:28Z",
+     "rows": 533471
+    }
+   },
+   "prior_use": "V3 independent test, opened four times; marked consumed",
+   "quote_count": 0,
+   "resolution_evidence": "Gamma outcomePrices exactly [1,0] or [0,1]; not verified on chain",
+   "transaction_count": 0,
+   "used_by_EM2": "exploratory training and evaluation, ledgered"
+  },
+  {
+   "categories_markets": {
+    "crypto": 60,
+    "culture": 16,
+    "economics": 5,
+    "esports": 1,
+    "finance": 17,
+    "politics": 41,
+    "sports": 47,
+    "tech": 28,
+    "weather": 37
+   },
+   "continuity": "complete taker tape per market, none truncated; maker side absent",
+   "date_coverage_trades": [
+    "2025-05-01T22:20:40Z",
+    "2026-10-09T12:41:16Z"
+   ],
+   "depth": "none (the pre_bid and pre_ask columns are the previous trade price, not a book)",
+   "distinct_conditions": 252,
+   "distinct_event_groups": 231,
+   "feature_families": [
+    "transaction_flow"
+   ],
+   "independence_and_leakage_risks": "consumed; rows after 2026-09-29 discarded at load",
+   "licence_and_access": "public Polymarket Data API, collected earlier",
+   "location": "data/processed/walletset",
+   "name": "Dataset B (taker trade tape)",
+   "point_in_time_metadata": "trade timestamps only",
+   "prior_use": "V2 wallet study; participant accounting found incomplete",
+   "quote_count": 0,
+   "resolution_evidence": "same settlements as dataset A",
+   "transaction_count": 202475,
+   "used_by_EM2": "anonymous size and side only; participant columns never read"
+  },
+  {
+   "categories_quote_rows_and_conditions": {
+    "crypto": {
+     "conditions": 1894,
+     "quote_rows": 41990494
+    },
+    "economy": {
+     "conditions": 528,
+     "quote_rows": 7051113
+    },
+    "finance": {
+     "conditions": 682,
+     "quote_rows": 7555460
+    },
+    "geopolitics": {
+     "conditions": 774,
+     "quote_rows": 7441675
+    },
+    "politics": {
+     "conditions": 385,
+     "quote_rows": 2515892
+    },
+    "pop-culture": {
+     "conditions": 1078,
+     "quote_rows": 11899516
+    },
+    "sports": {
+     "conditions": 5567,
+     "quote_rows": 54152889
+    },
+    "tech": {
+     "conditions": 124,
+     "quote_rows": 851441
+    },
+    "weather": {
+     "conditions": 1385,
+     "quote_rows": 18932992
+    }
+   },
+   "continuity": "change-only rows; silence cannot be told apart from a stopped recorder",
+   "date_coverage": [
+    "2026-11-16",
+    "2026-11-16"
+   ],
+   "depth": "best level only, with sizes",
+   "distinct_conditions": 12417,
+   "distinct_event_groups": "1088 slug families among the 2929 admitted conditions (a proxy)",
+   "feature_families": [
+    "price_dynamics (within one day)",
+    "order_book (L1)"
+   ],
+   "independence_and_leakage_risks": "consumed; one UTC day",
+   "licence_and_access": "Vike personal licence: files not passed on; aggregates with attribution. Quote data \u00a9 Vike (vike.io).",
+   "location": "data/archive",
+   "name": "Vike top-of-book archive, 2026-11-16 (experiments 1 and 2)",
+   "point_in_time_metadata": "NO: end dates retrieved after the event",
+   "prior_use": "experiments 1 and 2, outcomes read, category results seen",
+   "quote_count": 152391472,
+   "resolution_evidence": "on-chain logs for the conditions experiment 2 needed",
+   "transaction_count": 0,
+   "used_by_EM2": "L3 replay and microstructure probes, non-sports only; no model fitted on it"
+  },
+  {
+   "depth": "full book",
+   "distinct_conditions": 1,
+   "name": "Vike full-depth book events (L3 pilot)",
+   "quote_count": 642935,
+   "used_by_EM2": "no: one market, nothing to learn"
+  },
+  {
+   "continuity": "about 40 minutes",
+   "depth": "full book",
+   "name": "Live /book snapshots 2026-11-27 (dataset D)",
+   "quote_count": 5842,
+   "resolution_evidence": "none held",
+   "used_by_EM2": "no (its measured spread bands are reused as a stress test)"
+  },
+  {
+   "depth": "full book",
+   "name": "Market WebSocket pilot 2026-11-28",
+   "quote_count": 2210,
+   "used_by_EM2": "no: no outcomes"
+  },
+  {
+   "name": "Vike REST pilot",
+   "used_by_EM2": "no. 10 responses are quarantined; the whole pilot is excluded from fitting, evaluation and thresholds"
+  },
+  {
+   "name": "Wallet histories (pilot and dataset B2)",
+   "used_by_EM2": "no: accounting audits found major incompleteness"
+  },
+  {
+   "distinct_conditions": 3548,
+   "distinct_event_groups": 457,
+   "name": "Sealed V2 final holdout (2026-10-01 to 2026-11-15)",
+   "used_by_EM2": "NOT OPENED. Only the identifier registry was read, to check for overlap"
+  },
+  {
+   "name": "External numerical data (polls, forecasts, releases, asset prices)",
+   "used_by_EM2": "UNAVAILABLE: none is held and none was collected"
+  }
+ ],
+ "independent_data_available_for_confirmation": false,
+ "statement": "NO INDEPENDENT VALIDATION AVAILABLE."
+}

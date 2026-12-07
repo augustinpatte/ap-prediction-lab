@@ -1,0 +1,101 @@
+registration:
+  file: config/preregistration_em2.yaml
+  body_sha256: f6967c5a5ca81d65d16854ae8a6c6f63d553fe0023932bde10808e715cf233d5
+  amendments:
+  - id: EM2-MF-1-A1
+    date: '2026-12-07'
+    results_seen: predictive walk-forward results yes; no economic result of any kind
+    change: 'The economic rule (L2 and L3) is applied to EM2-MF only when the market probability is in [0.02, 0.98], EM1''s
+      valid input range. The registration was silent. This only removes opportunities. Predictive scoring is unchanged (all
+      rows).
+
+      '
+walk_forward:
+  blocks: 7-day decision blocks, expanding window
+  training_rows: 'closed_ts + 2 days < block start (ASSUMPTION: close time stands in for outcome availability); events present
+    in the block are removed from training'
+  first_block: '2025-08-19T00:00:00Z'
+  sensitivity_embargo_days: 7
+  periods:
+    P1:
+    - '2025-07-01'
+    - '2025-12-31'
+    P2:
+    - '2026-01-01'
+    - '2026-06-30'
+    P3:
+    - '2026-07-01'
+    - '2026-09-28'
+  blocks_run: 58
+  blocks_skipped: 7
+  last_block: '2026-09-22T00:00:00Z'
+  training_rows_first_and_last:
+  - 1729
+  - 30331
+  penalties_chosen_blocks:
+    EM2-MF-0:
+      structure=100, features=10: 58
+    EM2-MF-A:
+      structure=100, features=1000: 36
+      structure=100, features=100: 4
+      structure=100, features=300: 18
+    EM2-MF-AX:
+      structure=100, features=1000: 28
+      structure=100, features=300: 16
+      structure=100, features=100: 14
+models:
+  common: logit(p_hat) = logit(market) + corrections. Ridge penalties pull every correction to 0, so the market price is the
+    prior.
+  EM2-MF-0: category and horizon corrections only (intercept and slope), no feature. Isolates plain recalibration.
+  EM2-MF-A: EM2-MF-0 plus price dynamics. Tier A.
+  EM2-MF-AX: 'EM2-MF-A plus cross-market features. PRIMARY candidate. It is NOT the complete EM2: no order book, flow or external
+    data.'
+  EM2-MF-NL: 'nonlinear challenger: LightGBM on the EM2-MF-AX inputs with logit(market) as the starting score. Predictive
+    only.'
+  EM2-MF-AF: flow correction fitted on top of the walk-forward EM2-MF-A prediction, on trade-tape rows only. Exploratory.
+  penalties:
+    global_intercept_and_slope: 1.0
+    structure_grid:
+    - 10
+    - 100
+    feature_grid:
+    - 10
+    - 30
+    - 100
+    - 300
+    - 1000
+    selection: 5-fold event-grouped cross-validation inside the training rows, weighted log loss, repeated every 4th weekly
+      block
+  nl_parameters:
+    num_leaves: 7
+    max_depth: 3
+    learning_rate: 0.02
+    n_estimators: 200
+    min_data_in_leaf: 500
+    lambda_l2: 10.0
+    seed: 0
+    tuned: false
+  weights: 1 / (markets of the same event at the same horizon), as in V3
+  uncertainty: event-cluster-robust (sandwich) covariance, delta method to probability. Model estimation error only; the outcome
+    variance p(1-p) is reported separately.
+weights: 1 / (markets of the same event at the same horizon), as in V3
+seeds:
+  bootstrap: 20261207
+  lightgbm: 0
+holdout_floor_utc: '2026-09-29T00:00:00Z'
+frozen_replay_model:
+  feature_version: em2f-1
+  features_sha256: dd21e40fc18e7f331d853788f11a5ca887fe9b9a92094ae55408f412a4f3a891
+  latest_training_close_utc: '2026-11-05T05:06:36Z'
+  registration_sha256: f6967c5a5ca81d65d16854ae8a6c6f63d553fe0023932bde10808e715cf233d5
+  training_cutoff_utc: '2026-11-16T00:00:00Z'
+  training_events: 2557
+  training_rows: 31249
+software:
+  numpy: 2.5.5
+  polars: 2.2.0
+  lightgbm: 4.7.0
+  scikit-learn: 1.9.1
+  scipy: 1.18.1
+reproduce: .venv/bin/python scripts/em2.py features rejections walkforward evaluate l2 freeze replay settle probes reports
+  dashboard

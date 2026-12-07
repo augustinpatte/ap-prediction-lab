@@ -16,7 +16,7 @@ engine and no model of any kind in the loop (no LLM).
 | `selector.py` | which markets enter (category, exclusions, previously studied, protected holdout, settlement support) and when each decision instant falls |
 | `store.py` | the persistent queue, market history (end dates and rule text with the time seen), observation files, gaps and usage |
 | `collector.py` | the loop: clock checks, expiry, due polls, quota shedding, outage detection, engine advance |
-| `engines.py` | one existing `Engine` database per strategy (reference portfolio and TARGET50), fed through `genuine.Replay` |
+| `engines.py` | one existing `Engine` database per strategy and cohort (primary, secondary, exploratory; each with its own reference portfolio and TARGET50), fed through `genuine.Replay`; no quote is carried across a recorded gap |
 | `gate.py` | provider permission AND frozen registration AND no latched refusal |
 | `settle.py`, `report.py`, `forecast.py`, `registration.py`, `registered.py` | settlement, descriptive reports, resource forecast, draft registration, frozen strategies |
 | `fetcher.py` | the only network adapter; a thin wrapper over `ReadOnlyClient` (GET only, allowlist) |

@@ -26,3 +26,6 @@ reports/dashboard_*.html
 reports/multi_strategy_economic/candidate_manifest.json
 # Local dashboard: embeds per-market provider rows, so it is regenerated locally and not committed
 reports/multi_strategy_economic/dashboard.html
+
+# EM2-MF local dashboard: regenerated locally, not committed
+reports/em2/dashboard.html

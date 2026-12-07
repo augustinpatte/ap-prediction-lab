@@ -16,7 +16,11 @@
  ],
  "journal_digests": {
   "B1-FAV-BENCH": "51e85c507ba08df665a477565853483f0bbade961ad2b859c5347c4a1cfbea38",
-  "CAL70-24H": "7c11ed83e7ebcd5cdfe11aa6bf025d9d671f955f728cb51679e5fa48efabca65"
+  "B1-FAV-BENCH@exploratory": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "B1-FAV-BENCH@secondary": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "CAL70-24H": "cb7df63a8c40f0749e362507a36ad1c02f06015fe339d49f458ef62b18f815d5",
+  "CAL70-24H@exploratory": "14ac11fd943fdd8d068a58c6014f1749884eb646f4f2f3afbc19e594e12ac5e6",
+  "CAL70-24H@secondary": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
  },
  "label": "SYNTHETIC OFFLINE SIMULATION. Invented markets, prices and chain. Proves mechanics only. Never evidence about any market or strategy.",
  "network_connection_attempts_blocked": 0,
@@ -26,9 +30,25 @@
    "S1-P0-T600": 989.994,
    "TARGET50-T600": 950.0
   },
+  "B1-FAV-BENCH@exploratory": {
+   "S1-P0-T600": 1000.0,
+   "TARGET50-T600": 1000.0
+  },
+  "B1-FAV-BENCH@secondary": {
+   "S1-P0-T600": 1000.0,
+   "TARGET50-T600": 1000.0
+  },
   "CAL70-24H": {
-   "S1-P0-T600": 995.8909991057458,
+   "S1-P0-T600": 991.6352848200314,
    "TARGET50-T600": 1037.7361883329788
+  },
+  "CAL70-24H@exploratory": {
+   "S1-P0-T600": 1004.2557142857144,
+   "TARGET50-T600": 1000.0
+  },
+  "CAL70-24H@secondary": {
+   "S1-P0-T600": 1000.0,
+   "TARGET50-T600": 1000.0
   }
  },
  "requests_made_to_synthetic_exchange": 564,
@@ -45,5 +65,5 @@
  },
  "simulated_span_hours": 84,
  "tasks_missed_in_downtime_scenario": 1,
- "wall_seconds": 12.6
+ "wall_seconds": 11.2
 }

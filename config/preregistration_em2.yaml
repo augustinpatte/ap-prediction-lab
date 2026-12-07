@@ -139,4 +139,10 @@ never:
   - "open the sealed V2 final period"
   - "annualise a one-day or small-sample result"
 
-amendments: []
+amendments:
+  - id: EM2-MF-1-A1
+    date: '2026-12-07'
+    results_seen: "predictive walk-forward results yes; no economic result of any kind"
+    change: >
+      The economic rule (L2 and L3) is applied to EM2-MF only when the market probability is in [0.02, 0.98], EM1's valid input
+      range. The registration was silent. This only removes opportunities. Predictive scoring is unchanged (all rows).

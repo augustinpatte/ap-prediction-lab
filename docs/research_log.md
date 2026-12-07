@@ -100,3 +100,10 @@ and a scheduled-snapshot collector built on the existing engine (`src/appl/prosp
 `config/preregistration_prospective_1.yaml` (not frozen). Offline simulation passes (`reports/prospective/offline_simulation.json`, synthetic, never evidence).
 The collector refuses to run: the provider-permission gate stays closed; the Polymarket Institute guide is relevant evidence of intended research use but
 does not by itself settle the automated-collection terms. Experiment 2 settlement completion waits for the Vike reset (00:00 UTC on 2026-12-07).
+
+## 2026-12-07 EM2-MF multifactor model (developmental, no new data)
+Registered before fitting (`config/preregistration_em2.yaml`, one amendment before any economic result). Price-history and cross-market model with the market
+price as prior, walk-forward on datasets A2 and A (sports excluded). It does not improve on the market price and does not merit prospective evaluation.
+Order-book and external tiers could not be trained. No independent validation exists. Results: `reports/em2/executive_report.md`. The listed prospective
+collector defects were fixed offline; the gates stay closed.
+

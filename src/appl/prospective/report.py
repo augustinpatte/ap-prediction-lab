@@ -68,7 +68,8 @@ def build(root, settings, store, engines, cache, now: float) -> dict:
     category_of = {m['id']: m['category'] for m in markets}
     frontier = store.frontier(now)
     priority = settings['strategies']['priority']
-    ordered = sorted(engines.engines, key=lambda s: (s not in priority, priority.index(s) if s in priority else 99, s))
+    base = lambda s: s.split('@', 1)[0]          # 'EM1@exploratory' is EM1's separate exploratory account
+    ordered = sorted(engines.engines, key=lambda s: (base(s) not in priority, priority.index(base(s)) if base(s) in priority else 99, s))
     portfolios, ledgers = {}, {}
     for sid in ordered:
         eng = engines.engines[sid]
@@ -76,7 +77,7 @@ def build(root, settings, store, engines, cache, now: float) -> dict:
         led, info = ledger.build_ledger(state / 'engines' / runner.db_name(sid, 'first_row_in_window'), state / 'ledger' / ledger.ledger_name(sid, 'first_row_in_window'),
                                         markets, engines.table, arms, cache, tokens_of, initial_capital=eng.initial_capital, until=frontier)
         ledgers[sid] = {}
-        portfolios[sid] = {'priority': sid in priority, 'arms': {}}
+        portfolios[sid] = {'priority': base(sid) in priority, 'arms': {}}
         for arm in arms:
             m = ledger.ledger_metrics(led, arm, now, policy_label=inventory.group_of(arm, 'first_row_in_window'))
             portfolios[sid]['arms'][arm] = {

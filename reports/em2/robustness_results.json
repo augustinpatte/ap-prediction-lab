@@ -1,0 +1,906 @@
+{
+ "economic_scenarios": {
+  "EM1-WF": {
+   "base": {
+    "acquisitions": 1387,
+    "breakeven_win_rate": 0.8543612450414564,
+    "capital_deployed_per_unit_share": 1184.9990468725,
+    "fees": 2.4480468725,
+    "gross_pnl": 39.319,
+    "holding_days": {
+     "0.1": 0.34136342592592595,
+     "0.5": 1.2990972222222221,
+     "0.9": 6.997539351851851
+    },
+    "independent_events": 683,
+    "max_drawdown_unit_shares": 10.302831775000005,
+    "net_per_dollar": 0.019410102639495854,
+    "net_per_dollar_event_weighted": {
+     "estimate": 0.01870493049788204,
+     "hi": 0.04812520768817609,
+     "lo": -0.012812818568046983,
+     "p": 0.22335304265314593
+    },
+    "net_pnl": 23.000953127499983,
+    "spread_cost": 13.870000000000012,
+    "top5_event_pnl": 9.2338510275,
+    "top5_share_of_profit": 0.4014551473721317,
+    "win_rate": 0.8709444844989185,
+    "without_top5_events": {
+     "net_per_dollar": 0.011876045033693983,
+     "net_pnl": 13.767102099999978
+    }
+   },
+   "double_fees": {
+    "acquisitions": 1129,
+    "breakeven_win_rate": 0.8579159771567758,
+    "capital_deployed_per_unit_share": 968.5871382099999,
+    "fees": 3.1936382099999996,
+    "gross_pnl": 26.8965,
+    "holding_days": {
+     "0.1": 0.35225231481481484,
+     "0.5": 1.3968402777777778,
+     "0.9": 7.29355324074074
+    },
+    "independent_events": 569,
+    "max_drawdown_unit_shares": 9.85180321,
+    "net_per_dollar": 0.012815431157737249,
+    "net_per_dollar_event_weighted": {
+     "estimate": 0.009549493886999652,
+     "hi": 0.041754559010527326,
+     "lo": -0.0247933277857677,
+     "p": 0.5716213725236432
+    },
+    "net_pnl": 12.412861789999988,
+    "spread_cost": 11.29000000000001,
+    "top5_event_pnl": 8.168480745,
+    "top5_share_of_profit": 0.6580658741871005,
+    "win_rate": 0.8689105403011514,
+    "without_top5_events": {
+     "net_per_dollar": 0.004497330622200374,
+     "net_pnl": 4.244381044999989
+    }
+   },
+   "half_spread_0.005": {
+    "acquisitions": 2513,
+    "breakeven_win_rate": 0.870956076229606,
+    "capital_deployed_per_unit_share": 2188.712619565,
+    "fees": 4.361619565,
+    "gross_pnl": 70.214,
+    "holding_days": {
+     "0.1": 0.3404050925925926,
+     "0.5": 1.1928472222222222,
+     "0.9": 5.8335995370370375
+    },
+    "independent_events": 1019,
+    "max_drawdown_unit_shares": 10.491943992499998,
+    "net_per_dollar": 0.02434644912203718,
+    "net_per_dollar_event_weighted": {
+     "estimate": 0.019284683973600125,
+     "hi": 0.040584355650242245,
+     "lo": -0.002936483398844704,
+     "p": 0.08079842669010523
+    },
+    "net_pnl": 53.28738043499999,
+    "spread_cost": 12.565000000000012,
+    "top5_event_pnl": 12.3887130675,
+    "top5_share_of_profit": 0.23248868618362215,
+    "win_rate": 0.8921607640270592,
+    "without_top5_events": {
+     "net_per_dollar": 0.01898641755980822,
+     "net_pnl": 40.89866736749998
+    }
+   },
+   "half_spread_0.02": {
+    "acquisitions": 247,
+    "breakeven_win_rate": 0.8308571736437248,
+    "capital_deployed_per_unit_share": 205.22172189000003,
+    "fees": 0.5107218899999999,
+    "gross_pnl": -0.7709999999999995,
+    "holding_days": {
+     "0.1": 0.3089351851851852,
+     "0.5": 1.0850810185185185,
+     "0.9": 3.9678796296296297
+    },
+    "independent_events": 160,
+    "max_drawdown_unit_shares": 10.5601280925,
+    "net_per_dollar": -0.0303170728356664,
+    "net_per_dollar_event_weighted": {
+     "estimate": -0.024938746502991643,
+     "hi": 0.04335541551839146,
+     "lo": -0.09727914765349899,
+     "p": 0.5032106935489864
+    },
+    "net_pnl": -6.221721890000005,
+    "spread_cost": 4.940000000000005,
+    "top5_event_pnl": 4.2509414625,
+    "top5_share_of_profit": null,
+    "win_rate": 0.805668016194332,
+    "without_top5_events": {
+     "net_per_dollar": -0.054129938416256775,
+     "net_pnl": -10.472663352500007
+    }
+   },
+   "measured_v3_spread_bands": {
+    "acquisitions": 394,
+    "breakeven_win_rate": 0.9418496598730963,
+    "capital_deployed_per_unit_share": 371.08876598999996,
+    "fees": 0.38576599000000034,
+    "gross_pnl": -2.041500000000001,
+    "holding_days": {
+     "0.1": 0.3376840277777778,
+     "0.5": 1.1922627314814815,
+     "0.9": 5.603707175925925
+    },
+    "independent_events": 275,
+    "max_drawdown_unit_shares": 8.6474300325,
+    "net_per_dollar": -0.021797388472325673,
+    "net_per_dollar_event_weighted": {
+     "estimate": -0.026113466217638617,
+     "hi": 0.005118804451589645,
+     "lo": -0.060816361293435574,
+     "p": 0.1345385985557433
+    },
+    "net_pnl": -8.088765989999985,
+    "spread_cost": 5.661499999999983,
+    "top5_event_pnl": 1.4038684125000005,
+    "top5_share_of_profit": null,
+    "win_rate": 0.9213197969543148,
+    "without_top5_events": {
+     "net_per_dollar": -0.026627855631323572,
+     "net_pnl": -9.492634402499986
+    }
+   }
+  },
+  "EM2-MF-0": {
+   "base": {
+    "acquisitions": 2192,
+    "breakeven_win_rate": 0.8317695968784216,
+    "capital_deployed_per_unit_share": 1823.2389563575,
+    "fees": 4.4429563575,
+    "gross_pnl": 54.123999999999995,
+    "holding_days": {
+     "0.1": 0.3377060185185185,
+     "0.5": 1.1517187500000001,
+     "0.9": 5.8414328703703715
+    },
+    "independent_events": 858,
+    "max_drawdown_unit_shares": 24.150507085000037,
+    "net_per_dollar": 0.01522622338980815,
+    "net_per_dollar_event_weighted": {
+     "estimate": 0.0043116952372961705,
+     "hi": 0.033996954068961936,
+     "lo": -0.02676986898831329,
+     "p": 0.77861792848847
+    },
+    "net_pnl": 27.761043642499967,
+    "spread_cost": 21.92000000000002,
+    "top5_event_pnl": 15.422884317499998,
+    "top5_share_of_profit": 0.5555585199213757,
+    "win_rate": 0.844434306569343,
+    "without_top5_events": {
+     "net_per_dollar": 0.006882591599291381,
+     "net_pnl": 12.33815932499998
+    }
+   },
+   "double_fees": {
+    "acquisitions": 1847,
+    "breakeven_win_rate": 0.8377996633540877,
+    "capital_deployed_per_unit_share": 1547.415978215,
+    "fees": 5.6219782149999995,
+    "gross_pnl": 33.675999999999995,
+    "holding_days": {
+     "0.1": 0.3857199074074074,
+     "0.5": 1.2567708333333334,
+     "0.9": 6.62063657407408
+    },
+    "independent_events": 675,
+    "max_drawdown_unit_shares": 24.538925695000025,
+    "net_per_dollar": 0.006193565220940461,
+    "net_per_dollar_event_weighted": {
+     "estimate": -0.012120728397780703,
+     "hi": 0.021406836798716414,
+     "lo": -0.044802153328840175,
+     "p": 0.47708694274230645
+    },
+    "net_pnl": 9.584021784999987,
+    "spread_cost": 18.470000000000017,
+    "top5_event_pnl": 14.72001225,
+    "top5_share_of_profit": 1.535890942259583,
+    "win_rate": 0.8429886302111532,
+    "without_top5_events": {
+     "net_per_dollar": -0.0033830898531210527,
+     "net_pnl": -5.13599046500002
+    }
+   },
+   "half_spread_0.005": {
+    "acquisitions": 3312,
+    "breakeven_win_rate": 0.8447498386511171,
+    "capital_deployed_per_unit_share": 2797.8114656125,
+    "fees": 6.6719656125,
+    "gross_pnl": 71.4205,
+    "holding_days": {
+     "0.1": 0.33661111111111114,
+     "0.5": 1.1359374999999998,
+     "0.9": 5.6243287037037035
+    },
+    "independent_events": 1180,
+    "max_drawdown_unit_shares": 19.929006045,
+    "net_per_dollar": 0.017223653194569522,
+    "net_per_dollar_event_weighted": {
+     "estimate": 0.004585574835993827,
+     "hi": 0.027581001330988772,
+     "lo": -0.018596506206530285,
+     "p": 0.704124928978328
+    },
+    "net_pnl": 48.18853438749997,
+    "spread_cost": 16.560000000000016,
+    "top5_event_pnl": 17.625649125000002,
+    "top5_share_of_profit": 0.36576437422367564,
+    "win_rate": 0.8592995169082126,
+    "without_top5_events": {
+     "net_per_dollar": 0.011051737571476494,
+     "net_pnl": 30.56288526249998
+    }
+   },
+   "half_spread_0.02": {
+    "acquisitions": 864,
+    "breakeven_win_rate": 0.8102891109085648,
+    "capital_deployed_per_unit_share": 700.089791825,
+    "fees": 1.413791825,
+    "gross_pnl": 29.604,
+    "holding_days": {
+     "0.1": 0.37783796296296296,
+     "0.5": 1.258900462962963,
+     "0.9": 8.29564930555556
+    },
+    "independent_events": 352,
+    "max_drawdown_unit_shares": 16.6213757,
+    "net_per_dollar": 0.0155840126543756,
+    "net_per_dollar_event_weighted": {
+     "estimate": 0.004357761016676267,
+     "hi": 0.05185704675432684,
+     "lo": -0.046438901621031925,
+     "p": 0.8645702581547268
+    },
+    "net_pnl": 10.91020817499998,
+    "spread_cost": 17.280000000000015,
+    "top5_event_pnl": 12.719744627499999,
+    "top5_share_of_profit": 1.1658571883757867,
+    "win_rate": 0.8229166666666666,
+    "without_top5_events": {
+     "net_per_dollar": -0.0026895225980908322,
+     "net_pnl": -1.8095364525000166
+    }
+   },
+   "measured_v3_spread_bands": {
+    "acquisitions": 700,
+    "breakeven_win_rate": 0.9409029282642857,
+    "capital_deployed_per_unit_share": 658.6320497849999,
+    "fees": 0.6625497850000005,
+    "gross_pnl": 5.275499999999999,
+    "holding_days": {
+     "0.1": 0.3370127314814815,
+     "0.5": 1.1024652777777777,
+     "0.9": 4.704006944444448
+    },
+    "independent_events": 369,
+    "max_drawdown_unit_shares": 10.08770107499999,
+    "net_per_dollar": -0.0115877291235544,
+    "net_per_dollar_event_weighted": {
+     "estimate": -0.01595468671069837,
+     "hi": 0.009289596618060905,
+     "lo": -0.04406434652605887,
+     "p": 0.260062003844711
+    },
+    "net_pnl": -7.6320497849999756,
+    "spread_cost": 12.24499999999997,
+    "top5_event_pnl": 2.329587932500001,
+    "top5_share_of_profit": null,
+    "win_rate": 0.93,
+    "without_top5_events": {
+     "net_per_dollar": -0.01571331311680879,
+     "net_pnl": -9.961637717499976
+    }
+   }
+  },
+  "EM2-MF-A": {
+   "base": {
+    "acquisitions": 2158,
+    "breakeven_win_rate": 0.8203467141716867,
+    "capital_deployed_per_unit_share": 1770.3082091825,
+    "fees": 4.542209182500001,
+    "gross_pnl": 72.814,
+    "holding_days": {
+     "0.1": 0.34181828703703704,
+     "0.5": 1.1794444444444445,
+     "0.9": 6.861476851851852
+    },
+    "independent_events": 804,
+    "max_drawdown_unit_shares": 23.522640555,
+    "net_per_dollar": 0.026374950178342953,
+    "net_per_dollar_event_weighted": {
+     "estimate": 0.014195080814982235,
+     "hi": 0.04735509068092174,
+     "lo": -0.01742258764043436,
+     "p": 0.40467381514534606
+    },
+    "net_pnl": 46.69179081749997,
+    "spread_cost": 21.58000000000002,
+    "top5_event_pnl": 16.205942274999998,
+    "top5_share_of_profit": 0.34708333073671804,
+    "win_rate": 0.8419833178869324,
+    "without_top5_events": {
+     "net_per_dollar": 0.01748528884438085,
+     "net_pnl": 30.485848542499973
+    }
+   },
+   "double_fees": {
+    "acquisitions": 1883,
+    "breakeven_win_rate": 0.8274922635767393,
+    "capital_deployed_per_unit_share": 1558.1679323150001,
+    "fees": 6.391932315,
+    "gross_pnl": 57.054,
+    "holding_days": {
+     "0.1": 0.35365972222222225,
+     "0.5": 1.2523032407407408,
+     "0.9": 6.9959490740740735
+    },
+    "independent_events": 690,
+    "max_drawdown_unit_shares": 21.32802240499999,
+    "net_per_dollar": 0.020429163650997784,
+    "net_per_dollar_event_weighted": {
+     "estimate": 0.00773811590809615,
+     "hi": 0.041784153472515656,
+     "lo": -0.027932541242968956,
+     "p": 0.661436934318999
+    },
+    "net_pnl": 31.832067684999977,
+    "spread_cost": 18.830000000000016,
+    "top5_event_pnl": 13.863460634999997,
+    "top5_share_of_profit": 0.43551869681191924,
+    "win_rate": 0.844397238449283,
+    "without_top5_events": {
+     "net_per_dollar": 0.011743946648934661,
+     "net_pnl": 17.968607049999985
+    }
+   },
+   "half_spread_0.005": {
+    "acquisitions": 3209,
+    "breakeven_win_rate": 0.8377387341173264,
+    "capital_deployed_per_unit_share": 2688.3035977825,
+    "fees": 6.4805977825,
+    "gross_pnl": 95.222,
+    "holding_days": {
+     "0.1": 0.3392337962962963,
+     "0.5": 1.1487962962962963,
+     "0.9": 6.252569444444444
+    },
+    "independent_events": 1104,
+    "max_drawdown_unit_shares": 19.29717204749999,
+    "net_per_dollar": 0.027041738246180613,
+    "net_per_dollar_event_weighted": {
+     "estimate": 0.014358472821184404,
+     "hi": 0.03968147385511817,
+     "lo": -0.010981532150922171,
+     "p": 0.2634142199249928
+    },
+    "net_pnl": 72.69640221749998,
+    "spread_cost": 16.045000000000016,
+    "top5_event_pnl": 17.9716935,
+    "top5_share_of_profit": 0.247215721160871,
+    "win_rate": 0.8603926456840137,
+    "without_top5_events": {
+     "net_per_dollar": 0.020602047121056438,
+     "net_pnl": 54.72470871749998
+    }
+   },
+   "half_spread_0.02": {
+    "acquisitions": 976,
+    "breakeven_win_rate": 0.7943946615957992,
+    "capital_deployed_per_unit_share": 775.3291897175,
+    "fees": 2.1341897175,
+    "gross_pnl": 36.325,
+    "holding_days": {
+     "0.1": 0.33577546296296296,
+     "0.5": 1.1899652777777776,
+     "0.9": 8.194172453703704
+    },
+    "independent_events": 398,
+    "max_drawdown_unit_shares": 20.0995168375,
+    "net_per_dollar": 0.018922040440455302,
+    "net_per_dollar_event_weighted": {
+     "estimate": 0.015054568014713072,
+     "hi": 0.06269550692626906,
+     "lo": -0.03753396126306352,
+     "p": 0.5606295718195247
+    },
+    "net_pnl": 14.670810282499975,
+    "spread_cost": 19.520000000000017,
+    "top5_event_pnl": 12.6908726275,
+    "top5_share_of_profit": 0.865042378922878,
+    "win_rate": 0.8094262295081968,
+    "without_top5_events": {
+     "net_per_dollar": 0.002661134766661556,
+     "net_pnl": 1.9799376549999783
+    }
+   },
+   "measured_v3_spread_bands": {
+    "acquisitions": 722,
+    "breakeven_win_rate": 0.9407444179536012,
+    "capital_deployed_per_unit_share": 679.2174697625001,
+    "fees": 0.6274697625000004,
+    "gross_pnl": 10.49,
+    "holding_days": {
+     "0.1": 0.3421180555555556,
+     "0.5": 1.1501041666666667,
+     "0.9": 5.554972222222221
+    },
+    "independent_events": 366,
+    "max_drawdown_unit_shares": 9.28686515999999,
+    "net_per_dollar": -0.0047370244520139005,
+    "net_per_dollar_event_weighted": {
+     "estimate": -0.009228542539187028,
+     "hi": 0.016981770907406723,
+     "lo": -0.036713584769286774,
+     "p": 0.4985429625345754
+    },
+    "net_pnl": -3.2174697624999746,
+    "spread_cost": 13.079999999999968,
+    "top5_event_pnl": 2.6078326200000004,
+    "top5_share_of_profit": null,
+    "win_rate": 0.9362880886426593,
+    "without_top5_events": {
+     "net_per_dollar": -0.008909570127177588,
+     "net_pnl": -5.8253023824999755
+    }
+   }
+  },
+  "EM2-MF-AX": {
+   "base": {
+    "acquisitions": 2113,
+    "breakeven_win_rate": 0.8195586724550402,
+    "capital_deployed_per_unit_share": 1731.7274748975,
+    "fees": 4.4834748975,
+    "gross_pnl": 68.886,
+    "holding_days": {
+     "0.1": 0.33958333333333335,
+     "0.5": 1.1588657407407408,
+     "0.9": 6.262523148148148
+    },
+    "independent_events": 778,
+    "max_drawdown_unit_shares": 23.870554202500006,
+    "net_per_dollar": 0.02498806869427377,
+    "net_per_dollar_event_weighted": {
+     "estimate": 0.007715452547580207,
+     "hi": 0.04056593566936509,
+     "lo": -0.026624366439835786,
+     "p": 0.65215710707252
+    },
+    "net_pnl": 43.27252510249998,
+    "spread_cost": 21.13000000000002,
+    "top5_event_pnl": 17.810310625,
+    "top5_share_of_profit": 0.41158473148522234,
+    "win_rate": 0.8400378608613346,
+    "without_top5_events": {
+     "net_per_dollar": 0.014955447505492955,
+     "net_pnl": 25.462214477499973
+    }
+   },
+   "double_fees": {
+    "acquisitions": 1877,
+    "breakeven_win_rate": 0.8256219238279168,
+    "capital_deployed_per_unit_share": 1549.6923510249999,
+    "fees": 6.810351024999999,
+    "gross_pnl": 61.888,
+    "holding_days": {
+     "0.1": 0.3541041666666667,
+     "0.5": 1.233310185185185,
+     "0.9": 6.62063657407408
+    },
+    "independent_events": 679,
+    "max_drawdown_unit_shares": 22.163915265,
+    "net_per_dollar": 0.02342893991248348,
+    "net_per_dollar_event_weighted": {
+     "estimate": 0.007667668472365173,
+     "hi": 0.0419205152460929,
+     "lo": -0.025306086963298894,
+     "p": 0.6663336343750796
+    },
+    "net_pnl": 36.30764897499998,
+    "spread_cost": 18.770000000000017,
+    "top5_event_pnl": 17.15556075,
+    "top5_share_of_profit": 0.47250541509345995,
+    "win_rate": 0.8449653702717101,
+    "without_top5_events": {
+     "net_per_dollar": 0.012593033186761816,
+     "net_pnl": 19.152088224999982
+    }
+   },
+   "half_spread_0.005": {
+    "acquisitions": 3130,
+    "breakeven_win_rate": 0.8353071985543131,
+    "capital_deployed_per_unit_share": 2614.511531475,
+    "fees": 6.314531475,
+    "gross_pnl": 104.45299999999999,
+    "holding_days": {
+     "0.1": 0.3393310185185185,
+     "0.5": 1.1512037037037035,
+     "0.9": 6.472326388888887
+    },
+    "independent_events": 1086,
+    "max_drawdown_unit_shares": 17.433682897499995,
+    "net_per_dollar": 0.03155024085071194,
+    "net_per_dollar_event_weighted": {
+     "estimate": 0.01966015239712728,
+     "hi": 0.046688236111467926,
+     "lo": -0.00668952604844666,
+     "p": 0.13909987558733386
+    },
+    "net_pnl": 82.48846852499997,
+    "spread_cost": 15.650000000000015,
+    "top5_event_pnl": 20.40779225,
+    "top5_share_of_profit": 0.2474017594812657,
+    "win_rate": 0.8616613418530351,
+    "without_top5_events": {
+     "net_per_dollar": 0.02401648504276667,
+     "net_pnl": 62.08067627499999
+    }
+   },
+   "half_spread_0.02": {
+    "acquisitions": 1015,
+    "breakeven_win_rate": 0.785851610041872,
+    "capital_deployed_per_unit_share": 797.6393841925001,
+    "fees": 2.3563841925,
+    "gross_pnl": 52.01700000000001,
+    "holding_days": {
+     "0.1": 0.3359212962962963,
+     "0.5": 1.1681712962962962,
+     "0.9": 7.427483796296296
+    },
+    "independent_events": 403,
+    "max_drawdown_unit_shares": 19.797023587500004,
+    "net_per_dollar": 0.036809385781801075,
+    "net_per_dollar_event_weighted": {
+     "estimate": 0.02705838169059633,
+     "hi": 0.07885445114229638,
+     "lo": -0.02145909275821354,
+     "p": 0.29169535485189857
+    },
+    "net_pnl": 29.36061580749998,
+    "spread_cost": 20.30000000000002,
+    "top5_event_pnl": 16.096129127499996,
+    "top5_share_of_profit": 0.5482217823029565,
+    "win_rate": 0.8147783251231527,
+    "without_top5_events": {
+     "net_per_dollar": 0.017254941979606957,
+     "net_pnl": 13.264486679999973
+    }
+   },
+   "measured_v3_spread_bands": {
+    "acquisitions": 712,
+    "breakeven_win_rate": 0.9410277131425562,
+    "capital_deployed_per_unit_share": 670.0117317575,
+    "fees": 0.6152317575000005,
+    "gross_pnl": 8.287999999999998,
+    "holding_days": {
+     "0.1": 0.3421180555555556,
+     "0.5": 1.1585590277777778,
+     "0.9": 5.450655092592592
+    },
+    "independent_events": 368,
+    "max_drawdown_unit_shares": 7.863281594999996,
+    "net_per_dollar": -0.007480065676393098,
+    "net_per_dollar_event_weighted": {
+     "estimate": -0.011440120077310828,
+     "hi": 0.01364167610132314,
+     "lo": -0.039256835965439545,
+     "p": 0.39385757041461034
+    },
+    "net_pnl": -5.011731757499975,
+    "spread_cost": 12.68449999999997,
+    "top5_event_pnl": 2.45129363,
+    "top5_share_of_profit": null,
+    "win_rate": 0.9339887640449438,
+    "without_top5_events": {
+     "net_per_dollar": -0.011473404476840218,
+     "net_pnl": -7.463025387499975
+    }
+   }
+  },
+  "FAVOURITE": {
+   "base": {
+    "acquisitions": 0
+   },
+   "double_fees": {
+    "acquisitions": 0
+   },
+   "half_spread_0.005": {
+    "acquisitions": 0
+   },
+   "half_spread_0.02": {
+    "acquisitions": 0
+   },
+   "measured_v3_spread_bands": {
+    "acquisitions": 0
+   }
+  }
+ },
+ "embargo_7_days": "statistical_evaluation.json",
+ "evidence": "DEVELOPMENTAL. NO INDEPENDENT VALIDATION AVAILABLE.",
+ "predictive": {
+  "feature_availability": {
+   "full_24h_window": {
+    "brier": {
+     "base": 0.0635995163907777,
+     "difference": -0.0003056014063491473,
+     "hi": 0.0001897858108273156,
+     "lo": -0.0008260403783638586,
+     "model": 0.06329391498442855,
+     "p": 0.21648405548066985
+    },
+    "log_loss": {
+     "base": 0.20478752824866292,
+     "difference": 0.00016150955239654057,
+     "hi": 0.002396158612696569,
+     "lo": -0.001977454981011966,
+     "model": 0.20494903780105944,
+     "p": 0.8839176837705117
+    },
+    "n_events": 2284,
+    "n_rows": 26446
+   },
+   "no_24h_window": {
+    "brier": {
+     "base": 0.08617666299311622,
+     "difference": 0.00030639729152865053,
+     "hi": 0.0013739709115121615,
+     "lo": -0.0007200356142090036,
+     "model": 0.08648306028464489,
+     "p": 0.560813809726638
+    },
+    "log_loss": {
+     "base": 0.27346989984789133,
+     "difference": 0.0010689616742111507,
+     "hi": 0.005049985640656122,
+     "lo": -0.0024893052655134526,
+     "model": 0.2745388615221025,
+     "p": 0.5732825499550058
+    },
+    "n_events": 690,
+    "n_rows": 2867
+   }
+  },
+  "freshness_and_activity": {
+   "note": "no quote or depth exists in this data: activity is read from the price grid only",
+   "price_moved_in_24h": {
+    "brier": {
+     "base": 0.06661683449603538,
+     "difference": -0.000229209378807323,
+     "hi": 0.0003208208183254154,
+     "lo": -0.0006884220205956139,
+     "model": 0.06638762511722805,
+     "p": 0.37014232018582915
+    },
+    "log_loss": {
+     "base": 0.21502031797294918,
+     "difference": 0.000453672722367222,
+     "hi": 0.002991036773539834,
+     "lo": -0.0016842502220277343,
+     "model": 0.21547399069531636,
+     "p": 0.6967994201254462
+    },
+    "n_events": 2268,
+    "n_rows": 24391
+   },
+   "price_observed_within_5_min": {
+    "brier": {
+     "base": 0.055270336222773865,
+     "difference": -0.00026639821230028704,
+     "hi": 0.0002518664348545796,
+     "lo": -0.0007624501836403886,
+     "model": 0.05500393801047358,
+     "p": 0.2944544695431036
+    },
+    "log_loss": {
+     "base": 0.17703056899911818,
+     "difference": -0.0002608150234886323,
+     "hi": 0.001710960729029314,
+     "lo": -0.0022074273738549397,
+     "model": 0.17676975397562952,
+     "p": 0.800050004046228
+    },
+    "n_events": 2209,
+    "n_rows": 18810
+   },
+   "price_older_than_5_min": {
+    "brier": {
+     "base": 0.08443571157407408,
+     "difference": -0.00016041173681806593,
+     "hi": 0.0004859916005785187,
+     "lo": -0.0008072227052363793,
+     "model": 0.08427529983725601,
+     "p": 0.6308316073228843
+    },
+    "log_loss": {
+     "base": 0.2721574650221649,
+     "difference": 0.001108466458295275,
+     "hi": 0.004129146327144217,
+     "lo": -0.0018178217546062259,
+     "model": 0.27326593148046013,
+     "p": 0.4656159141436318
+    },
+    "n_events": 1971,
+    "n_rows": 10503
+   },
+   "price_unchanged_for_24h": {
+    "brier": {
+     "base": 0.021300916242635245,
+     "difference": -0.00044048850044123874,
+     "hi": 0.00015522369009673986,
+     "lo": -0.001056613101128737,
+     "model": 0.020860427742194005,
+     "p": 0.13526812584298176
+    },
+    "log_loss": {
+     "base": 0.06695622605369385,
+     "difference": -0.0016603816705284332,
+     "hi": 2.345305278534255e-05,
+     "lo": -0.003372659708565563,
+     "model": 0.06529584438316542,
+     "p": 0.04958689322750323
+    },
+    "n_events": 835,
+    "n_rows": 2661
+   }
+  },
+  "leave_one_domain_out": {
+   "crypto_long": {
+    "base": 0.2120569396320742,
+    "difference": -6.294363118904173e-06,
+    "hi": 0.0021213771370870295,
+    "lo": -0.002021491875165444,
+    "model": 0.21205064526895526,
+    "p": 0.9951970973886048
+   },
+   "crypto_short": {
+    "base": 0.2418701923878127,
+    "difference": 0.00012380153421708855,
+    "hi": 0.0030816627988650676,
+    "lo": -0.0023049860832879,
+    "model": 0.2419939939220298,
+    "p": 0.929413910808904
+   },
+   "economy": {
+    "base": 0.21343368447348088,
+    "difference": 0.0007976470789436985,
+    "hi": 0.0031047158726199655,
+    "lo": -0.0012966101288313138,
+    "model": 0.21423133155242455,
+    "p": 0.4724557703336405
+   },
+   "finance": {
+    "base": 0.1968630508057181,
+    "difference": -0.0002518981363665603,
+    "hi": 0.0018736360437099837,
+    "lo": -0.002130992159121486,
+    "model": 0.19661115266935153,
+    "p": 0.8046453370008675
+   },
+   "geopolitics": {
+    "base": 0.2131903306860266,
+    "difference": 0.00032265993368348013,
+    "hi": 0.002481226182793715,
+    "lo": -0.0017835289396021048,
+    "model": 0.21351299061971007,
+    "p": 0.7679533162052294
+   },
+   "politics": {
+    "base": 0.21468587330060146,
+    "difference": 7.381915782387656e-05,
+    "hi": 0.0029476837564662395,
+    "lo": -0.002284422337360998,
+    "model": 0.21475969245842538,
+    "p": 0.9550282122433252
+   },
+   "pop-culture": {
+    "base": 0.21235379401368654,
+    "difference": 0.0009565430671520261,
+    "hi": 0.003295967235016474,
+    "lo": -0.0010740765346240484,
+    "model": 0.21331033708083857,
+    "p": 0.40036398923437055
+   },
+   "tech": {
+    "base": 0.21108900126289928,
+    "difference": 0.00026890198021085513,
+    "hi": 0.0025637437397509457,
+    "lo": -0.0017192859734122933,
+    "model": 0.21135790324311013,
+    "p": 0.8002695645152784
+   },
+   "weather": {
+    "base": 0.21403695354103988,
+    "difference": -2.7533209779998916e-05,
+    "hi": 0.0023669634113467858,
+    "lo": -0.0024183359179898185,
+    "model": 0.2140094203312599,
+    "p": 0.9816542968651983
+   }
+  },
+  "post_hoc_diagnostics": {
+   "first_block_only": {
+    "brier": {
+     "base": 0.14267385362554114,
+     "difference": 0.009162549112626154,
+     "hi": 0.022423236996698206,
+     "lo": -0.0021853348740833362,
+     "model": 0.15183640273816726,
+     "p": 0.1306591475150684
+    },
+    "log_loss": {
+     "base": 0.4428847702862158,
+     "difference": 0.07103494008721772,
+     "hi": 0.14059848012627824,
+     "lo": 0.01632001662158499,
+     "model": 0.5139197103734336,
+     "p": 0.03046084398991374
+    },
+    "n_events": 62,
+    "n_rows": 338
+   },
+   "note": "chosen after seeing the registered result; the registered number stays primary",
+   "without_first_walk_forward_block": {
+    "brier": {
+     "base": 0.06534032941743631,
+     "block_bootstrap": {
+      "blocks": 444,
+      "hi": 6.796809145090116e-05,
+      "lo": -0.0008186623266264472,
+      "p": 0.09099822104638304
+     },
+     "difference": -0.00038004670931136945,
+     "hi": 6.695400345454185e-05,
+     "lo": -0.0008212654163291394,
+     "model": 0.06496028270812496,
+     "p": 0.08930909552333773
+    },
+    "log_loss": {
+     "base": 0.2101394388056733,
+     "block_bootstrap": {
+      "blocks": 444,
+      "hi": 0.0013517869367494634,
+      "lo": -0.00277311186312172,
+      "p": 0.42229468725880226
+     },
+     "difference": -0.0008472547745398633,
+     "hi": 0.000980090388326412,
+     "lo": -0.002605965689882332,
+     "model": 0.2092921840311334,
+     "p": 0.35845357489941143
+    },
+    "n_events": 2288,
+    "n_rows": 28975
+   }
+  },
+  "without_top_events": {
+   "20": {
+    "base": 0.2109309360734773,
+    "difference": 0.0011622941766749274,
+    "hi": 0.0035739075528219834,
+    "lo": -0.000932185295512138,
+    "model": 0.2120932302501522,
+    "p": 0.27699551303819725
+   },
+   "5": {
+    "base": 0.21340439319934146,
+    "difference": 0.0005511718693490639,
+    "hi": 0.002651496994325147,
+    "lo": -0.0013887555010954774,
+    "model": 0.2139555650686905,
+    "p": 0.6071827826660028
+   }
+  }
+ },
+ "registration_sha256": "f6967c5a5ca81d65d16854ae8a6c6f63d553fe0023932bde10808e715cf233d5"
+}

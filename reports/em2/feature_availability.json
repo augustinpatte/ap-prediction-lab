@@ -1,0 +1,440 @@
+{
+ "attribution": "Quote data \u00a9 Vike (vike.io).",
+ "families": {
+  "cross_market": {
+   "features": {
+    "group_logadj": {
+     "by_horizon": {
+      "14d": 0.47548690396239085,
+      "1h": 0.4384206529992407,
+      "24h": 0.43316974595842955,
+      "30d": 0.483739837398374,
+      "6h": 0.4448518627163391,
+      "72h": 0.37277701778385774,
+      "7d": 0.3891625615763547
+     },
+     "prospective_collector": "NOT RECORDED",
+     "share_of_replay_decisions": null,
+     "share_of_training_rows": 0.42542584129621935
+    },
+    "sibling_move_1d": {
+     "by_horizon": {
+      "14d": 0.44795164539959703,
+      "1h": 0.42217160212604404,
+      "24h": 0.3253464203233256,
+      "30d": 0.4369918699186992,
+      "6h": 0.4251980052801408,
+      "72h": 0.344391244870041,
+      "7d": 0.34861690034103826
+     },
+     "prospective_collector": "NOT RECORDED",
+     "share_of_replay_decisions": null,
+     "share_of_training_rows": 0.3823463615736154
+    }
+   },
+   "status": "PARTIAL"
+  },
+  "external": {
+   "status": "UNAVAILABLE"
+  },
+  "order_book": {
+   "prospective_collector": "records the book at decision and execution instants only",
+   "status": "UNAVAILABLE for training"
+  },
+  "price_dynamics": {
+   "features": {
+    "accel_1h": {
+     "by_horizon": {
+      "14d": 0.0,
+      "1h": 0.9955960516324981,
+      "24h": 0.997257505773672,
+      "30d": 0.0,
+      "6h": 0.9970665884423585,
+      "72h": 0.9623803009575923,
+      "7d": 0.9674118984463812
+     },
+     "prospective_collector": "NOT RECORDED",
+     "share_of_replay_decisions": 0.5097150259067358,
+     "share_of_training_rows": 0.9090153718321562
+    },
+    "accel_6h": {
+     "by_horizon": {
+      "14d": 0.0,
+      "1h": 0.9981776765375854,
+      "24h": 0.9976905311778291,
+      "30d": 0.0,
+      "6h": 0.9976532707538868,
+      "72h": 0.981532147742818,
+      "7d": 0.9829480863963622
+     },
+     "prospective_collector": "NOT RECORDED",
+     "share_of_replay_decisions": 0.0783678756476684,
+     "share_of_training_rows": 0.9146719504010737
+    },
+    "activity_24h": {
+     "by_horizon": {
+      "14d": 0.0,
+      "1h": 0.9854214123006834,
+      "24h": 0.9859988452655889,
+      "30d": 0.0,
+      "6h": 0.9862129656790848,
+      "72h": 0.960328317373461,
+      "7d": 0.9643804471390678
+     },
+     "prospective_collector": "NOT RECORDED",
+     "share_of_replay_decisions": 0.0025906735751295338,
+     "share_of_training_rows": 0.901377392860567
+    },
+    "dev_mean_24h": {
+     "by_horizon": {
+      "14d": 0.0,
+      "1h": 0.9854214123006834,
+      "24h": 0.9859988452655889,
+      "30d": 0.0,
+      "6h": 0.9862129656790848,
+      "72h": 0.960328317373461,
+      "7d": 0.9643804471390678
+     },
+     "prospective_collector": "NOT RECORDED",
+     "share_of_replay_decisions": 0.0025906735751295338,
+     "share_of_training_rows": 0.901377392860567
+    },
+    "dev_mean_7d": {
+     "by_horizon": {
+      "14d": 0.8327736736064473,
+      "1h": 0.7064540622627183,
+      "24h": 0.670756351039261,
+      "30d": 0.8302845528455285,
+      "6h": 0.7015253740099736,
+      "72h": 0.3643980848153215,
+      "7d": 0.5941644562334217
+     },
+     "prospective_collector": "NOT RECORDED",
+     "share_of_replay_decisions": 0.0,
+     "share_of_training_rows": 0.6339842127129206
+    },
+    "jumps_24h": {
+     "by_horizon": {
+      "14d": 0.0,
+      "1h": 0.9854214123006834,
+      "24h": 0.9859988452655889,
+      "30d": 0.0,
+      "6h": 0.9862129656790848,
+      "72h": 0.960328317373461,
+      "7d": 0.9643804471390678
+     },
+     "prospective_collector": "NOT RECORDED",
+     "share_of_replay_decisions": 0.0025906735751295338,
+     "share_of_training_rows": 0.901377392860567
+    },
+    "mom_15m": {
+     "by_horizon": {
+      "14d": 0.0,
+      "1h": 0.9917995444191344,
+      "24h": 0.996391454965358,
+      "30d": 0.0,
+      "6h": 0.9955998826635377,
+      "72h": 0.0,
+      "7d": 0.0
+     },
+     "prospective_collector": "NOT RECORDED",
+     "share_of_replay_decisions": 0.5375647668393783,
+     "share_of_training_rows": 0.6462561119810808
+    },
+    "mom_1h": {
+     "by_horizon": {
+      "14d": 0.0,
+      "1h": 0.9974183750949127,
+      "24h": 0.9974018475750578,
+      "30d": 0.0,
+      "6h": 0.9983866236432971,
+      "72h": 0.969391244870041,
+      "7d": 0.9776430466085638
+     },
+     "prospective_collector": "NOT RECORDED",
+     "share_of_replay_decisions": 0.5382124352331606,
+     "share_of_training_rows": 0.9118915982231313
+    },
+    "mom_24h": {
+     "by_horizon": {
+      "14d": 0.9603760913364674,
+      "1h": 0.9986332574031891,
+      "24h": 0.9344688221709007,
+      "30d": 0.9298780487804879,
+      "6h": 0.9976532707538868,
+      "72h": 0.9799931600547196,
+      "7d": 0.9738537324744221
+     },
+     "prospective_collector": "NOT RECORDED",
+     "share_of_replay_decisions": 0.0,
+     "share_of_training_rows": 0.9746572496884088
+    },
+    "mom_5m": {
+     "by_horizon": {
+      "14d": 0.0,
+      "1h": 0.9895216400911162,
+      "24h": 0.9904734411085451,
+      "30d": 0.0,
+      "6h": 0.9941331768847169,
+      "72h": 0.0,
+      "7d": 0.0
+     },
+     "prospective_collector": "NOT RECORDED",
+     "share_of_replay_decisions": 0.5297927461139896,
+     "share_of_training_rows": 0.6441468792943658
+    },
+    "mom_6h": {
+     "by_horizon": {
+      "14d": 0.0,
+      "1h": 0.9987851176917236,
+      "24h": 0.9984122401847575,
+      "30d": 0.0,
+      "6h": 0.998093282487533,
+      "72h": 0.9871751025991792,
+      "7d": 0.9882531261841606
+     },
+     "prospective_collector": "NOT RECORDED",
+     "share_of_replay_decisions": 0.3743523316062176,
+     "share_of_training_rows": 0.916557476590713
+    },
+    "mom_72h": {
+     "by_horizon": {
+      "14d": 0.8770987239758227,
+      "1h": 0.8130599848139711,
+      "24h": 0.8008083140877598,
+      "30d": 0.8841463414634146,
+      "6h": 0.805368143150484,
+      "72h": 0.8850889192886456,
+      "7d": 0.7957559681697612
+     },
+     "prospective_collector": "NOT RECORDED",
+     "share_of_replay_decisions": 0.0,
+     "share_of_training_rows": 0.8259563452749992
+    },
+    "mom_7d": {
+     "by_horizon": {
+      "14d": 0.7991940899932841,
+      "1h": 0.3424449506454062,
+      "24h": 0.32231524249422633,
+      "30d": 0.7916666666666666,
+      "6h": 0.3333822235259607,
+      "72h": 0.3336183310533516,
+      "7d": 0.5320197044334976
+     },
+     "prospective_collector": "NOT RECORDED",
+     "share_of_replay_decisions": 0.0,
+     "share_of_training_rows": 0.3862132881659263
+    },
+    "no_24h_window": {
+     "by_horizon": {
+      "14d": 1.0,
+      "1h": 1.0,
+      "24h": 1.0,
+      "30d": 1.0,
+      "6h": 1.0,
+      "72h": 1.0,
+      "7d": 1.0
+     },
+     "prospective_collector": "NOT RECORDED",
+     "share_of_replay_decisions": 1.0,
+     "share_of_training_rows": 1.0
+    },
+    "persist_24h": {
+     "by_horizon": {
+      "14d": 0.0,
+      "1h": 0.9854214123006834,
+      "24h": 0.9859988452655889,
+      "30d": 0.0,
+      "6h": 0.9862129656790848,
+      "72h": 0.960328317373461,
+      "7d": 0.9643804471390678
+     },
+     "prospective_collector": "NOT RECORDED",
+     "share_of_replay_decisions": 0.0025906735751295338,
+     "share_of_training_rows": 0.901377392860567
+    },
+    "quiet_hours": {
+     "by_horizon": {
+      "14d": 0.8327736736064473,
+      "1h": 0.7064540622627183,
+      "24h": 0.670756351039261,
+      "30d": 0.8302845528455285,
+      "6h": 0.7015253740099736,
+      "72h": 0.3643980848153215,
+      "7d": 0.5941644562334217
+     },
+     "prospective_collector": "NOT RECORDED",
+     "share_of_replay_decisions": 0.0,
+     "share_of_training_rows": 0.6339842127129206
+    },
+    "range_pos_7d": {
+     "by_horizon": {
+      "14d": 0.8327736736064473,
+      "1h": 0.7064540622627183,
+      "24h": 0.670756351039261,
+      "30d": 0.8302845528455285,
+      "6h": 0.7015253740099736,
+      "72h": 0.3643980848153215,
+      "7d": 0.5941644562334217
+     },
+     "prospective_collector": "NOT RECORDED",
+     "share_of_replay_decisions": 0.0,
+     "share_of_training_rows": 0.6339842127129206
+    },
+    "vamom_24h": {
+     "by_horizon": {
+      "14d": 0.0,
+      "1h": 0.9851176917236143,
+      "24h": 0.9318706697459584,
+      "30d": 0.0,
+      "6h": 0.9853329422117924,
+      "72h": 0.9562243502051984,
+      "7d": 0.9541492989768852
+     },
+     "prospective_collector": "NOT RECORDED",
+     "share_of_replay_decisions": 0.0,
+     "share_of_training_rows": 0.8875075900418651
+    },
+    "vol_24h": {
+     "by_horizon": {
+      "14d": 0.0,
+      "1h": 0.9854214123006834,
+      "24h": 0.9859988452655889,
+      "30d": 0.0,
+      "6h": 0.9862129656790848,
+      "72h": 0.960328317373461,
+      "7d": 0.9643804471390678
+     },
+     "prospective_collector": "NOT RECORDED",
+     "share_of_replay_decisions": 0.0025906735751295338,
+     "share_of_training_rows": 0.901377392860567
+    }
+   },
+   "status": "AVAILABLE"
+  },
+  "transaction_flow": {
+   "features": {
+    "large_share_24h": {
+     "by_horizon": {
+      "14d": 0.010745466756212223,
+      "1h": 0.016552771450265756,
+      "24h": 0.011980369515011547,
+      "30d": 0.006097560975609756,
+      "6h": 0.0158404224112643,
+      "72h": 0.010259917920656635,
+      "7d": 0.01098901098901099
+     },
+     "prospective_collector": "NOT RECORDED",
+     "share_of_replay_decisions": null,
+     "share_of_training_rows": 0.013134767185452687
+    },
+    "log_hours_since_trade": {
+     "by_horizon": {
+      "14d": 0.019476158495634655,
+      "1h": 0.022475322703113136,
+      "24h": 0.023527713625866052,
+      "30d": 0.021341463414634148,
+      "6h": 0.023027280727486065,
+      "72h": 0.022400820793433654,
+      "7d": 0.02197802197802198
+     },
+     "prospective_collector": "NOT RECORDED",
+     "share_of_replay_decisions": null,
+     "share_of_training_rows": 0.022594356204659487
+    },
+    "log_trades_24h": {
+     "by_horizon": {
+      "14d": 0.019476158495634655,
+      "1h": 0.022475322703113136,
+      "24h": 0.023527713625866052,
+      "30d": 0.021341463414634148,
+      "6h": 0.023027280727486065,
+      "72h": 0.022400820793433654,
+      "7d": 0.02197802197802198
+     },
+     "prospective_collector": "NOT RECORDED",
+     "share_of_replay_decisions": null,
+     "share_of_training_rows": 0.022594356204659487
+    },
+    "ofi_1h": {
+     "by_horizon": {
+      "14d": 0.019476158495634655,
+      "1h": 0.022475322703113136,
+      "24h": 0.023527713625866052,
+      "30d": 0.021341463414634148,
+      "6h": 0.023027280727486065,
+      "72h": 0.022400820793433654,
+      "7d": 0.02197802197802198
+     },
+     "prospective_collector": "NOT RECORDED",
+     "share_of_replay_decisions": null,
+     "share_of_training_rows": 0.022594356204659487
+    },
+    "ofi_24h": {
+     "by_horizon": {
+      "14d": 0.019476158495634655,
+      "1h": 0.022475322703113136,
+      "24h": 0.023527713625866052,
+      "30d": 0.021341463414634148,
+      "6h": 0.023027280727486065,
+      "72h": 0.022400820793433654,
+      "7d": 0.02197802197802198
+     },
+     "prospective_collector": "NOT RECORDED",
+     "share_of_replay_decisions": null,
+     "share_of_training_rows": 0.022594356204659487
+    },
+    "size_hhi_24h": {
+     "by_horizon": {
+      "14d": 0.012760241773002015,
+      "1h": 0.019438116932422173,
+      "24h": 0.01991916859122402,
+      "30d": 0.006097560975609756,
+      "6h": 0.019800528014080377,
+      "72h": 0.01880984952120383,
+      "7d": 0.017809776430466086
+     },
+     "prospective_collector": "NOT RECORDED",
+     "share_of_replay_decisions": null,
+     "share_of_training_rows": 0.0186315553993161
+    },
+    "unusual_activity": {
+     "by_horizon": {
+      "14d": 0.019476158495634655,
+      "1h": 0.022475322703113136,
+      "24h": 0.023527713625866052,
+      "30d": 0.021341463414634148,
+      "6h": 0.023027280727486065,
+      "72h": 0.022400820793433654,
+      "7d": 0.02197802197802198
+     },
+     "prospective_collector": "NOT RECORDED",
+     "share_of_replay_decisions": null,
+     "share_of_training_rows": 0.022594356204659487
+    },
+    "volume_accel": {
+     "by_horizon": {
+      "14d": 0.019476158495634655,
+      "1h": 0.022475322703113136,
+      "24h": 0.023527713625866052,
+      "30d": 0.021341463414634148,
+      "6h": 0.023027280727486065,
+      "72h": 0.022400820793433654,
+      "7d": 0.02197802197802198
+     },
+     "prospective_collector": "NOT RECORDED",
+     "share_of_replay_decisions": null,
+     "share_of_training_rows": 0.022594356204659487
+    }
+   },
+   "status": "PARTIAL"
+  }
+ },
+ "feature_version": "em2f-1",
+ "tiers": {
+  "A": "trained (EM2-MF-A)",
+  "B": "NOT TRAINED: no admissible book history",
+  "C": "NOT TRAINED as defined (needs B); flow-only correction EM2-MF-AF tried, underpowered",
+  "D": "PARTIAL: cross-market only, on top of A (EM2-MF-AX); no external data"
+ }
+}
