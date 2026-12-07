@@ -1,36 +1,36 @@
 {
- "as_of_utc": "2026-12-06T02:13:36.326665+00:00",
+ "as_of_utc": "2026-12-07T14:22:40.628692+00:00",
  "combined_journal_sha256": "8e3d060417171f5cd302f6c7a15807cecc44f9a87f86556e2dbe229b1f6c1915",
  "label": "RETROSPECTIVE recorded top-of-book comparison on one UTC day (amendment A1). Hypothetical paper simulation.",
  "registration_hash": "37de911cc272e298807866f8fe19ccff68e37bdece4b98a33890b90f5e1e09a3",
  "statistical_evaluation": {
   "c5_predictive": {
    "C5-HIER-1H": {
-    "brier_market_B0": 0.17019017081151833,
-    "brier_model": 0.17310281471436434,
+    "brier_market_B0": 0.17034685169860628,
+    "brier_model": 0.1732574464512185,
     "ci95": [
-     -0.0009436668783300543,
-     0.006384310092702109
+     -0.0010175737171905684,
+     0.006780920691611159
     ],
-    "clusters": 151,
-    "difference_model_minus_market": 0.002912643902846003,
-    "n": 1146,
+    "clusters": 152,
+    "difference_model_minus_market": 0.002910594752612223,
+    "n": 1148,
     "negative_means_model_better": true,
-    "p": 0.12940240281454496,
+    "p": 0.1289987336048285,
     "status": "TESTED (cluster-robust normal and bootstrap)"
    },
    "C5-LOGISTIC-1H": {
-    "brier_market_B0": 0.17019017081151833,
-    "brier_model": 0.1733278194231817,
+    "brier_market_B0": 0.17034685169860628,
+    "brier_model": 0.17348260334565463,
     "ci95": [
-     -0.000821204817302028,
-     0.006709091532251287
+     -0.0008449819710225754,
+     0.007043627586421076
     ],
-    "clusters": 151,
-    "difference_model_minus_market": 0.003137648611663368,
-    "n": 1146,
+    "clusters": 152,
+    "difference_model_minus_market": 0.0031357516470483606,
+    "n": 1148,
     "negative_means_model_better": true,
-    "p": 0.10930845051617354,
+    "p": 0.10889987784409873,
     "status": "TESTED (cluster-robust normal and bootstrap)"
    }
   },
@@ -43,8 +43,8 @@
    }
   },
   "holm_adjusted_p_secondary_family": {
-   "REP-C5-HIER-1H": 0.43723380206469414,
-   "REP-C5-LOGISTIC-1H": 0.43723380206469414,
+   "REP-C5-HIER-1H": 0.4355995113763949,
+   "REP-C5-LOGISTIC-1H": 0.4355995113763949,
    "REP-CAL60-30D": null,
    "REP-CAL70-24H": 1.0,
    "REP-CAL70-6H": 1.0,
@@ -133,8 +133,8 @@
    "correction": "Holm-Bonferroni",
    "note": "a hypothesis with fewer than 30 clusters has no p-value and is descriptive only",
    "raw_p": {
-    "REP-C5-HIER-1H": 0.12940240281454496,
-    "REP-C5-LOGISTIC-1H": 0.10930845051617354,
+    "REP-C5-HIER-1H": 0.1289987336048285,
+    "REP-C5-LOGISTIC-1H": 0.10889987784409873,
     "REP-CAL60-30D": null,
     "REP-CAL70-24H": 0.9890027493126718,
     "REP-CAL70-6H": 0.7918020494876281,

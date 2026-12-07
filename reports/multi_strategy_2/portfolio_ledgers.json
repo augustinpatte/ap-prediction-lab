@@ -1,5 +1,5 @@
 {
- "as_of_utc": "2026-12-06T02:13:36.326665+00:00",
+ "as_of_utc": "2026-12-07T14:22:40.628692+00:00",
  "combined_journal_sha256": "8e3d060417171f5cd302f6c7a15807cecc44f9a87f86556e2dbe229b1f6c1915",
  "label": "RETROSPECTIVE recorded top-of-book comparison on one UTC day (amendment A1). Hypothetical paper simulation.",
  "portfolios": {
@@ -102,14 +102,14 @@
     "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
     "utilization_through_observation_end": {
      "dollar_days_deployed": 30.113816792498227,
-     "mean": 0.0015143877664168998,
+     "mean": 0.0014077506389014332,
      "median": 0.0,
      "peak": 0.010017,
      "time_above_25pct": 0.0,
      "time_above_50pct": 0.0,
      "time_above_75pct": 0.0,
      "time_above_90pct": 0.0,
-     "window_days": 19.885142669732925
+     "window_days": 21.39144246171194
     },
     "win_rate": 1.0,
     "winners_needed_to_offset_one_loser": null,
@@ -207,7 +207,7 @@
      "time_above_50pct": 0.0,
      "time_above_75pct": 0.0,
      "time_above_90pct": 0.0,
-     "window_days": 19.885142669732925
+     "window_days": 21.39144246171194
     },
     "win_rate": null,
     "winners_needed_to_offset_one_loser": null,
@@ -305,7 +305,7 @@
      "time_above_50pct": 0.0,
      "time_above_75pct": 0.0,
      "time_above_90pct": 0.0,
-     "window_days": 19.885142669732925
+     "window_days": 21.39144246171194
     },
     "win_rate": null,
     "winners_needed_to_offset_one_loser": null,
@@ -403,7 +403,7 @@
      "time_above_50pct": 0.0,
      "time_above_75pct": 0.0,
      "time_above_90pct": 0.0,
-     "window_days": 19.885142669732925
+     "window_days": 21.39144246171194
     },
     "win_rate": null,
     "winners_needed_to_offset_one_loser": null,
@@ -511,7 +511,7 @@
      "time_above_50pct": 0.0,
      "time_above_75pct": 0.0,
      "time_above_90pct": 0.0,
-     "window_days": 19.885142669732925
+     "window_days": 21.39144246171194
     },
     "win_rate": null,
     "winners_needed_to_offset_one_loser": null,
@@ -609,7 +609,7 @@
      "time_above_50pct": 0.0,
      "time_above_75pct": 0.0,
      "time_above_90pct": 0.0,
-     "window_days": 20.078892669732923
+     "window_days": 21.58519246171194
     },
     "win_rate": null,
     "winners_needed_to_offset_one_loser": null,
@@ -705,7 +705,7 @@
      "time_above_50pct": 0.0,
      "time_above_75pct": 0.0,
      "time_above_90pct": 0.0,
-     "window_days": 20.078892669732923
+     "window_days": 21.58519246171194
     },
     "win_rate": null,
     "winners_needed_to_offset_one_loser": null,
@@ -801,7 +801,7 @@
      "time_above_50pct": 0.0,
      "time_above_75pct": 0.0,
      "time_above_90pct": 0.0,
-     "window_days": 20.078892669732923
+     "window_days": 21.58519246171194
     },
     "win_rate": null,
     "winners_needed_to_offset_one_loser": null,
@@ -897,7 +897,7 @@
      "time_above_50pct": 0.0,
      "time_above_75pct": 0.0,
      "time_above_90pct": 0.0,
-     "window_days": 20.078892669732923
+     "window_days": 21.58519246171194
     },
     "win_rate": null,
     "winners_needed_to_offset_one_loser": null,
@@ -1001,7 +1001,7 @@
      "time_above_50pct": 0.0,
      "time_above_75pct": 0.0,
      "time_above_90pct": 0.0,
-     "window_days": 20.078892669732923
+     "window_days": 21.58519246171194
     },
     "win_rate": null,
     "winners_needed_to_offset_one_loser": null,
@@ -1022,7 +1022,7 @@
     "committed_acquisition_cost": 0,
     "cost_basis_equity": 941.7355129824997,
     "current_capital_utilization": 0.0,
-    "dollar_days_deployed": 193.2726602510975,
+    "dollar_days_deployed": 193.2726602510974,
     "drawdown": {
      "basis": "cost-basis equity on the released-capital path (realised only); marked drawdown unavailable",
      "fraction_of_peak": 0.07873771609676243,
@@ -1108,15 +1108,15 @@
     },
     "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
     "utilization_through_observation_end": {
-     "dollar_days_deployed": 193.2726602510975,
-     "mean": 0.009847339746221826,
+     "dollar_days_deployed": 193.2726602510974,
+     "mean": 0.009160153572756298,
      "median": -8.771103127513322e-17,
      "peak": 0.6848386878814259,
-     "time_above_25pct": 0.016460219771553094,
-     "time_above_50pct": 0.006373911076404667,
+     "time_above_25pct": 0.015311560770165952,
+     "time_above_50pct": 0.005929114443457729,
      "time_above_75pct": 0.0,
      "time_above_90pct": 0.0,
-     "window_days": 20.078892669732923
+     "window_days": 21.58519246171194
     },
     "win_rate": 0.7456140350877193,
     "winners_needed_to_offset_one_loser": 3.6968571126844147,
@@ -1135,7 +1135,7 @@
     "committed_acquisition_cost": 0,
     "cost_basis_equity": 897.9247114359237,
     "current_capital_utilization": 0.0,
-    "dollar_days_deployed": 156.72673535028133,
+    "dollar_days_deployed": 156.72673535028068,
     "drawdown": {
      "basis": "cost-basis equity on the released-capital path (realised only); marked drawdown unavailable",
      "fraction_of_peak": 0.11137010209084407,
@@ -1221,15 +1221,15 @@
     },
     "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
     "utilization_through_observation_end": {
-     "dollar_days_deployed": 156.72673535028133,
-     "mean": 0.008049563632856985,
+     "dollar_days_deployed": 156.72673535028068,
+     "mean": 0.0074878333611810375,
      "median": -4.728116725262396e-16,
      "peak": 0.5609569442376202,
-     "time_above_25pct": 0.008557401594507994,
-     "time_above_50pct": 0.0005193189539720569,
+     "time_above_25pct": 0.007960232388602013,
+     "time_above_50pct": 0.00048307883085402426,
      "time_above_75pct": 0.0,
      "time_above_90pct": 0.0,
-     "window_days": 20.078892669732923
+     "window_days": 21.58519246171194
     },
     "win_rate": 0.7156862745098039,
     "winners_needed_to_offset_one_loser": 3.901483393387486,
@@ -1248,7 +1248,7 @@
     "committed_acquisition_cost": 0,
     "cost_basis_equity": 912.9580131916381,
     "current_capital_utilization": 0.0,
-    "dollar_days_deployed": 121.24708680849695,
+    "dollar_days_deployed": 121.24708680849682,
     "drawdown": {
      "basis": "cost-basis equity on the released-capital path (realised only); marked drawdown unavailable",
      "fraction_of_peak": 0.09645394479616179,
@@ -1335,15 +1335,15 @@
     },
     "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
     "utilization_through_observation_end": {
-     "dollar_days_deployed": 121.24708680849695,
-     "mean": 0.006182932979925378,
+     "dollar_days_deployed": 121.24708680849682,
+     "mean": 0.00575146355114905,
      "median": -9.144864303226915e-17,
      "peak": 0.3862480236399913,
-     "time_above_25pct": 0.008327101709882169,
+     "time_above_25pct": 0.007746003737481286,
      "time_above_50pct": 0.0,
      "time_above_75pct": 0.0,
      "time_above_90pct": 0.0,
-     "window_days": 20.078892669732923
+     "window_days": 21.58519246171194
     },
     "win_rate": 0.6842105263157895,
     "winners_needed_to_offset_one_loser": 3.4237553258970372,
@@ -1362,7 +1362,7 @@
     "committed_acquisition_cost": 0,
     "cost_basis_equity": 912.9580131916381,
     "current_capital_utilization": 0.0,
-    "dollar_days_deployed": 121.24708680849695,
+    "dollar_days_deployed": 121.24708680849682,
     "drawdown": {
      "basis": "cost-basis equity on the released-capital path (realised only); marked drawdown unavailable",
      "fraction_of_peak": 0.09645394479616179,
@@ -1449,15 +1449,15 @@
     },
     "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
     "utilization_through_observation_end": {
-     "dollar_days_deployed": 121.24708680849695,
-     "mean": 0.006182932979925378,
+     "dollar_days_deployed": 121.24708680849682,
+     "mean": 0.00575146355114905,
      "median": -9.144864303226915e-17,
      "peak": 0.3862480236399913,
-     "time_above_25pct": 0.008327101709882169,
+     "time_above_25pct": 0.007746003737481286,
      "time_above_50pct": 0.0,
      "time_above_75pct": 0.0,
      "time_above_90pct": 0.0,
-     "window_days": 20.078892669732923
+     "window_days": 21.58519246171194
     },
     "win_rate": 0.6842105263157895,
     "winners_needed_to_offset_one_loser": 3.4237553258970372,
@@ -1582,14 +1582,14 @@
     "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
     "utilization_through_observation_end": {
      "dollar_days_deployed": 157.61546743216763,
-     "mean": 0.008261913394023903,
+     "mean": 0.00768536451919493,
      "median": 1.3769312918089828e-17,
      "peak": 0.4592840470527971,
-     "time_above_25pct": 0.014332572629081818,
+     "time_above_25pct": 0.013332389229836934,
      "time_above_50pct": 0.0,
      "time_above_75pct": 0.0,
      "time_above_90pct": 0.0,
-     "window_days": 20.078892669732923
+     "window_days": 21.58519246171194
     },
     "win_rate": 0.6363636363636364,
     "winners_needed_to_offset_one_loser": 2.593306689399405,
@@ -2136,14 +2136,14 @@
     "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
     "utilization_through_observation_end": {
      "dollar_days_deployed": 64.85360206723439,
-     "mean": 0.0032462800135666433,
+     "mean": 0.003019668895498667,
      "median": -1.7910690307833425e-18,
      "peak": 0.05436904508999999,
      "time_above_25pct": 0.0,
      "time_above_50pct": 0.0,
      "time_above_75pct": 0.0,
      "time_above_90pct": 0.0,
-     "window_days": 20.07194822528848
+     "window_days": 21.578248017267498
     },
     "win_rate": 0.6666666666666666,
     "winners_needed_to_offset_one_loser": 3.363204406193996,
@@ -2249,14 +2249,14 @@
     "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
     "utilization_through_observation_end": {
      "dollar_days_deployed": 48.38079117429537,
-     "mean": 0.002421502235431794,
+     "mean": 0.00225246588407515,
      "median": 5.353498036248589e-18,
      "peak": 0.03753630375,
      "time_above_25pct": 0.0,
      "time_above_50pct": 0.0,
      "time_above_75pct": 0.0,
      "time_above_90pct": 0.0,
-     "window_days": 20.07194822528848
+     "window_days": 21.578248017267498
     },
     "win_rate": 0.6,
     "winners_needed_to_offset_one_loser": 2.252931898701851,
@@ -2362,14 +2362,14 @@
     "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
     "utilization_through_observation_end": {
      "dollar_days_deployed": 48.38079117429537,
-     "mean": 0.002421502235431794,
+     "mean": 0.00225246588407515,
      "median": 5.353498036248589e-18,
      "peak": 0.03753630375,
      "time_above_25pct": 0.0,
      "time_above_50pct": 0.0,
      "time_above_75pct": 0.0,
      "time_above_90pct": 0.0,
-     "window_days": 20.07194822528848
+     "window_days": 21.578248017267498
     },
     "win_rate": 0.6,
     "winners_needed_to_offset_one_loser": 2.252931898701851,
@@ -2475,14 +2475,14 @@
     "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
     "utilization_through_observation_end": {
      "dollar_days_deployed": 48.38079117429537,
-     "mean": 0.002421502235431794,
+     "mean": 0.00225246588407515,
      "median": 5.353498036248589e-18,
      "peak": 0.03753630375,
      "time_above_25pct": 0.0,
      "time_above_50pct": 0.0,
      "time_above_75pct": 0.0,
      "time_above_90pct": 0.0,
-     "window_days": 20.07194822528848
+     "window_days": 21.578248017267498
     },
     "win_rate": 0.6,
     "winners_needed_to_offset_one_loser": 2.252931898701851,
@@ -2501,7 +2501,7 @@
     "committed_acquisition_cost": 0,
     "cost_basis_equity": 985.0789703742565,
     "current_capital_utilization": 0.0,
-    "dollar_days_deployed": 173.82958734210325,
+    "dollar_days_deployed": 173.82958734210328,
     "drawdown": {
      "basis": "cost-basis equity on the released-capital path (realised only); marked drawdown unavailable",
      "fraction_of_peak": 0.04610672699999998,
@@ -2600,15 +2600,15 @@
     },
     "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
     "utilization_through_observation_end": {
-     "dollar_days_deployed": 173.82958734210325,
-     "mean": 0.008820973618734991,
+     "dollar_days_deployed": 173.82958734210328,
+     "mean": 0.008205213214260992,
      "median": 1.0819580314816998e-17,
      "peak": 0.13062157255,
      "time_above_25pct": 0.0,
      "time_above_50pct": 0.0,
      "time_above_75pct": 0.0,
      "time_above_90pct": 0.0,
-     "window_days": 20.07194822528848
+     "window_days": 21.578248017267498
     },
     "win_rate": 0.6,
     "winners_needed_to_offset_one_loser": 2.1916512355262023,
@@ -2629,7 +2629,7 @@
     "committed_acquisition_cost": 0,
     "cost_basis_equity": 981.4533536050151,
     "current_capital_utilization": 0.0,
-    "dollar_days_deployed": 66.59852387714288,
+    "dollar_days_deployed": 66.59852387714284,
     "drawdown": {
      "basis": "cost-basis equity on the released-capital path (realised only); marked drawdown unavailable",
      "fraction_of_peak": 0.05333740618601157,
@@ -2715,15 +2715,15 @@
     },
     "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
     "utilization_through_observation_end": {
-     "dollar_days_deployed": 66.59852387714288,
-     "mean": 0.003408120083587682,
+     "dollar_days_deployed": 66.59852387714284,
+     "mean": 0.0031676577194867926,
      "median": -3.076872289333217e-17,
      "peak": 0.13400981757772848,
      "time_above_25pct": 0.0,
      "time_above_50pct": 0.0,
      "time_above_75pct": 0.0,
      "time_above_90pct": 0.0,
-     "window_days": 19.842781558621812
+     "window_days": 21.34908135060083
     },
     "win_rate": 0.6470588235294118,
     "winners_needed_to_offset_one_loser": 2.637293817881933,
@@ -2742,7 +2742,7 @@
     "committed_acquisition_cost": 0,
     "cost_basis_equity": 932.271020218219,
     "current_capital_utilization": 0.0,
-    "dollar_days_deployed": 87.80442127223651,
+    "dollar_days_deployed": 87.80442127223652,
     "drawdown": {
      "basis": "cost-basis equity on the released-capital path (realised only); marked drawdown unavailable",
      "fraction_of_peak": 0.08569804713251412,
@@ -2828,15 +2828,15 @@
     },
     "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
     "utilization_through_observation_end": {
-     "dollar_days_deployed": 87.80442127223651,
-     "mean": 0.0045338897738720066,
+     "dollar_days_deployed": 87.80442127223652,
+     "mean": 0.004213997919459873,
      "median": 3.810816384669888e-18,
      "peak": 0.17425152690396037,
      "time_above_25pct": 0.0,
      "time_above_50pct": 0.0,
      "time_above_75pct": 0.0,
      "time_above_90pct": 0.0,
-     "window_days": 19.842781558621812
+     "window_days": 21.34908135060083
     },
     "win_rate": 0.5217391304347826,
     "winners_needed_to_offset_one_loser": 2.779927849921393,
@@ -2855,7 +2855,7 @@
     "committed_acquisition_cost": 0,
     "cost_basis_equity": 932.271020218219,
     "current_capital_utilization": 0.0,
-    "dollar_days_deployed": 87.80442127223651,
+    "dollar_days_deployed": 87.80442127223652,
     "drawdown": {
      "basis": "cost-basis equity on the released-capital path (realised only); marked drawdown unavailable",
      "fraction_of_peak": 0.08569804713251412,
@@ -2941,15 +2941,15 @@
     },
     "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
     "utilization_through_observation_end": {
-     "dollar_days_deployed": 87.80442127223651,
-     "mean": 0.0045338897738720066,
+     "dollar_days_deployed": 87.80442127223652,
+     "mean": 0.004213997919459873,
      "median": 3.810816384669888e-18,
      "peak": 0.17425152690396037,
      "time_above_25pct": 0.0,
      "time_above_50pct": 0.0,
      "time_above_75pct": 0.0,
      "time_above_90pct": 0.0,
-     "window_days": 19.842781558621812
+     "window_days": 21.34908135060083
     },
     "win_rate": 0.5217391304347826,
     "winners_needed_to_offset_one_loser": 2.779927849921393,
@@ -2968,7 +2968,7 @@
     "committed_acquisition_cost": 0,
     "cost_basis_equity": 932.271020218219,
     "current_capital_utilization": 0.0,
-    "dollar_days_deployed": 87.80442127223651,
+    "dollar_days_deployed": 87.80442127223652,
     "drawdown": {
      "basis": "cost-basis equity on the released-capital path (realised only); marked drawdown unavailable",
      "fraction_of_peak": 0.08569804713251412,
@@ -3054,15 +3054,15 @@
     },
     "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
     "utilization_through_observation_end": {
-     "dollar_days_deployed": 87.80442127223651,
-     "mean": 0.0045338897738720066,
+     "dollar_days_deployed": 87.80442127223652,
+     "mean": 0.004213997919459873,
      "median": 3.810816384669888e-18,
      "peak": 0.17425152690396037,
      "time_above_25pct": 0.0,
      "time_above_50pct": 0.0,
      "time_above_75pct": 0.0,
      "time_above_90pct": 0.0,
-     "window_days": 19.842781558621812
+     "window_days": 21.34908135060083
     },
     "win_rate": 0.5217391304347826,
     "winners_needed_to_offset_one_loser": 2.779927849921393,
@@ -3081,7 +3081,7 @@
     "committed_acquisition_cost": 0,
     "cost_basis_equity": 926.1659808691187,
     "current_capital_utilization": 0.0,
-    "dollar_days_deployed": 212.78648930698802,
+    "dollar_days_deployed": 212.78648930698793,
     "drawdown": {
      "basis": "cost-basis equity on the released-capital path (realised only); marked drawdown unavailable",
      "fraction_of_peak": 0.1791935952524253,
@@ -3186,15 +3186,15 @@
     },
     "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
     "utilization_through_observation_end": {
-     "dollar_days_deployed": 212.78648930698802,
-     "mean": 0.011047089609876578,
+     "dollar_days_deployed": 212.78648930698793,
+     "mean": 0.01026765425581801,
      "median": -5.753904406205813e-17,
      "peak": 0.44597754551762003,
-     "time_above_25pct": 0.026568629971394746,
+     "time_above_25pct": 0.024694061171835927,
      "time_above_50pct": 0.0,
      "time_above_75pct": 0.0,
      "time_above_90pct": 0.0,
-     "window_days": 19.842781558621812
+     "window_days": 21.34908135060083
     },
     "win_rate": 0.6428571428571429,
     "winners_needed_to_offset_one_loser": 2.7533805809277596,
@@ -3207,30 +3207,30 @@
     "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
     "acquisitions": 197,
     "arm": "S1-P0-T300",
-    "available_cash": 538.310521747793,
-    "average_profit_over_average_loss": 0.30302124491008686,
+    "available_cash": 718.7313758708469,
+    "average_profit_over_average_loss": 0.3350965216970796,
     "best_settled_position": 10.153163265306121,
-    "breakeven_win_frequency": 0.6984229513381598,
+    "breakeven_win_frequency": 0.6900778784353507,
     "capital_turnover": 1.932174899599273,
-    "committed_acquisition_cost": 138.27688750000002,
-    "cost_basis_equity": 676.5874092477931,
-    "current_capital_utilization": 0.2043740182125641,
-    "dollar_days_deployed": 3315.052747673153,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 718.7313758708469,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 698.5755523103488,
     "drawdown": {
      "basis": "cost-basis equity on the released-capital path (realised only); marked drawdown unavailable",
-     "fraction_of_peak": 0.3443734386216239,
-     "value": 347.07798511200053
+     "fraction_of_peak": 0.3139561313208237,
+     "value": 316.4217946324152
     },
-    "economic_results": "PARTIAL: some positions are still pending",
+    "economic_results": "COMPLETE for this cohort",
     "fees_assumed": 26.148106493584255,
-    "gross_pnl_before_fees": -299.8913717586227,
+    "gross_pnl_before_fees": -255.12051763556914,
     "holding_period_seconds": {
-     "mean": 31526.787076509714
+     "mean": 31196.39532995466
     },
     "initial_capital": 1000.0,
     "largest_single_event_loss": -128.36736338023985,
-    "largest_single_event_profit": 24.58306591642505,
-    "losses": 68,
+    "largest_single_event_profit": 27.151052634219823,
+    "losses": 71,
     "max_exposure": {
      "condition_simultaneous": 20.475,
      "event_simultaneous": 128.36736338023985,
@@ -3238,11 +3238,11 @@
      "related_group": null,
      "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
     },
-    "mean_losing_position": -9.75528350222011,
-    "mean_winning_position": 2.9560581512935697,
-    "net_realized_pnl": -323.412590752207,
+    "mean_losing_position": -9.773792650013627,
+    "mean_winning_position": 3.2751639208080485,
+    "net_realized_pnl": -281.2686241291534,
     "pending_acquisition_attempts": 0,
-    "pending_positions": 14,
+    "pending_positions": 0,
     "periods": {
      "decision_cohort_utc": [
       1794788400.0,
@@ -3255,16 +3255,16 @@
     },
     "policy": "SECONDARY",
     "profit_concentration": {
-     "clusters_settled": 63,
-     "net_excluding_top5_clusters": -407.3561866945328,
+     "clusters_settled": 68,
+     "net_excluding_top5_clusters": -379.89778067053226,
      "note": "clusters are slug families, not verified independent events",
      "share_of_net_profit": null,
-     "top5_cluster_pnl": 83.94359594232584
+     "top5_cluster_pnl": 98.62915654137882
     },
-    "realized_return_dispersion_std": 0.6646407399855219,
-    "return_on_deployed_capital_settled": -0.18028482587688469,
-    "return_on_initial_capital": -0.323412590752207,
-    "settled_positions": 183,
+    "realized_return_dispersion_std": 0.681737972173002,
+    "return_on_deployed_capital_settled": -0.14557099576621538,
+    "return_on_initial_capital": -0.28126862412915343,
+    "settled_positions": 197,
     "target": null,
     "total_acquisition_cost": 1932.174899599273,
     "unused_capital": {
@@ -3303,49 +3303,49 @@
     },
     "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
     "utilization_through_observation_end": {
-     "dollar_days_deployed": 3315.052747673153,
-     "mean": 0.2329897947830535,
-     "median": 0.20437401821256507,
+     "dollar_days_deployed": 698.5755523103488,
+     "mean": 0.0371309087843656,
+     "median": 1.3000179606635566e-15,
      "peak": 1.0,
-     "time_above_25pct": 0.09207670261389461,
-     "time_above_50pct": 0.03503233689119803,
-     "time_above_75pct": 0.029193555664408507,
-     "time_above_90pct": 0.025877838656541984,
-     "window_days": 20.078892669732923
+     "time_above_25pct": 0.037969791914440124,
+     "time_above_50pct": 0.032557614925449944,
+     "time_above_75pct": 0.0271563143054339,
+     "time_above_90pct": 0.020459036192593504,
+     "window_days": 21.58519246171194
     },
-    "win_rate": 0.6284153005464481,
-    "winners_needed_to_offset_one_loser": 3.3000986458778567,
-    "wins": 115,
+    "win_rate": 0.6395939086294417,
+    "winners_needed_to_offset_one_loser": 2.9842148015609054,
+    "wins": 126,
     "worst_settled_position": -10.265
    },
    "S1-P0-T600": {
     "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
     "acquisitions": 192,
     "arm": "S1-P0-T600",
-    "available_cash": 615.5229386996677,
-    "average_profit_over_average_loss": 0.2900130892457482,
+    "available_cash": 828.0103630161149,
+    "average_profit_over_average_loss": 0.3232618841548174,
     "best_settled_position": 10.573333333333336,
-    "breakeven_win_frequency": 0.7064184365015435,
+    "breakeven_win_frequency": 0.6964709586601187,
     "capital_turnover": 1.8950531023804782,
-    "committed_acquisition_cost": 171.62337313432835,
-    "cost_basis_equity": 787.1463118339962,
-    "current_capital_utilization": 0.21803236647893048,
-    "dollar_days_deployed": 4053.609842653558,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 828.0103630161149,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 806.1504453390007,
     "drawdown": {
      "basis": "cost-basis equity on the released-capital path (realised only); marked drawdown unavailable",
-     "fraction_of_peak": 0.23526647188917887,
-     "value": 235.2664718891789
+     "fraction_of_peak": 0.21892150998678744,
+     "value": 218.92150998678744
     },
-    "economic_results": "PARTIAL: some positions are still pending",
+    "economic_results": "COMPLETE for this cohort",
     "fees_assumed": 24.372016746471136,
-    "gross_pnl_before_fees": -191.53815880587075,
+    "gross_pnl_before_fees": -147.61762023741417,
     "holding_period_seconds": {
-     "mean": 37941.2495200089
+     "mean": 36846.50856250897
     },
     "initial_capital": 1000.0,
     "largest_single_event_loss": -81.87,
     "largest_single_event_profit": 19.083595300758194,
-    "losses": 56,
+    "losses": 60,
     "max_exposure": {
      "condition_simultaneous": 20.509999999999998,
      "event_simultaneous": 143.08798,
@@ -3353,11 +3353,11 @@
      "related_group": null,
      "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
     },
-    "mean_losing_position": -9.905496378208005,
-    "mean_winning_position": 2.872723605156674,
-    "net_realized_pnl": -212.85368816600408,
+    "mean_losing_position": -9.92471328632747,
+    "mean_winning_position": 3.208281516634568,
+    "net_realized_pnl": -171.9896369838853,
     "pending_acquisition_attempts": 0,
-    "pending_positions": 17,
+    "pending_positions": 0,
     "periods": {
      "decision_cohort_utc": [
       1794788400.0,
@@ -3370,16 +3370,16 @@
     },
     "policy": "REFERENCE",
     "profit_concentration": {
-     "clusters_settled": 69,
-     "net_excluding_top5_clusters": -283.1193220812573,
+     "clusters_settled": 80,
+     "net_excluding_top5_clusters": -243.36800406322843,
      "note": "clusters are slug families, not verified independent events",
      "share_of_net_profit": null,
-     "top5_cluster_pnl": 70.2656339152532
+     "top5_cluster_pnl": 71.37836707934312
     },
-    "realized_return_dispersion_std": 0.6377361797984421,
-    "return_on_deployed_capital_settled": -0.12350587004154154,
-    "return_on_initial_capital": -0.21285368816600408,
-    "settled_positions": 175,
+    "realized_return_dispersion_std": 0.65705206984071,
+    "return_on_deployed_capital_settled": -0.09075715966367373,
+    "return_on_initial_capital": -0.1719896369838853,
+    "settled_positions": 192,
     "target": null,
     "total_acquisition_cost": 1895.053102380478,
     "unused_capital": {
@@ -3419,49 +3419,49 @@
     },
     "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
     "utilization_through_observation_end": {
-     "dollar_days_deployed": 4053.609842653558,
-     "mean": 0.25115785790552936,
-     "median": 0.21803236647893112,
+     "dollar_days_deployed": 806.1504453390007,
+     "mean": 0.0418348565534818,
+     "median": 8.881673036468873e-16,
      "peak": 1.0,
-     "time_above_25pct": 0.09348226466820592,
-     "time_above_50pct": 0.05653436129955406,
-     "time_above_75pct": 0.028496872689221117,
-     "time_above_90pct": 0.02166842646247963,
-     "window_days": 20.078892669732923
+     "time_above_25pct": 0.058425125615890604,
+     "time_above_50pct": 0.03080855011954883,
+     "time_above_75pct": 0.02650824861371348,
+     "time_above_90pct": 0.02015631827392206,
+     "window_days": 21.58519246171194
     },
-    "win_rate": 0.68,
-    "winners_needed_to_offset_one_loser": 3.4481202300239304,
-    "wins": 119,
+    "win_rate": 0.6875,
+    "winners_needed_to_offset_one_loser": 3.0934670897391587,
+    "wins": 132,
     "worst_settled_position": -10.265
    },
    "S1-P1-T300": {
     "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
     "acquisitions": 195,
     "arm": "S1-P1-T300",
-    "available_cash": 536.5315794626263,
-    "average_profit_over_average_loss": 0.2967437500805692,
+    "available_cash": 748.7706154038618,
+    "average_profit_over_average_loss": 0.33352038599360045,
     "best_settled_position": 10.153163265306121,
-    "breakeven_win_frequency": 0.6980602134958482,
+    "breakeven_win_frequency": 0.6890196346958346,
     "capital_turnover": 1.9147069640939438,
-    "committed_acquisition_cost": 158.6468875,
-    "cost_basis_equity": 695.1784669626263,
-    "current_capital_utilization": 0.22821030143980142,
-    "dollar_days_deployed": 3695.8346362126485,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 748.7706154038618,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 694.1755530701636,
     "drawdown": {
      "basis": "cost-basis equity on the released-capital path (realised only); marked drawdown unavailable",
-     "fraction_of_peak": 0.3259272485793364,
-     "value": 328.4869273971673
+     "fraction_of_peak": 0.3106346438497908,
+     "value": 313.0742217660668
     },
-    "economic_results": "PARTIAL: some positions are still pending",
+    "economic_results": "COMPLETE for this cohort",
     "fees_assumed": 25.981017466910608,
-    "gross_pnl_before_fees": -281.8374030704632,
+    "gross_pnl_before_fees": -225.2483671292278,
     "holding_period_seconds": {
-     "mean": 31782.897921793952
+     "mean": 31301.13165128781
     },
     "initial_capital": 1000.0,
     "largest_single_event_loss": -92.06500000000001,
-    "largest_single_event_profit": 16.64721208004346,
-    "losses": 65,
+    "largest_single_event_profit": 37.25605263421982,
+    "losses": 68,
     "max_exposure": {
      "condition_simultaneous": 10.265,
      "event_simultaneous": 111.215,
@@ -3469,11 +3469,11 @@
      "related_group": null,
      "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
     },
-    "mean_losing_position": -9.778943733009818,
-    "mean_winning_position": 2.9018404351602136,
-    "net_realized_pnl": -304.8215330373738,
+    "mean_losing_position": -9.797225627141739,
+    "mean_winning_position": 3.267574472830707,
+    "net_realized_pnl": -251.2293845961384,
     "pending_acquisition_attempts": 0,
-    "pending_positions": 16,
+    "pending_positions": 0,
     "periods": {
      "decision_cohort_utc": [
       1794788400.0,
@@ -3486,16 +3486,16 @@
     },
     "policy": "SECONDARY",
     "profit_concentration": {
-     "clusters_settled": 65,
-     "net_excluding_top5_clusters": -365.2964837796397,
+     "clusters_settled": 72,
+     "net_excluding_top5_clusters": -340.03821947008146,
      "note": "clusters are slug families, not verified independent events",
      "share_of_net_profit": null,
-     "top5_cluster_pnl": 60.474950742265875
+     "top5_cluster_pnl": 88.80883487394308
     },
-    "realized_return_dispersion_std": 0.6590456205470784,
-    "return_on_deployed_capital_settled": -0.17358263370385713,
-    "return_on_initial_capital": -0.3048215330373738,
-    "settled_positions": 179,
+    "realized_return_dispersion_std": 0.6768635131658995,
+    "return_on_deployed_capital_settled": -0.131210357149885,
+    "return_on_initial_capital": -0.2512293845961384,
+    "settled_positions": 195,
     "target": null,
     "total_acquisition_cost": 1914.7069640939437,
     "unused_capital": {
@@ -3535,49 +3535,49 @@
     },
     "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
     "utilization_through_observation_end": {
-     "dollar_days_deployed": 3695.8346362126485,
-     "mean": 0.25518288129829075,
-     "median": 0.2282103014398024,
+     "dollar_days_deployed": 694.1755530701636,
+     "mean": 0.03680083941629394,
+     "median": 1.304800484382226e-15,
      "peak": 1.0,
-     "time_above_25pct": 0.09581196835955276,
-     "time_above_50pct": 0.03503233689119803,
-     "time_above_75pct": 0.029193253615044667,
-     "time_above_90pct": 0.02358011126073727,
-     "window_days": 20.078892669732923
+     "time_above_25pct": 0.037969791914440124,
+     "time_above_50pct": 0.03219192355936552,
+     "time_above_75pct": 0.027156033334264976,
+     "time_above_90pct": 0.018321653269253623,
+     "window_days": 21.58519246171194
     },
-    "win_rate": 0.6368715083798883,
-    "winners_needed_to_offset_one_loser": 3.3699109070654027,
-    "wins": 114,
+    "win_rate": 0.6512820512820513,
+    "winners_needed_to_offset_one_loser": 2.9983174702226085,
+    "wins": 127,
     "worst_settled_position": -10.265
    },
    "S1-P1-T600": {
     "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
     "acquisitions": 191,
     "arm": "S1-P1-T600",
-    "available_cash": 578.7961935025866,
-    "average_profit_over_average_loss": 0.27936668546259086,
+    "available_cash": 796.7218265190412,
+    "average_profit_over_average_loss": 0.31777573129283043,
     "best_settled_position": 10.153163265306121,
-    "breakeven_win_frequency": 0.7119590460665132,
+    "breakeven_win_frequency": 0.6994175009462429,
     "capital_turnover": 1.8599329916062755,
-    "committed_acquisition_cost": 198.41479257344182,
-    "cost_basis_equity": 777.2109860760283,
-    "current_capital_utilization": 0.25529077191149285,
-    "dollar_days_deployed": 4557.961086817526,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 796.7218265190412,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 801.9575328721468,
     "drawdown": {
      "basis": "cost-basis equity on the released-capital path (realised only); marked drawdown unavailable",
-     "fraction_of_peak": 0.24520179764714692,
-     "value": 245.20179764714692
+     "fraction_of_peak": 0.24828431622924393,
+     "value": 248.28431622924393
     },
-    "economic_results": "PARTIAL: some positions are still pending",
+    "economic_results": "COMPLETE for this cohort",
     "fees_assumed": 23.589583223631454,
-    "gross_pnl_before_fees": -202.74820690994852,
+    "gross_pnl_before_fees": -179.6885902573276,
     "holding_period_seconds": {
-     "mean": 38630.51522353537
+     "mean": 37176.003314143076
     },
     "initial_capital": 1000.0,
     "largest_single_event_loss": -92.07000000000001,
     "largest_single_event_profit": 12.640682033771116,
-    "losses": 55,
+    "losses": 62,
     "max_exposure": {
      "condition_simultaneous": 10.265,
      "event_simultaneous": 143.08798,
@@ -3585,11 +3585,11 @@
      "related_group": null,
      "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
     },
-    "mean_losing_position": -9.740333946880584,
-    "mean_winning_position": 2.7211248100387846,
-    "net_realized_pnl": -222.78901392397188,
+    "mean_losing_position": -9.67671939988937,
+    "mean_winning_position": 3.075026583815364,
+    "net_realized_pnl": -203.27817348095905,
     "pending_acquisition_attempts": 0,
-    "pending_positions": 21,
+    "pending_positions": 0,
     "periods": {
      "decision_cohort_utc": [
       1794788400.0,
@@ -3602,16 +3602,16 @@
     },
     "policy": "SECONDARY",
     "profit_concentration": {
-     "clusters_settled": 69,
-     "net_excluding_top5_clusters": -278.0422524505692,
+     "clusters_settled": 82,
+     "net_excluding_top5_clusters": -258.9191813182689,
      "note": "clusters are slug families, not verified independent events",
      "share_of_net_profit": null,
-     "top5_cluster_pnl": 55.25323852659733
+     "top5_cluster_pnl": 55.64100783730987
     },
-    "realized_return_dispersion_std": 0.6332648960097167,
-    "return_on_deployed_capital_settled": -0.13408761580442327,
-    "return_on_initial_capital": -0.22278901392397188,
-    "settled_positions": 170,
+    "realized_return_dispersion_std": 0.6589916595525571,
+    "return_on_deployed_capital_settled": -0.10929327798277504,
+    "return_on_initial_capital": -0.20327817348095906,
+    "settled_positions": 191,
     "target": null,
     "total_acquisition_cost": 1859.9329916062754,
     "unused_capital": {
@@ -3640,8 +3640,8 @@
      "spread_gate": 94
     },
     "utilization_acquisition_window": {
-     "dollar_days_deployed": 459.8789251180839,
-     "mean": 0.5175827174952203,
+     "dollar_days_deployed": 458.9761472845892,
+     "mean": 0.51745566571283,
      "median": 0.41748867130475914,
      "peak": 1.0,
      "time_above_25pct": 0.568878026471017,
@@ -3652,49 +3652,49 @@
     },
     "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
     "utilization_through_observation_end": {
-     "dollar_days_deployed": 4557.961086817526,
-     "mean": 0.2864802291946687,
-     "median": 0.25529077191149324,
+     "dollar_days_deployed": 801.9575328721468,
+     "mean": 0.04228223563364378,
+     "median": 6.376605223533806e-16,
      "peak": 1.0,
-     "time_above_25pct": 0.9795658823040165,
-     "time_above_50pct": 0.058698054909284564,
-     "time_above_75pct": 0.031015702453993765,
-     "time_above_90pct": 0.022395792224677365,
-     "window_days": 20.078892669732923
+     "time_above_25pct": 0.05843477729417436,
+     "time_above_50pct": 0.031040518019248925,
+     "time_above_75pct": 0.027739216691376,
+     "time_above_90pct": 0.02083292558686184,
+     "window_days": 21.58519246171194
     },
-    "win_rate": 0.6764705882352942,
-    "winners_needed_to_offset_one_loser": 3.5795248755024045,
-    "wins": 115,
+    "win_rate": 0.675392670157068,
+    "winners_needed_to_offset_one_loser": 3.146873412678892,
+    "wins": 129,
     "worst_settled_position": -10.265
    },
    "S1-P2-T300": {
     "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
     "acquisitions": 196,
     "arm": "S1-P2-T300",
-    "available_cash": 639.0844672875478,
-    "average_profit_over_average_loss": 0.33503440301992216,
+    "available_cash": 839.0328533614793,
+    "average_profit_over_average_loss": 0.3672345455014652,
     "best_settled_position": 11.01159574468085,
-    "breakeven_win_frequency": 0.6965815059366368,
+    "breakeven_win_frequency": 0.6863285124502008,
     "capital_turnover": 1.9130957721694473,
-    "committed_acquisition_cost": 159.32894274793924,
-    "cost_basis_equity": 798.413410035487,
-    "current_capital_utilization": 0.1995569472472382,
-    "dollar_days_deployed": 3699.4991679911645,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 839.0328533614793,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 682.0416306268611,
     "drawdown": {
      "basis": "cost-basis equity on the released-capital path (realised only); marked drawdown unavailable",
-     "fraction_of_peak": 0.22127767325528128,
-     "value": 222.37997133729448
+     "fraction_of_peak": 0.19865793102991852,
+     "value": 199.6475485233127
     },
-    "economic_results": "PARTIAL: some positions are still pending",
+    "economic_results": "COMPLETE for this cohort",
     "fees_assumed": 26.184190124296244,
-    "gross_pnl_before_fees": -178.4970189458115,
+    "gross_pnl_before_fees": -134.78295651422422,
     "holding_period_seconds": {
-     "mean": 31516.075538894864
+     "mean": 30714.408357148266
     },
     "initial_capital": 1000.0,
     "largest_single_event_loss": -50.00000000000001,
     "largest_single_event_profit": 36.75874301209184,
-    "losses": 61,
+    "losses": 65,
     "max_exposure": {
      "condition_simultaneous": 20.475,
      "event_simultaneous": 50.00000000000001,
@@ -3702,11 +3702,11 @@
      "related_group": null,
      "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
     },
-    "mean_losing_position": -9.539893347540984,
-    "mean_winning_position": 3.1961924725671205,
-    "net_realized_pnl": -201.58658996451265,
+    "mean_losing_position": -9.529039222275989,
+    "mean_winning_position": 3.4993923878581583,
+    "net_realized_pnl": -160.96714663852046,
     "pending_acquisition_attempts": 0,
-    "pending_positions": 16,
+    "pending_positions": 0,
     "periods": {
      "decision_cohort_utc": [
       1794788400.0,
@@ -3719,16 +3719,16 @@
     },
     "policy": "SECONDARY",
     "profit_concentration": {
-     "clusters_settled": 68,
-     "net_excluding_top5_clusters": -307.59786041914145,
+     "clusters_settled": 81,
+     "net_excluding_top5_clusters": -266.9784170931493,
      "note": "clusters are slug families, not verified independent events",
      "share_of_net_profit": null,
      "top5_cluster_pnl": 106.01127045462881
     },
-    "realized_return_dispersion_std": 0.6695898169386089,
-    "return_on_deployed_capital_settled": -0.1149449211734763,
-    "return_on_initial_capital": -0.20158658996451265,
-    "settled_positions": 180,
+    "realized_return_dispersion_std": 0.6838903211754678,
+    "return_on_deployed_capital_settled": -0.08413961756654974,
+    "return_on_initial_capital": -0.16096714663852046,
+    "settled_positions": 196,
     "target": null,
     "total_acquisition_cost": 1913.0957721694472,
     "unused_capital": {
@@ -3769,49 +3769,49 @@
     },
     "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
     "utilization_through_observation_end": {
-     "dollar_days_deployed": 3699.4991679911645,
-     "mean": 0.22564844078275204,
-     "median": 0.19955694724723816,
+     "dollar_days_deployed": 682.0416306268611,
+     "mean": 0.03441897284209577,
+     "median": 8.045162907122532e-17,
      "peak": 1.0,
-     "time_above_25pct": 0.08794200092259581,
-     "time_above_50pct": 0.033295495385986314,
-     "time_above_75pct": 0.02698606664024116,
-     "time_above_90pct": 0.017399457531014007,
-     "window_days": 20.078892669732923
+     "time_above_25pct": 0.03412362600101526,
+     "time_above_50pct": 0.030681917955630186,
+     "time_above_75pct": 0.024842277250889704,
+     "time_above_90pct": 0.012272571682100166,
+     "window_days": 21.58519246171194
     },
-    "win_rate": 0.6611111111111111,
-    "winners_needed_to_offset_one_loser": 2.9847681043684844,
-    "wins": 119,
+    "win_rate": 0.6683673469387755,
+    "winners_needed_to_offset_one_loser": 2.7230553667942172,
+    "wins": 131,
     "worst_settled_position": -10.26
    },
    "S1-P2-T600": {
     "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
     "acquisitions": 189,
     "arm": "S1-P2-T600",
-    "available_cash": 612.8275655897424,
-    "average_profit_over_average_loss": 0.2900432212279367,
-    "best_settled_position": 9.75,
-    "breakeven_win_frequency": 0.7178231417583574,
+    "available_cash": 840.9510878725927,
+    "average_profit_over_average_loss": 0.3270791210754661,
+    "best_settled_position": 10.153163265306121,
+    "breakeven_win_frequency": 0.704868421830391,
     "capital_turnover": 1.8415549666904607,
-    "committed_acquisition_cost": 201.54152857496072,
-    "cost_basis_equity": 814.3690941647031,
-    "current_capital_utilization": 0.2474817991241201,
-    "dollar_days_deployed": 4610.631627079005,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 840.9510878725927,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 798.1784456580712,
     "drawdown": {
      "basis": "cost-basis equity on the released-capital path (realised only); marked drawdown unavailable",
-     "fraction_of_peak": 0.20804368955847236,
-     "value": 208.04368955847235
+     "fraction_of_peak": 0.19602663338110823,
+     "value": 196.02663338110824
     },
-    "economic_results": "PARTIAL: some positions are still pending",
+    "economic_results": "COMPLETE for this cohort",
     "fees_assumed": 22.973043945717734,
-    "gross_pnl_before_fees": -166.2317629977155,
+    "gross_pnl_before_fees": -136.07586818168977,
     "holding_period_seconds": {
-     "mean": 38598.82330178368
+     "mean": 37262.30103175476
     },
     "initial_capital": 1000.0,
     "largest_single_event_loss": -50.0,
     "largest_single_event_profit": 18.160029793028325,
-    "losses": 53,
+    "losses": 59,
     "max_exposure": {
      "condition_simultaneous": 20.49,
      "event_simultaneous": 50.00000000000001,
@@ -3819,11 +3819,11 @@
      "related_group": null,
      "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
     },
-    "mean_losing_position": -9.590856981132076,
-    "mean_winning_position": 2.7817630531439916,
-    "net_realized_pnl": -185.63090583529697,
+    "mean_losing_position": -9.651193559322035,
+    "mean_winning_position": 3.1567039067122504,
+    "net_realized_pnl": -159.0489121274075,
     "pending_acquisition_attempts": 0,
-    "pending_positions": 20,
+    "pending_positions": 0,
     "periods": {
      "decision_cohort_utc": [
       1794788400.0,
@@ -3836,16 +3836,16 @@
     },
     "policy": "SECONDARY",
     "profit_concentration": {
-     "clusters_settled": 74,
-     "net_excluding_top5_clusters": -255.23200308911012,
+     "clusters_settled": 86,
+     "net_excluding_top5_clusters": -228.65000938122066,
      "note": "clusters are slug families, not verified independent events",
      "share_of_net_profit": null,
      "top5_cluster_pnl": 69.60109725381315
     },
-    "realized_return_dispersion_std": 0.6346868087436442,
-    "return_on_deployed_capital_settled": -0.11318864926411881,
-    "return_on_initial_capital": -0.18563090583529698,
-    "settled_positions": 169,
+    "realized_return_dispersion_std": 0.6582498248149479,
+    "return_on_deployed_capital_settled": -0.0863666385224663,
+    "return_on_initial_capital": -0.15904891212740752,
+    "settled_positions": 189,
     "target": null,
     "total_acquisition_cost": 1841.5549666904608,
     "unused_capital": {
@@ -3886,49 +3886,49 @@
     },
     "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
     "utilization_through_observation_end": {
-     "dollar_days_deployed": 4610.631627079005,
-     "mean": 0.2767651078540857,
-     "median": 0.24748179912412024,
+     "dollar_days_deployed": 798.1784456580712,
+     "mean": 0.040085117428483745,
+     "median": 5.365289892769853e-16,
      "peak": 1.0,
-     "time_above_25pct": 0.09575481072363001,
-     "time_above_50pct": 0.058689928976927694,
-     "time_above_75pct": 0.027205971188114214,
-     "time_above_90pct": 0.0206288616552348,
-     "window_days": 20.078892669732923
+     "time_above_25pct": 0.05651755183378476,
+     "time_above_50pct": 0.031040466007361607,
+     "time_above_75pct": 0.02469454973546478,
+     "time_above_90pct": 0.019189298395599186,
+     "window_days": 21.58519246171194
     },
-    "win_rate": 0.6863905325443787,
-    "winners_needed_to_offset_one_loser": 3.44776201204209,
-    "wins": 116,
+    "win_rate": 0.6878306878306878,
+    "winners_needed_to_offset_one_loser": 3.0573642142363244,
+    "wins": 130,
     "worst_settled_position": -10.265
    },
    "S1-P2R-T300": {
     "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
-    "acquisitions": 190,
+    "acquisitions": 192,
     "arm": "S1-P2R-T300",
-    "available_cash": 614.9979301756896,
-    "average_profit_over_average_loss": 0.3193315976336099,
+    "available_cash": 884.9729874562161,
+    "average_profit_over_average_loss": 0.3552415141039101,
     "best_settled_position": 11.01159574468085,
-    "breakeven_win_frequency": 0.704298651876502,
-    "capital_turnover": 1.8578524610187772,
-    "committed_acquisition_cost": 203.6076625,
-    "cost_basis_equity": 818.6055926756896,
-    "current_capital_utilization": 0.24872498346180258,
-    "dollar_days_deployed": 4534.722049748347,
+    "breakeven_win_frequency": 0.6916106204579928,
+    "capital_turnover": 1.877460304156032,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 884.9729874562161,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 694.3591832311146,
     "drawdown": {
      "basis": "cost-basis equity on the released-capital path (realised only); marked drawdown unavailable",
-     "fraction_of_peak": 0.20602584845865668,
-     "value": 207.05216934435725
+     "fraction_of_peak": 0.16937117690409104,
+     "value": 170.21490198806873
     },
-    "economic_results": "PARTIAL: some positions are still pending",
-    "fees_assumed": 24.819054871684852,
-    "gross_pnl_before_fees": -160.18301495262534,
+    "economic_results": "COMPLETE for this cohort",
+    "fees_assumed": 25.239297029891787,
+    "gross_pnl_before_fees": -89.78771551389214,
     "holding_period_seconds": {
-     "mean": 32547.166189357373
+     "mean": 32273.158984380465
     },
     "initial_capital": 1000.0,
     "largest_single_event_loss": -47.563149749999994,
     "largest_single_event_profit": 29.024114978430063,
-    "losses": 55,
+    "losses": 59,
     "max_exposure": {
      "condition_simultaneous": 20.475,
      "event_simultaneous": 49.58064850571363,
@@ -3936,15 +3936,15 @@
      "related_group": null,
      "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
     },
-    "mean_losing_position": -9.754381438326172,
-    "mean_winning_position": 3.1148822086283263,
-    "net_realized_pnl": -181.39440732431018,
+    "mean_losing_position": -9.787135239117616,
+    "mean_winning_position": 3.476796741083876,
+    "net_realized_pnl": -115.02701254378391,
     "pending_acquisition_attempts": 0,
-    "pending_positions": 21,
+    "pending_positions": 0,
     "periods": {
      "decision_cohort_utc": [
       1794788400.0,
-      1794872113.526
+      1794872157.096
      ],
      "settlement_release_utc": [
       1794804310,
@@ -3953,27 +3953,27 @@
     },
     "policy": "SECONDARY",
     "profit_concentration": {
-     "clusters_settled": 69,
-     "net_excluding_top5_clusters": -275.8553948565326,
+     "clusters_settled": 85,
+     "net_excluding_top5_clusters": -218.92667561785845,
      "note": "clusters are slug families, not verified independent events",
      "share_of_net_profit": null,
-     "top5_cluster_pnl": 94.46098753222245
+     "top5_cluster_pnl": 103.89966307407452
     },
-    "realized_return_dispersion_std": 0.6602723098945235,
-    "return_on_deployed_capital_settled": -0.1096539082285355,
-    "return_on_initial_capital": -0.18139440732431017,
-    "settled_positions": 169,
+    "realized_return_dispersion_std": 0.6744161086567179,
+    "return_on_deployed_capital_settled": -0.061267347325083175,
+    "return_on_initial_capital": -0.1150270125437839,
+    "settled_positions": 192,
     "target": null,
-    "total_acquisition_cost": 1857.8524610187771,
+    "total_acquisition_cost": 1877.460304156032,
     "unused_capital": {
      "accepted_by_rule": 887,
      "accepted_without_execution_row": 0,
      "ask_above_price_ceiling": 2058,
      "decisions": 3790,
      "execution_attempts": {
-      "event_or_group_cap": 139,
-      "executed": 190,
-      "insufficient_cash": 155,
+      "event_or_group_cap": 156,
+      "executed": 192,
+      "insufficient_cash": 136,
       "insufficient_depth": 38,
       "missing_execution_evidence": 365,
       "other": 0,
@@ -3981,8 +3981,8 @@
      },
      "execution_rejection_reasons": {
       "cash_shortage": 104,
-      "cash_shortage_or_insufficient_depth": 50,
-      "event_cap": 139,
+      "cash_shortage_or_insufficient_depth": 31,
+      "event_cap": 156,
       "insufficient_depth_or_budget": 38,
       "no_valid_post_latency_book": 365,
       "rounding_exceeds_available_budget": 1
@@ -3991,61 +3991,61 @@
      "spread_gate": 94
     },
     "utilization_acquisition_window": {
-     "dollar_days_deployed": 439.54785956592775,
-     "mean": 0.4754644077409686,
+     "dollar_days_deployed": 439.4152884830332,
+     "mean": 0.474608674894019,
      "median": 0.3903022835375446,
      "peak": 1.0,
-     "time_above_25pct": 0.5376878164230976,
-     "time_above_50pct": 0.49459988102802366,
-     "time_above_75pct": 0.37153525226036216,
-     "time_above_90pct": 0.1773811797179651,
-     "window_days": 0.9689065509261908
+     "time_above_25pct": 0.5379283087845758,
+     "time_above_50pct": 0.49486278750641777,
+     "time_above_75pct": 0.37183490697688626,
+     "time_above_90pct": 0.17757370671416242,
+     "window_days": 0.9694108333328256
     },
     "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
     "utilization_through_observation_end": {
-     "dollar_days_deployed": 4534.722049748347,
-     "mean": 0.27161098829583774,
-     "median": 0.2487249834618027,
+     "dollar_days_deployed": 694.3591832311146,
+     "mean": 0.03456640518430833,
+     "median": 2.689707141952851e-16,
      "peak": 1.0,
-     "time_above_25pct": 0.09593074174021862,
-     "time_above_50pct": 0.034426223158067024,
-     "time_above_75pct": 0.025563513161797505,
-     "time_above_90pct": 0.015343225441844053,
-     "window_days": 20.078892669732923
+     "time_above_25pct": 0.0343595548421593,
+     "time_above_50pct": 0.030680097541875225,
+     "time_above_75pct": 0.023434122590832166,
+     "time_above_90pct": 0.01029349451405568,
+     "window_days": 21.58519246171194
     },
-    "win_rate": 0.6745562130177515,
-    "winners_needed_to_offset_one_loser": 3.1315410294829813,
-    "wins": 114,
+    "win_rate": 0.6927083333333334,
+    "winners_needed_to_offset_one_loser": 2.814986312966492,
+    "wins": 133,
     "worst_settled_position": -10.26
    },
    "S1-P2R-T600": {
     "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
     "acquisitions": 178,
     "arm": "S1-P2R-T600",
-    "available_cash": 592.9445953318717,
-    "average_profit_over_average_loss": 0.2888922185570552,
-    "best_settled_position": 9.75,
-    "breakeven_win_frequency": 0.7170199249450907,
+    "available_cash": 830.0695001125193,
+    "average_profit_over_average_loss": 0.3261163856162968,
+    "best_settled_position": 10.153163265306121,
+    "breakeven_win_frequency": 0.702253345427242,
     "capital_turnover": 1.7341188158239338,
-    "committed_acquisition_cost": 220.70143647467432,
-    "cost_basis_equity": 813.646031806546,
-    "current_capital_utilization": 0.27124993897487437,
-    "dollar_days_deployed": 4951.915671852324,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 830.0695001125193,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 778.5916172111788,
     "drawdown": {
      "basis": "cost-basis equity on the released-capital path (realised only); marked drawdown unavailable",
-     "fraction_of_peak": 0.20876675191662936,
-     "value": 208.76675191662935
+     "fraction_of_peak": 0.207247638265036,
+     "value": 207.24763826503602
     },
-    "economic_results": "PARTIAL: some positions are still pending",
+    "economic_results": "COMPLETE for this cohort",
     "fees_assumed": 21.848251031763407,
-    "gross_pnl_before_fees": -168.3593742013494,
+    "gross_pnl_before_fees": -148.08224885571738,
     "holding_period_seconds": {
-     "mean": 40143.94057052258
+     "mean": 38666.63211798802
     },
     "initial_capital": 1000.0,
     "largest_single_event_loss": -47.4502,
     "largest_single_event_profit": 17.867982099596567,
-    "losses": 50,
+    "losses": 57,
     "max_exposure": {
      "condition_simultaneous": 20.49,
      "event_simultaneous": 49.885,
@@ -4053,11 +4053,11 @@
      "related_group": null,
      "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
     },
-    "mean_losing_position": -9.61706572467519,
-    "mean_winning_position": 2.778295453210429,
-    "net_realized_pnl": -186.35396819345397,
+    "mean_losing_position": -9.688215547960692,
+    "mean_winning_position": 3.159485837572551,
+    "net_realized_pnl": -169.93049988748078,
     "pending_acquisition_attempts": 0,
-    "pending_positions": 22,
+    "pending_positions": 0,
     "periods": {
      "decision_cohort_utc": [
       1794788400.0,
@@ -4070,16 +4070,16 @@
     },
     "policy": "SECONDARY",
     "profit_concentration": {
-     "clusters_settled": 76,
-     "net_excluding_top5_clusters": -251.19677318110217,
+     "clusters_settled": 90,
+     "net_excluding_top5_clusters": -235.5636250031802,
      "note": "clusters are slug families, not verified independent events",
      "share_of_net_profit": null,
-     "top5_cluster_pnl": 64.8428049876482
+     "top5_cluster_pnl": 65.63312511569941
     },
-    "realized_return_dispersion_std": 0.6350116865622637,
-    "return_on_deployed_capital_settled": -0.12313455014873863,
-    "return_on_initial_capital": -0.18635396819345396,
-    "settled_positions": 156,
+    "realized_return_dispersion_std": 0.6603543881796994,
+    "return_on_deployed_capital_settled": -0.09799242032140774,
+    "return_on_initial_capital": -0.16993049988748077,
+    "settled_positions": 178,
     "target": null,
     "total_acquisition_cost": 1734.1188158239338,
     "unused_capital": {
@@ -4108,8 +4108,8 @@
      "spread_gate": 94
     },
     "utilization_acquisition_window": {
-     "dollar_days_deployed": 444.16188614270845,
-     "mean": 0.4804900994465664,
+     "dollar_days_deployed": 442.6225027674833,
+     "mean": 0.48026032748037456,
      "median": 0.3468117867663891,
      "peak": 1.0,
      "time_above_25pct": 0.5355934865415349,
@@ -4120,49 +4120,49 @@
     },
     "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
     "utilization_through_observation_end": {
-     "dollar_days_deployed": 4951.915671852324,
-     "mean": 0.298748729654852,
-     "median": 0.27124993897487454,
+     "dollar_days_deployed": 778.5916172111788,
+     "mean": 0.040074108280065746,
+     "median": 5.435624813904162e-16,
      "peak": 1.0,
-     "time_above_25pct": 0.9775116164171024,
-     "time_above_50pct": 0.05869795922184766,
-     "time_above_75pct": 0.027695218947261454,
-     "time_above_90pct": 0.017504401782146156,
-     "window_days": 20.078892669732923
+     "time_above_25pct": 0.05652386617621201,
+     "time_above_50pct": 0.031040429009258453,
+     "time_above_75pct": 0.024929812074842208,
+     "time_above_90pct": 0.01628287564519214,
+     "window_days": 21.58519246171194
     },
-    "win_rate": 0.6794871794871795,
-    "winners_needed_to_offset_one_loser": 3.461498565086839,
-    "wins": 106,
-    "worst_settled_position": -10.265
+    "win_rate": 0.6797752808988764,
+    "winners_needed_to_offset_one_loser": 3.0663899273573567,
+    "wins": 121,
+    "worst_settled_position": -10.27
    },
    "S1-PC-T600": {
     "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
     "acquisitions": 177,
     "arm": "S1-PC-T600",
-    "available_cash": 673.8823299490185,
-    "average_profit_over_average_loss": 0.28849404605835033,
-    "best_settled_position": 9.362843137254904,
-    "breakeven_win_frequency": 0.7368581377522853,
+    "available_cash": 840.430472093072,
+    "average_profit_over_average_loss": 0.3144394430138317,
+    "best_settled_position": 10.153163265306121,
+    "breakeven_win_frequency": 0.7252714211992625,
     "capital_turnover": 1.710760241214123,
-    "committed_acquisition_cost": 154.755985574,
-    "cost_basis_equity": 828.6383155230185,
-    "current_capital_utilization": 0.1867593890783597,
-    "dollar_days_deployed": 3606.777558970643,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 840.430472093072,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 688.5526787717534,
     "drawdown": {
      "basis": "cost-basis equity on the released-capital path (realised only); marked drawdown unavailable",
-     "fraction_of_peak": 0.20256371224296754,
-     "value": 202.56371224296754
+     "fraction_of_peak": 0.2070383775732596,
+     "value": 207.0383775732596
     },
-    "economic_results": "PARTIAL: some positions are still pending",
+    "economic_results": "COMPLETE for this cohort",
     "fees_assumed": 20.617363825309855,
-    "gross_pnl_before_fees": -153.41800622567163,
+    "gross_pnl_before_fees": -138.9521640816181,
     "holding_period_seconds": {
-     "mean": 34610.53427951232
+     "mean": 34715.3225593311
     },
     "initial_capital": 1000.0,
     "largest_single_event_loss": -47.32019999999999,
     "largest_single_event_profit": 21.790289211644776,
-    "losses": 50,
+    "losses": 55,
     "max_exposure": {
      "condition_simultaneous": 30.405,
      "event_simultaneous": 49.885,
@@ -4170,11 +4170,11 @@
      "related_group": null,
      "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
     },
-    "mean_losing_position": -9.5321884,
-    "mean_winning_position": 2.749979599306473,
-    "net_realized_pnl": -171.3616844769815,
+    "mean_losing_position": -9.590444,
+    "mean_winning_position": 3.0156138696153443,
+    "net_realized_pnl": -159.56952790692796,
     "pending_acquisition_attempts": 0,
-    "pending_positions": 16,
+    "pending_positions": 0,
     "periods": {
      "decision_cohort_utc": [
       1794788400.0,
@@ -4187,16 +4187,16 @@
     },
     "policy": "SECONDARY",
     "profit_concentration": {
-     "clusters_settled": 73,
-     "net_excluding_top5_clusters": -249.98213503965985,
+     "clusters_settled": 82,
+     "net_excluding_top5_clusters": -238.1899784696063,
      "note": "clusters are slug families, not verified independent events",
      "share_of_net_profit": null,
      "top5_cluster_pnl": 78.62045056267834
     },
-    "realized_return_dispersion_std": 0.6192215832727349,
-    "return_on_deployed_capital_settled": -0.11012931607085175,
-    "return_on_initial_capital": -0.1713616844769815,
-    "settled_positions": 161,
+    "realized_return_dispersion_std": 0.6372669627006775,
+    "return_on_deployed_capital_settled": -0.09327404510738559,
+    "return_on_initial_capital": -0.15956952790692797,
+    "settled_positions": 177,
     "target": null,
     "total_acquisition_cost": 1710.760241214123,
     "unused_capital": {
@@ -4235,44 +4235,44 @@
     },
     "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
     "utilization_through_observation_end": {
-     "dollar_days_deployed": 3606.777558970643,
-     "mean": 0.2129889774427708,
-     "median": 0.18675938907835996,
+     "dollar_days_deployed": 688.5526787717534,
+     "mean": 0.034764097741671114,
+     "median": 3.001350850197413e-16,
      "peak": 0.956592017692834,
-     "time_above_25pct": 0.0877619046235162,
-     "time_above_50pct": 0.033367111613034336,
-     "time_above_75pct": 0.024346781472229774,
-     "time_above_90pct": 0.003443411217690311,
-     "window_days": 20.078892669732923
+     "time_above_25pct": 0.0356982254616186,
+     "time_above_50pct": 0.030515823832624377,
+     "time_above_75pct": 0.022647767116345283,
+     "time_above_90pct": 0.0032031164132726273,
+     "window_days": 21.58519246171194
     },
-    "win_rate": 0.6894409937888198,
-    "winners_needed_to_offset_one_loser": 3.466276041612802,
-    "wins": 111,
+    "win_rate": 0.6892655367231638,
+    "winners_needed_to_offset_one_loser": 3.1802625981499766,
+    "wins": 122,
     "worst_settled_position": -10.255
    },
    "S10-P0-T600": {
     "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
     "acquisitions": 27,
     "arm": "S10-P0-T600",
-    "available_cash": 450.94927394351777,
-    "average_profit_over_average_loss": 0.4191353342994333,
+    "available_cash": 567.6720264395946,
+    "average_profit_over_average_loss": 0.372590392871966,
     "best_settled_position": 97.5,
-    "breakeven_win_frequency": 0.6694884192227242,
+    "breakeven_win_frequency": 0.6782528672217487,
     "capital_turnover": 2.3642544855558887,
-    "committed_acquisition_cost": 108.69565217391303,
-    "cost_basis_equity": 559.6449261174308,
-    "current_capital_utilization": 0.19422252771591342,
-    "dollar_days_deployed": 2720.5969783999863,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 567.6720264395946,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 668.1825156421809,
     "drawdown": {
      "basis": "cost-basis equity on the released-capital path (realised only); marked drawdown unavailable",
      "fraction_of_peak": 0.49611878927521125,
      "value": 496.11878927521127
     },
-    "economic_results": "PARTIAL: some positions are still pending",
+    "economic_results": "COMPLETE for this cohort",
     "fees_assumed": 35.09056153286365,
-    "gross_pnl_before_fees": -405.601607813773,
+    "gross_pnl_before_fees": -397.23741202754184,
     "holding_period_seconds": {
-     "mean": 24124.12640001297
+     "mean": 23651.373037055688
     },
     "initial_capital": 1000.0,
     "largest_single_event_loss": -297.1575576554586,
@@ -4286,10 +4286,10 @@
      "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
     },
     "mean_losing_position": -85.80398227272727,
-    "mean_winning_position": 35.96348079410219,
-    "net_realized_pnl": -440.3550738825693,
+    "mean_winning_position": 31.96973946497466,
+    "net_realized_pnl": -432.3279735604055,
     "pending_acquisition_attempts": 0,
-    "pending_positions": 2,
+    "pending_positions": 0,
     "periods": {
      "decision_cohort_utc": [
       1794788400.0,
@@ -4297,21 +4297,21 @@
      ],
      "settlement_release_utc": [
       1794803174,
-      1794887926
+      1794892433
      ]
     },
     "policy": "SECONDARY",
     "profit_concentration": {
-     "clusters_settled": 9,
-     "net_excluding_top5_clusters": -550.2557106761468,
+     "clusters_settled": 11,
+     "net_excluding_top5_clusters": -569.8741430434725,
      "note": "clusters are slug families, not verified independent events",
      "share_of_net_profit": null,
-     "top5_cluster_pnl": 109.90063679357752
+     "top5_cluster_pnl": 137.546169483067
     },
-    "realized_return_dispersion_std": 0.7217741188429312,
-    "return_on_deployed_capital_settled": -0.19523102982966875,
-    "return_on_initial_capital": -0.4403550738825693,
-    "settled_positions": 25,
+    "realized_return_dispersion_std": 0.7087236189248939,
+    "return_on_deployed_capital_settled": -0.1828601684808713,
+    "return_on_initial_capital": -0.4323279735604055,
+    "settled_positions": 27,
     "target": null,
     "total_acquisition_cost": 2364.2544855558886,
     "unused_capital": {
@@ -4350,49 +4350,49 @@
     },
     "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
     "utilization_through_observation_end": {
-     "dollar_days_deployed": 2720.5969783999863,
-     "mean": 0.2306723972465417,
-     "median": 0.19422252771591314,
+     "dollar_days_deployed": 668.1825156421809,
+     "mean": 0.04467158520371699,
+     "median": -3.504699135179218e-16,
      "peak": 1.0,
-     "time_above_25pct": 0.05044299194958949,
-     "time_above_50pct": 0.04794726895386665,
-     "time_above_75pct": 0.04780183741953541,
-     "time_above_90pct": 0.04283221333456699,
-     "window_days": 20.078892669732923
+     "time_above_25pct": 0.046922881187767745,
+     "time_above_50pct": 0.04460131957772459,
+     "time_above_75pct": 0.044466036828969345,
+     "time_above_90pct": 0.03984321269673148,
+     "window_days": 21.58519246171194
     },
-    "win_rate": 0.56,
-    "winners_needed_to_offset_one_loser": 2.3858642261012357,
-    "wins": 14,
+    "win_rate": 0.5925925925925926,
+    "winners_needed_to_offset_one_loser": 2.683912465621818,
+    "wins": 16,
     "worst_settled_position": -102.55
    },
    "S2-P2-T600": {
     "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
     "acquisitions": 98,
     "arm": "S2-P2-T600",
-    "available_cash": 650.5437132972987,
-    "average_profit_over_average_loss": 0.25675315454199193,
-    "best_settled_position": 19.5,
-    "breakeven_win_frequency": 0.75134252233386,
+    "available_cash": 832.8948868274448,
+    "average_profit_over_average_loss": 0.28209037392636405,
+    "best_settled_position": 20.306326530612242,
+    "breakeven_win_frequency": 0.7291979531902577,
     "capital_turnover": 1.7670625622505216,
-    "committed_acquisition_cost": 210.62716758738114,
-    "cost_basis_equity": 861.1708808846798,
-    "current_capital_utilization": 0.24458231491873494,
-    "dollar_days_deployed": 4910.667238507267,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 832.8948868274448,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 916.7845471695957,
     "drawdown": {
      "basis": "cost-basis equity on the released-capital path (realised only); marked drawdown unavailable",
-     "fraction_of_peak": 0.15592773804242757,
-     "value": 155.92773804242756
+     "fraction_of_peak": 0.18676871849434007,
+     "value": 186.76871849434008
     },
-    "economic_results": "PARTIAL: some positions are still pending",
+    "economic_results": "COMPLETE for this cohort",
     "fees_assumed": 19.536037552078152,
-    "gross_pnl_before_fees": -123.0679983416824,
+    "gross_pnl_before_fees": -147.56907562047695,
     "holding_period_seconds": {
-     "mean": 45945.44676745215
+     "mean": 43324.340285726954
     },
     "initial_capital": 1000.0,
-    "largest_single_event_loss": -40.48,
-    "largest_single_event_profit": 24.48275862068966,
-    "losses": 24,
+    "largest_single_event_loss": -34.739999999999995,
+    "largest_single_event_profit": 30.03201280512205,
+    "losses": 29,
     "max_exposure": {
      "condition_simultaneous": 40.48,
      "event_simultaneous": 50.0,
@@ -4400,11 +4400,11 @@
      "related_group": null,
      "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
     },
-    "mean_losing_position": -17.17904832285314,
-    "mean_winning_position": 4.41077484892186,
-    "net_realized_pnl": -138.82911911532005,
+    "mean_losing_position": -17.524039991326738,
+    "mean_winning_position": 4.943362993853917,
+    "net_realized_pnl": -167.1051131725551,
     "pending_acquisition_attempts": 0,
-    "pending_positions": 12,
+    "pending_positions": 0,
     "periods": {
      "decision_cohort_utc": [
       1794788400.0,
@@ -4417,16 +4417,16 @@
     },
     "policy": "SECONDARY",
     "profit_concentration": {
-     "clusters_settled": 57,
-     "net_excluding_top5_clusters": -222.16597650162305,
+     "clusters_settled": 65,
+     "net_excluding_top5_clusters": -267.5406500306468,
      "note": "clusters are slug families, not verified independent events",
      "share_of_net_profit": null,
-     "top5_cluster_pnl": 83.336857386303
+     "top5_cluster_pnl": 100.43553685809171
     },
-    "realized_return_dispersion_std": 0.5886533119555848,
-    "return_on_deployed_capital_settled": -0.08919684015883413,
-    "return_on_initial_capital": -0.13882911911532006,
-    "settled_positions": 86,
+    "realized_return_dispersion_std": 0.6295367467732987,
+    "return_on_deployed_capital_settled": -0.09456660830374387,
+    "return_on_initial_capital": -0.16710511317255508,
+    "settled_positions": 98,
     "target": null,
     "total_acquisition_cost": 1767.0625622505215,
     "unused_capital": {
@@ -4455,8 +4455,8 @@
      "spread_gate": 94
     },
     "utilization_acquisition_window": {
-     "dollar_days_deployed": 503.21267922881464,
-     "mean": 0.5489697274763615,
+     "dollar_days_deployed": 500.56338390891085,
+     "mean": 0.5488543742359661,
      "median": 0.5895837782044276,
      "peak": 1.0,
      "time_above_25pct": 0.6130087778761383,
@@ -4467,48 +4467,48 @@
     },
     "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
     "utilization_through_observation_end": {
-     "dollar_days_deployed": 4910.667238507267,
-     "mean": 0.27995477752539477,
-     "median": 0.24458231491873517,
+     "dollar_days_deployed": 916.7845471695957,
+     "mean": 0.0464535117384972,
+     "median": 3.15647047891775e-16,
      "peak": 1.0,
-     "time_above_25pct": 0.09990296571233437,
-     "time_above_50pct": 0.060849886167987866,
-     "time_above_75pct": 0.03280309167333434,
-     "time_above_90pct": 0.026928869230652075,
-     "window_days": 20.078892669732923
+     "time_above_25pct": 0.060469531777248994,
+     "time_above_50pct": 0.03395212479329384,
+     "time_above_75pct": 0.029155220846739403,
+     "time_above_90pct": 0.023372955615976642,
+     "window_days": 21.58519246171194
     },
-    "win_rate": 0.7209302325581395,
-    "winners_needed_to_offset_one_loser": 3.894791484777844,
-    "wins": 62,
-    "worst_settled_position": -20.5
+    "win_rate": 0.7040816326530612,
+    "winners_needed_to_offset_one_loser": 3.544963218989659,
+    "wins": 69,
+    "worst_settled_position": -20.54
    },
    "S5-P0-T600": {
     "accounting_basis": "HISTORICAL-RECYCLING ledger (settlements merged at historical availability)",
     "acquisitions": 47,
     "arm": "S5-P0-T600",
-    "available_cash": 354.43178810630394,
-    "average_profit_over_average_loss": 0.3376898759467711,
+    "available_cash": 512.8436496921959,
+    "average_profit_over_average_loss": 0.3422411314255319,
     "best_settled_position": 48.75,
-    "breakeven_win_frequency": 0.6748112231240417,
+    "breakeven_win_frequency": 0.6748373604009393,
     "capital_turnover": 2.09915804405728,
-    "committed_acquisition_cost": 106.97940503432494,
-    "cost_basis_equity": 461.4111931406289,
-    "current_capital_utilization": 0.23185264385582377,
-    "dollar_days_deployed": 2704.2993587355877,
+    "committed_acquisition_cost": 0,
+    "cost_basis_equity": 512.8436496921959,
+    "current_capital_utilization": 0.0,
+    "dollar_days_deployed": 676.4753885019338,
     "drawdown": {
      "basis": "cost-basis equity on the released-capital path (realised only); marked drawdown unavailable",
-     "fraction_of_peak": 0.538588806859371,
-     "value": 538.5888068593711
+     "fraction_of_peak": 0.48715635030780424,
+     "value": 487.15635030780425
     },
-    "economic_results": "PARTIAL: some positions are still pending",
+    "economic_results": "COMPLETE for this cohort",
     "fees_assumed": 30.960984952045678,
-    "gross_pnl_before_fees": -509.0286915595685,
+    "gross_pnl_before_fees": -456.1953653557584,
     "holding_period_seconds": {
-     "mean": 28100.4281363704
+     "mean": 27215.29114894664
     },
     "initial_capital": 1000.0,
     "largest_single_event_loss": -238.9800590938035,
-    "largest_single_event_profit": 21.81598746081505,
+    "largest_single_event_profit": 42.82658623522987,
     "losses": 20,
     "max_exposure": {
      "condition_simultaneous": 51.3,
@@ -4518,10 +4518,10 @@
      "related_group_note": "UNMEASURABLE: no verified related-event group identity exists in this archive"
     },
     "mean_losing_position": -45.276902078230776,
-    "mean_winning_position": 15.289551446051853,
-    "net_realized_pnl": -538.5888068593711,
+    "mean_winning_position": 15.49561819469672,
+    "net_realized_pnl": -487.1563503078041,
     "pending_acquisition_attempts": 0,
-    "pending_positions": 3,
+    "pending_positions": 0,
     "periods": {
      "decision_cohort_utc": [
       1794788400.0,
@@ -4534,16 +4534,16 @@
     },
     "policy": "SECONDARY",
     "profit_concentration": {
-     "clusters_settled": 18,
-     "net_excluding_top5_clusters": -607.4170964068998,
+     "clusters_settled": 21,
+     "net_excluding_top5_clusters": -594.6634000036061,
      "note": "clusters are slug families, not verified independent events",
      "share_of_net_profit": null,
-     "top5_cluster_pnl": 68.82828954752867
+     "top5_cluster_pnl": 107.50704969580202
     },
-    "realized_return_dispersion_std": 0.6983847568583722,
-    "return_on_deployed_capital_settled": -0.2703516624008762,
-    "return_on_initial_capital": -0.538588806859371,
-    "settled_positions": 44,
+    "realized_return_dispersion_std": 0.7088373251895929,
+    "return_on_deployed_capital_settled": -0.2320722594884861,
+    "return_on_initial_capital": -0.4871563503078041,
+    "settled_positions": 47,
     "target": null,
     "total_acquisition_cost": 2099.15804405728,
     "unused_capital": {
@@ -4583,19 +4583,19 @@
     },
     "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
     "utilization_through_observation_end": {
-     "dollar_days_deployed": 2704.2993587355877,
-     "mean": 0.26452772087597254,
-     "median": 0.2318526438558238,
+     "dollar_days_deployed": 676.4753885019338,
+     "mean": 0.04234383353905835,
+     "median": -1.3854958254558902e-16,
      "peak": 1.0,
-     "time_above_25pct": 0.05564227319997827,
-     "time_above_50pct": 0.04570617521939009,
-     "time_above_75pct": 0.039173129717189205,
-     "time_above_90pct": 0.0342966532453815,
-     "window_days": 20.078892669732923
+     "time_above_25pct": 0.04850832913482236,
+     "time_above_50pct": 0.04074499902622812,
+     "time_above_75pct": 0.03643947435373412,
+     "time_above_90pct": 0.02865068204551376,
+     "window_days": 21.58519246171194
     },
-    "win_rate": 0.5454545454545454,
-    "winners_needed_to_offset_one_loser": 2.9612969509267333,
-    "wins": 24,
+    "win_rate": 0.574468085106383,
+    "winners_needed_to_offset_one_loser": 2.9219164740214443,
+    "wins": 27,
     "worst_settled_position": -51.3
    },
    "TARGET50-T600": {
@@ -4610,7 +4610,7 @@
     "committed_acquisition_cost": 0,
     "cost_basis_equity": 776.9039610954361,
     "current_capital_utilization": 0.0,
-    "dollar_days_deployed": 367.9200686448974,
+    "dollar_days_deployed": 367.92006864489736,
     "drawdown": {
      "basis": "cost-basis equity on the released-capital path (realised only); marked drawdown unavailable",
      "fraction_of_peak": 0.27455797398152065,
@@ -4720,15 +4720,15 @@
     },
     "utilization_basis": "committed acquisition cost / cost-basis equity, time-weighted",
     "utilization_through_observation_end": {
-     "dollar_days_deployed": 367.9200686448974,
-     "mean": 0.018532267860935567,
+     "dollar_days_deployed": 367.92006864489736,
+     "mean": 0.017239013178433064,
      "median": -4.5729122989554176e-17,
      "peak": 0.5,
-     "time_above_25pct": 0.03677464871601953,
+     "time_above_25pct": 0.03420836880865713,
      "time_above_50pct": 0.0,
      "time_above_75pct": 0.0,
      "time_above_90pct": 0.0,
-     "window_days": 20.078892669732923
+     "window_days": 21.58519246171194
     },
     "win_rate": 0.6333333333333333,
     "winners_needed_to_offset_one_loser": 3.455698747592351,
@@ -4826,7 +4826,7 @@
      "time_above_50pct": 0.0,
      "time_above_75pct": 0.0,
      "time_above_90pct": 0.0,
-     "window_days": 19.885142669732925
+     "window_days": 21.39144246171194
     },
     "win_rate": null,
     "winners_needed_to_offset_one_loser": null,
@@ -4922,7 +4922,7 @@
      "time_above_50pct": 0.0,
      "time_above_75pct": 0.0,
      "time_above_90pct": 0.0,
-     "window_days": 19.885142669732925
+     "window_days": 21.39144246171194
     },
     "win_rate": null,
     "winners_needed_to_offset_one_loser": null,
@@ -5018,7 +5018,7 @@
      "time_above_50pct": 0.0,
      "time_above_75pct": 0.0,
      "time_above_90pct": 0.0,
-     "window_days": 19.885142669732925
+     "window_days": 21.39144246171194
     },
     "win_rate": null,
     "winners_needed_to_offset_one_loser": null,
@@ -5114,7 +5114,7 @@
      "time_above_50pct": 0.0,
      "time_above_75pct": 0.0,
      "time_above_90pct": 0.0,
-     "window_days": 19.885142669732925
+     "window_days": 21.39144246171194
     },
     "win_rate": null,
     "winners_needed_to_offset_one_loser": null,
@@ -5218,7 +5218,7 @@
      "time_above_50pct": 0.0,
      "time_above_75pct": 0.0,
      "time_above_90pct": 0.0,
-     "window_days": 19.885142669732925
+     "window_days": 21.39144246171194
     },
     "win_rate": null,
     "winners_needed_to_offset_one_loser": null,
@@ -5316,7 +5316,7 @@
      "time_above_50pct": 0.0,
      "time_above_75pct": 0.0,
      "time_above_90pct": 0.0,
-     "window_days": 19.885142669732925
+     "window_days": 21.39144246171194
     },
     "win_rate": null,
     "winners_needed_to_offset_one_loser": null,
@@ -5412,7 +5412,7 @@
      "time_above_50pct": 0.0,
      "time_above_75pct": 0.0,
      "time_above_90pct": 0.0,
-     "window_days": 19.885142669732925
+     "window_days": 21.39144246171194
     },
     "win_rate": null,
     "winners_needed_to_offset_one_loser": null,
@@ -5508,7 +5508,7 @@
      "time_above_50pct": 0.0,
      "time_above_75pct": 0.0,
      "time_above_90pct": 0.0,
-     "window_days": 19.885142669732925
+     "window_days": 21.39144246171194
     },
     "win_rate": null,
     "winners_needed_to_offset_one_loser": null,
@@ -5604,7 +5604,7 @@
      "time_above_50pct": 0.0,
      "time_above_75pct": 0.0,
      "time_above_90pct": 0.0,
-     "window_days": 19.885142669732925
+     "window_days": 21.39144246171194
     },
     "win_rate": null,
     "winners_needed_to_offset_one_loser": null,
@@ -5708,7 +5708,7 @@
      "time_above_50pct": 0.0,
      "time_above_75pct": 0.0,
      "time_above_90pct": 0.0,
-     "window_days": 19.885142669732925
+     "window_days": 21.39144246171194
     },
     "win_rate": null,
     "winners_needed_to_offset_one_loser": null,

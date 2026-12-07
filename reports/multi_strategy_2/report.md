@@ -62,9 +62,13 @@ Metadata: 5,519 of 12,417 conditions obtained before the request reserve was rea
 
 ## Settlement
 
-Needed: 1,386 conditions (309 holding a position in a frozen journal, 144 only needed by the accounting replay, a tier added after the first results that changes no decision). Verified on chain: 1,240. Not yet looked up: 146 (0 holding a frozen-journal position). Bulk provider pages: 60. Stopped early: quota exhausted (3 remaining, reserve 25); provider reset in 21.83 h.
+Needed: 1,386 conditions (309 holding a position in a frozen journal, 144 only needed by the accounting replay, a tier added after the first results that changes no decision). Verified on chain: 1,384. Not yet looked up: 0 (0 holding a frozen-journal position). Bulk provider pages: 60. Stopped early: no.
 
-End-date check on 1,240 verified conditions: resolution came 2.2 h after the scheduled end at the median (range -166.1 to 34.8 h); 21 resolved before it. Where the end is not the moment the event happens (many sports markets), a horizon label such as 7d does not mean seven days before the event.
+| Reason pending | Conditions |
+|---|---:|
+| the provider records no on-chain resolution (empty response) | 2 |
+
+End-date check on 1,384 verified conditions: resolution came 2.2 h after the scheduled end at the median (range -182.8 to 228.9 h); 79 resolved before it. Where the end is not the moment the event happens (many sports markets), a horizon label such as 7d does not mean seven days before the event.
 
 ## Registered reference portfolios ($1,000 each, first recorded row after 600 s)
 
@@ -94,7 +98,7 @@ Same frozen decisions; reused cash can fund more of them. Pending positions are 
 | CAL60-30D | 0 | 0 | 0 | N/A | N/A | N/A | N/A | N/A | N/A | N/A | 0 | UNAVAILABLE |
 | CAL70-24H | 5 | 5 | 0 | $37.54 | -$4.56 | -12.16% | 60.0% | 72.6% | -$4.85 | $0.00 | 5 | COMPLETE for this cohort |
 | CAL70-6H | 23 | 23 | 0 | $220.36 | -$67.73 | -30.73% | 52.2% | 71.6% | -$70.75 | -$90.49 | 16 | COMPLETE for this cohort |
-| EM1 | 192 | 175 | 17 | $1,895.05 | -$212.85 | -12.35% | 68.0% | 70.6% | -$234.17 | -$283.12 | 69 | PARTIAL |
+| EM1 | 192 | 192 | 0 | $1,895.05 | -$171.99 | -9.08% | 68.8% | 69.6% | -$196.36 | -$243.37 | 80 | COMPLETE for this cohort |
 | FAV90 | 0 | 0 | 0 | N/A | N/A | N/A | N/A | N/A | N/A | N/A | 0 | UNAVAILABLE |
 | FAV98 | 0 | 0 | 0 | N/A | N/A | N/A | N/A | N/A | N/A | N/A | 0 | UNAVAILABLE |
 
@@ -183,17 +187,17 @@ Primary (EM1 S1-P0-T600, frozen basis, net per dollar deployed on settled positi
 
 | C5 model against the market price | Decisions | Clusters | Brier model | Brier market | Difference (negative favours model) | 95% interval | Holm p | Status |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| C5-HIER-1H | 1146 | 151 | 0.17310 | 0.17019 | 0.00291 | -0.00094 to 0.00638 | 0.437 | TESTED (cluster-robust normal and bootstrap) |
-| C5-LOGISTIC-1H | 1146 | 151 | 0.17333 | 0.17019 | 0.00314 | -0.00082 to 0.00671 | 0.437 | TESTED (cluster-robust normal and bootstrap) |
+| C5-HIER-1H | 1148 | 152 | 0.17326 | 0.17035 | 0.00291 | -0.00102 to 0.00678 | 0.436 | TESTED (cluster-robust normal and bootstrap) |
+| C5-LOGISTIC-1H | 1148 | 152 | 0.17348 | 0.17035 | 0.00314 | -0.00084 to 0.00704 | 0.436 | TESTED (cluster-robust normal and bootstrap) |
 
 ## Resources used
 
 | Measure | Value |
 |---|---:|
-| Downloaded in this campaign | 1.76 GB (session cap 2 GB) |
-| Downloaded cumulatively | 5.28 GB of 50 GB |
-| Local data directory | 2.92 GB of 10 GB |
-| Provider requests left at last observation | 3 of 400 (reset header 2026-12-07) |
+| Downloaded in this campaign | 1.77 GB (session cap 2 GB) |
+| Downloaded cumulatively | 5.29 GB of 50 GB |
+| Local data directory | 2.95 GB of 10 GB |
+| Provider requests left at last observation | 284 of 400 (reset header 2026-12-08) |
 | Money spent | $0 |
 
 ## Limits
