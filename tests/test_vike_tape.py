@@ -1,5 +1,6 @@
 """The Vike tape adapter (synthetic rows only). A doubt must remove quotes, never invent them."""
 import json
+from datetime import datetime
 
 import httpx
 import pytest
@@ -61,6 +62,24 @@ def test_one_sided_book_replaces_the_old_two_sided_quote():
 def test_first_valid_row_is_the_first_one_received_in_the_window():
     table, _ = T.quote_table([snapshot(1000), change(5000, 'sell', 0.41, 3, 0.40, 0.41)], MAP, 500, 9000, 'x' * 64)
     assert table.first_valid_index('1', 2000, 8000) == 1                  # never the last known book from before the window
+
+
+def _utc_ms(day):
+    return int(datetime.fromisoformat(day + 'T12:00:00+00:00').timestamp() * 1000)
+
+
+@pytest.mark.parametrize('day', ['2026-10-01', '2026-11-08', '2026-11-15'])
+def test_protected_holdout_rows_never_become_engine_quotes(day):
+    # regression: the pilot read rows dated 8 November and nothing stopped the adapter handing them to the engine
+    at = _utc_ms(day)
+    with pytest.raises(PermissionError):
+        T.quote_table([snapshot(at)], MAP, at - 1000, at + 1000, 'x' * 64)
+
+
+def test_a_protected_row_inside_an_admissible_window_is_refused():
+    lo = _utc_ms('2026-11-16')
+    with pytest.raises(PermissionError):
+        T.quote_table([snapshot(_utc_ms('2026-11-15'))], MAP, lo, lo + 1000, 'x' * 64)
 
 
 def _client(monkeypatch, tmp_path, pages):

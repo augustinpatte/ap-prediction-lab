@@ -1,0 +1,138 @@
+{
+ "admissible_only": {
+  "hundred_token_windows": 7,
+  "markets": 50,
+  "markets_with_no_row_in_any": 33
+ },
+ "attribution": "\u00a9 Vike (vike.io)",
+ "holdout": {
+  "identity_checks": {
+   "earliest_scheduled_end": "2027-01-01",
+   "event_identity_checked": false,
+   "markets_checked": 102,
+   "refused_by_reason": {}
+  },
+  "in_window_by_route": {
+   "events": {
+    "dates": [
+     "2026-11-08"
+    ],
+    "records_with_time_in_window": 476,
+    "responses": 1
+   },
+   "market_stats": {
+    "dates": [
+     "2026-11-11",
+     "2026-11-12",
+     "2026-11-13",
+     "2026-11-15"
+    ],
+    "records_with_time_in_window": 4,
+    "responses": 4
+   },
+   "orderbook": {
+    "dates": [
+     "2026-11-08",
+     "2026-11-12",
+     "2026-11-13"
+    ],
+    "records_with_time_in_window": 138,
+    "responses": 5
+   }
+  },
+  "quarantined_responses": 10,
+  "window": [
+   "2026-10-01",
+   "2026-11-15"
+  ]
+ },
+ "id": "VIKE-REST-PILOT-1-AUDIT",
+ "probes": {
+  "long_horizon_markets_2026-12-04T12:00Z": {
+   "markets_eligible_at_probe": 7,
+   "markets_execution_row_upper_bound": 6,
+   "markets_requested": 50,
+   "markets_two_sided_verified": 11,
+   "token_state_at_probe": {
+    "marked_gap_or_one_sided": 2,
+    "no_row_silence_unclassifiable": 72,
+    "rows_but_no_snapshot_unverified": 4,
+    "verified_state_but_silent_over_60s": 4,
+    "verified_top_unchanged_recorder_alive_but_older_than_60s_rule": 4,
+    "verified_two_sided_within_60s": 14
+   },
+   "tokens_recorded": 28,
+   "tokens_requested": 100
+  },
+  "year_end_markets_2026-12-07T12:00Z": {
+   "markets_eligible_at_probe": 5,
+   "markets_execution_row_upper_bound": null,
+   "markets_requested": 49,
+   "markets_two_sided_verified": 14,
+   "token_state_at_probe": {
+    "marked_gap_or_one_sided": 2,
+    "no_row_silence_unclassifiable": 66,
+    "rows_but_no_snapshot_unverified": 2,
+    "verified_state_but_silent_over_60s": 4,
+    "verified_top_unchanged_recorder_alive_but_older_than_60s_rule": 14,
+    "verified_two_sided_within_60s": 10
+   },
+   "tokens_recorded": 32,
+   "tokens_requested": 98
+  }
+ },
+ "projection": {
+  "CAL60-30D": {
+   "experiment_2_primary_domains": {
+    "accepted": 0,
+    "acquisitions": 0,
+    "model_evaluations": 0,
+    "usable_decisions": 0
+   },
+   "status": "UNAVAILABLE: no primary-domain evaluation exists to estimate from"
+  },
+  "EM1": {
+   "accepted_point_estimate_per_30_days": [
+    0.0,
+    0.0
+   ],
+   "accepted_upper_95_per_30_days": [
+    16.608771168041685,
+    22.787234042553195
+   ],
+   "experiment_2_primary_domains": {
+    "accepted": 0,
+    "acquisitions": 0,
+    "model_evaluations": 35,
+    "usable_decisions": 47
+   },
+   "model_evaluable_per_30_days": [
+    193.7689969604863,
+    265.8510638297873
+   ]
+  },
+  "eligible_decision_windows_per_30_days": [
+   260.2040816326531,
+   357.00000000000006
+  ],
+  "eligible_share_range": [
+   0.10204081632653061,
+   0.14
+  ],
+  "scheduled_decisions_per_30_days": 2550.0
+ },
+ "registered_decision_instants_inside_the_probe": 0,
+ "tape_semantics": {
+  "row_after_live_resume": {
+   "book": 96
+  },
+  "sequence_steps": {
+   "across_marked_gap_plus_one": 84,
+   "no_marker_plus_one": 42546
+  },
+  "status_rows": {
+   "gap_start": 96,
+   "live_resume": 96
+  }
+ }
+}

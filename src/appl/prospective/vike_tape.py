@@ -20,9 +20,11 @@ from __future__ import annotations
 
 import json
 from collections import Counter
+from datetime import datetime, timezone
 
 from appl.em1_paper.genuine import QuoteTable, Source
 from appl.ingestion.vike import BASE
+from appl.multi_strategy.holdout_guard import require_admissible_for_evaluation
 
 MAX_TOKENS = 100
 MAX_WINDOW_MS = 24 * 3600 * 1000
@@ -125,8 +127,18 @@ def l1_rows(events, condition_of: dict) -> tuple[list[dict], Counter]:
     return out, notes
 
 
+def _day(ms: int):
+    return datetime.fromtimestamp(int(ms) / 1000, timezone.utc).date()
+
+
 def quote_table(events, condition_of: dict, from_ms: int, to_ms: int, source_sha256: str) -> tuple[QuoteTable, Counter]:
-    """The same QuoteTable the archive replay uses, limited to the fetched window."""
+    """The same QuoteTable the archive replay uses, limited to the fetched window.
+
+    This is the only door from the tape to the paper engine, so the protected holdout is enforced here: a window, a venue time or a
+    receipt time dated inside it is refused (l1_rows stays usable for engineering inspection that reads no outcome).
+    """
+    stamps = [int(from_ms), int(to_ms) - 1] + [int(e[k]) for e in events for k in ('ts', 'local_ts')]
+    require_admissible_for_evaluation(_day(min(stamps)), _day(max(stamps)), purpose='quotes for the paper engine')
     rows, notes = l1_rows(events, condition_of)
     table = QuoteTable(Source('vike-rest-event-tape', source_sha256, provider='Vike /v1/polymarket/events (personal research licence)'))
     for r in rows:

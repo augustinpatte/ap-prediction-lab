@@ -1,0 +1,199 @@
+# DRAFT. Delayed daily REST replay. Not frozen, not runnable. Frozen strategy blocks are copied from preregistration_prospective_1.yaml.
+id: DELAYED-REPLAY-1
+status: DRAFT
+written_utc: '2026-12-07'
+not_in_force: DRAFT. Not hashed, not frozen. No runner exists, no command reads this file, nothing may be collected under it.
+label: 'DELAYED DAILY REPLAY of recorded quotes. NOT real-time prospective execution: each decision is computed after the fact, no order could
+  have been placed, and fill feasibility is a recorded top-of-book assumption.'
+results_seen_when_written: Experiments 1 and 2 (settled), the post-hoc category decomposition, and the coverage counts of VIKE-REST-PILOT-1 and
+  its audit (reports/vike_rest/). No decision or outcome exists under this registration. In experiment 2 EM1 accepted no signal in the primary
+  categories and CAL60-30D had no usable decision; this was seen and changes no threshold.
+relation: Separate from PROSPECTIVE-SNAPSHOTS-1, which it neither amends nor replaces. Results are never pooled with it or with experiments 1
+  and 2.
+question: On quotes recorded at scheduled instants that fall after this registration is frozen, does any frozen strategy earn a positive net return
+  per dollar under assumed fees and recorded top-of-book size? A negative answer is a valid result.
+permission_required_before_freeze:
+- written provider conditions for a once-a-day scripted read of past windows
+- documented history depth of /v1/polymarket/events
+- whether a scheduler may start it (a scheduler also needs an owner exception in CLAUDE.md)
+universe:
+  primary:
+  - politics
+  - geopolitics
+  - tech
+  - economy
+  secondary:
+  - finance
+  - pop-culture
+  exploratory_separate_cohort:
+  - weather
+  excluded:
+  - sports
+  - esports
+  - crypto
+point_in_time_metadata:
+  rule: A decision uses only a market record received strictly before its decision instant. Records are appended with their receipt time and never
+    overwritten; a changed end date creates a new version and later instants use it.
+  fields_from_provider:
+  - condition_id
+  - slug
+  - token_ids
+  - end_date
+  - neg_risk
+  - tick_size
+  never_used: provider closed and active flags (derived from resolution)
+  category: 'fixed slug-word rule, written and hashed before freeze, applied to the slug at first sight. NOT YET WRITTEN: the pilot words are
+    a heuristic, not this rule. An unmatched or excluded market is out and counted.'
+  event_identity: slug family (first four slug words), a PROXY for the event id Vike does not provide
+  rule_text: 'unavailable: no objectivity stratum is assigned'
+  market_list_limit: listing offset stops at 10000, so the universe is what the daily listing returns; its size and exclusions are reported
+eligibility:
+  first_instant: decision instants strictly after the freeze time and after the metadata record that schedules them; every pilot market-instant
+    is therefore excluded
+  protected_holdout: appl.multi_strategy.holdout_identity (identity, slug family, recurring series, end margin, observation dates). The event-id
+    check cannot run without an event id.
+  previously_studied: identifiers of experiments 1 and 2 excluded, as in PROSPECTIVE-SNAPSHOTS-1
+strategies:
+  frozen: true
+  rule: every coefficient, uncertainty margin and acquisition ceiling is the experiment 2 value; configuration hashes must equal the registered
+    ones
+  priority:
+  - EM1
+  - CAL60-30D
+  secondary_comparisons:
+  - CAL70-24H
+  - CAL70-6H
+  - FAV90
+  - FAV98
+  - C5-LOGISTIC-1H
+  - C5-HIER-1H
+  - B1-FAV-BENCH
+  config_hashes:
+    EM1: 72ded11b60681c5a26ef0c26d8edcf0427276bca9c917e72ac0c8775277a73a3
+    CAL60-30D: 7387896fd82b96b6326994ba783b191fc8df06b08b591fcf94f3356b697f7be5
+    CAL70-24H: 314df0750c5d17d29551ce01a296f0f236389fa1234bd80cb249a11ac7006394
+    CAL70-6H: 7e33eecc41f313538ee7a78e4a9d236300cf181672dfeda22602c2424e57041f
+    FAV90: 5e05f1a89f8faa369a4b89cc8945957e9968c8d231eb688afc667b9f42d8cec5
+    FAV98: 0e0fbea5abb5f87d8ee3cfdcb947432f3a0c69567835598d3613884d30f9df2f
+    C5-LOGISTIC-1H: c8ca86eefc6f3565eb4edb26c1521a5dbabf4d2ce4817e47b0dfb23691089b70
+    C5-HIER-1H: 730ed62247846ad39c64ba8fe86bf7e359b7d46aa6f25634665d83933cdff198
+    B1-FAV-BENCH: afa083b2393195cac3e6ffecddc88a0fa8be54e79ef71efaa84e50921b128242
+  horizons:
+    EM1:
+    - 30d
+    - 14d
+    - 7d
+    - 72h
+    - 24h
+    - 6h
+    - 1h
+    CAL60-30D:
+    - 30d
+    CAL70-24H:
+    - 24h
+    CAL70-6H:
+    - 6h
+    FAV90:
+    - 72h
+    FAV98:
+    - 72h
+    C5-LOGISTIC-1H:
+    - 1h
+    C5-HIER-1H:
+    - 1h
+    B1-FAV-BENCH:
+    - 72h
+controls:
+  B0_market_implied: Brier of the market-implied probability beside each model, same decisions
+  B2_cash: no-trade portfolio, exactly zero return
+portfolios:
+  per_strategy_independent: true
+  initial_capital: 1000.0
+  arms:
+  - S1-P0-T600
+  - TARGET50-T600
+  TARGET50:
+    target_committed: 0.5
+    per_position_max: 0.05
+    per_event_max: 0.05
+    related_group_max: 0.1
+    never_force_deployment: true
+    limits_unchanged_from: config/amendment_multi_strategy_A1_target50.yaml
+  no_reset: portfolios are never reset at a day, week or cohort boundary; extensions continue the same accounts
+  real_orders: never
+observation_protocol:
+  source: Vike /v1/polymarket/events through appl.prospective.vike_tape; clock = recorder receipt time (local_ts)
+  pull: once a day, started by hand, only instants whose execution window closed in the previous 24 hours; one CONTIGUOUS fetch per instant from
+    decision - 600 s to decision + 660 s
+  decision:
+    instant: scheduled end in the metadata record in force minus horizon
+    both_tokens_required: true
+    max_book_age_seconds: 60
+    age_measured_from: the last recorded change of the top of book (the adapter and engine as they are)
+  execution:
+    latency_seconds: 600
+    window_seconds: 60
+    rule: first valid recorded row in [decision + latency, decision + latency + 60 s]; never a later or last-known row
+  gaps: no state before a snapshot inside the fetch; gap_start drops it; nothing is carried between fetches; a market with no row is not recorded,
+    never unchanged
+  missing: every scheduled instant is journaled, including unpulled and unrecorded ones; none is replaced by another market
+  order_of_work: journals are hashed before any outcome of that day is looked up
+fees: assumed category rate * p * (1 - p) as registered; the category is the slug-rule category, so fee assignment is approximate; 0x, 1x and
+  2x reported
+coverage_bias: the recorder follows some markets and not others, so the sample is not random. Recorded share is reported by category and horizon
+  beside every result.
+weights: w = 10 / (10 + earlier signals in the cluster), known when the signal fires
+hypotheses:
+  H1_primary:
+    strategy: EM1
+    statement: mean net return per dollar deployed, event weighted, is greater than 0
+  H2_primary:
+    strategy: CAL60-30D
+    statement: mean net return per dollar deployed, event weighted, is greater than 0
+  multiplicity: Holm over H1 and H2 only. Every other strategy, category and horizon is descriptive or exploratory.
+  claim_allowed_only_if: required cluster count reached, adjusted p below 0.05, positive in both chronological halves, and the robustness list
+    passes
+robustness_required:
+- 2x fees
+- removal of the 5 largest clusters
+- second chronological half
+- drawdown and profit concentration
+- quote-age sensitivity
+interim_reporting:
+  status: DESCRIPTIVE
+  no_significance_testing: true
+  no_optional_stopping: no interim result may stop, extend or re-parameterise the study
+  views:
+  - performance over time (UTC day)
+  - by category
+  - by independent event group
+cohorts:
+  initial:
+    days: 30
+    purpose: 'SCREENING: descriptive effect sizes, collection quality, domain variance. No confirmatory claim.'
+  extension_60:
+    days: 60
+    rule: pre-specified continuation of the same accounts; parameters unchanged
+  extension_90:
+    days: 90
+    rule: pre-specified continuation; the confirmatory test is evaluated once, at the end of the window in which the required sample is reached
+  settlement: positions are followed until verified; unresolved positions stay committed and are reported as pending, never as zero
+unit_of_inference: event cluster (slug family proxy); never the trade or the quote
+sample_size_planning:
+  method: normal-approximation power of the mean net return per dollar over independent clusters, 80 percent power, two sided
+  clusters_needed:
+    1pct_net_advantage: 16141
+    2pct_net_advantage: 4036
+    3pct_net_advantage: 1794
+  forecast: 'NONE for this design: no rate of accepted signals in the primary categories is above zero in the evidence held (reports/vike_rest/audit.md)'
+stop_rules:
+- stop and latch on any provider refusal
+- stop at the quota reserve or the download or storage budget
+- if fewer than 100 settled priority clusters are reachable in 90 days, report the bottleneck instead of a test
+- after the first 30 days, if no priority strategy has an accepted signal, report that and do not extend without a new owner decision
+owner_decisions_before_freeze:
+- keep the 60 s decision age (as here, from PROSPECTIVE-SNAPSHOTS-1) or the 86400 s of experiment 2 on change-only archives
+- 'whether a row that leaves the top of book unchanged may refresh the quote age (as written: no)'
+- accept slug-family identity and slug-word categories
+- whether to run at all given the zero acceptance rate in the primary categories
+safety: read-only public data, simulated execution, no wallet, key, order or spend; no paid service; zero expenditure
