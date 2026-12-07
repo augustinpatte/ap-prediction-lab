@@ -42,7 +42,10 @@ ALLOWED: dict[str, tuple[str, ...]] = {
                      r"/v1/polymarket/markets", r"/v1/polymarket/markets/0x[0-9a-fA-F]{64}",
                      r"/v1/polymarket/settlements/0x[0-9a-fA-F]{64}",
                      # documented bulk route (outcome-bearing; used only after journals are frozen)
-                     r"/v1/polymarket/settlements/bulk"),
+                     r"/v1/polymarket/settlements/bulk",
+                     # Owner decision 2026-12-07, after Vike's reply that the free key covers non-Parquet REST data: the documented
+                     # read-only book routes (https://vike.io/data/api). `orderbook` is a recorded snapshot, not an order route.
+                     r"/v1/polymarket/orderbook", r"/v1/polymarket/events", r"/v1/polymarket/market_stats"),
     # Hugging Face, METADATA ONLY (owner decision 2026-12-06). The five dataset repositories of the source register, the JSON
     # endpoints that describe them (repository info with licence card data, and the file tree with sizes). There is deliberately NO
     # `resolve/` path, so no file content can be requested; redirects are never followed (a 3xx is an error), so storage hosts are never
@@ -138,6 +141,7 @@ class ReadOnlyClient:
         self.retries = 0                # attempts repeated after a timeout, 429 or 5xx
         self.by_host: dict[str, int] = {}
         self.last_quota: dict[str, str] = {}   # provider quota headers only (never request headers)
+        self.last_notes: dict[str, str] = {}   # advisory response headers of the LAST response (x-vike-note, x-vike-hint)
         self._granted_downloads: set[str] = set()   # signed URLs returned by a keyed host, never guessed
 
     def _headers_for(self, url: str) -> dict:
@@ -260,6 +264,7 @@ class ReadOnlyClient:
                         quota = {k: v for k, v in r.headers.items() if k.lower().startswith(("x-vike-quota", "x-ratelimit"))}
                         if quota:
                             self.last_quota = quota
+                        self.last_notes = {k: v for k, v in r.headers.items() if k.lower() in ("x-vike-note", "x-vike-hint", "retry-after")}
                         if r.status_code in (401, 403, 451):
                             raise AccessRefused(f"HTTP {r.status_code} for {url}. Not retried, not bypassed.")
                         if r.status_code == 429 or r.status_code >= 500:

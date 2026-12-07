@@ -55,7 +55,17 @@ def test_only_listed_vike_paths_are_reachable(url):
 
 
 def test_no_vike_route_mentions_trading():
-    assert not any(word in p for p in ALLOWED['data.vike.io'] for word in ('order', 'trade', 'wallet', 'account'))
+    # The one name containing "order" is the recorded book snapshot route; it is listed exactly, so /orders stays refused above.
+    routes = [p for p in ALLOWED['data.vike.io'] if p != r'/v1/polymarket/orderbook']
+    assert not any(word in p for p in routes for word in ('order', 'trade', 'wallet', 'account'))
+
+
+def test_book_routes_are_exact():
+    for path in ('orderbook', 'events', 'market_stats'):
+        assert_allowed(f'https://data.vike.io/v1/polymarket/{path}')
+    for path in ('orderbook/place', 'orderbooks', 'events/1', 'stream-events', 'smart_money', 'markets/0x' + 'a' * 64 + '/trades'):
+        with pytest.raises(ForbiddenRequest):
+            assert_allowed(f'https://data.vike.io/v1/polymarket/{path}')
 
 
 def test_signed_download_requires_a_grant_and_meters_bytes(tmp_path):

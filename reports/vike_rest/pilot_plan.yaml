@@ -1,0 +1,24 @@
+# Written 2026-12-07 BEFORE any request to /orderbook, /events or /market_stats. A feasibility probe, not a hypothesis test:
+# no strategy is run, no decision is taken, no outcome is read.
+id: VIKE-REST-PILOT-1
+authorised_by: owner instruction of 2026-12-07 (one-off, read-only, documented non-Parquet endpoints, existing key)
+caps:
+  requests: 50
+  decoded_megabytes: 50
+  daily_quota_reserve: 25
+  retries: 0
+stop_at_once_on: [401, 403, 429, 451, quota reserve reached]
+scope:
+  markets: open (unresolved) markets only, so no outcome exists to be seen
+  history: at most 30 days back (the only history length the provider documents as free anywhere). Older is not probed.
+  protected_holdout: identity, related-series and end-date guard applied to every selected market. Timestamps before 2026-11-18 are used for coverage counting only and can never enter an outcome evaluation.
+  excluded: [sports, esports, crypto]
+  not_requested: [archive files, settlements, smart_money, wallets, trades with wallets, Polymarket hosts]
+criteria:
+  F1_history: the event tape returns rows for open markets 29 days back
+  F2_batch: a 100-token events request is accepted and costs one daily-quota unit
+  F3_completeness: >=99% agreement of best bid and ask between (a) books rebuilt from snapshot plus changes and the next snapshot, and (b) the REST tape and the local 16 November l1_quotes file
+  F4_freshness: report the age of current /orderbook answers and the lag of the tape; compare with the registered 60 s maximum book age
+  F5_windows: report the share of (token, instant) execution windows [t+600 s, t+660 s] that contain a recorded row
+technical_feasibility_requires: [F1_history, F2_batch, F3_completeness]
+prospective_compatibility: judged separately from F4 and F5. The registered rules are not loosened to make Vike pass.

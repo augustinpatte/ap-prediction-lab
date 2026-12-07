@@ -164,7 +164,9 @@ def test_source_code_contains_no_way_to_send_writes_or_sign():
     assert ALLOWED_METHODS == {"eth_blockNumber", "eth_getLogs", "eth_getBlockByNumber", "eth_getTransactionReceipt"}
     for forbidden in ("eth_sendRawTransaction", "eth_sendTransaction", "eth_sign", "eth_call", "personal_"):
         assert forbidden not in "".join(ALLOWED_METHODS)
-    assert not any("order" in p for patterns in ALLOWED.values() for p in patterns)
+    # owner decision 2026-12-07: one exact exception, Vike's recorded book snapshot (GET, data only). It places nothing.
+    read_only_books = {("data.vike.io", r"/v1/polymarket/orderbook")}
+    assert not any("order" in p for host, patterns in ALLOWED.items() for p in patterns if (host, p) not in read_only_books)
 
 
 def test_configuration_cannot_enable_real_execution(tmp_path, tmp_cfg):

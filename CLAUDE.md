@@ -20,6 +20,9 @@ reproducible, economically meaningful advantage? A negative answer is a valid re
   endpoints through `ReadOnlyClient` ONLY while all three gates are open: provider-permission record valid, registration FROZEN, no refusal latch. It is
   foreground and started by hand. A launchd template exists but is NOT installed; installing it conflicts with "No background daemons" and needs an explicit
   owner exception recorded here first.
+- Owner decision 2026-12-07: Vike replied that the free key covers non-Parquet data by REST or MCP, with its limitations. The read-only routes
+  `/v1/polymarket/orderbook`, `/events` and `/market_stats` are allowlisted, and a one-off pilot (at most 50 requests, 50 MB) was authorised
+  (`reports/vike_rest/`). No continuous or unattended Vike collection until the provider confirms its conditions.
 - Never route around a block (403/451, geoblock, terms, rate limit). No VPN or proxy tricks.
 - No paid services. Storage and download budget: 5 GB unless the owner raises it explicitly.
 - No background daemons. Paper observation runs in the foreground and is started by hand.

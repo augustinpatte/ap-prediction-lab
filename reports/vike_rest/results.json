@@ -1,0 +1,184 @@
+{
+ "attribution": "\u00a9 Vike (vike.io)",
+ "completeness": {
+  "against_local_archive": {
+   "adapter_rows": 128,
+   "archive_rows": 128,
+   "identical": 128
+  },
+  "pagination": {
+   "has_more_after_second": true,
+   "pages_read": 2,
+   "rows_per_page": 5000
+  },
+  "reconstruction": {
+   "change_rows": 9936,
+   "change_rows_best_prices_agree": 9936,
+   "gap_seconds_max": 0.319,
+   "gap_seconds_median": 0.296,
+   "later_snapshots": 16,
+   "later_snapshots_identical_all_levels": 16,
+   "recorder_gaps": 10
+  }
+ },
+ "coverage": {
+  "hundred_token_windows": 8,
+  "markets": 50,
+  "markets_both": 10,
+  "markets_fresh_at_decision": 11,
+  "markets_row_in_execution_window": 13,
+  "markets_with_no_row_in_any_window": 33,
+  "near_dated_sample": {
+   "age_le_60s": 26,
+   "has_more": false,
+   "mb": 3.19,
+   "rows": 10046,
+   "tokens": 100,
+   "with_row_in_10min_before": 32,
+   "with_row_in_60s_after": 26
+  },
+  "share_token_windows_with_row": 0.22,
+  "silent_sample": {
+   "checked": 6,
+   "largest_group_with_identical_first_and_last_second": 3,
+   "last_recorded_event_dates": [
+    "2026-11-13",
+    "2026-11-15",
+    "2026-11-26",
+    "2026-11-26",
+    "2026-11-26",
+    "2026-12-07"
+   ],
+   "without_any_event_for_more_than_a_week": 5
+  },
+  "windows": [
+   {
+    "megabytes": 0.4445,
+    "rows": 1409,
+    "tokens_asked": 100,
+    "tokens_with_quote_row": 20,
+    "utc_start": "2026-11-24T12:00:00Z"
+   },
+   {
+    "megabytes": 0.390721,
+    "rows": 1248,
+    "tokens_asked": 100,
+    "tokens_with_quote_row": 18,
+    "utc_start": "2026-11-24T12:10:00Z"
+   },
+   {
+    "megabytes": 0.324805,
+    "rows": 1032,
+    "tokens_asked": 100,
+    "tokens_with_quote_row": 22,
+    "utc_start": "2026-11-30T12:00:00Z"
+   },
+   {
+    "megabytes": 0.331632,
+    "rows": 1040,
+    "tokens_asked": 100,
+    "tokens_with_quote_row": 22,
+    "utc_start": "2026-11-30T12:10:00Z"
+   },
+   {
+    "megabytes": 0.222862,
+    "rows": 712,
+    "tokens_asked": 100,
+    "tokens_with_quote_row": 24,
+    "utc_start": "2026-12-04T12:00:00Z"
+   },
+   {
+    "megabytes": 0.204061,
+    "rows": 654,
+    "tokens_asked": 100,
+    "tokens_with_quote_row": 26,
+    "utc_start": "2026-12-04T12:10:00Z"
+   }
+  ]
+ },
+ "estimate": {
+  "assumed_discovery_requests": 30,
+  "assumed_settlement_requests": 20,
+  "clusters_needed_for_3pct_effect": 1794,
+  "decision_instants_per_day_forecast": 85.0,
+  "independent_clusters_per_30_days": [
+   37.800000000000004,
+   189.60000000000002
+  ],
+  "label": "ESTIMATE. Coverage share measured once; instants and clusters from the earlier one-archive-day forecast.",
+  "megabytes_per_day": 10.353,
+  "months_to_reach_it": [
+   9.462025316455694,
+   47.460317460317455
+  ],
+  "quota_usable_per_day": 375,
+  "requests_per_day_worst_case": 135.0,
+  "requests_per_usable_decision_worst_case": 7.9411764705882355,
+  "usable_decisions_per_30_days": 510.0,
+  "usable_decisions_per_day": 17.0,
+  "usable_share_strict_rules": 0.2
+ },
+ "freshness": {
+  "age_seconds_max": 2177197.3133380413,
+  "age_seconds_median": 983984.2028598785,
+  "age_seconds_min": 235.9871950149536,
+  "answers_age_le_60s": 0,
+  "current_orderbook_answers": 12,
+  "recorder_minus_venue_ms_median": 14,
+  "recorder_minus_venue_ms_p99": 194,
+  "tape_newest_row_lag_seconds": 2.613368034362793
+ },
+ "history": {
+  "days_back": 29,
+  "deepest_probe_utc": "2026-11-08T12:00:00Z",
+  "historical_orderbook_snapshot_age_seconds": 333.927,
+  "older_than_30_days": "not probed",
+  "rows": 476,
+  "tokens_with_rows": 10
+ },
+ "id": "VIKE-REST-PILOT-1",
+ "metadata": {
+  "admissible": 375,
+  "category_field": false,
+  "distinct_end_instants_among_admissible": 32,
+  "distinct_markets_listed": 561,
+  "event_id_field": false,
+  "excluded": {
+   "horizon": 73,
+   "previously_studied": 2,
+   "unsupported_token_mapping": 111
+  },
+  "market_row_fields": [
+   "active",
+   "closed",
+   "condition_id",
+   "end_date",
+   "neg_risk",
+   "slug",
+   "tick_size",
+   "token_ids"
+  ],
+  "markets_per_end_instant": 11.71875,
+  "offset_10000_still_ends_after": "2027-01-27",
+  "rule_text_field": false
+ },
+ "quota": {
+  "daily_limit": 400,
+  "header_ever_went_up": true,
+  "hourly_limit_header": 20000,
+  "pilot_megabytes": 14.14342,
+  "pilot_requests": 48,
+  "refusals_or_errors": 0,
+  "remaining_after_first_request": 253,
+  "remaining_after_last_request": 213,
+  "requests_after_the_first": 47,
+  "reset": "2026-12-08"
+ },
+ "verdicts": {
+  "F1_history": "PASS",
+  "F2_batch": "PASS (quota header fell by 40 over 47 requests; the header lags, so exact cost per call is not proven)",
+  "F3_completeness": "PASS",
+  "F4_freshness": "/orderbook: 0 of 12 current answers within 60 s; tape lag 2.6 s",
+  "F5_windows": "22% of token windows had a row"
+ }
+}
