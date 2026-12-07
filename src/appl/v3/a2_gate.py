@@ -113,3 +113,28 @@ def read_outcomes(cfg: Config, manifest: Path | None = None, outcomes_dir: Path 
                              "frozen_utc": doc["frozen_utc"]}) + "\n")
     mark_consumed(cfg, "outcomes opened")
     return pl.read_parquet(f, columns=["cid", "y_first", "status"])
+
+
+def exploratory_ledger_path(cfg: Config) -> Path:
+    return cfg.path("experiments", "manifests", "a2_exploratory_ledger.jsonl")
+
+
+def read_outcomes_exploratory(cfg: Config, purpose: str) -> pl.DataFrame:
+    """Re-use of the CONSUMED dataset as development data. Owner instruction of 2026-12-07 (EM2 brief, section 10): "Previously
+    consumed evaluation datasets may be used for explicitly labelled exploratory development, but never again as independent
+    confirmation."
+
+    It cannot consume anything fresh: it refuses unless the dataset is already marked consumed. It does not reopen
+    read_outcomes(), which still refuses. Every use is appended to its own ledger, and the rows carry the label."""
+    if not consumed_path(cfg).exists():
+        raise A2Locked("exploratory re-use is only for an already consumed dataset; a fresh one goes through read_outcomes")
+    if not isinstance(purpose, str) or not purpose.startswith("EXPLORATORY DEVELOPMENT"):
+        raise A2Locked("the purpose must start with 'EXPLORATORY DEVELOPMENT'")
+    f = processed_dir(cfg, NAME) / OUTCOME_FILE
+    if not f.exists():
+        raise FileNotFoundError(f)
+    led = exploratory_ledger_path(cfg)
+    led.parent.mkdir(parents=True, exist_ok=True)
+    with led.open("a") as fh:
+        fh.write(json.dumps({"utc": datetime.now(timezone.utc).isoformat(), "purpose": purpose, "independent_evidence": False}) + "\n")
+    return pl.read_parquet(f, columns=["cid", "y_first", "status"]).with_columns(pl.lit("consumed_exploratory").alias("evidence_class"))

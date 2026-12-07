@@ -1,0 +1,142 @@
+# EM2-MF registration. Written and committed BEFORE any EM2-MF model was fitted or any EM2-MF number computed.
+# Changes after this commit are appended under `amendments` and state whether results had been seen.
+id: EM2-MF-1
+written_utc: '2026-12-07'
+status: FROZEN
+evidence_class: >
+  DEVELOPMENTAL. NO INDEPENDENT VALIDATION AVAILABLE. Every outcome-bearing dataset used here has already been read by an
+  earlier study. Nothing produced under this registration is confirmation, whatever its sign.
+question: >
+  Does measurable information beyond the current market probability improve predictions of non-sports prediction markets, and
+  would any improvement survive costs under the conservative acquisition rule? A negative answer is a valid result.
+
+results_seen_when_written:
+  - "V2 calibration and V3 results on datasets A and A2, including the 1-hour recalibration lead (C5) and EM1 on A2"
+  - "experiments 1 and 2, including EM1 -9.95% per dollar, the post-hoc category split (sports loses, non-sports +$14.72) and the C5 Brier comparison"
+  - "the VIKE-REST-PILOT-1 coverage and its audit"
+  - "reports/em2/em1_rejection_analysis.json, run today: median EM1 correction 2 cents against a median half-spread of 10 cents"
+  - "outcome-blind facts: row and event counts per category and feature coverage by horizon"
+not_seen: "any EM2-MF prediction, score, coefficient or economic result; the sealed V2 final period (still sealed)"
+
+naming: >
+  "EM2-MF". The V3 registration already used the name EM2 for EM1 plus two regime controls; that variant is a different model
+  and is not re-used.
+
+universe:
+  excluded: [sports, esports]
+  domains: [crypto_long, crypto_short, economy, finance, geopolitics, politics, pop-culture, tech, weather]
+  crypto_split: "crypto_short when scheduled lifetime (end minus start) is at most 8 days, otherwise crypto_long"
+  note: "No domain gets a preferred weight or allocation. Every domain is reported on its own before any combined number."
+
+data:
+  pool: "calibration-subset observations of dataset A2 (events ending 2025) and dataset A (V2 development and validation)"
+  a2_reuse: "A2 was consumed by V3. Re-used as exploratory development only, through v3/a2_gate.read_outcomes_exploratory, which ledgers every use"
+  holdout: "markets whose scheduled end is on or after 2026-09-29 are dropped; every price or trade stamped on or after that day is discarded at load; data/protected/priceset is never read"
+  quarantine: "the ten quarantined Vike pilot responses, and the whole Vike pilot, are used nowhere here"
+  flow_tape: "dataset B taker trades (252 markets), anonymous size and side only; participant columns are never read"
+  no_new_data: "no network request, download or collection of any kind"
+
+horizons: ["30d", "14d", "7d", "72h", "24h", "6h", "1h"]
+probability_regions: [0.0, 0.10, 0.25, 0.45, 0.55, 0.75, 0.90, 0.95, 0.98, 1.0]
+region_note: "diagnostics only, never acquisition rules"
+
+features:
+  version: em2f-1
+  definitions: "src/appl/em2/features.py is the authority; reports/em2/feature_definitions.md is generated from it"
+  families:
+    price_dynamics: AVAILABLE
+    cross_market: "PARTIAL: complete neg-risk (mutually exclusive) events only; exhaustiveness unverified, so statistical use only"
+    transaction_flow: "PARTIAL: 180 events with a trade tape"
+    order_book: "UNAVAILABLE for training: no recorded book history with outcomes known before a decision"
+    external: "UNAVAILABLE: no point-in-time external data is held; none is collected"
+  standardisation: >
+    Fitted on training rows only. Swap-antisymmetric features are divided by their training root mean square; swap-symmetric
+    features are centred and scaled and enter only multiplied by logit(price); both are clipped to plus or minus 5; a missing
+    value is 0.
+
+models:
+  common: "logit(p_hat) = logit(market) + corrections. Ridge penalties pull every correction to 0, so the market price is the prior."
+  EM2-MF-0: "category and horizon corrections only (intercept and slope), no feature. Isolates plain recalibration."
+  EM2-MF-A: "EM2-MF-0 plus price dynamics. Tier A."
+  EM2-MF-AX: "EM2-MF-A plus cross-market features. PRIMARY candidate. It is NOT the complete EM2: no order book, flow or external data."
+  EM2-MF-NL: "nonlinear challenger: LightGBM on the EM2-MF-AX inputs with logit(market) as the starting score. Predictive only."
+  EM2-MF-AF: "flow correction fitted on top of the walk-forward EM2-MF-A prediction, on trade-tape rows only. Exploratory."
+  penalties:
+    global_intercept_and_slope: 1.0
+    structure_grid: [10, 100]                # horizon and category corrections
+    feature_grid: [10, 30, 100, 300, 1000]
+    selection: "5-fold event-grouped cross-validation inside the training rows, weighted log loss, repeated every 4th weekly block"
+  nl_parameters: {num_leaves: 7, max_depth: 3, learning_rate: 0.02, n_estimators: 200, min_data_in_leaf: 500, lambda_l2: 10.0, seed: 0, tuned: false}
+  weights: "1 / (markets of the same event at the same horizon), as in V3"
+  uncertainty: "event-cluster-robust (sandwich) covariance, delta method to probability. Model estimation error only; the outcome variance p(1-p) is reported separately."
+
+walk_forward:
+  blocks: "7-day decision blocks, expanding window"
+  training_rows: "closed_ts + 2 days < block start (ASSUMPTION: close time stands in for outcome availability); events present in the block are removed from training"
+  first_block: "2025-07-01, and only once 200 distinct training events exist"
+  sensitivity_embargo_days: 7
+  periods: {P1: ["2025-07-01", "2025-12-31"], P2: ["2026-01-01", "2026-06-30"], P3: ["2026-07-01", "2026-09-28"]}
+
+comparators:
+  B0: "the market probability, unchanged"
+  EM1-WF: "EM1 mathematics unchanged, refitted walk-forward on the same history (sports rows included, as in V3)"
+  EM1-FROZEN: "the frozen V3 coefficients. LEAKY on this development data (trained on outcomes later than the decisions); shown for reference only"
+  C5-LOGISTIC / C5-HIER: "V2 recalibration refitted walk-forward, 1h horizon"
+  CAL60-30D / CAL70-24H / CAL70-6H: "walk-forward cell frequency in the registered cell; at least 30 training events"
+  FAVOURITE: "predicts the market price (identical to B0); economic comparison only"
+  B2: "cash: zero"
+  pairing: "every difference is computed on rows where both models have a prediction"
+
+hypotheses:
+  primary_family:                      # Holm correction across these four, alpha 0.05
+    H1: "EM2-MF-AX has lower weighted log loss than B0"
+    H2: "EM2-MF-AX has lower weighted log loss than EM1-WF"
+    H3: "EM2-MF-A has lower weighted log loss than B0"
+    H4: "EM2-MF-AX has lower weighted log loss than EM2-MF-0"
+  inference: "event-cluster bootstrap, 2000 resamples, seed 20261207; sensitivity: bootstrap of domain x calendar-week blocks"
+  improves_on_market_requires: "H1 Holm p < 0.05 AND negative difference in each of P1, P2, P3 AND block-bootstrap 95% interval below 0"
+  domain_deserves_investigation: "at least 50 events, Benjamini-Hochberg q < 0.10 across domains for EM2-MF-AX against B0, and negative in at least 2 of 3 periods"
+  secondary: "Brier score, calibration intercept and slope, regions, horizons, ablations (BH q across ablations). Descriptive."
+  flow_sufficiency: "EM2-MF-AF is fitted once 100 training events exist and gets a verdict only with 100 or more evaluation events; below that UNDERPOWERED"
+
+ablations: [full_AX, without_momentum, without_level_and_range, without_volatility_and_activity, without_cross_market, price_dynamics_only_A, structure_only_0]
+ablation_groups:
+  momentum: [mom_5m, mom_15m, mom_1h, mom_6h, mom_24h, mom_72h, mom_7d, accel_1h, accel_6h, vamom_24h, persist_24h]
+  level_and_range: [dev_mean_24h, dev_mean_7d, range_pos_7d]
+  volatility_and_activity: [vol_24h, jumps_24h, quiet_hours, activity_24h, no_24h_window]
+  cross_market: [group_logadj, sibling_move_1d]
+
+economics:
+  acquisition_rule: "EM1's rule unchanged: ceiling a solves p_side - 1.0*se - a - fee(a) = 0; assumed fee schedule by category; both outcomes evaluated. No alternative margin, ceiling or threshold is hypothesised."
+  L2_development:
+    label: "trade-price sensitivity. No order book: cannot support an execution claim."
+    latency_s: 600
+    entry: "first price at or after decision + latency, at most 300 s later, before the market closed"
+    half_spread: {base: 0.01, favourable: 0.005, adverse: 0.02}
+    fee_multipliers: [1, 2]
+    unit: "one position per accepted market and horizon; return per dollar, weighted 1/(positions of the event at the horizon); event bootstrap"
+  L3_replay:
+    label: "recorded top-of-book paper replay of one consumed UTC day (2026-11-16). Exploratory."
+    universe: "the experiment 2 universe without sports and esports"
+    model_training: "all pool rows with closed_ts + 2 days < 2026-11-16T00:00Z; frozen and hashed before the replay"
+    strategies: [EM2-MF-AX, EM2-MF-A, EM2-MF-0, EM1, C5-LOGISTIC-1H, C5-HIER-1H, CAL60-30D, CAL70-24H, CAL70-6H, B1-FAV-BENCH]
+    arms: [S1-P0-T600, TARGET50-T600]
+    portfolios: "each strategy has its own 1000 dollar account for the combined non-sports universe and, separately, one per domain"
+    quote_features: "five-minute grid of the first outcome's midpoint, only from a two-sided quote at most 900 s old with spread at most 0.10; hourly grid is its on-the-hour subset; nothing before 2026-11-16 exists"
+    cross_market: "unavailable in this replay (sibling completeness cannot be verified)"
+    crypto_split: "crypto_long when the slug names a month, year, 'by' or 'before' period, or the end is more than 8 days after 2026-11-16; else crypto_short"
+    holdout_note: "this day was acquired before the identity amendment of 2026-12-06; markets it would now refuse are counted, not removed"
+  microstructure_probes:               # Tier B cannot be trained
+    P_micro: "parameter-free: log loss and Brier of the microprice against the midpoint on the replay's settled decisions"
+    P_move: "outcome-free: does imbalance or (microprice - mid) predict the next 600 s midpoint change, and how large is that against the half-spread"
+  merits_prospective_evaluation_requires: >
+    the improves_on_market criterion AND a development L2 net return per dollar at base cost whose 95% event-cluster interval is
+    above zero AND a positive point estimate with doubled fees and with the adverse half-spread. Otherwise: does not merit.
+
+never:
+  - "lower a threshold or margin to create positions"
+  - "reverse a losing signal using evaluation outcomes"
+  - "open the sealed V2 final period"
+  - "annualise a one-day or small-sample result"
+
+amendments: []

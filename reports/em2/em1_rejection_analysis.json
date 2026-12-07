@@ -1,0 +1,291 @@
+{
+ "among_tight_books_only": {
+  "first_binding_cause": {
+   "correction_smaller_than_distance_to_ask": 2,
+   "uncertainty_margin_absorbs_edge": 2
+  },
+  "model_correction": {
+   "max": 0.00894372576499114,
+   "mean": 0.003976864456427559,
+   "median": 0.0031062475518200405,
+   "min": 0.0007512369570790156,
+   "n": 4,
+   "p10": 0.0010292560736147927,
+   "p25": 0.0014462847484184582,
+   "p75": 0.005636827259829141,
+   "p90": 0.007620966362926341
+  },
+  "n": 4
+ },
+ "books": {
+  "half_spread_within_one_cent": 4,
+  "spread_above_10_cents": 21,
+  "spread_above_50_cents": 6
+ },
+ "coefficient_support": {
+  "14d": {
+   "politics": {
+    "events": 142,
+    "rows": 276
+   }
+  },
+  "1h": {
+   "geopolitics": {
+    "events": 36,
+    "rows": 117
+   },
+   "politics": {
+    "events": 336,
+    "rows": 848
+   }
+  },
+  "24h": {
+   "geopolitics": {
+    "events": 34,
+    "rows": 112
+   }
+  },
+  "72h": {
+   "tech": {
+    "events": 86,
+    "rows": 237
+   }
+  },
+  "7d": {
+   "economy": {
+    "events": 93,
+    "rows": 326
+   },
+   "geopolitics": {
+    "events": 25,
+    "rows": 77
+   }
+  }
+ },
+ "counterfactual_same_midpoint_half_cent_half_spread": {
+  "positive_edge_with_margin": 9,
+  "positive_edge_without_margin": 26,
+  "warning": "a midpoint of a wide book is not a price anyone offered; this only isolates the size of the correction"
+ },
+ "distributions": {
+  "ask": {
+   "max": 0.996,
+   "mean": 0.6698857142857143,
+   "median": 0.72,
+   "min": 0.22,
+   "n": 35,
+   "p10": 0.37,
+   "p25": 0.445,
+   "p75": 0.905,
+   "p90": 0.9674
+  },
+  "ask_minus_ceiling": {
+   "max": 0.40405602456295886,
+   "mean": 0.1472374960523599,
+   "median": 0.11181420797279895,
+   "min": 0.005582339211121723,
+   "n": 35,
+   "p10": 0.01988641852508839,
+   "p25": 0.03755755557103001,
+   "p75": 0.23430061737550795,
+   "p90": 0.3473452139862117
+  },
+  "conservative_edge_at_ask": {
+   "max": -0.0055558556080189305,
+   "mean": -0.14713665077963425,
+   "median": -0.11181420797279895,
+   "min": -0.40229456666648616,
+   "n": 35,
+   "p10": -0.34623427270677065,
+   "p25": -0.2361581988652669,
+   "p75": -0.03772519205715687,
+   "p90": -0.019780613437689668
+  },
+  "fee_at_ask": {
+   "max": 0.012320000000000003,
+   "mean": 0.0019273894285714288,
+   "median": 0.0019240000000000001,
+   "min": 0.0,
+   "n": 35,
+   "p10": 0.0,
+   "p25": 0.0007359999999999996,
+   "p75": 0.0023758950000000003,
+   "p90": 0.0024996
+  },
+  "gross_edge_at_ask": {
+   "max": 0.023222376756637297,
+   "mean": -0.11353555007127454,
+   "median": -0.08549359651308003,
+   "min": -0.35675012987443666,
+   "n": 35,
+   "p10": -0.31032838845188604,
+   "p25": -0.19879486279089942,
+   "p75": -0.0037853978486947076,
+   "p90": 0.006145282044224448
+  },
+  "half_spread": {
+   "max": 0.41000000000000003,
+   "mean": 0.13645714285714283,
+   "median": 0.10500000000000001,
+   "min": 0.004500000000000004,
+   "n": 35,
+   "p10": 0.009000000000000011,
+   "p25": 0.02999999999999997,
+   "p75": 0.21,
+   "p90": 0.3480000000000001
+  },
+  "market_reference": {
+   "max": 0.9744999999999999,
+   "mean": 0.5334285714285714,
+   "median": 0.51,
+   "min": 0.21050000000000002,
+   "n": 35,
+   "p10": 0.237,
+   "p25": 0.29000000000000004,
+   "p75": 0.7475,
+   "p90": 0.867
+  },
+  "model_correction": {
+   "max": 0.05998949718157687,
+   "mean": 0.022921592785868323,
+   "median": 0.01950640348692001,
+   "min": 0.00018723020508315535,
+   "n": 35,
+   "p10": 0.002044245996880956,
+   "p25": 0.008171675008766588,
+   "p75": 0.038559554680416,
+   "p90": 0.052797431919717266
+  },
+  "net_edge_at_ask": {
+   "max": 0.0212983767566373,
+   "mean": -0.11546293949984597,
+   "median": -0.08796859651308003,
+   "min": -0.3574861298744367,
+   "n": 35,
+   "p10": -0.311659788451886,
+   "p25": -0.2020142112929081,
+   "p75": -0.005412897848694708,
+   "p90": 0.004925682044224446
+  },
+  "predicted": {
+   "max": 0.9790345277581084,
+   "mean": 0.5563501642144398,
+   "median": 0.552154265567216,
+   "min": 0.21068723020508318,
+   "n": 35,
+   "p10": 0.2511977190940978,
+   "p25": 0.3012051372091006,
+   "p75": 0.7916715484909428,
+   "p90": 0.8908590747932625
+  },
+  "spread": {
+   "max": 0.8200000000000001,
+   "mean": 0.27291428571428566,
+   "median": 0.21000000000000002,
+   "min": 0.009000000000000008,
+   "n": 35,
+   "p10": 0.018000000000000023,
+   "p25": 0.05999999999999994,
+   "p75": 0.42,
+   "p90": 0.6960000000000002
+  },
+  "uncertainty_se": {
+   "max": 0.06572453278584663,
+   "mean": 0.03167371127978829,
+   "median": 0.03362224265713825,
+   "min": 0.005919017156792845,
+   "n": 35,
+   "p10": 0.019667713353236155,
+   "p25": 0.02647457724710598,
+   "p75": 0.03555351714147437,
+   "p90": 0.0365566812300466
+  }
+ },
+ "evaluated_by_category": {
+  "economy": 26,
+  "geopolitics": 5,
+  "politics": 2,
+  "tech": 2
+ },
+ "evaluated_by_horizon": {
+  "14d": 1,
+  "1h": 2,
+  "24h": 2,
+  "72h": 2,
+  "7d": 28
+ },
+ "first_binding_cause": {
+  "correction_smaller_than_distance_to_ask": 27,
+  "fee_absorbs_edge": 1,
+  "uncertainty_margin_absorbs_edge": 7
+ },
+ "first_binding_cause_by_category": {
+  "economy": {
+   "correction_smaller_than_distance_to_ask": 21,
+   "fee_absorbs_edge": 1,
+   "uncertainty_margin_absorbs_edge": 4
+  },
+  "geopolitics": {
+   "correction_smaller_than_distance_to_ask": 3,
+   "uncertainty_margin_absorbs_edge": 2
+  },
+  "politics": {
+   "correction_smaller_than_distance_to_ask": 1,
+   "uncertainty_margin_absorbs_edge": 1
+  },
+  "tech": {
+   "correction_smaller_than_distance_to_ask": 2
+  }
+ },
+ "frozen_model": {
+  "14d": {
+   "category_ridge": 10.0,
+   "n_train": 1804
+  },
+  "1h": {
+   "category_ridge": 10.0,
+   "n_train": 5072
+  },
+  "24h": {
+   "category_ridge": 100.0,
+   "n_train": 5468
+  },
+  "30d": {
+   "category_ridge": 100.0,
+   "n_train": 1178
+  },
+  "6h": {
+   "category_ridge": 10.0,
+   "n_train": 5273
+  },
+  "72h": {
+   "category_ridge": 100.0,
+   "n_train": 4818
+  },
+  "7d": {
+   "category_ridge": 100.0,
+   "n_train": 2744
+  }
+ },
+ "journal": {
+  "arm": "S1-P0-T600",
+  "file": "EM1__first_row_in_window.db",
+  "sha256": "803ff8065358261712d63304e3280cb1ec2714313917cbd5d9c5f1757492bb8c"
+ },
+ "journal_rejection_reasons": {
+  "no_eligible_side": 35
+ },
+ "label": "DIAGNOSTIC on the consumed experiment 2 journal. Not tuned on, not independent evidence.",
+ "model_evaluations": 35,
+ "not_evaluated": 12,
+ "not_evaluated_reasons": {
+  "reference_outside_valid_range_0.02_0.98": 12
+ },
+ "primary_domains": [
+  "politics",
+  "geopolitics",
+  "tech",
+  "economy"
+ ],
+ "usable_decisions": 47
+}
