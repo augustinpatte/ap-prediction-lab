@@ -1,0 +1,138 @@
+# VIKE-EXP-1. Common sampling, quote, scoring and economic rules for the weather (WX-1), culture (CULT-CAL-1) and order-book
+# (BOOK-1) studies. Written and committed BEFORE any quote, station observation, forecast or outcome of this sample was read.
+# Changes are appended under `amendments` and state whether results had been seen.
+id: VIKE-EXP-1
+written_utc: '2026-12-07'
+status: FROZEN
+results_seen_when_written:
+  - "every earlier result of this project (V2, V3, experiments 1 and 2, EM2-MF), including the pop-culture screen of EM2-MF"
+  - "VIKE-REST-PILOT-1 and today's capability pilot: API fields, book row counts and ages for a few markets, no outcome"
+  - "outcome-blind discovery: listing rows (slug, token ids, end date) and one rule description per temperature city"
+  - "the CULT-CAL-1 parameters, fitted on already-consumed culture data (experiments/manifests/vike_culture_frozen.json)"
+not_seen: "any outcome, forecast, station observation or quote-based score of the VIKE-EXP-1 sample"
+evidence_class: >
+  RETROSPECTIVE, registered before the outcomes were read. New event identities. NOT prospective: the period is over and the
+  author of the rules knows it happened. One season, under three weeks for weather. Nothing here is confirmation of profit.
+
+dataset_roles:
+  validation_single_use: "WX-1 forecast-only and CULT-CAL-1: nothing is fitted on this sample's market data or outcomes"
+  development: "WX-1 blend and BOOK-1: fitted walk-forward on earlier events of this sample"
+  reserved: "decision instants on or after 2026-12-07T14:00Z: reserved for the delayed daily replay of the models frozen here"
+  protected: "observations dated 2026-10-01..2026-11-15 are never requested; events of data/protected are excluded by identity, family, series and end date"
+
+universe:
+  excluded: [sports, esports, crypto]
+  identity_exclusions:
+    - "protected registry: event id, condition id, token id, slug family, recurring series, scheduled end 2026-09-29..2026-11-17"
+    - "any condition or token consumed by experiments 1 and 2 (data/prospective/snap1/consumed_ids.json)"
+    - "markets whose slug starts 'polyv2-' (no metadata, token mapping not verifiable)"
+    - "token ids that are not an ordinary or neg-risk CTF position of the condition (settlement cannot be verified)"
+  weather: "daily highest temperature events of up to 20 cities, taken in sha256('weather-city:'+city) order from the list in discovery.py"
+  culture: >
+    markets found by the fixed slug words of discovery.CULTURE_WORDS whose Vike category is 'pop-culture'; event id not in datasets A or A2;
+    slug family not in the CULT-CAL-1 training pool. At most 4 markets per event in sha256('culture:'+condition_id) order.
+    Metadata is requested in the sha256 order of the event slug family until the metadata allocation is spent.
+  category_rule: "official Vike category only. Missing category means unknown: excluded and counted."
+
+decision_instants:
+  grid: "14:00:00 UTC"
+  weather: "t = 14:00 UTC on the day BEFORE the observation date D (about 22 hours before the listed end)"
+  weather_dates: "D from 2026-11-19 to 2026-12-06"
+  culture: "t = 14:00 UTC on the date (end date - h), h in {1 day, 7 days}; only t strictly before the listed end, t >= 2026-07-25, t before 2026-12-07"
+  outcome_dates: "culture markets with listed end 2026-07-27..2026-09-28 or 2026-11-18..2026-12-06"
+
+quote_rule:
+  fetch: "one CONTIGUOUS /events fetch per instant, all event types, from t-600 s to t+660 s"
+  market_probability: >
+    midpoint of the best bid and ask stated by the LATEST book or price_change row of the first token received at or before t.
+    Age = t - receipt time of that row, at most 60 s. A gap_start after that row voids it. An absent side counts as 0 (bid) or 1 (ask).
+    Scored only when ask - bid <= 0.10.
+  difference_from_earlier_registrations: >
+    age is measured from the latest row that STATES the top of book, even if the top did not change; earlier drafts measured from the
+    last change. Silence is never read as an unchanged book.
+  second_outcome: "the mirror of the first token's book (verified 173 of 173 in the pilot): ask_B = 1 - bid_A with the size at bid_A"
+  outcomes_without_fresh_quote: "counted by reason, never replaced"
+  sensitivity: "age up to 600 s with no gap since, reported beside the primary"
+
+weather_model_WX1:
+  forecasts: >
+    Open-Meteo previous runs, hourly temperature_2m_previous_day2 (value predicted 48 hours before the valid hour), models ecmwf_ifs025,
+    gfs_seamless, icon_seamless, gem_seamless, jma_seamless. Daily maximum per model over the station-local calendar day D.
+    f = mean over models; at least 3 models required.
+    ASSUMPTION: a run initialised 48 h before a valid hour is published within 6 h, so every value used exists before t.
+  observations: >
+    Iowa Environmental Mesonet raw METAR, routine reports only. Per report the T-group in tenths of Celsius, else the body temperature.
+    Daily maximum over the station-local date; converted to the contract unit and rounded half up, as the contract states.
+  error_history: >
+    e(d) = observed maximum - f(d), same station. Days from 2025-10-01 to D-2, excluding 2026-10-01..2026-11-15.
+    bias b = mean of e over the latest 30 available days. sigma = standard deviation of (e - b) over the union of those 30 days and
+    available days whose day-of-year is within 45 days of D's. At least 30 days each, else no prediction. sigma floor 0.6 C (1.08 F).
+  distribution: "rounded maximum T: P(lo <= T <= hi) = Phi((hi+0.5-mu)/sigma) - Phi((lo-0.5-mu)/sigma), mu = f + b; open tails unbounded"
+  clip: [0.001, 0.999]
+  uncertainty: "delta method with sd(b) = sigma/sqrt(30) and sd(sigma) = sigma/sqrt(2 n_sigma)"
+  W1: "forecast only: p_hat = P above"
+  W2: >
+    blend: logit(p_hat) = logit(p_mkt) + a + g*(logit(p_W1) - logit(p_mkt)), ridge 10 on (a, g) toward 0, weights 1/(markets of the event),
+    fitted walk-forward by decision day on events with D <= decision date - 1 day (resolved before t), at least 100 training events.
+    p_W1 clipped to [0.005, 0.995] inside the blend. Uncertainty: event-cluster sandwich.
+
+culture_model_CULT_CAL_1:
+  parameters_file: experiments/manifests/vike_culture_frozen.json
+  sha256: 266bc4343bb6c7af73fa2dec3bbf5eb1aaa3d16815dd3b7f2a3c08e790c7b942
+  detail: reports/vike_expanded_research/culture_research_registration.yaml
+
+order_book_model_BOOK1:
+  rows: "decision rows of this sample with a book rebuilt from a snapshot inside the fetch with no gap since"
+  odd_under_outcome_swap: >
+    imb_top = (bid size - ask size)/(sum) at the best; imb_5 = the same over 5 levels; micro = logit(microprice) - logit(mid);
+    mom_10m = logit(mid at t) - logit(first verified mid in [t-600, t]), never across a gap;
+    flow_10m = (buy - sell trade size)/(buy + sell) in [t-600, t], 0 trades = missing
+  even: >
+    spread; rel_spread = spread / min(mid, 1-mid); log_depth5; depth_chg = log depth5 at t - log first verified depth5;
+    trades_10m = log(1+count); max_trade_share = largest trade / total size
+  model: >
+    EM2 form: logit(market) + a + b*x + ridge-penalised feature terms (even features multiplied by x = logit(market)),
+    penalties by 5-fold event-grouped cross-validation inside training; walk-forward by decision day on events resolved before t,
+    at least 200 training events. M0 = a + b*x only; M1 = with features.
+  ablations: [without_book_shape, without_price_move, without_trade_flow, without_spread_and_depth]
+  sufficiency: "evaluated only with at least 200 evaluation events, else reported as underpowered"
+
+comparators:
+  B0: "market midpoint as above"
+  B0n: "midpoints of an exhaustive event normalised to sum to 1 (weather only, all brackets fresh)"
+  EM1_frozen: "V3 frozen coefficients at the nearest horizon (weather 24h; culture 24h and 7d), inside its valid range"
+  EM2_MF_0_frozen: "experiments/manifests/em2_frozen.json"
+  B2: "cash"
+
+evaluation:
+  metrics: [log loss, Brier, calibration intercept and slope, probability regions]
+  weights: "1/(markets of the same event at the same instant)"
+  unit: "event cluster; sensitivity and requirement: bootstrap of decision DATES as blocks"
+  bootstrap: {resamples: 2000, seed: 20261208}
+  primary_family:               # Holm over these four, alpha 0.05
+    H_W1: "WX-1 forecast-only has lower log loss than B0"
+    H_W2: "WX-1 blend has lower log loss than B0"
+    H_C: "CULT-CAL-1 has lower log loss than B0"
+    H_M: "BOOK-1 M1 has lower log loss than B0"
+  improvement_claim_requires: "Holm p < 0.05 AND date-block 95% interval below 0 AND negative difference in both chronological halves"
+  minimum_events: 50
+
+economics:
+  rule: "EM1 acquisition rule unchanged: ceiling a solves p_side - 1.0*se - a - fee(a) = 0; both outcomes; valid market range [0.02, 0.98]"
+  fees: "assumed category rate * p*(1-p) (appl.em1_paper.engine.RATES); 0x, 1x, 2x reported"
+  execution: >
+    first row received in [t+600 s, t+660 s] of the rebuilt top of book (snapshot inside the fetch, no gap since); buy at the recorded ask
+    only if at or under the ceiling, at most the recorded size. No row, no fill. No later or last-known row.
+  portfolios: "independent 1000 dollar accounts per strategy and per study: reference (1% of initial capital per position, 5% per event) and TARGET50 (config/amendment_multi_strategy_A1_target50.yaml)"
+  cost_stress: ["2x fees", "execution price one tick worse", "two ticks worse"]
+  also: [removal of the 5 largest events, profit concentration, capital utilisation]
+  threshold_changes: "none, whatever the number of positions"
+
+limits:
+  vike_requests_campaign: 700
+  vike_bytes_campaign: 900000000
+  pilot: "49 requests, 2.4 MB used"
+  external: "Open-Meteo under 200 calls; IEM at most 1 request per 2 seconds"
+  spend_usd: 0
+
+amendments: []

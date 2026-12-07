@@ -1,0 +1,25 @@
+# CULT-CAL-1. Narrow culture recalibration. Frozen BEFORE any new culture quote or outcome was read.
+id: CULT-CAL-1
+written_utc: '2026-12-07'
+status: FROZEN
+lead: >
+  EM2-MF found pop-culture the only domain passing its exploratory screen (165 events, BH q about 0.09), mostly from plain
+  recalibration. That is a lead found among 9 tries on consumed data, not evidence.
+hypothesis: "On new culture events, logit(p_hat) = logit(p) - 0.2837 + 0.2386*logit(p) has lower log loss than the market midpoint p."
+direction: "prices under about 0.8 are too high, strong favourites slightly too low"
+parameters: experiments/manifests/vike_culture_frozen.json
+parameters_sha256: 266bc4343bb6c7af73fa2dec3bbf5eb1aaa3d16815dd3b7f2a3c08e790c7b942
+training: "840 observations, 168 events of datasets A2 and A (horizons 24h and 7d), trade-derived prices"
+measurement_change: "training prices were a trade-derived history line; evaluation prices are recorded quote midpoints"
+sample: "sampling_registration.yaml: universe.culture and decision_instants.culture"
+subcategories:                 # descriptive only; fixed here, never tuned on evaluation outcomes; first match wins
+  nominations: ["nominat"]
+  awards: ["oscar", "emmy", "grammy", "golden globe", "game awards", "award", "win best", "wins best"]
+  box_office: ["box office", "opening weekend", "gross", "domestic opening"]
+  audience: ["views", "netflix", "viewers", "ratings", "streams", "monthly listeners", "subscribers", "top us", "rotten tomatoes"]
+  releases: ["release", "released", "announce", "album before", "trailer"]
+  media_milestones: ["tweets", "posts", "followers", "billboard", "spotify", "#1", "no. 1"]
+  other: []
+test: "H_C of VIKE-EXP-1 (Holm over the four primary hypotheses)"
+claim: "an improvement is reported as an exploratory lead until a second, later sample (the reserved period) agrees"
+amendments: []

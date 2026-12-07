@@ -1,0 +1,30 @@
+# Vike access policy. Records the provider's confirmation received 2026-12-07, summarised. The correspondence is private and is not stored.
+# Source of each line is marked: provider = said to the owner, docs = vike.io public documentation read 2026-12-07, project = our own rule.
+id: VIKE-ACCESS-2
+recorded_utc: '2026-12-07'
+supersedes: "the assumption of a 30-day history limit on /events and /orderbook (VIKE-REST-PILOT-1)"
+confirmed_by_provider:
+  history_from: '2026-07-25'
+  history_routes: [/v1/polymarket/events, /v1/polymarket/orderbook]
+  events_request_limits: {max_token_ids: 100, max_window_hours: 24, max_rows_per_page: 50000}
+  automated_daily_script: permitted (small)
+  quota: {requests_per_utc_day: 400, requests_per_minute: 100, counted: every page and every orderbook request, shared_by: accounts on one IP}
+  efficient_snapshots: [event_type=book, "/orderbook?ts="]
+  parquet: {dates_per_month: 2, minimum_age_days: 14}
+  recorded_markets: "up to 6,000 by 24h volume, large lifetime volume, crypto up/down, newly listed; kept 6 hours after leaving the lists"
+  estimated_coverage: {traded_usd: "98-99%", fills: "about 96%", note: "not coverage of all listed markets"}
+  silence: "updates are sent when a book changes: silence can be inactivity or stopped recording"
+  market_metadata: "GET /v1/polymarket/markets/{condition_id}: question, description, resolution source, outcomes in token order, category, tags,
+    event_id, event_slug, event_title; new markets may lack category or event fields until the next daily update"
+stated_in_public_docs:
+  coverage_change: "about 2,140 markets (75-82% of notional) until 2026-11-05 19:01 UTC, about 7,400 (98.6%) after"
+  licence: "personal, non-commercial; aggregates may be published with the credit '(c) Vike (vike.io)'; no bulk rows, at most 100 rows per publication"
+  status_values: {gap_start: socket lost, live_resume: "socket answered again, rows may not have resumed", stale: "socket up, no fresh data"}
+  seq: "recorder's own count per token; 0 on trade, status and tick rows; restarts at 1 after a recorder restart"
+project_rules:
+  max_requests_per_minute: 60
+  daily_reserve: 25
+  stop_on: [401, 403, 429, 451]
+  protected_window: "no request may ask for observations dated 2026-10-01 to 2026-11-15"
+  commit: "aggregates only; no response, no market row, no token or condition identifier of the protected set"
+not_covered: "any direct Polymarket collection (separate gate, closed); redistribution; unattended operation (not activated)"

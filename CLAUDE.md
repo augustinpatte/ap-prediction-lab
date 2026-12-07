@@ -23,6 +23,15 @@ reproducible, economically meaningful advantage? A negative answer is a valid re
 - Owner decision 2026-12-07: Vike replied that the free key covers non-Parquet data by REST or MCP, with its limitations. The read-only routes
   `/v1/polymarket/orderbook`, `/events` and `/market_stats` are allowlisted, and a one-off pilot (at most 50 requests, 50 MB) was authorised
   (`reports/vike_rest/`). No continuous or unattended Vike collection until the provider confirms its conditions.
+- Owner record 2026-12-07 (second Vike reply, summarised, the message itself is not stored): the free key reads the whole recorded history of
+  `/v1/polymarket/events` and `/orderbook` from 2026-07-25; one events request takes up to 100 tokens, 24 hours and 50,000 rows a page; a small automated
+  daily collection script is permitted; 400 requests a UTC day and 100 a minute, every page and orderbook call counted, shared by all accounts on one IP;
+  two historical Parquet dates a month, each over 14 days old. Details and limits: `config/vike_access_policy.yaml`. The permission covers Vike only. The
+  direct Polymarket collection gate stays closed, and nothing here authorises a background daemon.
+- Owner brief 2026-12-07 (section 9, external weather data "with a documented permitted-use assessment, budgets and a registered protocol"):
+  `previous-runs-api.open-meteo.com` (`/v1/forecast`, non-commercial free tier, CC BY 4.0) and `mesonet.agron.iastate.edu` (`/cgi-bin/request/asos.py`,
+  public domain) are allowlisted GET only, no key. Assessment: `reports/vike_expanded_research/weather_data_source_assessment.md`. `/v1/account/usage`
+  on `data.vike.io` is allowlisted to read the account's own quota.
 - Never route around a block (403/451, geoblock, terms, rate limit). No VPN or proxy tricks.
 - No paid services. Storage and download budget: 5 GB unless the owner raises it explicitly.
 - No background daemons. Paper observation runs in the foreground and is started by hand.

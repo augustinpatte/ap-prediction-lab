@@ -45,7 +45,13 @@ ALLOWED: dict[str, tuple[str, ...]] = {
                      r"/v1/polymarket/settlements/bulk",
                      # Owner decision 2026-12-07, after Vike's reply that the free key covers non-Parquet REST data: the documented
                      # read-only book routes (https://vike.io/data/api). `orderbook` is a recorded snapshot, not an order route.
-                     r"/v1/polymarket/orderbook", r"/v1/polymarket/events", r"/v1/polymarket/market_stats"),
+                     r"/v1/polymarket/orderbook", r"/v1/polymarket/events", r"/v1/polymarket/market_stats",
+                     # The account's own quota counters (documented quota check, owner brief 2026-12-07). Read only.
+                     r"/v1/account/usage"),
+    # Weather research (owner brief 2026-12-07 section 9; assessment in reports/vike_expanded_research/). Archived forecasts as issued
+    # (Open-Meteo previous runs, CC BY 4.0, non-commercial) and station observations (Iowa Environmental Mesonet, public domain).
+    "previous-runs-api.open-meteo.com": (r"/v1/forecast",),
+    "mesonet.agron.iastate.edu": (r"/cgi-bin/request/asos\.py",),
     # Hugging Face, METADATA ONLY (owner decision 2026-12-06). The five dataset repositories of the source register, the JSON
     # endpoints that describe them (repository info with licence card data, and the file tree with sizes). There is deliberately NO
     # `resolve/` path, so no file content can be requested; redirects are never followed (a 3xx is an error), so storage hosts are never
@@ -229,6 +235,14 @@ class ReadOnlyClient:
         time.sleep(delay)
 
     def get_json(self, url: str, params: dict | None = None):
+        import json
+        return json.loads(self._get_body(url, params))
+
+    def get_text(self, url: str, params: dict | None = None) -> str:
+        """The same GET, with the same guards and metering, for a CSV answer."""
+        return self._get_body(url, params).decode('utf-8')
+
+    def _get_body(self, url: str, params: dict | None = None) -> bytes:
         assert_allowed(url)
         error: Exception | None = None
         attempts = self.max_retries + 1  # one request plus up to max_retries retries
@@ -272,8 +286,7 @@ class ReadOnlyClient:
                             retry_after = r.headers.get("retry-after")
                         else:
                             r.raise_for_status()
-                            import json
-                            return json.loads(body)
+                            return bytes(body)
             except httpx.ProxyError as exc:
                 with self._lock:
                     self.bytes_downloaded += 16384
