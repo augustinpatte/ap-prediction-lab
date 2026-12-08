@@ -135,4 +135,18 @@ limits:
   external: "Open-Meteo under 200 calls; IEM at most 1 request per 2 seconds"
   spend_usd: 0
 
-amendments: []
+amendments:
+  - id: VIKE-EXP-1-A1
+    date: '2026-12-08'
+    results_seen: "quote coverage of the sample (outcome-blind counts). No outcome, score or economic result."
+    change: >
+      Culture: 130 metadata requests gave 55 events, of which 28 had a scoreable quote, below the 50 registered. For further candidate
+      groups, in the same sha256 order, the quote windows are read first and one metadata request is made for the first market of a
+      group only if it has a scoreable quote. Category, event and exclusion rules are unchanged; this does not change which rows can be
+      scored, only which are described. Those groups contribute one market per event (within the cap of 4).
+  - id: VIKE-EXP-1-A2
+    date: '2026-12-08'
+    results_seen: "none"
+    change: >
+      External budget wording: weather data took 60 requests to IEM and 60 to Open-Meteo; Open-Meteo weights long ranges, about 240
+      'calls' in its accounting, above the 200 written here and far under its 10,000 a day.
