@@ -1,0 +1,25 @@
+{
+ "registration_sha256": "f977570d498a35da76feba93f1196c6622abfafed543b6c1085e3fd762ab1204",
+ "rows": 3279,
+ "scored_rows": 2038,
+ "signals": {
+  "C1": {
+   "n": 12,
+   "sha256": "eb48306c9177e8fd01c4b8f55afe016f19fd48409e601320ac65652ea10fdc7d"
+  },
+  "EM1": {
+   "n": 207,
+   "sha256": "0791d7c0d9fbf7fc44802a04ad6901a1ae52ca52695c5194d9f574891ec63268"
+  },
+  "EM2-MF-0": {
+   "n": 203,
+   "sha256": "8047ba26e00d215cf6797ee80ac06364aa698f3ba2734f1eee3abf300a11e30f"
+  },
+  "W1": {
+   "n": 800,
+   "sha256": "72ac6b677039dfef4dcb6fcd644f4e9e8cfb8289be8bada1761176865b0f3477"
+  }
+ },
+ "table_sha256": "4d602b166b9b28272362db728ffc3425e9b73c816698f2e0bd00c427739529bc",
+ "written_utc": "2026-12-08T00:12:56+00:00"
+}
