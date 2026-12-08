@@ -1,0 +1,89 @@
+# Amendments to VIKE-REPLAY-1 (reports/vike_expanded_research/replay_registration.yaml).
+# Written 2026-12-08 about 15:00 UTC, BEFORE any quote, forecast or outcome of a reserved instant was read and before any replay instant
+# was processed. The 2026-12-08 14:00 UTC instant had already passed without a universe snapshot: it will be recorded as missed.
+# Models, coefficients, thresholds, portfolio parameters and the two hypotheses are unchanged.
+registration: VIKE-REPLAY-1
+written_utc: '2026-12-08'
+results_seen_when_written: >
+  All VIKE-EXP-1 results (which motivate R_W). No quote, forecast or outcome of any reserved instant. No outcome of any market on
+  Polymarket Protocol V2. The bounded engineering sample of V2 outcomes (observation dates 2026-12-03 to 2026-12-06, decision instants
+  before the reserved period) is read only AFTER this file is committed, and no strategy or probability is scored on it.
+
+amendments:
+  - id: REPLAY-1-A1
+    title: settlement rule (owner decision 2026-12-08)
+    change: >
+      A position settles only on independent Polygon evidence, at 128 confirmations or more. Legacy CTF: the finalized ConditionResolution
+      log and receipt, as before. Protocol V2: the BinaryModule or NegRiskModule result read at a pinned block through a restricted
+      read-only call, cross-checked against PositionManager.getPayout for both outcomes. A provider answer alone never settles anything.
+      An empty module result (unresolved, disputed, paused before reporting) stays pending and is asked again on every later run.
+      R_W is no longer blocked. Markets whose position system the project cannot verify are not admitted to a universe.
+  - id: REPLAY-1-A2
+    title: separate accounts per study
+    change: >
+      Every model and arm has one account for weather and a different one for culture, each starting at 1000 dollars. Neither study can
+      use the other's capital. Weather: W1, EM1, EM2-MF-0, and the sensitivity of A4. Culture: C1, EM1, EM2-MF-0. This replaces the
+      shared accounts of the first implementation, which never held a position.
+  - id: REPLAY-1-A3
+    title: the chosen side's own book
+    change: >
+      The rule "the second outcome is the mirror of the first" was measured on legacy books only and is not assumed for new markets.
+      For the second outcome, the decision ask comes from that token's own latest stated top (same 60 s age and gap rules) and the
+      acquisition price and size from that token's own rebuilt book in the execution window. If either cannot be verified the acquisition
+      is rejected and counted. The market probability used by every model and score stays the first token's midpoint.
+  - id: REPLAY-1-A4
+    title: original EM1 spread rule as a separate sensitivity (S1)
+    change: >
+      The registered daily rule is unchanged: a market is scored when the first token's spread is at most 10 cents. The original EM1
+      economic pilot (config/preregistration_em1_economic.yaml, half_spread_gate 0.01) also rejected a chosen side whose own spread at the
+      decision exceeded 2 cents. S1 applies that gate on top of the daily rule to EM1 on weather, in its own two accounts (EM1-SPREAD1).
+      S1 is descriptive: it is not part of R_W and not part of the multiple-testing family.
+  - id: REPLAY-1-A5
+    title: exactly when each hypothesis is evaluated
+    change:
+      campaign: "60 scheduled instants, 2026-12-08 to 2027-02-05 inclusive, 14:00 UTC. Missed instants count among the 60. No later instant is replayed under this registration; settlement continues."
+      once: "each hypothesis is computed once, the result file is never rewritten, and nothing about it is computed before"
+      R_W:
+        cohort: "positions of the weather EM1 reference account opened at instants up to T"
+        T: "the first instant at which that account has opened at least 200 positions over at least 30 distinct instants (counts only, no outcome)"
+        evaluated_when: >
+          every cohort position is verified settled; or, once T is 14 days old, on the verified ones if they still number at least 200 over
+          at least 30 instants (the unsettled are counted and the result with all of them lost is reported). If neither holds, T moves to
+          the next instant for which one does.
+        statistic: "sum of net profit / sum of cost, decision dates resampled as blocks (2000 resamples, seed 20261208)"
+        demonstrated_only_if: "estimate above 0, Holm-adjusted two-sided p under 0.05, and the date-block 95% interval above 0"
+      R_C:
+        cohort: "scored culture rows with a CULT-CAL-1 prediction at instants up to T"
+        T: "the first instant at which the cohort covers at least 100 distinct event groups"
+        evaluated_when: >
+          every cohort market is verified resolved; or, once the latest listed end of the cohort is 14 days old, on the verified ones if they
+          still cover at least 100 event groups (excluded rows counted). If neither holds, T moves forward as above.
+        statistic: "log loss of CULT-CAL-1 minus that of the midpoint, weights 1/(markets of the event at the instant), event clusters"
+        demonstrated_only_if: >
+          difference below 0, Holm-adjusted two-sided p under 0.05, date-block 95% interval below 0, and a negative difference in both
+          chronological halves (the VIKE-EXP-1 rule for H_C)
+        payouts: "a fractional payout cannot be scored by log loss: excluded and counted"
+      holm: >
+        The family is always the two hypotheses. A result obtained while the other is missing is demonstrated only at p under 0.025; if the
+        other later has p under 0.025, the first is re-read at 0.05 (Holm). A hypothesis that ends in a shortfall counts as p = 1.
+      shortfall: "if after the 60th instant a cohort count was not reached, the shortfall is reported and no test is run"
+  - id: REPLAY-1-A6
+    title: which series and events are admitted
+    change: >
+      Temperature: only the 20 city series of config/weather_series_rules.json. Each day, one market description per city-date must match the
+      pinned station, unit, rounding rule, resolution source and rule text, and name the date of its slug; otherwise that series is left
+      out of that day's universe and the change is recorded. A new series or a changed rule needs a dated amendment.
+      Culture: events already scored in VIKE-EXP-1 are excluded, since R_C requires new events.
+  - id: REPLAY-1-A7
+    title: capital release and failures
+    change: >
+      A settled position frees capital for an instant only if its resolution was provably final before that instant (the log block plus 127
+      for legacy proofs; the time of the pinned block that showed it for Protocol V2, which is later than the true resolution and therefore
+      conservative). A failure to obtain forecast or station data removes only W1 for the stations concerned; EM1, EM2-MF-0 and CULT-CAL-1
+      still decide.
+  - id: REPLAY-1-A8
+    title: weather calibration region (description, not a hypothesis)
+    change: >
+      The region is midpoint 0.05 <= p < 0.15, fixed. At the R_W evaluation: its weighted observed frequency, the mean price, the gap, with
+      95% intervals resampling events and, separately, dates; and log loss and Brier of EM1, EM2-MF-0 and the midpoint on the rows where all
+      three exist. No other band is chosen after seeing outcomes, and the historical gap is not used as an expected advantage.

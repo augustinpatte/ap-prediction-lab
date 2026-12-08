@@ -33,3 +33,8 @@ rules:
 stop:
   - "any provider refusal"
   - "if after 60 days a requirement is not within reach, report the shortfall instead of testing"
+amendments:
+  - date: '2026-12-08'
+    ids: [REPLAY-1-A1, REPLAY-1-A2, REPLAY-1-A3, REPLAY-1-A4, REPLAY-1-A5, REPLAY-1-A6, REPLAY-1-A7, REPLAY-1-A8]
+    text: reports/vike_replay_readiness/registration_amendments.yaml
+    results_seen: "VIKE-EXP-1 only; no quote, forecast or outcome of any reserved instant"
