@@ -1,0 +1,35 @@
+# VIKE-REPLAY-1. What the delayed daily replay is allowed to test. Written BEFORE any quote or outcome of an instant at or after
+# 2026-12-07T14:00Z was read.
+id: VIKE-REPLAY-1
+written_utc: '2026-12-08'
+status: FROZEN
+label: "DELAYED DAILY REPLAY of recorded quotes. Not real-time execution: no order could have been placed."
+results_seen_when_written: >
+  All VIKE-EXP-1 results, including the unregistered weather pattern that motivates R_W. Listing rows of upcoming markets. No quote
+  and no outcome of any reserved instant.
+sample:
+  instants: "14:00 UTC daily from 2026-12-08, only from a universe snapshot received before the instant"
+  rules: "as sampling_registration.yaml (quote, execution, exclusions); observation reader corrected (amendment A3)"
+  difference: "markets on Polymarket's new position system are decided and journaled; their positions stay pending until a settlement rule is chosen"
+models_frozen: [W1, C1, EM1, EM2-MF-0]
+hypotheses:                      # Holm over the two, alpha 0.05
+  R_W:
+    statement: "EM1, frozen, has a positive net return per dollar on temperature markets, reference account"
+    origin: "found after looking at VIKE-EXP-1; that sample is excluded from this test"
+    requires: {decision_dates: 30, positions: 200}
+    resample: "decision dates as blocks"
+    also_reported: "frequency of ranges priced 5 to 15 cents against their price; log loss against the market; 2x fees; 2 ticks worse"
+    blocked_by: >
+      settlement of new-system markets. NOT DECIDED (owner): either build an on-chain verifier for that system, or accept the provider's
+      settlement when the station reports reproduce it, labelled not verified on chain. Until decided, no outcome of those markets
+      enters this test.
+  R_C:
+    statement: "CULT-CAL-1 has lower log loss than the market midpoint on new culture events"
+    requires: {events: 100}
+rules:
+  - "no significance test, parameter change or early stop before the requirement of a hypothesis is met"
+  - "an account is never reset"
+  - "a missed day is recorded as missed and never filled in later"
+stop:
+  - "any provider refusal"
+  - "if after 60 days a requirement is not within reach, report the shortfall instead of testing"
