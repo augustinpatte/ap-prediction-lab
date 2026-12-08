@@ -1,8 +1,8 @@
 # Regression test results
 
-Command: `.venv/bin/python -m pytest -q`. Run 2026-12-08T09:05:30.816697-06:00.
+Command: `.venv/bin/python -m pytest -q`. Run 2026-12-08T09:43:02.159006-06:00.
 
-**984 passed, 0 failed, 0 errors, 5 skipped** of 989.
+**1027 passed, 0 failed, 0 errors, 5 skipped** of 1032.
 
 Offline: no test reaches the network. The actual-chain test is separate (`actual_chain_verification_results.json`).
 
@@ -76,3 +76,31 @@ Offline: no test reaches the network. The actual-chain test is separate (`actual
 * torn lines from an interrupted run are ignored
 * two runs cannot overlap
 * waiting for settlements then grace with the unsettled reported
+
+## tests/test_vike_replay_acceptance.py (43 cases)
+
+* a changed portfolio constant is incompatible
+* a fresh request never replaces a recorded response
+* a missed instant records how many markets were never observed
+* a new condition of a protected culture event is not admitted
+* a paginated window resumes after a stop without asking the same page twice
+* a refused endpoint is not asked again by this run or the next
+* a settlement shortfall ends at the deadline
+* a temperature market of a protected event is not admitted
+* a transport failure ends the run but a contract answer does not
+* a window that cannot be completed is journaled as partial
+* all twenty cities all checks and paired books are required but not mirrors
+* an incompatible change stops the run before any request
+* an incomplete settlement pass only delays until the hard deadline
+* chain reads are capped per run and counted across runs
+* enough settlements are still tested after the deadline
+* four markets of an event chosen by hash
+* journals of an undeclared binding are refused
+* preflight fails without observations of the second book
+* preflight passes on books that are not mirrors and reports coverage
+* the command says blocked and returns an error
+* the committed binding matches the frozen files
+* the limit per event holds over the campaign
+* the other registered identity exclusions apply to new system markets
+* the result is conditional on fees and shows three and seven day blocks
+* without a passed compatible preflight nothing is requested

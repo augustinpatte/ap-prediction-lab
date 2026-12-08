@@ -1,0 +1,107 @@
+{
+ "bound_utc": "2026-12-08",
+ "files": {
+  "config/amendment_holdout_identity_1.yaml": "14a74039d5721654742bc5ed8eb016cde23d6299c37d01ef194f95a2793071e3",
+  "config/weather_series_rules.json": "ed5ae687f5cd77277a0efe1f0d67480dbc880c5bdb8e65d1c4bfd7ea742d5cba",
+  "data/prospective/snap1/consumed_ids.json": "850695a3108fd6f39264732db20cab9450b9383749937e4eba3f8eb236b65f76",
+  "data/protected/identity_registry.json": "efde721c728a6f97b1eafdba3b8fa6b64d990701bf5a56d1a45692f3e3facfa0",
+  "experiments/manifests/em2_frozen.json": "8a28a10e65f45f647455f3702b169ded6f55eb14f3ec87052c6e4f88895d5c39",
+  "experiments/manifests/frozen_v3_candidates.json": "bfc51fbdc1ff072735aa168b8d4ab63e39c17d02ff9e2217dc2dd7382be9f8fc",
+  "experiments/manifests/vike_culture_frozen.json": "266bc4343bb6c7af73fa2dec3bbf5eb1aaa3d16815dd3b7f2a3c08e790c7b942",
+  "reports/vike_expanded_research/culture_research_registration.yaml": "9ef0796b25d7f166968b68bb84827432faf89f6e375e635d3958660af67aa022",
+  "reports/vike_expanded_research/replay_registration.yaml": "96b16fcf1fcd589161defee3388fdc9e394d7aa33296e11290b48e818d4ea99d",
+  "reports/vike_expanded_research/sampling_registration.yaml": "1b1f882326aabf4078fc5e52a7b5c6d32a8512d2721830269b4ee1d0bcecabc9",
+  "reports/vike_replay_readiness/registration_amendments.yaml": "fb9ebf16bd57059b8ba846f08dd67e275cc3a5f5bee08bbd79dd9385d2155fbd",
+  "src/appl/vike_research/books.py": "fbb4d05c2464d8e140263d00abbdfd073d5bc2adad34e381140e24426e2bbc33",
+  "src/appl/vike_research/culture_model.py": "d4d1c72c5e9c3d3012a249ea9775db4e0db9c4ae167e291bb4be467583c1a6f2",
+  "src/appl/vike_research/economics.py": "0e2817f27374e8307b774630c6acab7589b41a85299a022747ceb4fff12a7cee",
+  "src/appl/vike_research/weather.py": "ae0675e5a044c07bd26b001936589886951fc6b66cc7f7037ff126aac8344000"
+ },
+ "policy": {
+  "accounts": {
+   "culture": [
+    "C1",
+    "EM1",
+    "EM2-MF-0"
+   ],
+   "weather": [
+    "EM1",
+    "EM2-MF-0",
+    "W1",
+    "EM1-SPREAD1"
+   ]
+  },
+  "allocation_rule_sha256": "72d97dec3a74606cceab3f53bc1899e43c1ba1ed9e87668a02656bcd23bac90c",
+  "arms": [
+   "reference",
+   "TARGET50"
+  ],
+  "band": [
+   0.05,
+   0.15
+  ],
+  "bootstrap": [
+   2000,
+   20261208
+  ],
+  "culture_words": [
+   "box office",
+   "opening weekend",
+   "netflix",
+   "spotify",
+   "rotten tomatoes",
+   "views",
+   "youtube",
+   "mrbeast",
+   "oscars",
+   "emmys",
+   "grammy",
+   "golden globe",
+   "game awards",
+   "nominated",
+   "album",
+   "song",
+   "movie",
+   "tweets",
+   "gta",
+   "taylor"
+  ],
+  "deadline_days": [
+   30,
+   44
+  ],
+  "fee_rates": {
+   "pop-culture": 0.01,
+   "weather": 0.01
+  },
+  "first_day": "2026-12-08",
+  "grace_s": 1209600,
+  "horizons": {
+   "24h": 1,
+   "7d": 7
+  },
+  "instants": 60,
+  "markets_per_event": 4,
+  "max_spread": 0.1,
+  "metadata_per_run": 60,
+  "preflight": [
+   [
+    "2026-12-04",
+    "2026-12-06"
+   ],
+   0.25
+  ],
+  "r_c_events": 100,
+  "r_w": [
+   200,
+   30
+  ],
+  "spread1_max": 0.02,
+  "window_s": [
+   600,
+   660
+  ]
+ },
+ "registration": "VIKE-REPLAY-1",
+ "superseded": []
+}

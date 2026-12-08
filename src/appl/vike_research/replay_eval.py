@@ -2,6 +2,9 @@
 
 Before a point is reached nothing is computed and no outcome is requested for rows that no account holds. Each result file is
 written once. Verdicts are read from the stored p-values with Holm over the family of two.
+
+Every hypothesis ends (amendment REPLAY-1-A12): 30 days after the last instant it is evaluated if its registered condition holds,
+and is otherwise closed with an explicit shortfall. Dollar figures are conditional on the assumed fee rates (A14).
 """
 from __future__ import annotations
 
@@ -13,6 +16,7 @@ import numpy as np
 import polars as pl
 
 from ..calibration.stats import ratio_summary
+from ..em1_paper.engine import RATES
 from ..em2.evaluate import holm
 from ..validation import replay_outcomes
 from . import ROOT, economics, models, replay, store
@@ -22,6 +26,38 @@ RESULTS = ROOT / 'reports/vike_replay_results'                 # aggregates only
 R_W_POSITIONS, R_W_DATES, R_C_EVENTS, GRACE = 200, 30, 100, 14 * 86_400
 PRIMARY = 'weather|EM1|reference'
 BAND = (0.05, 0.15)
+DEADLINE_DAYS, HARD_DEADLINE_DAYS = 30, 44       # after the last instant (A12)
+BLOCK_DAYS = (3, 7)                              # descriptive only (A16)
+
+
+def settlement_deadline(hard: bool = False) -> int:
+    return replay.last_instant() + (HARD_DEADLINE_DAYS if hard else DEADLINE_DAYS) * replay.DAY
+
+
+def fee_basis() -> dict:
+    return {'conditional_on_assumed_fees': True, 'assumed_rate': {'weather': RATES['weather'], 'pop-culture': RATES['pop-culture']},
+            'verified_per_market': False,
+            'note': 'category rates equal the documented schedule read 2026-12-08; per-market and Protocol V2 fees not verified'}
+
+
+def coverage(records: list) -> dict:
+    """Totals over the instants of the campaign: what was listed, observed, quoted and executable."""
+    done = replayed(records)
+    keys = ('universe', 'without_complete_window_first', 'without_complete_window_second', 'decision_quote_first',
+            'decision_quote_second', 'execution_first', 'execution_second', 'scored')
+    return {'instants_replayed': len(done), 'instants_missed': len(records) - len(done),
+            'partial_instants': [r['date'] for r in done if r.get('partial')],
+            'markets_listed_in_missed_instants': sum(r.get('counts', {}).get('universe', 0) for r in records if r['verdict'] != 'replay'),
+            } | {k: sum(r.get('counts', {}).get('coverage', {}).get(k, 0) for r in done) for k in keys}
+
+
+def by_consecutive_days(positions: list, days: int) -> dict:
+    """The return per dollar with whole runs of `days` calendar days resampled together. Descriptive: no p-value."""
+    pnl = np.array([p['shares'] * p['payoff'] - p['cost'] for p in positions])
+    cost = np.array([p['cost'] for p in positions])
+    blocks = np.array([(p['t'] - replay.first_instant()) // (days * replay.DAY) for p in positions])
+    r = ratio_summary(pnl / cost, cost, blocks, B, SEED)
+    return {'block_days': days, 'blocks': r['n_clusters'], 'return_per_dollar': r['est'], 'interval_95': [r['lo'], r['hi']]}
 
 
 def replayed(records: list) -> list:
@@ -125,6 +161,8 @@ def compute_r_w(records: list, t_end: int, cohort: list, proof: dict) -> dict:
                  for k, v in accounts.items() if k.startswith('weather|') and k != PRIMARY}
     return {'hypothesis': 'R_W', 'T': t_end, 'T_date': str(replay.day_of(t_end)), 'positions': len(cohort), 'settled': len(done),
             'unsettled': len(lost), 'primary': by_date(done), 'primary_if_unsettled_all_lost': by_date(done + lost) if lost else None,
+            'consecutive_date_blocks_descriptive': [by_consecutive_days(done, k) for k in BLOCK_DAYS],
+            'fee_basis': fee_basis(), 'coverage': coverage([r for r in records if r['instant'] <= t_end]),
             'reference_account': account_summary(done, False), 'secondary_accounts': secondary,
             'predictive_rows': {'scored': len(rows), 'with_binary_outcome': len(outcomes)},
             'same_rows_EM1_EM2_market': {'EM1_vs_market': paired(common, 'EM1'), 'EM2-MF-0_vs_market': paired(common, 'EM2-MF-0'),
@@ -138,6 +176,7 @@ def compute_r_c(records: list, t_end: int, cohort: list, proof: dict) -> dict:
     d = frame_of(cohort, outcomes)
     accounts = replay.accounts([r for r in records if r['instant'] <= t_end])
     return {'hypothesis': 'R_C', 'T': t_end, 'T_date': str(replay.day_of(t_end)), 'rows': len(cohort),
+            'fee_basis': fee_basis(), 'coverage': coverage([r for r in records if r['instant'] <= t_end]),
             'rows_with_binary_outcome': int(d['y'].is_not_null().sum()),
             'events': int(d.filter(pl.col('y').is_not_null())['event_id'].n_unique()),
             'C1_vs_market': paired(d, 'C1'), 'EM1_vs_market_descriptive': paired(d, 'EM1'),
@@ -172,6 +211,8 @@ def verdicts() -> dict:
         else:
             ok = adjusted[name] < 0.05 and conditions_met(stored[name])
             out[name] = {'status': 'DEMONSTRATED' if ok else 'NOT_DEMONSTRATED', 'holm_p': adjusted[name]}
+            if name == 'R_W':                    # a return after costs holds only as far as the assumed fees do
+                out[name]['conditional_on_assumed_fees'] = True
     return out
 
 
@@ -180,10 +221,32 @@ def write(name: str, result: dict) -> None:
     replay.registry({'stage': 'evaluate', 'hypothesis': name, 'T': result.get('T'), 'shortfall': result.get('shortfall')})
 
 
-def run_due(vike, now: float | None = None, progress=print) -> dict:
-    """Evaluate what has reached its point and has not been evaluated. Needs every outcome request to have gone through."""
+def shortfall(name: str, records: list, proof: dict, got: dict) -> dict:
+    """What was collected and what could be verified when the settlement deadline closed the hypothesis."""
+    if name == 'R_W':
+        cohort = [p for rec in replayed(records) for p in rec['positions'].get(PRIMARY, [])]
+        done = [p for p in (replay.settled(p, proof) for p in cohort) if p['payoff'] is not None]
+        counts = {'positions_opened': len(cohort), 'positions_verified': len(done), 'positions_needed': R_W_POSITIONS,
+                  'decision_dates_opened': len({p['t'] for p in cohort}), 'decision_dates_verified': len({p['t'] for p in done}),
+                  'decision_dates_needed': R_W_DATES}
+    else:
+        rows = culture_rows(records)
+        known = replay_outcomes.first_token_outcomes(proof, rows)
+        counts = {'event_groups_collected': len({r['event_id'] for r in rows}),
+                  'event_groups_with_verified_binary_outcome': len({r['event_id'] for r in rows if r['cid'] in known}),
+                  'event_groups_needed': R_C_EVENTS}
+    return {'reason': 'verified settlements below the registered minimum at the settlement deadline',
+            'settlement_deadline_utc': str(replay.day_of(settlement_deadline())), 'last_settlement_pass_complete': bool(got.get('complete')),
+            'last_settlement_pass_stopped': got.get('stopped')} | counts
+
+
+def run_due(vike, now: float | None = None, progress=print, session=None) -> dict:
+    """Evaluate what has reached its point and has not been evaluated. Before the deadline this needs every outcome request to have
+    gone through. From the deadline a complete pass closes the hypothesis either way; from the hard deadline the proofs on record
+    do, complete pass or not."""
     now = now or time.time()
     records = store.journals(replay.DIR)
+    closing, final = now >= settlement_deadline(), now >= settlement_deadline(hard=True)
     out = {}
     for name, points, ready, compute, study in (('R_W', r_w_points, ready_r_w, compute_r_w, 'weather'),
                                                 ('R_C', r_c_points, ready_r_c, compute_r_c, 'culture')):
@@ -205,10 +268,19 @@ def run_due(vike, now: float | None = None, progress=print) -> dict:
         latest_point = max(t for t, _ in points(records))
         rows = {r['cid']: r for rec in replayed(records) if rec['instant'] <= latest_point for r in rec['rows']
                 if r['study'] == study and r['scored']}
-        got = replay.verify_conditions(vike, {c: ((r['token_a'], r['token_b']), r['end_ts']) for c, r in rows.items()}, now, progress)
+        got = replay.verify_conditions(vike, {c: ((r['token_a'], r['token_b']), r['end_ts']) for c, r in rows.items()}, now, progress,
+                                       session=session)
         proof = replay.proofs()
         point = ready(records, proof, now)
-        if point is None or not got['complete']:
+        usable = final or got['complete']
+        if point is None:
+            if closing and usable:
+                write(name, {'hypothesis': name, 'shortfall': shortfall(name, records, proof, got)})
+                out[name] = 'shortfall reported'
+            else:
+                out[name] = 'waiting for settlements'
+            continue
+        if not usable:
             out[name] = 'waiting for settlements'
             continue
         t_end, cohort = point
@@ -216,6 +288,6 @@ def run_due(vike, now: float | None = None, progress=print) -> dict:
         if name == 'R_W' and unresolved and now - t_end < GRACE:
             out[name] = 'waiting for settlements of scored rows'
             continue
-        write(name, compute(records, t_end, cohort, proof))
+        write(name, compute(records, t_end, cohort, proof) | {'last_settlement_pass_complete': bool(got['complete'])})
         out[name] = 'evaluated'
     return out

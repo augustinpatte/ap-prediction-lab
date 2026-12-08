@@ -14,8 +14,8 @@ import appl.ingestion.rpc as rpc_module
 from appl.ingestion.http import AccessRefused
 from appl.multi_strategy import holdout_identity as H
 from appl.vike_research import client as C
-from appl.vike_research import (culture, dataset, economics, preflight, quotes, replay, replay_eval, replay_status, rules, sample, store,
-                                weather)
+from appl.vike_research import (binding, culture, dataset, economics, preflight, quotes, replay, replay_eval, replay_status, rules, sample,
+                                store, weather)
 from test_settlement_v2 import Chain, cid_of, tokens_of
 
 DAY = 86_400
@@ -114,6 +114,7 @@ def lab(tmp_path, monkeypatch):
     monkeypatch.setattr(replay, 'STATE', tmp_path)
     monkeypatch.setattr(replay, 'CULTURE_QUERIES', ('box office',))
     monkeypatch.setattr(replay_eval, 'RESULTS', tmp_path / 'results')
+    monkeypatch.setattr(preflight, 'OUT', tmp_path / 'preflight.json')
     monkeypatch.setattr(quotes, 'INDEX', tmp_path / 'windows.jsonl')
     monkeypatch.setattr(quotes, 'STATE', tmp_path)
     monkeypatch.setattr(dataset, 'STATE', tmp_path)
@@ -129,7 +130,17 @@ def lab(tmp_path, monkeypatch):
     return box
 
 
+def passed_preflight(**changes) -> dict:
+    """A preflight record that passes for the cities pinned now, under the current binding."""
+    cities = rules.baseline()
+    n = {'true': len(preflight.DATES) * len(cities)}
+    return {'schema': preflight.SCHEMA, 'binding': binding.check(), 'passed': True, 'stopped': None,
+            'rules': {'by_city': {c: 'rules_confirmed' for c in cities}},
+            'books': {'contracts': n['true'], 'incomplete_windows': 0, 'paired_decision': n, 'paired_execution': n}} | changes
+
+
 def run(lab, now):
+    preflight.OUT.write_text(json.dumps(passed_preflight()))
     return replay.run(now=now, progress=lambda *_: None)
 
 
@@ -522,7 +533,7 @@ def test_a_lone_result_needs_half_the_alpha(tmp_path, monkeypatch):
     monkeypatch.setattr(replay_eval, 'RESULTS', tmp_path)
     stored = {'hypothesis': 'R_W', 'primary': {'p': 0.03, 'return_per_dollar': 0.1, 'date_block_95': [0.01, 0.2]}}
     (tmp_path / 'R_W.json').write_text(json.dumps(stored))
-    assert replay_eval.verdicts()['R_W'] == {'status': 'NOT_DEMONSTRATED', 'holm_p': 0.06}
+    assert replay_eval.verdicts()['R_W'] == {'status': 'NOT_DEMONSTRATED', 'holm_p': 0.06, 'conditional_on_assumed_fees': True}
     other = {'hypothesis': 'R_C', 'C1_vs_market': {'log_loss': {'p': 0.01, 'difference': -0.01, 'date_blocks': {'hi': -0.001},
                                                                'halves': [-0.01, -0.01]}}}
     (tmp_path / 'R_C.json').write_text(json.dumps(other))

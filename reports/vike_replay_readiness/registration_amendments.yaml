@@ -87,3 +87,62 @@ amendments:
       The region is midpoint 0.05 <= p < 0.15, fixed. At the R_W evaluation: its weighted observed frequency, the mean price, the gap, with
       95% intervals resampling events and, separately, dates; and log loss and Brier of EM1, EM2-MF-0 and the midpoint on the rows where all
       three exist. No other band is chosen after seeing outcomes, and the historical gap is not used as an expected advantage.
+
+# Second set. Written 2026-12-08 (UTC afternoon), BEFORE the preflight was run, before any quote, forecast or outcome of a reserved
+# instant was read and before any replay instant was processed. No universe snapshot exists. Seen: VIKE-EXP-1 results and the public
+# fee documentation. Models, coefficients, acquisition thresholds, portfolio policies, the 14 accounts, the 60 instants and the
+# two hypotheses with their primary tests are unchanged.
+  - id: REPLAY-1-A9
+    title: preflight is a gate
+    change: >
+      The daily command makes no request unless the recorded preflight passed under the current binding (A13). Passing requires: the
+      rules of all 20 cities confirmed; books read for both observation dates and all 20 cities (40 contracts); no quote window left
+      incomplete; no stop; and, on at least 25% of the 40 contracts (10), both outcome books quoted at the decision, and on at least
+      10 both books observed at execution. These two floors are engineering minima chosen before any such book was read. Decision and
+      execution coverage are reported. Equality of the two books as mirrors is reported and is not required.
+  - id: REPLAY-1-A10
+    title: identity exclusions after metadata, and the culture limit per event
+    change: >
+      Conformance with sampling_registration.yaml, which the first implementation did not fully follow. The parent event id from a
+      market's metadata is checked against the protected identities before admission (culture and weather). Culture: groups of
+      (slug family, end date) are described in sha256 order, at most 4 markets of a group, and at most 4 markets of one event are ever
+      admitted over the campaign, chosen in sha256('culture:'+condition_id) order, markets already admitted counting first.
+  - id: REPLAY-1-A11
+    title: incomplete quote windows
+    change: >
+      A quote window is read for up to 20 pages per group of 100 tokens, inside the registered t-600 s to t+660 s only. Pages are
+      cached, so an interrupted read resumes. A window still incomplete is never used: the instant is journaled as partial, with the
+      markets not observed. An instant not read within 24 hours is journaled as missed with the number of markets listed. The replay's
+      daily byte cap is raised from 200 MB to 400 MB, because reading both books of a day can approach 200 MB.
+  - id: REPLAY-1-A12
+    title: every hypothesis ends
+    change: >
+      Settlement deadline 2027-03-07 14:00 UTC (30 days after the last instant). On the first complete settlement pass from then on, a
+      hypothesis without a result is evaluated if its condition of A5 holds, and is otherwise closed with a reported shortfall of
+      verified settlements, counted as p = 1. From 2027-03-21 14:00 UTC the same is done on the proofs on record even if the pass
+      could not be completed. A closed hypothesis is never reopened.
+  - id: REPLAY-1-A13
+    title: binding
+    change: >
+      config/vike_replay_binding.json pins the hashes of the registration, amendments, frozen model files and code, weather series
+      rules, protected identity records and policy constants. A difference stops the preflight and the daily command before any
+      request. A later change needs a dated amendment, a new binding naming the one it supersedes, and a new preflight.
+  - id: REPLAY-1-A14
+    title: fees are assumed
+    change: >
+      The registered rates stay (1% of shares*p*(1-p) for weather and culture). The public documentation read 2026-12-08
+      (docs.polymarket.com/trading/fees) states the same category rates, with no effective date and no statement about Protocol V2.
+      The per-market fee fields are on an endpoint this project may not collect from. Every economic statement is therefore
+      conditional on the assumed fees; the registered stresses (0x and 2x fees, one and two ticks worse) are kept.
+  - id: REPLAY-1-A15
+    title: chain reads are budgeted and a refusal is final
+    change: >
+      Settlement and evaluation share one budget: at most 20,000 requests and 100 MB a run, 40,000 and 200 MB a UTC day, 600,000 and
+      2 GB over the campaign. A refusal by the endpoint is recorded and it is not asked again until the owner decides. Any other
+      failure ends chain reads for that run. Unproven positions stay pending.
+  - id: REPLAY-1-A16
+    title: correlation across consecutive days (description only)
+    change: >
+      With R_W, the return per dollar is also reported with non-overlapping blocks of 3 and of 7 calendar days (counted from the first
+      instant) resampled together, 2000 resamples, same seed. No p-value. The registered date-block test alone decides R_W.
+

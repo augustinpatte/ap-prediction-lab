@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import json
 
-from . import (chain_check, culture, dataset, discovery, evaluation, preflight, quotes, readiness_report, replay, replay_status, report,
+from . import (binding, chain_check, culture, dataset, discovery, evaluation, preflight, quotes, readiness_report, replay, replay_status, report,
                sample, weather)
 from .client import Vike
 
@@ -41,14 +41,24 @@ def main(argv) -> int:
     elif step == 'evaluate':
         print(evaluation.run()['primary'])
     elif step == 'replay':
-        out = replay.run()
+        try:
+            out = replay.run()
+        except (preflight.Blocked, binding.Incompatible) as exc:
+            print(f'REPLAY BLOCKED, nothing was requested: {exc}')
+            return 1
         print(open(out['report']).read())
         print(json.dumps({k: v for k, v in out.items() if k != 'report'}, indent=1, default=str))
         return 1 if out.get('errors') else 0
     elif step == 'replay-status':
         print(replay_status.render(replay.status(), {}))
     elif step == 'preflight':
-        print(json.dumps(preflight.run(), indent=1))
+        try:
+            out = preflight.run()
+        except binding.Incompatible as exc:
+            print(f'PREFLIGHT BLOCKED, nothing was requested: {exc}')
+            return 1
+        print(json.dumps(out, indent=1))
+        return 0 if out['passed'] else 1
     elif step == 'chain-check':
         print(json.dumps(chain_check.run(), indent=1))
     elif step == 'readiness-report':

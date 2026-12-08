@@ -10,6 +10,7 @@ from . import STATE
 from .client import Stop, Vike
 
 BEFORE_S, AFTER_S, CHUNK = 600, 660, 100
+MAX_PAGES = 20      # per chunk (1,000,000 rows). Pages are cached one by one, so an interrupted window resumes where it stopped.
 INDEX = STATE / 'windows.jsonl'
 
 
@@ -47,7 +48,8 @@ def acquire(rows: pl.DataFrame, vike: Vike, label: str, progress=print) -> dict:
     for n, w in enumerate(todo):
         t = w['t']
         try:
-            events, complete = vike.events(f'{label} window {t} #{n}', w['tokens'], (t - BEFORE_S) * 1000, (t + AFTER_S) * 1000)
+            events, complete = vike.events(f'{label} window {t} #{n}', w['tokens'], (t - BEFORE_S) * 1000, (t + AFTER_S) * 1000,
+                                           max_pages=MAX_PAGES)
         except Stop as exc:
             return {'planned': len(todo), 'fetched': fetched, 'stopped': str(exc)}
         STATE.mkdir(parents=True, exist_ok=True)

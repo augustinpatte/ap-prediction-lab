@@ -68,8 +68,17 @@ def candidates() -> tuple[list, collections.Counter]:
             why[reason] += 1
             continue
         groups[(H.slug_family(r['slug']), r['end_date'])].append(r)
-    key = lambda g: hashlib.sha256(f'culture-family:{g[0]}:{g[1]}'.encode()).hexdigest()
-    return [sorted(groups[g], key=lambda r: hashlib.sha256(f"culture:{r['condition_id']}".encode()).hexdigest()) for g in sorted(groups, key=key)], why
+    return [sorted(groups[g], key=market_order) for g in sorted(groups, key=group_order)], why
+
+
+def group_order(group: tuple) -> str:
+    """Order in which (slug family, end date) groups are asked for metadata (registered)."""
+    return hashlib.sha256(f'culture-family:{group[0]}:{group[1]}'.encode()).hexdigest()
+
+
+def market_order(row: dict) -> str:
+    """Order of the markets of a group and of an event, for the registered limit of PER_EVENT."""
+    return hashlib.sha256(f"culture:{row['condition_id']}".encode()).hexdigest()
 
 
 def discover(vike: Vike, max_pages: int = 5, progress=print) -> None:

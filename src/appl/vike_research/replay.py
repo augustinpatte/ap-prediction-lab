@@ -14,6 +14,7 @@ side); weather and culture never share an account. No order exists anywhere.
 """
 from __future__ import annotations
 
+import collections
 import hashlib
 import json
 import math
@@ -94,9 +95,10 @@ def consumed_culture_events() -> set:
     return set(pl.read_parquet(path, columns=['study', 'event_id']).filter(pl.col('study') == 'culture')['event_id'].to_list())
 
 
-def admissible(row: dict, registry, seen_c, seen_t) -> str | None:
-    """Why a listing row may not enter a universe, or None. Settlement must be verifiable, in either position system."""
-    reason = sample.refusal(row, registry, seen_c, seen_t)
+def admissible(row: dict, registry, seen_c, seen_t, *, event_id=None) -> str | None:
+    """Why a listing row may not enter a universe, or None. Settlement must be verifiable, in either position system. `event_id`
+    is the parent event from the market's metadata: it is checked against the protected identities before admission."""
+    reason = sample.refusal(row, registry, seen_c, seen_t, event_id=event_id)
     if reason == 'token_mapping_unverifiable':
         return None if structure(row['condition_id'], [str(t) for t in row['token_ids']]) else 'unsupported_structure'
     return reason
@@ -138,6 +140,14 @@ def weather_universe(vike: Vike, t: int, guards, refuse) -> tuple[list, dict, st
         except Stop as exc:                  # keep what was checked: the instant is not lost
             partial = str(exc)
             break
+        parent = meta[0].get('event_id') if meta else None
+        if parent is not None:
+            held = [(r, admissible(r, *guards, event_id=parent)) for r, *_ in found]
+            if any(reason for _, reason in held):           # one city-date is one event: nothing of it is admitted
+                series[city] = 'protected_event'
+                for _, reason in held:
+                    refuse(reason or 'protected_event')
+                continue
         try:
             if not meta:
                 raise rules.RulesChanged('no market description available')
@@ -156,11 +166,25 @@ def weather_universe(vike: Vike, t: int, guards, refuse) -> tuple[list, dict, st
     return rows, series, partial
 
 
+def admitted_culture(before: int) -> dict:
+    """event id -> culture conditions that earlier universes already admitted: they count toward the limit per event."""
+    out: dict = collections.defaultdict(set)
+    for path in sorted(DIR.glob('universe_*.json')):
+        snap = json.loads(path.read_text())
+        if snap.get('instant', before) < before:
+            for r in snap['rows']:
+                if r['study'] == 'culture':
+                    out[r['event_id']].add(r['cid'])
+    return out
+
+
 def culture_universe(vike: Vike, t: int, guards, refuse, partial: str | None) -> tuple[list, str | None]:
+    """Registered culture sampling: groups (slug family, end date) in hash order, at most PER_EVENT markets of a group asked for
+    metadata and at most PER_EVENT markets of an event ever admitted, each in sha256('culture:'+condition id) order."""
     day = day_of(t)
     stamp = day.isoformat()
     ends = {day + timedelta(days=d): h for h, d in culture.HORIZON_DAYS.items()}
-    listed, rows = {}, []
+    listed: dict = {}
     for word in () if partial else CULTURE_QUERIES:
         try:
             got = vike.get(f'snapshot culture {word} {stamp}', '/v1/polymarket/markets', {'query': word, 'active': 'true', 'limit': 100}, fresh=True)
@@ -173,41 +197,59 @@ def culture_universe(vike: Vike, t: int, guards, refuse, partial: str | None) ->
     have = culture.metadata_cache()
     trained, families = culture.training_identity()
     scored_before = consumed_culture_events()
-    spent = 0
+    groups: dict = collections.defaultdict(list)
     for cid, r in sorted(listed.items()):
-        reason = admissible(r, *guards)
+        reason = admissible(r, *guards) or ('family_in_training_pool' if culture.H.slug_family(r['slug']) in families else None)
         if reason:
             refuse(reason)
             continue
-        if culture.H.slug_family(r['slug']) in families:
-            refuse('family_in_training_pool')
-            continue
-        if cid not in have:
-            if spent >= METADATA_PER_RUN or partial:
-                refuse('metadata_allocation_spent')
+        groups[(culture.H.slug_family(r['slug']), r['end_date'])].append(r)
+    spent = 0
+    events: dict = collections.defaultdict(list)
+    for key in sorted(groups, key=culture.group_order):
+        members = sorted(groups[key], key=culture.market_order)
+        for _ in members[culture.PER_EVENT:]:
+            refuse('over_markets_per_event_cap')
+        for i, r in enumerate(members[:culture.PER_EVENT]):
+            cid = r['condition_id']
+            if cid not in have:
+                if spent >= METADATA_PER_RUN or partial:
+                    refuse('metadata_allocation_spent')
+                    continue
+                try:
+                    got = vike.get('snapshot meta', f'/v1/polymarket/markets/{cid}')
+                except Stop as exc:
+                    partial = str(exc)
+                    refuse('metadata_allocation_spent')
+                    continue
+                have[cid] = got[0] if got else None
+                spent += 1
+            meta = have[cid]
+            if not meta or meta.get('category') != 'pop-culture' or meta.get('event_id') is None:
+                refuse('not_verified_culture')
+                if i == 0 and (not meta or meta.get('category') != 'pop-culture'):
+                    break                                       # as VIKE-EXP-1: an exclusion only, never an admission
                 continue
-            try:
-                got = vike.get('snapshot meta', f'/v1/polymarket/markets/{cid}')
-            except Stop as exc:
-                partial = str(exc)
-                refuse('metadata_allocation_spent')
+            reason = (admissible(r, *guards, event_id=meta['event_id'])
+                      or ('event_in_datasets_A_or_A2' if str(meta['event_id']) in trained else None)
+                      or ('event_scored_in_VIKE_EXP_1' if f"ev:{meta['event_id']}" in scored_before else None))
+            if reason:
+                refuse(reason)
                 continue
-            have[cid] = got[0] if got else None
-            spent += 1
-        meta = have[cid]
-        if not meta or meta.get('category') != 'pop-culture' or meta.get('event_id') is None:
-            refuse('not_verified_culture')
-            continue
-        if str(meta['event_id']) in trained:
-            refuse('event_in_datasets_A_or_A2')
-            continue
-        if f"ev:{meta['event_id']}" in scored_before:
-            refuse('event_scored_in_VIKE_EXP_1')
-            continue
-        tokens = [str(x) for x in r['token_ids']]
-        rows.append({'study': 'culture', 'cid': cid, 'token_a': tokens[0], 'token_b': tokens[1], 'event_id': f"ev:{meta['event_id']}",
-                     'category': 'pop-culture', 'domain': 'pop-culture', 'horizon': ends[sample.utc_date(r['end_date'] / 1000)], 't': t,
-                     'end_ts': r['end_date'] // 1000, 'structure': structure(cid, tokens)})
+            events[f"ev:{meta['event_id']}"].append(r)
+    rows, earlier = [], admitted_culture(t)
+    for event, members in sorted(events.items()):
+        taken = set(earlier.get(event, ()))
+        for r in sorted(members, key=culture.market_order):
+            cid = r['condition_id']
+            if cid not in taken and len(taken) >= culture.PER_EVENT:
+                refuse('over_markets_per_event_cap')
+                continue
+            taken.add(cid)
+            tokens = [str(x) for x in r['token_ids']]
+            rows.append({'study': 'culture', 'cid': cid, 'token_a': tokens[0], 'token_b': tokens[1], 'event_id': event,
+                         'category': 'pop-culture', 'domain': 'pop-culture', 'horizon': ends[sample.utc_date(r['end_date'] / 1000)], 't': t,
+                         'end_ts': r['end_date'] // 1000, 'structure': structure(cid, tokens)})
     return rows, partial
 
 
@@ -232,8 +274,10 @@ def take_snapshot(vike: Vike, now: float, progress=print) -> dict:
     rows += more
     if partial and not rows:
         raise Stop(partial)
+    from . import binding
     received = time.time()
-    store.write_once(path, {'instant': t, 'received': received, 'rows': rows, 'excluded': why, 'weather_series': series, 'incomplete': partial})
+    store.write_once(path, {'instant': t, 'received': received, 'rows': rows, 'excluded': why, 'weather_series': series, 'incomplete': partial,
+                            'binding': binding.fingerprint()})
     progress(f'universe for {day_of(t)} 14:00 UTC: {len(rows)} markets; excluded {why}')
     return {'instant': t, 'rows': len(rows), 'status': 'taken' if received < t else 'TOO LATE: received after the instant'}
 
@@ -357,6 +401,18 @@ def decision_rows(frame: pl.DataFrame) -> list:
     return out
 
 
+def quote_coverage(snap_rows: list, frame: pl.DataFrame) -> tuple[dict, dict]:
+    """What of the universe was observed: counts, and the markets whose window could not be completely read."""
+    complete = quotes.covered()
+    missing = {side: sorted(r['cid'] for r in snap_rows if (r['t'], r[token]) not in complete)
+               for side, token in (('first_book', 'token_a'), ('second_book', 'token_b'))}
+    count = lambda c: int(frame[c].is_not_null().sum()) if c in frame.columns else 0
+    return ({'universe': len(snap_rows), 'without_complete_window_first': len(missing['first_book']),
+             'without_complete_window_second': len(missing['second_book']), 'decision_quote_first': count('p'),
+             'decision_quote_second': count('b_ask'), 'execution_first': count('x_ts'), 'execution_second': count('x_b_ask'),
+             'scored': int(models.scored(frame).sum())}, missing)
+
+
 def replay_instant(vike: Vike, t: int, snap: dict, records: list, progress=print) -> dict:
     """The journal body of one instant. Raises Stop when the quotes could not all be read: nothing is journaled then."""
     if not snap['rows']:
@@ -373,12 +429,16 @@ def replay_instant(vike: Vike, t: int, snap: dict, records: list, progress=print
     frame = models.add_fixed(frame)
     signals = decide(frame)
     positions = allocate(signals, accounts(records), proofs(), t)
+    coverage, missing = quote_coverage(snap['rows'], frame)
+    partial = any(missing.values())               # a truncated window is journaled as such, never passed off as complete
     return {'rows': decision_rows(frame), 'signals': signals, 'positions': positions, 'forecast_failures': failed,
-            'counts': {'universe': len(snap['rows']), 'rows': frame.height, 'quotes': why,
+            'partial': partial, 'missing_observations': missing,
+            'counts': {'universe': len(snap['rows']), 'rows': frame.height, 'quotes': why, 'partial': partial, 'coverage': coverage,
                        'rejected_unverified_side': {k: sum(s['status'] == 'chosen_side_book_unverified' for s in v) for k, v in signals.items()}}}
 
 
 def replay_due(vike: Vike, now: float, progress=print) -> dict:
+    from . import binding
     records = store.journals(DIR)
     done = {r['instant'] for r in records}
     out = {}
@@ -389,12 +449,15 @@ def replay_due(vike: Vike, now: float, progress=print) -> dict:
         snap = json.loads(path.read_text()) if path.exists() else None
         verdict = classify_instant(t, now, None if snap is None else snap['received'])
         body = replay_instant(vike, t, snap, records, progress) if verdict == 'replay' else {}
-        record = {'instant': t, 'date': str(day_of(t)), 'verdict': verdict, 'computed': time.time(),
+        if verdict != 'replay' and snap is not None:
+            body = {'counts': {'universe': len(snap['rows']), 'rows': 0}}      # listed, never observed
+        record = {'instant': t, 'date': str(day_of(t)), 'verdict': verdict, 'computed': time.time(), 'binding': binding.fingerprint(),
                   'universe_sha256': store.sha(path) if verdict == 'replay' else None,
                   'universe_received': None if snap is None else snap['received']} | body
         digest = store.append_journal(DIR, record)
         records.append(record)
-        registry({'stage': 'instant', 'date': record['date'], 'verdict': verdict, 'journal_sha256': digest})
+        registry({'stage': 'instant', 'date': record['date'], 'verdict': verdict, 'partial': record.get('partial', False),
+                  'journal_sha256': digest})
         out[record['date']] = {'verdict': verdict} | record.get('counts', {})
     return out
 
@@ -408,22 +471,19 @@ def registry(entry: dict) -> None:
 
 
 # --- settlement ---------------------------------------------------------------------------------------------------------------
-def verify_conditions(vike: Vike, wanted: dict, now: float, progress=print) -> dict:
+def verify_conditions(vike: Vike, wanted: dict, now: float, progress=print, session=None) -> dict:
     """wanted: condition id -> (tokens, listed end). Verified records are appended to proofs.jsonl; the rest stays pending and is
     asked again next run. The listed end only decides when a legacy condition is worth a provider request, never settlement."""
-    from ..ingestion.rpc import RpcClient, RpcNotConfigured
     from ..multi_strategy import settlement as legacy
+    from . import chain
     have = proofs()
     todo = {c.lower(): v for c, v in wanted.items() if c.lower() not in have}
     out = {'due': len(todo), 'verified': 0, 'pending': 0, 'unsupported': 0, 'complete': True}
     if not todo:
         return out
     cache = legacy.ProofCache(DIR / 'proofs.jsonl')
-    try:
-        rpc = RpcClient()
-    except RpcNotConfigured as exc:
-        progress(f'chain reads unavailable, positions stay pending: {exc}')
-        return out | {'pending': len(todo), 'complete': False, 'stopped': str(exc)}
+    own = session is None
+    rpc = chain.Session(DIR) if own else session
     v2 = {c: v for c, v in todo.items() if settlement_v2.identity(c, v[0])}
     old = sorted((c for c in todo if c not in v2), key=lambda c: (todo[c][1], c))
     try:
@@ -461,7 +521,7 @@ def verify_conditions(vike: Vike, wanted: dict, now: float, progress=print) -> d
         progress(f'settlement stopped, the rest stays pending: {exc}')
         out |= {'complete': False, 'stopped': str(exc)}
     finally:
-        rpc.close()
+        rpc.close() if own else rpc.flush()
     return out
 
 
@@ -478,7 +538,7 @@ def _sealed_hint(vike: Vike, cid: str):
     return found
 
 
-def settle(vike: Vike, now: float, progress=print) -> dict:
+def settle(vike: Vike, now: float, progress=print, session=None) -> dict:
     """Every position without a proof, whatever happened to it in an earlier run."""
     wanted = {}
     for positions in accounts(store.journals(DIR)).values():
@@ -487,27 +547,34 @@ def settle(vike: Vike, now: float, progress=print) -> dict:
     if not wanted:
         return {'due': 0}
     rows = {r['cid']: r for record in store.journals(DIR) for r in record.get('rows', [])}
-    return verify_conditions(vike, {c: ((rows[c]['token_a'], rows[c]['token_b']), rows[c]['end_ts']) for c in wanted}, now, progress)
+    return verify_conditions(vike, {c: ((rows[c]['token_a'], rows[c]['token_b']), rows[c]['end_ts']) for c in wanted}, now, progress,
+                             session)
 
 
 # --- run ----------------------------------------------------------------------------------------------------------------------
 def run(now: float | None = None, progress=print) -> dict:
-    from . import replay_eval, replay_status
+    """The only entry point of the daily command. Raises binding.Incompatible or preflight.Blocked before any request."""
+    from . import binding, chain, preflight, replay_eval, replay_status
     now = now or time.time()
     out: dict = {}
     with store.lock(DIR):
-        store.journals(DIR)                       # a changed or missing frozen file stops everything before any request
+        preflight.require(binding.check())
+        binding.check_journals(store.journals(DIR))       # a changed or missing frozen file also stops everything here
         vike = Vike('replay')
-        steps = (('settlement', lambda: settle(vike, now, progress)), ('instants', lambda: replay_due(vike, now, progress)),
+        session = chain.Session(DIR)                      # one RPC budget and one refusal latch for the whole run
+        steps = (('settlement', lambda: settle(vike, now, progress, session)), ('instants', lambda: replay_due(vike, now, progress)),
                  ('next_snapshot', lambda: take_snapshot(vike, now, progress)),
-                 ('evaluation', lambda: replay_eval.run_due(vike, now, progress)))
-        for name, step in steps:
-            try:
-                out[name] = step()
-            except Stop as exc:
-                out.setdefault('stopped', {})[name] = str(exc)
-            except Exception as exc:              # reported, never swallowed: the next steps still run
-                out.setdefault('errors', {})[name] = f'{type(exc).__name__}: {exc}'
+                 ('evaluation', lambda: replay_eval.run_due(vike, now, progress, session)))
+        try:
+            for name, step in steps:
+                try:
+                    out[name] = step()
+                except Stop as exc:
+                    out.setdefault('stopped', {})[name] = str(exc)
+                except Exception as exc:              # reported, never swallowed: the next steps still run
+                    out.setdefault('errors', {})[name] = f'{type(exc).__name__}: {exc}'
+        finally:
+            session.close()
         out['report'] = str(replay_status.write(now, out))
     return out
 

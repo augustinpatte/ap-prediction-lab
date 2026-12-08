@@ -15,7 +15,7 @@ After 00:00 UTC on 2026-12-09 (01:00 in Paris):
 .venv/bin/python scripts/vike_research.py preflight
 ```
 
-About 25 Vike requests. It looks at both books and the rule text of new-system temperature markets from days that are not part of the study. It reads no result. You want `"passed": true` and `"confirmed": 20` under `rules`. If not, do not run the daily command: paste the answer to Claude. A rule change needs a dated amendment before any day is collected.
+About 25 Vike requests. It looks at both books and the rule text of new-system temperature markets from days that are not part of the study. It reads no result. You want `"passed": true` and an empty `"failures"` list. If not, the daily command refuses to start: paste the answer to Claude. A rule change needs a dated amendment before any day is collected.
 
 ## Every day
 
@@ -29,7 +29,11 @@ It settles what the blockchain can prove, replays yesterday, takes today's list 
 
 | You see | What it means | What to do |
 |---|---|---|
+| `REPLAY BLOCKED` | no passed preflight, or a frozen file or setting differs; nothing was requested | run preflight; if it persists, tell Claude |
 | `"verdict": "replay"` | yesterday was processed | nothing |
+| `"partial": true` | some quotes of that day could not be read in full; the day is kept and marked | tell Claude if it repeats |
+| `RPC ... cap reached` | the blockchain reading budget of the run or day is used up | run again later |
+| `Polygon endpoint refused` | the blockchain endpoint said no; it is not asked again | tell Claude |
 | `missed_...` | that day has no usable market list (normal for 2026-12-08) | nothing |
 | `"stopped": ... quota` | the 400 daily requests are used up | run again after 00:00 UTC |
 | `"stopped": ... refused` or `BLOCKED` | a data provider said no | do not retry; tell Claude |
@@ -46,7 +50,7 @@ It settles what the blockchain can prove, replays yesterday, takes today's list 
 
 ## When the tests happen
 
-By themselves, inside the daily command, once each: R_W when the weather EM1 account has 200 positions over 30 days and they are settled; R_C when 100 new culture events are collected and resolved. That run can take up to an hour because every scored market is checked on chain. Results go to `reports/vike_replay_results/`. The money shown before then is not a result. After 5 February 2027 no new day is added; a count that was not reached is reported as a shortfall.
+By themselves, inside the daily command, once each: R_W when the weather EM1 account has 200 positions over 30 days and they are settled; R_C when 100 new culture events are collected and resolved. That run can take up to an hour because every scored market is checked on chain, and it can take two runs. Results go to `reports/vike_replay_results/`. The money shown before then is not a result. After 5 February 2027 no new day is added; a count that was not reached is reported as a shortfall. **Run the command once on or after 7 March 2027** to close whatever is still waiting for settlements (21 March at the latest if the blockchain could not be read).
 
 ## Rebuilding these reports (no request)
 

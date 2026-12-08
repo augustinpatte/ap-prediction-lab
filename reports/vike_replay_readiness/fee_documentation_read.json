@@ -1,0 +1,17 @@
+{
+ "read_utc_date": "2026-12-08",
+ "urls": [
+  "https://docs.polymarket.com/trading/fees",
+  "https://docs.polymarket.com/market-data/market-details.md",
+  "https://docs.polymarket.com/migrate/polymarket-v2/overview.md",
+  "https://docs.polymarket.com/migrate/polymarket-v2/contract-integrations.md"
+ ],
+ "formula": "shares * rate * p * (1 - p), taker only; makers pay no fee",
+ "documented_taker_rate": {"weather": 0.01, "pop-culture": 0.01},
+ "category_row_for_pop_culture": "Culture (the page has no row named pop-culture; the mapping is an assumption)",
+ "effective_date_stated": false,
+ "protocol_v2_statement": false,
+ "per_market_fields": "feesEnabled and feeSchedule (rate, exponent, takerOnly, rebateRate), served by the Gamma API, which this project may not collect from",
+ "verified_per_market": false,
+ "method": "a page-reading assistant returned the quoted text; no market data was requested"
+}

@@ -61,12 +61,16 @@ def summary(now: float) -> dict:
                                  'needed': replay_eval.R_C_EVENTS}},
             'verdicts': replay_eval.verdicts(),
             'concentration': concentration,
+            'coverage': replay_eval.coverage(records),
+            'settlement_deadline': str(replay.day_of(replay_eval.settlement_deadline())),
             'forecast_failures_last_instant': next((r.get('forecast_failures') for r in reversed(records) if r['verdict'] == 'replay'), None),
             'next_snapshot': None if snap is None else {'instant': str(replay.day_of(snap['instant'])), 'markets': len(snap['rows']),
                                                         'excluded': snap['excluded'], 'weather_series': snap.get('weather_series'),
                                                         'incomplete': snap.get('incomplete')},
             'blocks': [name for name, path in (('Vike refused: no more requests', replay.STATE / 'refused.json'),
-                                               ('weather data refused: W1 off', replay.weather_latch())) if path.exists()]}
+                                               ('weather data refused: W1 off', replay.weather_latch()),
+                                               ('Polygon endpoint refused: no settlement', replay.DIR / 'rpc_refused.json'))
+                       if path.exists()]}
 
 
 def label(account_key: str) -> str:
@@ -75,6 +79,7 @@ def label(account_key: str) -> str:
 
 def render(s: dict, run: dict) -> str:
     lines = ['# Daily replay status', '', 'Delayed replay of recorded quotes. Paper only: no order exists. Interim money figures are not a test.',
+             'Dollar figures are conditional on assumed fee rates (1% category rate, not verified per market).',
              '', f"Instants processed: {s['campaign']['instants_processed']} of {s['campaign']['of']} {s['campaign']['verdicts']}"]
     if s['blocks']:
         lines += ['', '**BLOCKED:** ' + '; '.join(s['blocks'])]
@@ -90,6 +95,15 @@ def render(s: dict, run: dict) -> str:
               '|---|---:|---:|---:|---:|---:|---:|']
     lines += [f"| {label(k)} | {a['positions']} | {a['settled_verified']} | {a['pending']} | {a['net_settled_usd']:.2f} | "
               f"{a['committed_pending_usd']:.2f} | {a['equity_usd']:.2f} |" for k, a in s['accounts'].items()]
+    c = s['coverage']
+    if c['instants_replayed']:
+        lines += ['', '## Quote coverage over the replayed instants', '',
+                  f"* Markets listed {c['universe']}, scored {c['scored']}.",
+                  f"* Decision quote: first outcome {c['decision_quote_first']}, second {c['decision_quote_second']}. Execution book: "
+                  f"{c['execution_first']} and {c['execution_second']}.",
+                  f"* Window not completely read: {c['without_complete_window_first']} first books, "
+                  f"{c['without_complete_window_second']} second books. Partial days: {c['partial_instants'] or 'none'}."]
+    lines += ['', f"Every hypothesis is closed, with a result or a shortfall, from {s['settlement_deadline']}: run the command once after that."]
     if s['concentration']:
         lines += ['', '## Weather concentration (share of cost in the single largest group; positions on one date are correlated)', '',
                   '| Account | Dates | Largest date | Cities | Largest city | Largest region |', '|---|---:|---:|---:|---:|---|']

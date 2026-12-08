@@ -22,7 +22,7 @@ from ..multi_strategy.quota import QuotaState
 from . import ROOT, STATE
 
 DAILY_LIMIT, DAILY_RESERVE = 400, 25
-PHASE_CAPS = {'pilot': (100, 100_000_000), 'campaign': (700, 900_000_000), 'replay': (200, 200_000_000), 'preflight': (40, 100_000_000)}
+PHASE_CAPS = {'pilot': (100, 100_000_000), 'campaign': (700, 900_000_000), 'replay': (200, 400_000_000), 'preflight': (40, 100_000_000)}
 RATE_PER_SECOND = 1.0                                     # 60 a minute, under the documented 100
 QUOTA_FILE = ROOT / 'data/multi_strategy/quota_state.json'
 MARKET_KEEP = ('condition_id', 'slug', 'end_date', 'token_ids', 'neg_risk', 'tick_size', 'source', 'question', 'description',
@@ -211,11 +211,12 @@ class Vike:
             raise Stop(f'{label}: refused ({error})')
         if error is not None:
             raise Stop(f'{label}: {status} {error}')
-        stored.parent.mkdir(parents=True, exist_ok=True)
-        partial = stored.with_name(stored.name + '.part')          # an interrupted write must not leave a half page in the cache
-        with gzip.open(partial, 'wt') as f:
-            json.dump({'body': out, 'params': params, 'path': path, 'utc': entry['utc']}, f)
-        partial.replace(stored)
+        if not stored.exists():               # a recorded response is evidence of an earlier sample: a fresh call never replaces it
+            stored.parent.mkdir(parents=True, exist_ok=True)
+            partial = stored.with_name(stored.name + '.part')      # an interrupted write must not leave a half page in the cache
+            with gzip.open(partial, 'wt') as f:
+                json.dump({'body': out, 'params': params, 'path': path, 'utc': entry['utc']}, f)
+            partial.replace(stored)
         return out
 
     # -- helpers ------------------------------------------------------------------------------------

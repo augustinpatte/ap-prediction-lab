@@ -21,6 +21,15 @@ No instant had been replayed before these fixes, so no journal or account had to
 | Fractional payouts could drop R_C below its 100 events | The minimum is counted on binary outcomes | test_fractional_culture_payouts... |
 | Bars in account names broke the status tables | Escaped | test_status_reports_concentration_without_a_test |
 | Offline tests wrote into the real experiment registry (introduced and caught in this work; lines removed before commit) | Only the real campaign folder writes there | test_offline_runs_never_write_to_the_real_registry |
+| The daily command started without any preflight | It makes no request without a passed preflight of the current binding | test_without_a_passed_compatible_preflight... |
+| Preflight passed with a single confirmed city and a single second book | All 20 cities, 40 contracts, complete windows, paired books at decision and execution | test_all_twenty_cities..., test_preflight_fails_without... |
+| A new condition of a protected event could be admitted | Parent event id checked after metadata, before admission | test_a_new_condition_of_a_protected_culture_event..., test_a_temperature_market_of_a_protected_event... |
+| No limit of four culture markets per event | Registered hash order and limit, over the whole campaign | test_four_markets_of_an_event..., test_the_limit_per_event_holds... |
+| A truncated quote window left an instant journaled like a complete one | Up to 20 resumable pages; otherwise journaled as partial with the markets not observed | test_a_window_that_cannot_be_completed..., test_a_paginated_window_resumes... |
+| Positions opened but not settled left R_W waiting for ever | Dated settlement deadline, then a result or a shortfall | test_a_settlement_shortfall_ends..., test_an_incomplete_settlement_pass... |
+| Nothing tied the replay to the frozen files | Committed binding checked before any request | test_an_incompatible_change_stops..., test_the_committed_binding_matches... |
+| Chain reads were uncounted, and the evaluation asked a refused endpoint again | One budget per run, day and campaign; a refusal is latched | test_a_refused_endpoint..., test_chain_reads_are_capped... |
+| The daily temperature listing overwrote the cached listing of VIKE-EXP-1, so its sample and the preflight sample would have vanished | A recorded response is never replaced | test_a_fresh_request_never_replaces... |
 
 ## The two outcome books on Protocol V2
 
@@ -36,7 +45,7 @@ Whatever that check shows, the engine does not use the mirror relation: it reads
 
 ## Correlated weather positions
 
-Cities on one date share weather systems, and the allocation rule (frozen) does not know it. The status report shows, for each weather account, the number of dates and cities and the largest share of cost in one date, city and region. R_W resamples whole dates, which keeps same-day correlation inside one block; correlation between consecutive days is not modelled.
+Cities on one date share weather systems, and the allocation rule (frozen) does not know it. The status report shows, for each weather account, the number of dates and cities and the largest share of cost in one date, city and region. R_W resamples whole dates, which keeps same-day correlation inside one block. Beside it, and without a p-value, the final result shows the return with blocks of 3 and 7 consecutive days. With 60 instants there are at most 9 blocks of 7 days: read them as rough.
 
 ## Historical findings, preserved (exploratory, not independently demonstrated)
 
@@ -55,7 +64,9 @@ Registered verdicts, unchanged: W1 NOT_DEMONSTRATED, W2 NOT_DEMONSTRATED.
 ## Limits that remain
 
 * Delayed replay: no order could have been placed; fills are the first recorded book 10 minutes after the decision.
-* Fees follow the assumed schedule. Protocol V2 fees were not checked.
+* Fees are assumed; see `fee_assumption_audit.md`.
+* NOT FIXED, owner decision: culture discovery reads only the first 100 active listing rows of each word. Listing pages come newest end date first (observed on closed listings, assumed for active ones), so a word with more than 100 active markets can hide those ending tomorrow or in 7 days. R_C could fall short for that reason alone.
+* A resumed paginated window assumes the provider cursor stays valid between runs (not verified). If not, the day is missed.
 * One market description per city-date is checked; siblings of the event are assumed to share its rules.
 * The rules baseline comes from legacy-system descriptions of November 2026.
 * Capital of a settled position is freed from the time the chain was read, so it can lag by a day and depends on the hour of the run. This affects mostly the TARGET50 accounts. Running late in the daily window settles more of the morning.

@@ -7,12 +7,15 @@ import collections
 import json
 import xml.etree.ElementTree as ET
 
+import yaml
+
+from ..em1_paper.engine import RATES
 from ..ingestion.rpc import CONTRACT_READS, BINARY_MODULE, NEGRISK_MODULE, POSITION_MANAGER
 from . import ROOT
 
 OUT = ROOT / 'reports/vike_replay_readiness'
 NAMES = {POSITION_MANAGER: 'PositionManager', BINARY_MODULE: 'BinaryModule', NEGRISK_MODULE: 'NegRiskModule'}
-NEW_TEST_FILES = ('test_settlement_v2', 'test_vike_replay', 'test_rpc_client')
+NEW_TEST_FILES = ('test_settlement_v2', 'test_vike_replay', 'test_vike_replay_acceptance', 'test_rpc_client')
 
 
 def read(path):
@@ -129,17 +132,36 @@ def protocol(chain: dict) -> str:
 
 
 def preflight_lines(pre) -> list:
-    if pre is None:
+    if pre is None or pre.get('schema') is None:
         return ['**NOT RUN.** The Vike account was at its daily reserve (resets 00:00 UTC on 2026-12-09). Until it runs, nothing is known '
                 'about the two books or the rule text of Protocol V2 temperature markets.']
     b, r = pre['books'], pre['rules']
     share = lambda k: f"{b[k]['true']} of {b[k]['checked']}"
-    return [f"Run {pre['run_utc']}, passed: **{pre['passed']}**" + (f", stopped: {pre['stopped']}" if pre['stopped'] else ''),
-            f"* {b['contracts']} V2 contracts. Fresh quote: first outcome {share('quote_a')}, second {share('quote_b')}. Execution book: "
-            f"{share('execution_a')} and {share('execution_b')}.",
-            f"* Mirror relation: quotes {share('quotes_mirror')}, execution prices {share('execution_mirror')}, sizes "
-            f"{share('execution_sizes_mirror')}.",
+    return [f"Run {pre['run_utc']}, passed: **{pre['passed']}**",
+            *[f'* Failed: {why}' for why in pre['failures']],
+            f"* {b['contracts']} of {b['required_contracts']} required V2 contracts. Decision quote: first outcome {share('quote_a')}, "
+            f"second {share('quote_b')}, both {share('paired_decision')}.",
+            f"* Execution book: first {share('execution_a')}, second {share('execution_b')}, both {share('paired_execution')}.",
+            f"* Mirror relation (reported, not required): quotes {share('quotes_mirror')}, execution prices {share('execution_mirror')}, "
+            f"sizes {share('execution_sizes_mirror')}.",
             f"* Rule text confirmed for {r['confirmed']} of {r['cities']} cities."]
+
+
+def fees(doc: dict) -> str:
+    older = yaml.safe_load((ROOT / 'config/execution.yaml').read_text())['fee_rates']
+    lines = ['# Fee assumptions of the replay (Protocol V2 included)', '',
+             f"**Economic results are conditional on assumed fees.** Documentation read {doc['read_utc_date']}.", '',
+             '| Category | Assumed in the frozen rule | Documented now | Recorded in config/execution.yaml on 2026-11-26 |', '|---|---:|---:|---:|']
+    for ours, theirs in (('weather', 'weather'), ('pop-culture', 'culture')):
+        lines.append(f"| {ours} | {RATES[ours]} | {doc['documented_taker_rate'][ours]} | {older[theirs]} |")
+    lines += ['', f"* Formula: {doc['formula']}.", f"* Category mapping: {doc['category_row_for_pop_culture']}.",
+              f"* An effective date is stated: {doc['effective_date_stated']}. A statement about Protocol V2 fees: {doc['protocol_v2_statement']}.",
+              f"* Per market: {doc['per_market_fields']}.",
+              f"* The older record of {older['weather']} is not explained. If the real rate were that one, the registered 2x stress "
+              f"({2 * RATES['weather']}) would not cover it, and a positive R_W would not be a demonstrated net return.",
+              '* Unchanged: the acquisition rule and its rates. Kept: 0x and 2x fees, one and two ticks worse.',
+              '', 'Pages read:', '', *[f'* {u}' for u in doc['urls']]]
+    return '\n'.join(lines) + '\n'
 
 
 def audit(pre) -> str:
@@ -161,6 +183,15 @@ def audit(pre) -> str:
         ('Fractional payouts could drop R_C below its 100 events', 'The minimum is counted on binary outcomes', 'test_fractional_culture_payouts...'),
         ('Bars in account names broke the status tables', 'Escaped', 'test_status_reports_concentration_without_a_test'),
         ('Offline tests wrote into the real experiment registry (introduced and caught in this work; lines removed before commit)', 'Only the real campaign folder writes there', 'test_offline_runs_never_write_to_the_real_registry'),
+        ('The daily command started without any preflight', 'It makes no request without a passed preflight of the current binding', 'test_without_a_passed_compatible_preflight...'),
+        ('Preflight passed with a single confirmed city and a single second book', 'All 20 cities, 40 contracts, complete windows, paired books at decision and execution', 'test_all_twenty_cities..., test_preflight_fails_without...'),
+        ('A new condition of a protected event could be admitted', 'Parent event id checked after metadata, before admission', 'test_a_new_condition_of_a_protected_culture_event..., test_a_temperature_market_of_a_protected_event...'),
+        ('No limit of four culture markets per event', 'Registered hash order and limit, over the whole campaign', 'test_four_markets_of_an_event..., test_the_limit_per_event_holds...'),
+        ('A truncated quote window left an instant journaled like a complete one', 'Up to 20 resumable pages; otherwise journaled as partial with the markets not observed', 'test_a_window_that_cannot_be_completed..., test_a_paginated_window_resumes...'),
+        ('Positions opened but not settled left R_W waiting for ever', 'Dated settlement deadline, then a result or a shortfall', 'test_a_settlement_shortfall_ends..., test_an_incomplete_settlement_pass...'),
+        ('Nothing tied the replay to the frozen files', 'Committed binding checked before any request', 'test_an_incompatible_change_stops..., test_the_committed_binding_matches...'),
+        ('Chain reads were uncounted, and the evaluation asked a refused endpoint again', 'One budget per run, day and campaign; a refusal is latched', 'test_a_refused_endpoint..., test_chain_reads_are_capped...'),
+        ('The daily temperature listing overwrote the cached listing of VIKE-EXP-1, so its sample and the preflight sample would have vanished', 'A recorded response is never replaced', 'test_a_fresh_request_never_replaces...'),
     ]
     return '\n'.join([
         '# Replay engine: defects found and fixed',
@@ -189,7 +220,8 @@ def audit(pre) -> str:
         '',
         'Cities on one date share weather systems, and the allocation rule (frozen) does not know it. The status report shows, for each '
         'weather account, the number of dates and cities and the largest share of cost in one date, city and region. R_W resamples whole '
-        'dates, which keeps same-day correlation inside one block; correlation between consecutive days is not modelled.',
+        'dates, which keeps same-day correlation inside one block. Beside it, and without a p-value, the final result shows the '
+        'return with blocks of 3 and 7 consecutive days. With 60 instants there are at most 9 blocks of 7 days: read them as rough.',
         '',
         '## Historical findings, preserved (exploratory, not independently demonstrated)',
         '',
@@ -198,7 +230,11 @@ def audit(pre) -> str:
         '## Limits that remain',
         '',
         '* Delayed replay: no order could have been placed; fills are the first recorded book 10 minutes after the decision.',
-        '* Fees follow the assumed schedule. Protocol V2 fees were not checked.',
+        '* Fees are assumed; see `fee_assumption_audit.md`.',
+        '* NOT FIXED, owner decision: culture discovery reads only the first 100 active listing rows of each word. Listing pages come '
+        'newest end date first (observed on closed listings, assumed for active ones), so a word with more than 100 active markets '
+        'can hide those ending tomorrow or in 7 days. R_C could fall short for that reason alone.',
+        '* A resumed paginated window assumes the provider cursor stays valid between runs (not verified). If not, the day is missed.',
         '* One market description per city-date is checked; siblings of the event are assumed to share its rules.',
         '* The rules baseline comes from legacy-system descriptions of November 2026.',
         '* Capital of a settled position is freed from the time the chain was read, so it can lag by a day and depends on the hour of '
@@ -232,8 +268,8 @@ def commands() -> str:
         '', '```', '.venv/bin/python scripts/vike_research.py preflight', '```',
         '',
         'About 25 Vike requests. It looks at both books and the rule text of new-system temperature markets from days that are not part '
-        'of the study. It reads no result. You want `"passed": true` and `"confirmed": 20` under `rules`. If not, do not run the daily '
-        'command: paste the answer to Claude. A rule change needs a dated amendment before any day is collected.',
+        'of the study. It reads no result. You want `"passed": true` and an empty `"failures"` list. If not, the daily command refuses '
+        'to start: paste the answer to Claude. A rule change needs a dated amendment before any day is collected.',
         '',
         '## Every day',
         '',
@@ -246,7 +282,11 @@ def commands() -> str:
         '',
         '| You see | What it means | What to do |',
         '|---|---|---|',
+        '| `REPLAY BLOCKED` | no passed preflight, or a frozen file or setting differs; nothing was requested | run preflight; if it persists, tell Claude |',
         '| `"verdict": "replay"` | yesterday was processed | nothing |',
+        '| `"partial": true` | some quotes of that day could not be read in full; the day is kept and marked | tell Claude if it repeats |',
+        '| `RPC ... cap reached` | the blockchain reading budget of the run or day is used up | run again later |',
+        '| `Polygon endpoint refused` | the blockchain endpoint said no; it is not asked again | tell Claude |',
         '| `missed_...` | that day has no usable market list (normal for 2026-12-08) | nothing |',
         '| `"stopped": ... quota` | the 400 daily requests are used up | run again after 00:00 UTC |',
         '| `"stopped": ... refused` or `BLOCKED` | a data provider said no | do not retry; tell Claude |',
@@ -262,8 +302,10 @@ def commands() -> str:
         '',
         'By themselves, inside the daily command, once each: R_W when the weather EM1 account has 200 positions over 30 days and they are '
         'settled; R_C when 100 new culture events are collected and resolved. That run can take up to an hour because every scored market '
-        'is checked on chain. Results go to `reports/vike_replay_results/`. The money shown before then is not a result. After 5 February '
-        '2027 no new day is added; a count that was not reached is reported as a shortfall.',
+        'is checked on chain, and it can take two runs. Results go to `reports/vike_replay_results/`. The money shown before then is not '
+        'a result. After 5 February 2027 no new day is added; a count that was not reached is reported as a shortfall. **Run the command '
+        'once on or after 7 March 2027** to close whatever is still waiting for settlements (21 March at the latest if the blockchain '
+        'could not be read).',
         '',
         '## Rebuilding these reports (no request)',
         '', '```', '.venv/bin/python -m pytest -q --junitxml=reports/tests.xml', '.venv/bin/python scripts/vike_research.py readiness-report', '```',
@@ -271,33 +313,40 @@ def commands() -> str:
 
 
 def acceptance(chain: dict, t: dict, pre) -> str:
-    books = 'verified on the preflight sample' if pre and pre['passed'] else 'BLOCKED: preflight not passed'
+    passed = bool(pre and pre.get('schema') and pre['passed'])
     n = chain['negrisk_temperature']
     return '\n'.join([
         '# Acceptance: is the daily paper-research system ready?',
         '',
-        ('**Ready for its first authorised run.**' if pre and pre['passed'] else
-         '**Engineering complete; NOT yet cleared for the first daily run.** One bounded check (`preflight`) must pass first.'),
+        ('**Preflight passed: ready for its first authorised daily run.**' if passed else
+         '**Yes, preflight can be run after the next UTC quota reset (00:00 UTC on 2026-12-09). The daily replay may start only if it '
+         'passes; the command enforces this.**'),
         '',
         '## Verified',
         '',
-        f"* Protocol V2 settlement against the real chain: {n.get('verified', 0)} neg-risk and "
-        f"{chain['binary_module']['counts']['verified']} binary conditions.",
-        '* Legacy CTF settlement: unchanged path (920 of 920 in VIKE-EXP-1).',
         f"* Offline behaviour: {t['tests'] - t['failures'] - t['errors'] - t['skipped']} tests pass, {t['failures'] + t['errors']} fail.",
-        '* Historical VIKE-EXP-1 decision table reproduces its frozen hash.',
+        '* Historical VIKE-EXP-1 decision table and signals reproduce their frozen hashes (network blocked).',
+        '* The cached listings hold a V2 temperature market for all 20 cities on both preflight dates.',
+        '* The stored quota state releases the next request once 00:00 UTC has passed.',
+        f"* Protocol V2 settlement against the real chain (earlier work): {n.get('verified', 0)} neg-risk and "
+        f"{chain['binary_module']['counts']['verified']} binary conditions.",
+        '',
+        '## Not known until preflight runs',
+        '',
+        '* Whether the rule text of V2 temperature markets equals the pinned legacy text. If it does not, preflight fails and a dated '
+        'amendment is needed before any day is collected.',
+        '* Whether both books of V2 markets are observed often enough.',
         '',
         '## Assumed',
         '',
-        '* Everything listed under assumptions in `protocol_v2_verification.md` and limits in `replay_defect_audit.md`.',
-        '* The daily request need (listings, rule checks, culture descriptions, quotes of both books) fits the 200 a day cap of the replay '
-        'phase. Estimated at under 180, not measured.',
-        '* Fractional payouts and disputes: from the contract source and fixtures.',
+        '* Everything listed under assumptions in `protocol_v2_verification.md`, limits in `replay_defect_audit.md` and fees in '
+        '`fee_assumption_audit.md`.',
+        '* The daily request need fits the 200 a day cap of the replay phase. Estimated, not measured.',
         '',
-        '## Blocked or not done',
+        '## Not done',
         '',
-        f'* Two outcome books and rule text of V2 temperature markets: {books}.',
-        '* The full daily command has NOT run on live data (the brief ruled out starting a replay).',
+        '* No preflight, no replay, no reserved quote or outcome requested.',
+        '* The full daily command has NOT run on live data.',
         '* Combinatorial (module 3) markets are not supported and not admitted.',
         '* Nothing was pushed or merged. No money was spent.',
     ]) + '\n'
@@ -309,7 +358,8 @@ def build() -> list:
     t = tests(ROOT / 'reports/tests.xml')
     files = {'protocol_v2_verification.md': protocol(chain), 'replay_defect_audit.md': audit(pre),
              'regression_test_results.md': test_report(t), 'daily_operational_commands.md': commands(),
-             'acceptance_report.md': acceptance(chain, t, pre)}
+             'acceptance_report.md': acceptance(chain, t, pre),
+             'fee_assumption_audit.md': fees(read(OUT / 'fee_documentation_read.json'))}
     for name, text in files.items():
         assert chr(0x2014) not in text, f'long dash in {name}'
         (OUT / name).write_text(text)
