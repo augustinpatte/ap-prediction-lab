@@ -45,9 +45,7 @@ ALLOWED: dict[str, tuple[str, ...]] = {
                      r"/v1/polymarket/settlements/bulk",
                      # Owner decision 2026-12-07, after Vike's reply that the free key covers non-Parquet REST data: the documented
                      # read-only book routes (https://vike.io/data/api). `orderbook` is a recorded snapshot, not an order route.
-                     r"/v1/polymarket/orderbook", r"/v1/polymarket/events", r"/v1/polymarket/market_stats",
-                     # The account's own quota counters (documented quota check, owner brief 2026-12-07). Read only.
-                     r"/v1/account/usage"),
+                     r"/v1/polymarket/orderbook", r"/v1/polymarket/events", r"/v1/polymarket/market_stats"),
     # Weather research (owner brief 2026-12-07 section 9; assessment in reports/vike_expanded_research/). Archived forecasts as issued
     # (Open-Meteo previous runs, CC BY 4.0, non-commercial) and station observations (Iowa Environmental Mesonet, public domain).
     "previous-runs-api.open-meteo.com": (r"/v1/forecast",),

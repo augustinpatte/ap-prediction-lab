@@ -1,0 +1,82 @@
+{
+ "book_only_filter_returns_only_snapshots": true,
+ "history_older_than_30_days": {
+  "note": "long history confirmed only for markets the recorder followed then",
+  "oldest_row_utc": "2026-07-30"
+ },
+ "market_detail_fields_returned": [
+  "active",
+  "category",
+  "closed",
+  "condition_id",
+  "description",
+  "end_date",
+  "event_id",
+  "event_slug",
+  "event_title",
+  "neg_risk",
+  "outcomes",
+  "question",
+  "slug",
+  "source",
+  "tags",
+  "tick_size",
+  "token_ids",
+  "unusual"
+ ],
+ "orderbook_at_ts": {
+  "max_levels_per_side": 25,
+  "meaning": "the last stored snapshot at or before ts (as_of_ts), not the book at ts",
+  "non_empty": 6,
+  "requests": 7
+ },
+ "pagination_two_pages_equal_one_page": true,
+ "parent_event_identity": {
+  "event_id_equal": 4,
+  "markets_also_held_from_gamma": 4
+ },
+ "pilot": {
+  "cap": 100,
+  "megabytes": 2.42,
+  "refusals": 0,
+  "requests": 49
+ },
+ "quota_headers": {
+  "last_remaining": "25",
+  "names": [
+   "x-ratelimit-limit",
+   "x-ratelimit-remaining",
+   "x-vike-quota-limit",
+   "x-vike-quota-remaining",
+   "x-vike-quota-reset"
+  ]
+ },
+ "recording_status_rows": {
+  "gap_start": 3652,
+  "live_resume": 3645,
+  "stale": 8
+ },
+ "resolution_rules": {
+  "records": 212,
+  "with_description": 210
+ },
+ "resolution_source_field_present": false,
+ "rows_read": 2263961,
+ "sealed_period": {
+  "client_rule": "any window touching 2026-10-01..2026-11-15 is refused before sending",
+  "event_rows_dated_inside_it_in_cache": 0
+ },
+ "second_outcome_book_is_mirror": {
+  "compared": 286,
+  "matching": 286
+ },
+ "timestamps": {
+  "decision_clock": "receipt time (local_ts)",
+  "receipt_minus_venue_ms_median": 12.0,
+  "receipt_minus_venue_ms_p99": 100.78999999999905
+ },
+ "token_order": {
+  "listing_first_token_equals_settlement_first_token": 3124,
+  "sample_rows_with_outcome": 3124
+ }
+}

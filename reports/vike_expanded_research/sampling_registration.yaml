@@ -150,3 +150,17 @@ amendments:
     change: >
       External budget wording: weather data took 60 requests to IEM and 60 to Open-Meteo; Open-Meteo weights long ranges, about 240
       'calls' in its accounting, above the 200 written here and far under its 10,000 a day.
+  - id: VIKE-EXP-1-A3
+    date: '2026-12-08'
+    results_seen: "YES: the registered predictive and economic results"
+    change: >
+      Bug fix. The station reader took only the archive's routine list; the archive files the scheduled half-hourly METARs of many
+      airports as specials, although the contracts count them. Registered numbers are NOT replaced. The corrected reader is reported
+      beside them as post-hoc, and is used by the delayed replay from here on.
+  - id: VIKE-EXP-1-A4
+    date: '2026-12-08'
+    results_seen: "YES"
+    change: >
+      Conformance fix, not a rule change. The blend W2 required only that a training market had resolved before the decision; the
+      registered rule also requires its observation date to be before the decision date. Code now does both. First run: W2 minus market
+      log loss -0.00068; the report shows the conforming figure.

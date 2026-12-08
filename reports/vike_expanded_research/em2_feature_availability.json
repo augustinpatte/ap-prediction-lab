@@ -1,0 +1,81 @@
+{
+ "exhaustive_weather_events_fully_quoted": 37,
+ "families": {
+  "complementary_outcome_discrepancy": {
+   "measure": "none: the two books mirror each other, so the discrepancy is zero by construction",
+   "role": "no information"
+  },
+  "cross_market_relationships": {
+   "measure": "exhaustive temperature ranges only: sum of midpoints",
+   "role": "predictive (tested as B0n)"
+  },
+  "depth": {
+   "measure": "log_depth5",
+   "role": "execution mainly"
+  },
+  "liquidity_change": {
+   "measure": "depth_chg over at most 10 minutes",
+   "role": "predictive and execution"
+  },
+  "microprice": {
+   "measure": "micro",
+   "role": "predictive and execution"
+  },
+  "order_book_imbalance": {
+   "measure": "imb_top, imb_5",
+   "role": "predictive and execution"
+  },
+  "spread_and_relative_spread": {
+   "measure": "spread, rel_spread",
+   "role": "execution mainly"
+  },
+  "trade_size_concentration": {
+   "measure": "max_trade_share",
+   "role": "predictive"
+  },
+  "transaction_flow": {
+   "measure": "flow_10m (first outcome token trades only)",
+   "role": "predictive"
+  },
+  "volume_acceleration": {
+   "measure": "not measured: needs more than the 10-minute window fetched",
+   "role": "unmeasured"
+  }
+ },
+ "history": "before 2026-11-05 only about 2,140 markets were recorded; no temperature event of the sample predates 19 November",
+ "share_of_decision_rows": {
+  "culture": {
+   "depth_chg": 0.1812,
+   "flow_10m": 0.0168,
+   "imb_5": 0.1812,
+   "imb_top": 0.1812,
+   "log_depth5": 0.1812,
+   "max_trade_share": 0.0168,
+   "micro": 0.1812,
+   "mom_10m": 0.1812,
+   "rel_spread": 0.1812,
+   "rows": 298,
+   "spread": 0.1812,
+   "trades_10m": 0.1812
+  },
+  "weather": {
+   "depth_chg": 0.3932,
+   "flow_10m": 0.0473,
+   "imb_5": 0.3932,
+   "imb_top": 0.3932,
+   "log_depth5": 0.3932,
+   "max_trade_share": 0.0473,
+   "micro": 0.3932,
+   "mom_10m": 0.3932,
+   "rel_spread": 0.3932,
+   "rows": 2981,
+   "spread": 0.3932,
+   "trades_10m": 0.3932
+  }
+ },
+ "sum_of_midpoints_minus_one": {
+  "median_abs": 0.02300000000000013,
+  "p90_abs": 0.04749999999999996
+ },
+ "training_status": "BOOK-1 trained walk-forward; evaluation events below the registered 200: UNDERPOWERED"
+}

@@ -1,0 +1,33 @@
+{
+ "account_limit_per_utc_day": 400,
+ "actual_by_utc_day": {
+  "2026-12-07": {
+   "metadata": 106,
+   "other": 1,
+   "quotes": 76,
+   "total": 183
+  },
+  "2026-12-08": {
+   "metadata": 242,
+   "quotes": 88,
+   "total": 380,
+   "verification_and_settlement": 50
+  }
+ },
+ "daily_targets": {
+  "metadata": 75,
+  "quotes": 250,
+  "reserve": 25,
+  "verification_and_settlement": 50
+ },
+ "note_metadata": "listing pages are counted as metadata. 213 requests of 7 December were already used by the earlier pilot.",
+ "rate_used_per_minute": 60,
+ "typical_replay_day_estimate": {
+  "allocation": {
+   "metadata": 100,
+   "quotes": 3,
+   "verification_and_settlement": 60
+  },
+  "basis": "ESTIMATE: 20 city listings + 20 culture listings + up to 60 metadata + quote windows for about 260 tokens + settlements"
+ }
+}

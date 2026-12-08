@@ -30,8 +30,8 @@ reproducible, economically meaningful advantage? A negative answer is a valid re
   direct Polymarket collection gate stays closed, and nothing here authorises a background daemon.
 - Owner brief 2026-12-07 (section 9, external weather data "with a documented permitted-use assessment, budgets and a registered protocol"):
   `previous-runs-api.open-meteo.com` (`/v1/forecast`, non-commercial free tier, CC BY 4.0) and `mesonet.agron.iastate.edu` (`/cgi-bin/request/asos.py`,
-  public domain) are allowlisted GET only, no key. Assessment: `reports/vike_expanded_research/weather_data_source_assessment.md`. `/v1/account/usage`
-  on `data.vike.io` is allowlisted to read the account's own quota.
+  public domain) are allowlisted GET only, no key. Assessment: `reports/vike_expanded_research/weather_data_source_assessment.md`. Quota is read from the
+  response headers; no account route is allowlisted.
 - Never route around a block (403/451, geoblock, terms, rate limit). No VPN or proxy tricks.
 - No paid services. Storage and download budget: 5 GB unless the owner raises it explicitly.
 - No background daemons. Paper observation runs in the foreground and is started by hand.

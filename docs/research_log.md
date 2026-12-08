@@ -107,3 +107,9 @@ price as prior, walk-forward on datasets A2 and A (sports excluded). It does not
 Order-book and external tiers could not be trained. No independent validation exists. Results: `reports/em2/executive_report.md`. The listed prospective
 collector defects were fixed offline; the gates stay closed.
 
+
+## 2026-12-08 VIKE-EXP-1: weather forecasts, culture recalibration, order-book features (new data)
+Registered before any new outcome (amendments A1 to A4). None of the four primary hypotheses is demonstrated: the forecast-only weather model is clearly
+worse than the market, the blend and the culture model are indistinguishable from it, the order-book test is underpowered. Retrospective, one late-November
+period. One unregistered weather pattern (frozen EM1 buying "No" on cheap temperature ranges) is registered for the delayed replay (VIKE-REPLAY-1), where it
+is blocked until a settlement rule for the new position system is chosen. Results: `reports/vike_expanded_research/actual_research_results.md`.

@@ -136,7 +136,9 @@ class Vike:
         key = hashlib.sha256(json.dumps([path, params], sort_keys=True).encode()).hexdigest()[:24]
         return self.cache / f'{path.split("/")[3] if path.count("/") > 2 else "x"}__{key}.json.gz'
 
-    def get(self, label: str, path: str, params: dict | None = None, *, fresh: bool = False):
+    def get(self, label: str, path: str, params: dict | None = None, *, fresh: bool = False, outcome_cids: set | None = None):
+        """One cached, counted GET. For a settlement route, outcome rows are sealed ONLY for `outcome_cids` (the frozen sample);
+        every other row's outcome is discarded here and never written."""
         params = {k: str(v) for k, v in (params or {}).items()}
         if 'from_ms' in params or 'to_ms' in params:
             if not ('from_ms' in params and 'to_ms' in params):
@@ -149,6 +151,9 @@ class Vike:
         if path == '/v1/polymarket/market_stats':
             raise Stop('market_stats returns first and last timestamps, which may fall in the sealed period: not used')
         stored = self.cache_path(path, params)
+        if path.startswith('/v1/polymarket/settlements'):
+            if outcome_cids is None:
+                raise ValueError('a settlement request must name the conditions whose outcomes may be kept')
         if stored.exists() and not fresh:
             with gzip.open(stored, 'rt') as f:
                 return json.load(f)['body']
@@ -183,6 +188,8 @@ class Vike:
             out = None
             if body is not None:
                 out, sealed, keys = project(path, body)
+                wanted = {c.lower() for c in (outcome_cids or ())}
+                sealed = [row for row in sealed if row['condition_id'] in wanted]
                 entry['response_keys'] = sorted(keys)
                 entry['rows'] = len(out) if isinstance(out, list) else len(next((v for v in out.values() if isinstance(v, list)), []))
                 if sealed:

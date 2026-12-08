@@ -1,0 +1,105 @@
+{
+ "external": {
+  "iowa_environmental_mesonet": {
+   "bytes": 14465599,
+   "requests": 122
+  },
+  "open_meteo_previous_runs": {
+   "bytes": 3508694,
+   "requests": 60
+  }
+ },
+ "outcomes": {
+  "conditions": 3061,
+  "file_sha256": "850ffabd465a0f6a2f9d81865f2e292c1c77fe190a7a01796f51026c74bfd60d"
+ },
+ "parquet_files": 0,
+ "project_download_ledger_total_bytes": 6039846685,
+ "quote_windows": {
+  "complete": 115,
+  "count": 115,
+  "index_sha256": "a82c6fe00e878af1c7004d27b20b701fde14939ebb0237ec5b8ccc021ee67ee4",
+  "token_windows": 3521
+ },
+ "raw_data_location": "data/vike_expanded/ (local, never committed)",
+ "spend_usd": 0,
+ "vike": [
+  {
+   "bytes": 527567316,
+   "phase": "campaign",
+   "requests": 54,
+   "route": "events",
+   "utc_day": "2026-12-07"
+  },
+  {
+   "bytes": 2527674,
+   "phase": "campaign",
+   "requests": 80,
+   "route": "markets",
+   "utc_day": "2026-12-07"
+  },
+  {
+   "bytes": 182480919,
+   "phase": "campaign",
+   "requests": 88,
+   "route": "events",
+   "utc_day": "2026-12-08"
+  },
+  {
+   "bytes": 1868425,
+   "phase": "campaign",
+   "requests": 232,
+   "route": "markets",
+   "utc_day": "2026-12-08"
+  },
+  {
+   "bytes": 5199904,
+   "phase": "campaign",
+   "requests": 50,
+   "route": "settlements/bulk",
+   "utc_day": "2026-12-08"
+  },
+  {
+   "bytes": 221,
+   "phase": "pilot",
+   "requests": 1,
+   "route": "/v1/account/usage",
+   "utc_day": "2026-12-07"
+  },
+  {
+   "bytes": 2049273,
+   "phase": "pilot",
+   "requests": 15,
+   "route": "events",
+   "utc_day": "2026-12-07"
+  },
+  {
+   "bytes": 357683,
+   "phase": "pilot",
+   "requests": 26,
+   "route": "markets",
+   "utc_day": "2026-12-07"
+  },
+  {
+   "bytes": 16192,
+   "phase": "pilot",
+   "requests": 7,
+   "route": "orderbook",
+   "utc_day": "2026-12-07"
+  },
+  {
+   "bytes": 400982,
+   "phase": "replay",
+   "requests": 10,
+   "route": "markets",
+   "utc_day": "2026-12-08"
+  }
+ ],
+ "vike_total": {
+  "bytes": 722468589,
+  "requests": 563,
+  "statuses": {
+   "200": 563
+  }
+ }
+}

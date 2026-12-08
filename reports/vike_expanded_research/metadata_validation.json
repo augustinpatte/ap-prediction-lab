@@ -1,0 +1,32 @@
+{
+ "category_counts": {
+  "economy": 1,
+  "elections": 1,
+  "geopolitics": 1,
+  "pop-culture": 181,
+  "sports": 2,
+  "unknown": 4,
+  "weather": 22
+ },
+ "empty_answers": 2,
+ "not_point_in_time": "records were read after the decision dates of the historical sample; rules text could have changed",
+ "outcome_labels_yes_no": 210,
+ "records_requested": 214,
+ "share_with_field": {
+  "category": 0.9811,
+  "description": 0.9906,
+  "end_date": 1.0,
+  "event_id": 0.9811,
+  "event_slug": 0.9811,
+  "event_title": 0.9811,
+  "outcomes": 0.9906,
+  "question": 0.9906,
+  "tags": 0.9811,
+  "token_ids": 1.0
+ },
+ "source": {
+  "catalog": 4,
+  "recorded": 208
+ },
+ "temperature_cities_with_parsed_station_rules": 20
+}

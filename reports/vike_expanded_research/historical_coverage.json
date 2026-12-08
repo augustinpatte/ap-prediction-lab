@@ -1,0 +1,107 @@
+{
+ "culture_coverage": {
+  "events": 69,
+  "execution_quote": 0.1913,
+  "features": {
+   "depth_chg": 0.1812,
+   "flow_10m": 0.0168,
+   "imb_5": 0.1812,
+   "imb_top": 0.1812,
+   "log_depth5": 0.1812,
+   "max_trade_share": 0.0168,
+   "micro": 0.1812,
+   "mom_10m": 0.1812,
+   "rel_spread": 0.1812,
+   "spread": 0.1812,
+   "trades_10m": 0.1812
+  },
+  "quote_within_600s": 0.3356,
+  "quote_within_60s": 0.2919,
+  "rows": 298,
+  "scored_events": 50,
+  "scored_rows_spread_le_0.10": 83,
+  "verified_book_at_t": 0.1812
+ },
+ "culture_quotes": {
+  "quote:no_row_before_decision": 2,
+  "quote:no_row_in_window": 195,
+  "quote:ok": 87,
+  "quote:stale": 13,
+  "quote:voided_by_gap": 1
+ },
+ "culture_sample": {
+  "by_horizon": {
+   "24h": 164,
+   "7d": 134
+  },
+  "by_subcategory": {
+   "audience": 144,
+   "awards": 2,
+   "box_office": 28,
+   "media_milestones": 36,
+   "other": 86,
+   "releases": 2
+  },
+  "candidate_groups": 309,
+  "events": 69,
+  "excluded": {
+   "category:elections": 1,
+   "category:sports": 2,
+   "category:unknown": 3,
+   "consumed_by_experiment_1_or_2": 19,
+   "end_outside_registered_periods": 1603,
+   "family_in_training_pool": 47,
+   "metadata_not_requested": 461,
+   "over_markets_per_event_cap": 16,
+   "protected:related:recurring_series": 48,
+   "protected:related:slug_family": 351,
+   "token_mapping_unverifiable": 20
+  },
+  "markets": 164,
+  "rows": 298
+ },
+ "weather_coverage": {
+  "events": 272,
+  "execution_quote": 0.4723,
+  "features": {
+   "depth_chg": 0.3932,
+   "flow_10m": 0.0473,
+   "imb_5": 0.3932,
+   "imb_top": 0.3932,
+   "log_depth5": 0.3932,
+   "max_trade_share": 0.0473,
+   "micro": 0.3932,
+   "mom_10m": 0.3932,
+   "rel_spread": 0.3932,
+   "spread": 0.3932,
+   "trades_10m": 0.3932
+  },
+  "quote_within_600s": 0.6723,
+  "quote_within_60s": 0.6575,
+  "rows": 2981,
+  "scored_events": 255,
+  "scored_rows_spread_le_0.10": 1955,
+  "verified_book_at_t": 0.3932
+ },
+ "weather_model": {
+  "no_distribution": 0,
+  "station_days": 272
+ },
+ "weather_quotes": {
+  "quote:no_row_before_decision": 1,
+  "quote:no_row_in_window": 967,
+  "quote:ok": 1960,
+  "quote:stale": 44,
+  "quote:voided_by_gap": 9
+ },
+ "weather_sample": {
+  "cities": 20,
+  "decision_days": 14,
+  "events": 272,
+  "excluded": {
+   "event_not_exhaustive_kept_without_normalisation": 7,
+   "token_mapping_unverifiable": 971
+  },
+  "markets": 2981
+ }
+}
