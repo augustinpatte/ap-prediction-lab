@@ -22,7 +22,7 @@ from ..multi_strategy.quota import QuotaState
 from . import ROOT, STATE
 
 DAILY_LIMIT, DAILY_RESERVE = 400, 25
-PHASE_CAPS = {'pilot': (100, 100_000_000), 'campaign': (700, 900_000_000), 'replay': (200, 200_000_000)}
+PHASE_CAPS = {'pilot': (100, 100_000_000), 'campaign': (700, 900_000_000), 'replay': (200, 200_000_000), 'preflight': (40, 100_000_000)}
 RATE_PER_SECOND = 1.0                                     # 60 a minute, under the documented 100
 QUOTA_FILE = ROOT / 'data/multi_strategy/quota_state.json'
 MARKET_KEEP = ('condition_id', 'slug', 'end_date', 'token_ids', 'neg_risk', 'tick_size', 'source', 'question', 'description',
@@ -107,7 +107,13 @@ class Vike:
     def entries(self) -> list:
         if not self.log.exists():
             return []
-        return [json.loads(x) for x in self.log.read_text().splitlines() if x.strip()]
+        out = []
+        for line in self.log.read_text().splitlines():
+            try:
+                out.append(json.loads(line))
+            except ValueError:                                       # a blank or torn line from an interrupted run
+                continue
+        return out
 
     def used(self) -> tuple[int, int]:
         mine = [e for e in self.entries() if e['phase'] == self.phase]
@@ -196,8 +202,9 @@ class Vike:
                     with self.sealed.open('a') as f:
                         for row in sealed:
                             f.write(json.dumps(row, sort_keys=True) + '\n')
+            torn = self.log.exists() and self.log.stat().st_size and not self.log.read_bytes().endswith(b'\n')
             with self.log.open('a') as f:
-                f.write(json.dumps(entry, sort_keys=True) + '\n')
+                f.write(('\n' if torn else '') + json.dumps(entry, sort_keys=True) + '\n')
             self.quota.observe(quota, f'vike expanded: {label}')
         if status == 'refused':
             self.latch.write_text(json.dumps({'utc': entry['utc'], 'label': label, 'detail': error}) + '\n')
@@ -205,8 +212,10 @@ class Vike:
         if error is not None:
             raise Stop(f'{label}: {status} {error}')
         stored.parent.mkdir(parents=True, exist_ok=True)
-        with gzip.open(stored, 'wt') as f:
+        partial = stored.with_name(stored.name + '.part')          # an interrupted write must not leave a half page in the cache
+        with gzip.open(partial, 'wt') as f:
             json.dump({'body': out, 'params': params, 'path': path, 'utc': entry['utc']}, f)
+        partial.replace(stored)
         return out
 
     # -- helpers ------------------------------------------------------------------------------------

@@ -25,7 +25,14 @@ def plan(rows: pl.DataFrame) -> list[dict]:
 
 
 def done() -> list[dict]:
-    return [json.loads(x) for x in INDEX.read_text().splitlines() if x.strip()] if INDEX.exists() else []
+    """The completed-window index. A torn last line (interrupted write) is ignored: that window is simply fetched again."""
+    out = []
+    for line in INDEX.read_text().splitlines() if INDEX.exists() else []:
+        try:
+            out.append(json.loads(line))
+        except ValueError:
+            continue
+    return out
 
 
 def covered() -> set:
@@ -44,7 +51,9 @@ def acquire(rows: pl.DataFrame, vike: Vike, label: str, progress=print) -> dict:
         except Stop as exc:
             return {'planned': len(todo), 'fetched': fetched, 'stopped': str(exc)}
         STATE.mkdir(parents=True, exist_ok=True)
+        torn = INDEX.exists() and INDEX.stat().st_size and not INDEX.read_bytes().endswith(b'\n')
         with INDEX.open('a') as f:
+            f.write('\n' if torn else '')
             f.write(json.dumps({'t': t, 'tokens': w['tokens'], 'complete': complete, 'rows': len(events)}) + '\n')
         fetched += 1
         if fetched % 5 == 0:

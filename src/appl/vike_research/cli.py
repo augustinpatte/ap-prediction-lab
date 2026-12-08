@@ -1,6 +1,9 @@
 from __future__ import annotations
 
-from . import culture, dataset, discovery, evaluation, quotes, replay, report, sample, weather
+import json
+
+from . import (chain_check, culture, dataset, discovery, evaluation, preflight, quotes, readiness_report, replay, replay_status, report,
+               sample, weather)
 from .client import Vike
 
 
@@ -38,9 +41,18 @@ def main(argv) -> int:
     elif step == 'evaluate':
         print(evaluation.run()['primary'])
     elif step == 'replay':
-        print(replay.run())
+        out = replay.run()
+        print(open(out['report']).read())
+        print(json.dumps({k: v for k, v in out.items() if k != 'report'}, indent=1, default=str))
+        return 1 if out.get('errors') else 0
     elif step == 'replay-status':
-        print(replay.status())
+        print(replay_status.render(replay.status(), {}))
+    elif step == 'preflight':
+        print(json.dumps(preflight.run(), indent=1))
+    elif step == 'chain-check':
+        print(json.dumps(chain_check.run(), indent=1))
+    elif step == 'readiness-report':
+        print(readiness_report.build())
     elif step == 'report':
         print(report.build())
     else:

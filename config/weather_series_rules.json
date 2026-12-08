@@ -1,0 +1,89 @@
+{
+ "cities": {
+  "amsterdam": {
+   "station": "EHAM",
+   "unit": "c"
+  },
+  "ankara": {
+   "station": "LTAC",
+   "unit": "c"
+  },
+  "austin": {
+   "station": "KAUS",
+   "unit": "f"
+  },
+  "buenos-aires": {
+   "station": "SAEZ",
+   "unit": "c"
+  },
+  "chicago": {
+   "station": "KORD",
+   "unit": "f"
+  },
+  "denver": {
+   "station": "KDEN",
+   "unit": "f"
+  },
+  "miami": {
+   "station": "KMIA",
+   "unit": "f"
+  },
+  "milan": {
+   "station": "LIMC",
+   "unit": "c"
+  },
+  "munich": {
+   "station": "EDDM",
+   "unit": "c"
+  },
+  "nyc": {
+   "station": "KLGA",
+   "unit": "f"
+  },
+  "paris": {
+   "station": "LFPB",
+   "unit": "c"
+  },
+  "san-francisco": {
+   "station": "KSFO",
+   "unit": "f"
+  },
+  "sao-paulo": {
+   "station": "SBGR",
+   "unit": "c"
+  },
+  "seattle": {
+   "station": "KSEA",
+   "unit": "f"
+  },
+  "seoul": {
+   "station": "RKSI",
+   "unit": "c"
+  },
+  "shanghai": {
+   "station": "ZSPD",
+   "unit": "c"
+  },
+  "singapore": {
+   "station": "WSSS",
+   "unit": "c"
+  },
+  "tel-aviv": {
+   "station": "LLBG",
+   "unit": "c"
+  },
+  "tokyo": {
+   "station": "RJTT",
+   "unit": "c"
+  },
+  "wellington": {
+   "station": "NZWN",
+   "unit": "c"
+  }
+ },
+ "source": "market descriptions recorded in VIKE-EXP-1 (legacy position system, observation dates in November 2026)",
+ "templates": {
+  "c": "5fe044cee3edc0b6622f23918657f84cf16ed64e951ab9305fc02d15a39f49f1",
+  "f": "3e69addc3620a8dcebbbdf93d9a820ffb8224a9f264d4aea1db4fdc8bc0f45ae"
+ }
+}

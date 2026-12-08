@@ -16,7 +16,9 @@ from . import ROOT, STATE
 from .discovery import CITIES, CULTURE_WORDS, cached_listings, order
 
 MONTHS = ('january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december')
-WEATHER_SLUG = re.compile(r'^highest-temperature-in-([a-z-]+?)-on-(' + '|'.join(MONTHS) + r')-(\d+)-2026-(.+)$')
+# The year is read from the slug (ASSUMPTION: series of 2027 keep this form; anything else is refused, never guessed).
+WEATHER_SLUG = re.compile(r'^highest-temperature-in-(?P<city>[a-z-]+?)-on-(?P<month>' + '|'.join(MONTHS)
+                          + r')-(?P<day>\d{1,2})-(?P<year>20\d{2})-(?P<bracket>.+)$')
 BRACKET = re.compile(r'^(neg-)?(\d+)(?:-(neg-)?(\d+))?([cf])(orbelow|orhigher)?$')
 WEATHER_DATES = (date(2026, 11, 19), date(2026, 12, 6))
 CULTURE_ENDS = ((date(2026, 7, 27), date(2026, 9, 28)), (date(2026, 11, 18), date(2026, 12, 6)))
@@ -45,6 +47,14 @@ def parse_bracket(text: str):
     if tail == 'orhigher':
         return first, None, unit
     return first, first if second is None else second, unit
+
+
+def slug_date(m: re.Match) -> date | None:
+    """The observation date of a matched temperature slug, or None for a date that does not exist."""
+    try:
+        return date(int(m['year']), MONTHS.index(m['month']) + 1, int(m['day']))
+    except ValueError:
+        return None
 
 
 def partition_ok(brackets) -> bool:
@@ -94,7 +104,7 @@ def city_metadata() -> dict:
                 continue
             unit = 'f' if 'whole degrees Fahrenheit' in text else 'c' if 'whole degrees Celsius' in text else None
             if unit:
-                out[m.group(1)] = {'station': station.group(1), 'unit': unit, 'rules_sha256': hashlib.sha256(text.encode()).hexdigest()}
+                out[m['city']] = {'station': station.group(1), 'unit': unit, 'rules_sha256': hashlib.sha256(text.encode()).hexdigest()}
     return out
 
 
@@ -108,14 +118,14 @@ def weather() -> tuple[pl.DataFrame, dict]:
         m = WEATHER_SLUG.match(r['slug'])
         if not m:
             continue
-        city, day = m.group(1), date(2026, MONTHS.index(m.group(2)) + 1, int(m.group(3)))
-        if city not in wanted or not WEATHER_DATES[0] <= day <= WEATHER_DATES[1]:
+        city, day = m['city'], slug_date(m)
+        if city not in wanted or day is None or not WEATHER_DATES[0] <= day <= WEATHER_DATES[1]:
             continue
         reason = refusal(r, registry, seen_c, seen_t) or ('no_verified_station_rules' if city not in cities else None)
         if reason:
             why[reason] += 1
             continue
-        lo, hi, unit = parse_bracket(m.group(4))
+        lo, hi, unit = parse_bracket(m['bracket'])
         if unit != cities[city]['unit']:
             why['unit_conflicts_with_rules'] += 1
             continue

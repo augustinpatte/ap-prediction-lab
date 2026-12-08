@@ -18,8 +18,11 @@ CAPITAL, MIN_SHARES, VALID = 1000.0, 5.0, (0.02, 0.98)
 SEED, B = 20261208, 2000
 
 
-def signals(frame: pl.DataFrame, model: str) -> list[dict]:
-    """One row per accepted signal (at most one side per market and instant). Needs no outcome."""
+def signals(frame: pl.DataFrame, model: str, actual_books: bool = False) -> list[dict]:
+    """One row per accepted signal (at most one side per market and instant). Needs no outcome.
+
+    actual_books=False is VIKE-EXP-1 as run: the second outcome is the mirror of the first book. actual_books=True (the daily
+    replay, amendment REPLAY-1-A3) takes the second outcome from its own book and rejects what that book cannot verify."""
     out = []
     for r in frame.iter_rows(named=True):
         ph, se, p = r.get(f'p:{model}'), r.get(f'se:{model}'), r.get('p')
@@ -27,7 +30,9 @@ def signals(frame: pl.DataFrame, model: str) -> list[dict]:
             continue
         rate = RATES[r['category']]
         best = None
-        for side, prob, ask in (('A', ph, r['ask']), ('B', 1 - ph, 1 - r['bid'])):
+        own = actual_books and r.get('b_ask') is not None
+        # Without a verified second book the mirror only decides whether there is something to reject and count.
+        for side, prob, ask in (('A', ph, r['ask']), ('B', 1 - ph, r['b_ask'] if own else 1 - r['bid'])):
             top = float(ceiling(prob, se, rate))
             if math.isfinite(top) and 0 < ask < 1 and ask <= top + 1e-12:
                 edge = top - ask
@@ -36,10 +41,18 @@ def signals(frame: pl.DataFrame, model: str) -> list[dict]:
         if best is None:
             continue
         price = size = None
-        if r['x_ts'] is not None:
-            price, size = (r['x_ask'], r['x_ask_size']) if best['side'] == 'A' else (1 - r['x_bid'], r['x_bid_size'])
+        mirrored = best['side'] == 'B' and not actual_books
+        if best['side'] == 'B' and actual_books:
+            price, size = r.get('x_b_ask'), r.get('x_b_ask_size')
+        elif r['x_ts'] is not None:
+            price, size = (1 - r['x_bid'], r['x_bid_size']) if mirrored else (r['x_ask'], r['x_ask_size'])
         status = ('no_execution_quote' if price is None else 'price_above_ceiling' if price > best['ceiling'] + 1e-12 else
                   'size_below_minimum' if size < MIN_SHARES else 'fillable')
+        if actual_books:
+            if best['side'] == 'B' and (not own or price is None):
+                status = 'chosen_side_book_unverified'
+            bid = r['bid'] if best['side'] == 'A' else r.get('b_bid')
+            best['decision_spread'] = None if bid is None or (best['side'] == 'B' and not own) else best['decision_ask'] - bid
         out.append(best | {'cid': r['cid'], 'event_id': r['event_id'], 't': r['t'], 'category': r['category'], 'rate': rate,
                            'price': price, 'size': size, 'status': status})
     return sorted(out, key=lambda s: (s['t'], -s['edge'], s['cid']))

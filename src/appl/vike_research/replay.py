@@ -1,40 +1,62 @@
-"""Delayed daily replay of the frozen forecast-only (W1) and culture (C1) models on recorded Vike quotes.
+"""Delayed daily replay of the frozen models on recorded Vike quotes (VIKE-REPLAY-1 and its amendments of 2026-12-08).
 
-Foreground, started by hand, once a day after 14:11 UTC. NOT real-time execution: each decision is computed after the fact.
-One run does three things, in this order:
+Foreground, started by hand, once a day. NOT real-time execution: each decision is computed after the fact. One run:
 
-  1. replay the instant (14:00 UTC) whose execution window closed in the last 24 hours, using ONLY the universe snapshot taken
-     before that instant. An instant without such a snapshot, or older than 24 hours, is recorded as missed and never filled in;
-  2. settle open positions (provider settlement, then the on-chain proof where the token mapping allows one);
-  3. snapshot the universe for the next instant.
+  1. settles open positions on independent Polygon evidence only (Protocol V2: module result; legacy: resolution log);
+  2. replays the instant (14:00 UTC) whose execution window closed in the last 24 hours, using ONLY the universe snapshot taken
+     before it. An instant without such a snapshot, or older than 24 hours, is journaled as missed and never filled in;
+  3. snapshots the universe for the next instant;
+  4. computes a registered test if, and only if, its predetermined evaluation point has been reached;
+  5. writes a local status report.
 
-Positions are keyed (model, arm, condition, side): running twice changes nothing. No order exists anywhere.
+A failure in one step does not stop the others. Universes and journals are write-once; positions are keyed (account, condition,
+side); weather and culture never share an account. No order exists anywhere.
 """
 from __future__ import annotations
 
 import hashlib
 import json
+import math
 import time
 from datetime import date, datetime, timedelta, timezone
 
 import polars as pl
 
-from ..config import Config
-from . import ROOT, STATE, culture, dataset, discovery, economics, models, quotes, sample, weather
+from ..ingestion.http import AccessRefused
+from ..multi_strategy import settlement_v2
+from . import ROOT, STATE, culture, dataset, discovery, economics, models, quotes, rules, sample, store, weather
 from .client import Stop, Vike
 
 DIR = STATE / 'replay'
-MODELS = ('W1', 'C1', 'EM1', 'EM2-MF-0')
+REAL_DIR = DIR                      # only runs on the real campaign folder are written to the committed registry
+FIRST_DAY, CAMPAIGN_INSTANTS = date(2026, 12, 8), 60
+STUDY_MODELS = {'weather': ('EM1', 'EM2-MF-0', 'W1', 'EM1-SPREAD1'), 'culture': ('C1', 'EM1', 'EM2-MF-0')}
 ARMS = ('reference', 'TARGET50')
+SPREAD1_MAX = 0.02                          # EM1 economic pilot: half-spread of the chosen side at most 1 cent (amendment A4)
 DAY = 86_400
 CULTURE_QUERIES = discovery.CULTURE_WORDS
 METADATA_PER_RUN = 60
+LEGACY_SETTLEMENTS_PER_RUN = 40
+FIELDS = ('cid', 'study', 'event_id', 'category', 'horizon', 't', 'end_ts', 'token_a', 'token_b', 'city', 'obs_date', 'lo', 'hi', 'unit',
+          'p', 'bid', 'ask', 'b_bid', 'b_ask') + tuple(f'{x}:{m}' for m in ('W1', 'C1', 'EM1', 'EM2-MF-0') for x in ('p', 'se'))
+
+
+def first_instant() -> int:
+    return sample.decision_ts(FIRST_DAY)
+
+
+def last_instant() -> int:
+    return first_instant() + (CAMPAIGN_INSTANTS - 1) * DAY
+
+
+def day_of(ts: float) -> date:
+    return datetime.fromtimestamp(ts, timezone.utc).date()
 
 
 def instants_between(first: float, now: float) -> list[int]:
-    """14:00 UTC instants from `first` whose execution window has closed."""
-    out, t = [], sample.decision_ts(datetime.fromtimestamp(first, timezone.utc).date())
-    while t + quotes.AFTER_S <= now:
+    """14:00 UTC instants of the campaign from `first` whose execution window has closed."""
+    out, t = [], sample.decision_ts(day_of(first))
+    while t + quotes.AFTER_S <= now and t <= last_instant():
         if t >= first:
             out.append(t)
         t += DAY
@@ -49,72 +71,100 @@ def classify_instant(t: int, now: float, snapshot_received: float | None) -> str
     return 'replay'
 
 
-def state_load() -> dict:
-    path = DIR / 'state.json'
-    return json.loads(path.read_text()) if path.exists() else {'instants': {}, 'positions': {}}
-
-
-def state_save(state: dict) -> None:
-    DIR.mkdir(parents=True, exist_ok=True)
-    tmp = DIR / 'state.tmp'
-    tmp.write_text(json.dumps(state, indent=1, sort_keys=True))
-    tmp.replace(DIR / 'state.json')
-
-
 def snapshot_path(t: int):
     return DIR / f'universe_{t}.json'
 
 
 def next_instant(now: float) -> int:
-    t = sample.decision_ts(datetime.fromtimestamp(now, timezone.utc).date())
+    t = sample.decision_ts(day_of(now))
     return t if now < t - 600 else t + DAY
 
 
-def take_snapshot(vike: Vike, now: float, progress=print) -> dict:
-    """Markets that the next instant would decide on, as listed and described NOW (before the instant)."""
-    t = next_instant(now)
-    path = snapshot_path(t)
-    if path.exists():
-        return {'instant': t, 'status': 'already taken'}
-    day = datetime.fromtimestamp(t, timezone.utc).date()
-    stamp = day.isoformat()
-    registry, seen_c, seen_t = sample.guards()
-    cities = sample.city_metadata()
-    target = day + timedelta(days=1)
-    rows, why, partial = [], {}, None
+def structure(cid: str, tokens: list) -> str | None:
+    """The position system the project can verify on chain, or None."""
+    found = settlement_v2.identity(cid, tokens)
+    return found['structure'] if found else sample.structure_of(cid, tokens)
 
-    def refuse(reason):
-        why[reason] = why.get(reason, 0) + 1
 
-    for city in sorted(cities, key=lambda c: hashlib.sha256(f'{stamp}:{c}'.encode()).hexdigest()):       # a stop favours no city
+def consumed_culture_events() -> set:
+    """Events already scored in VIKE-EXP-1: R_C requires new ones (amendment A6)."""
+    path = STATE / 'decisions.parquet'
+    if not path.exists():
+        raise FileNotFoundError('decisions.parquet of VIKE-EXP-1 is missing: new culture events cannot be told apart')
+    return set(pl.read_parquet(path, columns=['study', 'event_id']).filter(pl.col('study') == 'culture')['event_id'].to_list())
+
+
+def admissible(row: dict, registry, seen_c, seen_t) -> str | None:
+    """Why a listing row may not enter a universe, or None. Settlement must be verifiable, in either position system."""
+    reason = sample.refusal(row, registry, seen_c, seen_t)
+    if reason == 'token_mapping_unverifiable':
+        return None if structure(row['condition_id'], [str(t) for t in row['token_ids']]) else 'unsupported_structure'
+    return reason
+
+
+# --- universe -----------------------------------------------------------------------------------------------------------------
+def weather_universe(vike: Vike, t: int, guards, refuse) -> tuple[list, dict, str | None]:
+    day = day_of(t)
+    stamp, target = day.isoformat(), day + timedelta(days=1)
+    pinned, rows, series, partial = rules.baseline(), [], {}, None
+    for city in sorted(pinned, key=lambda c: hashlib.sha256(f'{stamp}:{c}'.encode()).hexdigest()):       # a stop favours no city
         try:
             got = vike.get(f'snapshot weather {city} {stamp}', '/v1/polymarket/markets',
                            {'query': f'highest temperature {city.replace("-", " ")}', 'limit': 100}, fresh=True)
-        except Stop as exc:                  # keep what was listed: the instant is not lost
+            found, listed = [], 0
+            for r in got:
+                m = sample.WEATHER_SLUG.match(r['slug'])
+                if not m or m['city'] != city or sample.slug_date(m) != target:
+                    continue
+                listed += 1
+                reason = admissible(r, *guards)
+                if reason:
+                    refuse(reason)
+                    continue
+                try:
+                    lo, hi, unit = sample.parse_bracket(m['bracket'])
+                except ValueError:
+                    refuse('unknown_temperature_bracket')
+                    continue
+                if unit != pinned[city]['unit']:
+                    refuse('unit_conflicts_with_rules')
+                    continue
+                found.append((r, lo, hi, unit))
+            if not found:
+                series[city] = 'no_admissible_market' if listed else 'no_market_for_the_date'
+                continue
+            probe = min((r['condition_id'] for r, *_ in found), key=lambda c: hashlib.sha256(f'rules:{c}'.encode()).hexdigest())
+            meta = vike.get(f'snapshot rules {city} {stamp}', f'/v1/polymarket/markets/{probe}')
+        except Stop as exc:                  # keep what was checked: the instant is not lost
             partial = str(exc)
             break
-        for r in got:
-            m = sample.WEATHER_SLUG.match(r['slug'])
-            if not m or m.group(1) != city or date(2026, sample.MONTHS.index(m.group(2)) + 1, int(m.group(3))) != target:
-                continue
-            reason = sample.refusal(r, registry, seen_c, seen_t)
-            if reason and reason != 'token_mapping_unverifiable':
-                refuse(reason)
-                continue
-            lo, hi, unit = sample.parse_bracket(m.group(4))
-            if unit != cities[city]['unit']:
-                refuse('unit_conflicts_with_rules')
-                continue
-            rows.append({'study': 'weather', 'cid': r['condition_id'], 'token_a': str(r['token_ids'][0]), 'token_b': str(r['token_ids'][1]),
+        try:
+            if not meta:
+                raise rules.RulesChanged('no market description available')
+            rules.check(city, meta[0], target, pinned)
+        except rules.RulesChanged as exc:
+            series[city] = f'refused: {exc}'
+            refuse('rules_not_confirmed')
+            continue
+        series[city] = 'rules_confirmed'
+        for r, lo, hi, unit in found:
+            tokens = [str(x) for x in r['token_ids']]
+            rows.append({'study': 'weather', 'cid': r['condition_id'], 'token_a': tokens[0], 'token_b': tokens[1],
                          'event_id': f'wx:{city}:{target}', 'category': 'weather', 'domain': 'weather', 'city': city, 'lo': lo, 'hi': hi,
-                         'unit': unit, 'station': cities[city]['station'], 'obs_date': str(target), 'exhaustive': False, 'horizon': '24h',
-                         't': t, 'end_ts': r['end_date'] // 1000, 'verifiable': reason is None})
+                         'unit': unit, 'station': pinned[city]['station'], 'obs_date': str(target), 'exhaustive': False, 'horizon': '24h',
+                         't': t, 'end_ts': r['end_date'] // 1000, 'structure': structure(r['condition_id'], tokens)})
+    return rows, series, partial
+
+
+def culture_universe(vike: Vike, t: int, guards, refuse, partial: str | None) -> tuple[list, str | None]:
+    day = day_of(t)
+    stamp = day.isoformat()
     ends = {day + timedelta(days=d): h for h, d in culture.HORIZON_DAYS.items()}
-    listed = {}
+    listed, rows = {}, []
     for word in () if partial else CULTURE_QUERIES:
         try:
             got = vike.get(f'snapshot culture {word} {stamp}', '/v1/polymarket/markets', {'query': word, 'active': 'true', 'limit': 100}, fresh=True)
-        except Stop as exc:                  # keep the weather part rather than lose the whole instant
+        except Stop as exc:
             partial = str(exc)
             break
         for r in got:
@@ -122,10 +172,11 @@ def take_snapshot(vike: Vike, now: float, progress=print) -> dict:
                 listed[r['condition_id']] = r
     have = culture.metadata_cache()
     trained, families = culture.training_identity()
+    scored_before = consumed_culture_events()
     spent = 0
     for cid, r in sorted(listed.items()):
-        reason = sample.refusal(r, registry, seen_c, seen_t)
-        if reason and reason != 'token_mapping_unverifiable':
+        reason = admissible(r, *guards)
+        if reason:
             refuse(reason)
             continue
         if culture.H.slug_family(r['slug']) in families:
@@ -150,55 +201,79 @@ def take_snapshot(vike: Vike, now: float, progress=print) -> dict:
         if str(meta['event_id']) in trained:
             refuse('event_in_datasets_A_or_A2')
             continue
-        rows.append({'study': 'culture', 'cid': cid, 'token_a': str(r['token_ids'][0]), 'token_b': str(r['token_ids'][1]),
-                     'event_id': f"ev:{meta['event_id']}", 'category': 'pop-culture', 'domain': 'pop-culture',
-                     'horizon': ends[sample.utc_date(r['end_date'] / 1000)], 't': t, 'end_ts': r['end_date'] // 1000, 'verifiable': reason is None})
-    DIR.mkdir(parents=True, exist_ok=True)
+        if f"ev:{meta['event_id']}" in scored_before:
+            refuse('event_scored_in_VIKE_EXP_1')
+            continue
+        tokens = [str(x) for x in r['token_ids']]
+        rows.append({'study': 'culture', 'cid': cid, 'token_a': tokens[0], 'token_b': tokens[1], 'event_id': f"ev:{meta['event_id']}",
+                     'category': 'pop-culture', 'domain': 'pop-culture', 'horizon': ends[sample.utc_date(r['end_date'] / 1000)], 't': t,
+                     'end_ts': r['end_date'] // 1000, 'structure': structure(cid, tokens)})
+    return rows, partial
+
+
+def take_snapshot(vike: Vike, now: float, progress=print) -> dict:
+    """Markets that the next instant would decide on, as listed and described NOW (before the instant). Written once."""
+    t = next_instant(now)
+    if t > last_instant():
+        return {'instant': t, 'status': 'the registered campaign is over'}
+    path = snapshot_path(t)
+    if path.exists():
+        return {'instant': t, 'status': 'already taken'}
+    guards, why = sample.guards(), {}
+
+    def refuse(reason):
+        why[reason] = why.get(reason, 0) + 1
+
+    rows, series, partial = weather_universe(vike, t, guards, refuse)
+    if partial is None and series and set(series.values()) == {'no_market_for_the_date'}:
+        # A snapshot cannot be redone: one taken before the day's markets are listed would lose the instant's weather.
+        return {'instant': t, 'status': 'NOT written: no temperature market is listed yet for that date, run again before 13:45 UTC'}
+    more, partial = culture_universe(vike, t, guards, refuse, partial)
+    rows += more
     if partial and not rows:
         raise Stop(partial)
     received = time.time()
-    path.write_text(json.dumps({'instant': t, 'received': received, 'rows': rows, 'excluded': why, 'culture_incomplete': partial}))
-    progress(f'universe for {stamp} 14:00 UTC: {len(rows)} markets; excluded {why}')
+    store.write_once(path, {'instant': t, 'received': received, 'rows': rows, 'excluded': why, 'weather_series': series, 'incomplete': partial})
+    progress(f'universe for {day_of(t)} 14:00 UTC: {len(rows)} markets; excluded {why}')
     return {'instant': t, 'rows': len(rows), 'status': 'taken' if received < t else 'TOO LATE: received after the instant'}
 
 
-def replay_instant(vike: Vike, t: int, snap: dict, state: dict, progress=print) -> dict:
-    if not snap['rows']:
-        return {'rows': 0}
-    rows = pl.DataFrame(snap['rows'], infer_schema_length=None)
-    got = quotes.acquire(rows, vike, f'replay {t}', progress)
-    if got['stopped']:
-        raise Stop(got['stopped'])
-    frame, why = dataset.build(rows)
-    wx = frame.filter(pl.col('study') == 'weather')
-    if wx.height:
-        last = date.fromisoformat(wx['obs_date'].max())
-        weather.extend_ranges(last)
-    frame, _ = models.add_weather(frame, corrected=True)          # amendment A3
-    frame = models.add_fixed(frame)
-    scored = frame.filter(models.scored(frame))
-    counts = {'rows': frame.height, 'scored': scored.height, 'quotes': why, 'signals': {}}
-    record = {'instant': t, 'universe_received': snap['received'], 'computed': time.time(), 'signals': {}}
-    verifiable = {r['cid']: r['verifiable'] for r in snap['rows']}
-    for model in MODELS:
-        sigs = economics.signals(scored, model)
-        counts['signals'][model] = len(sigs)
-        record['signals'][model] = sigs
-        for arm in ARMS:
-            book = state['positions'].setdefault(f'{model}|{arm}', {})
-            open_now = [p for p in book.values() if p['payoff'] is None]
-            equity = economics.CAPITAL + sum(p['shares'] * p['payoff'] - p['cost'] for p in book.values() if p['payoff'] is not None)
-            for pos in open_positions(sigs, arm, open_now, equity):
-                book.setdefault(f"{pos['cid']}|{pos['side']}", pos | {'verifiable': verifiable[pos['cid']], 'settlement': None})
-    with (DIR / 'journal.jsonl').open('a') as f:
-        f.write(json.dumps(record, sort_keys=True) + '\n')
-    return counts
+# --- accounts -----------------------------------------------------------------------------------------------------------------
+def proofs() -> dict:
+    """condition id -> verified on-chain record. Anything not verified is simply absent: the position is pending."""
+    out = {}
+    path = DIR / 'proofs.jsonl'
+    for line in path.read_text().splitlines() if path.exists() else []:
+        try:
+            r = json.loads(line)
+        except ValueError:
+            continue
+        if r.get('status') == 'verified':
+            out[r['condition_id']] = r
+    return out
 
 
-def open_positions(sigs: list, arm: str, held: list, equity: float) -> list:
-    """The same limits as economics.simulate, applied to a persistent account with `held` open positions."""
+def settled(pos: dict, proof: dict) -> dict:
+    """The position with its payoff per share and the time its resolution was provably final, or both None."""
+    r = proof.get(pos['cid'].lower())
+    if r is None:
+        return pos | {'payoff': None, 'available_at': None}
+    return pos | {'payoff': r['token_payouts'][pos['token']], 'available_at': r['historical_available_at']}
+
+
+def accounts(records: list) -> dict:
+    """account key -> positions in the order they were opened, from the journals only."""
+    out: dict = {f'{s}|{m}|{a}': [] for s, ms in STUDY_MODELS.items() for m in ms for a in ARMS}
+    for record in records:
+        for key, opened in record.get('positions', {}).items():
+            out[key] += opened
+    return out
+
+
+def open_positions(sigs: list, arm: str, held: list, equity: float, taken: set = frozenset()) -> list:
+    """The limits of economics.simulate, applied to a persistent account with `held` open positions."""
     cash = equity - sum(p['cost'] for p in held)
-    out, keys = [], {(p['cid'], p['side']) for p in held}
+    out, keys = [], set(taken) | {(p['cid'], p['side']) for p in held}
     for s in sigs:
         if s['status'] != 'fillable' or (s['cid'], s['side']) in keys:
             continue
@@ -211,99 +286,232 @@ def open_positions(sigs: list, arm: str, held: list, equity: float) -> list:
         shares = min(max(budget, 0.0) / (s['price'] + fee), s['size'])
         if shares < economics.MIN_SHARES:
             continue
-        out.append(s | {'shares': shares, 'cost': shares * (s['price'] + fee), 'fee': fee, 'payoff': None})
+        out.append(s | {'shares': shares, 'cost': shares * (s['price'] + fee), 'fee': fee})
         keys.add((s['cid'], s['side']))
     return out
 
 
-def settle(vike: Vike, state: dict, now: float, progress=print) -> dict:
-    """Provider settlement first; the position is settled only when the chain proof agrees. Otherwise it stays pending."""
+def allocate(signals: dict, earlier: dict, proof: dict, t: int) -> dict:
+    """signals: 'study|model' -> signals of instant t. Capital is free only if its resolution was final before t."""
+    out = {}
+    for name, sigs in signals.items():
+        for arm in ARMS:
+            key = f'{name}|{arm}'
+            book = [settled(p, proof) for p in earlier[key]]
+            free = [p for p in book if p['payoff'] is not None and p['available_at'] < t]
+            released = {(p['cid'], p['side']) for p in free}
+            held = [p for p in book if (p['cid'], p['side']) not in released]
+            equity = economics.CAPITAL + sum(p['shares'] * p['payoff'] - p['cost'] for p in free)
+            out[key] = open_positions(sigs, arm, held, equity, released)
+    return out
+
+
+# --- one instant --------------------------------------------------------------------------------------------------------------
+def weather_latch():
+    return DIR / 'weather_data_refused.json'
+
+
+def add_forecast_model(frame: pl.DataFrame, progress) -> tuple[pl.DataFrame, dict]:
+    """W1, or no W1. Its data failing never affects the other models; a refusal is not retried until the owner clears it."""
+    nan = [float('nan')] * frame.height
+    without = frame.with_columns(pl.Series('p:W1', nan, dtype=pl.Float64), pl.Series('se:W1', nan, dtype=pl.Float64))
+    wx = frame.filter(pl.col('study') == 'weather')
+    if not wx.height:
+        return without, {}
+    if weather_latch().exists():
+        return without, {'W1': 'a weather-data refusal is on record'}
+    failures: dict = {}
+    try:
+        weather.extend_ranges(date.fromisoformat(wx['obs_date'].max()))
+        out, _ = models.add_weather(frame, corrected=True, failures=failures)            # amendment VIKE-EXP-1-A3
+    except Exception as exc:
+        progress(f'W1 unavailable for this instant: {type(exc).__name__}')
+        return without, {'W1': type(exc).__name__}
+    if any(isinstance(e, AccessRefused) for e in failures.values()):
+        DIR.mkdir(parents=True, exist_ok=True)
+        weather_latch().write_text(json.dumps({'utc': datetime.now(timezone.utc).isoformat()}) + '\n')
+    return out, {station: type(e).__name__ for station, e in failures.items()}
+
+
+def decide(frame: pl.DataFrame) -> dict:
+    """'study|model' -> signals, each study from its own rows, each side from its own book."""
+    out = {}
+    scored = frame.filter(models.scored(frame))
+    info = {r['cid']: r for r in scored.iter_rows(named=True)}
+    for study, names in STUDY_MODELS.items():
+        part = scored.filter(pl.col('study') == study)
+        for model in names:
+            sigs = economics.signals(part, 'EM1' if model == 'EM1-SPREAD1' else model, actual_books=True) if part.height else []
+            if model == 'EM1-SPREAD1':
+                sigs = [s for s in sigs if s['decision_spread'] is not None and s['decision_spread'] <= SPREAD1_MAX + 1e-9]
+            out[f'{study}|{model}'] = [s | {'token': info[s['cid']]['token_a' if s['side'] == 'A' else 'token_b'],
+                                            'city': info[s['cid']].get('city'), 'obs_date': info[s['cid']].get('obs_date')} for s in sigs]
+    return out
+
+
+def decision_rows(frame: pl.DataFrame) -> list:
+    out = []
+    for r, ok in zip(frame.iter_rows(named=True), models.scored(frame).to_list()):
+        row = {k: r.get(k) for k in FIELDS}
+        out.append({k: (None if isinstance(v, float) and not math.isfinite(v) else v) for k, v in row.items()} | {'scored': bool(ok)})
+    return out
+
+
+def replay_instant(vike: Vike, t: int, snap: dict, records: list, progress=print) -> dict:
+    """The journal body of one instant. Raises Stop when the quotes could not all be read: nothing is journaled then."""
+    if not snap['rows']:
+        return {'rows': [], 'positions': {}, 'signals': {}, 'counts': {'universe': 0}}
+    rows = pl.DataFrame(snap['rows'], infer_schema_length=None)
+    both = pl.DataFrame([{'t': r['t'], 'token_a': r[side]} for r in snap['rows'] for side in ('token_a', 'token_b')])
+    got = quotes.acquire(both, vike, f'replay {t}', progress)
+    if got['stopped']:
+        raise Stop(got['stopped'])
+    frame, why = dataset.build(rows, both_sides=True)
+    if not frame.height:
+        raise Stop('no complete quote window for this instant')
+    frame, failed = add_forecast_model(frame, progress)
+    frame = models.add_fixed(frame)
+    signals = decide(frame)
+    positions = allocate(signals, accounts(records), proofs(), t)
+    return {'rows': decision_rows(frame), 'signals': signals, 'positions': positions, 'forecast_failures': failed,
+            'counts': {'universe': len(snap['rows']), 'rows': frame.height, 'quotes': why,
+                       'rejected_unverified_side': {k: sum(s['status'] == 'chosen_side_book_unverified' for s in v) for k, v in signals.items()}}}
+
+
+def replay_due(vike: Vike, now: float, progress=print) -> dict:
+    records = store.journals(DIR)
+    done = {r['instant'] for r in records}
+    out = {}
+    for t in instants_between(first_instant(), now):
+        if t in done:
+            continue
+        path = snapshot_path(t)
+        snap = json.loads(path.read_text()) if path.exists() else None
+        verdict = classify_instant(t, now, None if snap is None else snap['received'])
+        body = replay_instant(vike, t, snap, records, progress) if verdict == 'replay' else {}
+        record = {'instant': t, 'date': str(day_of(t)), 'verdict': verdict, 'computed': time.time(),
+                  'universe_sha256': store.sha(path) if verdict == 'replay' else None,
+                  'universe_received': None if snap is None else snap['received']} | body
+        digest = store.append_journal(DIR, record)
+        records.append(record)
+        registry({'stage': 'instant', 'date': record['date'], 'verdict': verdict, 'journal_sha256': digest})
+        out[record['date']] = {'verdict': verdict} | record.get('counts', {})
+    return out
+
+
+def registry(entry: dict) -> None:
+    """Every processed instant and evaluation is appended; nothing is ever removed."""
+    path = ROOT / 'experiments/results/registry.jsonl' if DIR == REAL_DIR else DIR / 'registry.jsonl'
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open('a') as f:
+        f.write(json.dumps({'run': 'vike_replay_1', 'utc': datetime.now(timezone.utc).isoformat(), **entry}, sort_keys=True) + '\n')
+
+
+# --- settlement ---------------------------------------------------------------------------------------------------------------
+def verify_conditions(vike: Vike, wanted: dict, now: float, progress=print) -> dict:
+    """wanted: condition id -> (tokens, listed end). Verified records are appended to proofs.jsonl; the rest stays pending and is
+    asked again next run. The listed end only decides when a legacy condition is worth a provider request, never settlement."""
     from ..ingestion.rpc import RpcClient, RpcNotConfigured
-    from ..multi_strategy import settlement as S
-    waiting = {}
-    for book in state['positions'].values():
-        for pos in book.values():
-            if pos['payoff'] is None and pos.get('settlement') != 'provider_reported_not_verifiable':
-                waiting.setdefault(pos['cid'], []).append(pos)
-    due = {c: ps for c, ps in waiting.items() if min(p['t'] for p in ps) + DAY < now}
-    if not due:
-        return {'due': 0}
-    tokens = {}
-    for path in DIR.glob('universe_*.json'):
-        for r in json.loads(path.read_text())['rows']:
-            tokens[r['cid']] = [r['token_a'], r['token_b']]
-    cache = S.ProofCache(DIR / 'proofs.jsonl')
+    from ..multi_strategy import settlement as legacy
+    have = proofs()
+    todo = {c.lower(): v for c, v in wanted.items() if c.lower() not in have}
+    out = {'due': len(todo), 'verified': 0, 'pending': 0, 'unsupported': 0, 'complete': True}
+    if not todo:
+        return out
+    cache = legacy.ProofCache(DIR / 'proofs.jsonl')
     try:
         rpc = RpcClient()
-        latest = int(rpc.call('eth_blockNumber'), 16)
-    except (RpcNotConfigured, RuntimeError) as exc:
+    except RpcNotConfigured as exc:
         progress(f'chain reads unavailable, positions stay pending: {exc}')
-        return {'due': len(due), 'settled': 0}
-    settled = unverifiable = 0
-    for cid, positions in sorted(due.items()):
-        hint = vike.get('replay settlement', f'/v1/polymarket/settlements/{cid}', fresh=True, outcome_cids={cid})
-        if not hint:
-            continue
-        sealed = [json.loads(x) for x in vike.sealed.read_text().splitlines() if cid.lower() in x]
-        if not sealed:
-            continue
-        if not all(p['verifiable'] for p in positions):
-            for p in positions:
-                p['settlement'] = 'provider_reported_not_verifiable'
-                p['provider_payouts'] = sealed[-1].get('payouts')
-            unverifiable += 1
-            continue
-        rec = S.fetch_record(cid, tokens[cid], vike_get=None, rpc=rpc, latest_block=latest, stored_hint=[sealed[-1] | {'condition_id': cid.lower()}])
-        cache.store(rec)
-        if rec['status'] != 'verified':
-            continue
-        pay = rec['token_payouts']
-        for p in positions:
-            token = tokens[cid][0 if p['side'] == 'A' else 1]
-            p['payoff'], p['settlement'] = pay[token], 'verified_on_chain'
-        settled += 1
-    rpc.close()
-    return {'due': len(due), 'settled': settled, 'not_verifiable': unverifiable}
-
-
-def run(now: float | None = None, progress=print) -> dict:
-    now = now or time.time()
-    vike = Vike('replay')
-    state = state_load()
-    first = state.setdefault('first_instant', sample.decision_ts(datetime(2026, 12, 8).date()))
-    out = {'instants': {}}
+        return out | {'pending': len(todo), 'complete': False, 'stopped': str(exc)}
+    v2 = {c: v for c, v in todo.items() if settlement_v2.identity(c, v[0])}
+    old = sorted((c for c in todo if c not in v2), key=lambda c: (todo[c][1], c))
     try:
-        for t in instants_between(first, now):
-            if str(t) in state['instants']:
+        verifier = None
+        for n, cid in enumerate(sorted(v2)):
+            if verifier is None or n % 100 == 0:                  # a fresh pinned block, so the endpoint still holds its state
+                verifier = settlement_v2.Verifier(rpc)
+            record = verifier.verify(cid, v2[cid][0])
+            if record['status'] == 'verified':
+                cache.store(record)
+            out[record['status']] += 1
+        ended = [c for c in old if todo[c][1] < now]
+        out['pending'] += len(old) - len(ended)
+        latest = int(rpc.call('eth_blockNumber'), 16) if ended else None
+        for n, cid in enumerate(ended):
+            if n >= LEGACY_SETTLEMENTS_PER_RUN:
+                out['pending'] += len(ended) - n
+                out['complete'] = False
+                break
+            tokens = [str(x) for x in todo[cid][0]]
+            hint = _sealed_hint(vike, cid)
+            if not hint:
+                vike.get('replay settlement', f'/v1/polymarket/settlements/{cid}', fresh=True, outcome_cids={cid})
+                hint = _sealed_hint(vike, cid)
+            if not hint:
+                out['pending'] += 1
                 continue
-            snap = json.loads(snapshot_path(t).read_text()) if snapshot_path(t).exists() else None
-            verdict = classify_instant(t, now, None if snap is None else snap['received'])
-            detail = replay_instant(vike, t, snap, state, progress) if verdict == 'replay' else {}
-            state['instants'][str(t)] = {'verdict': verdict} | detail
-            out['instants'][datetime.fromtimestamp(t, timezone.utc).date().isoformat()] = state['instants'][str(t)]
-            state_save(state)
-        out['settlement'] = settle(vike, state, now, progress)
-        state_save(state)
-        out['next_snapshot'] = take_snapshot(vike, now, progress)
-    except Stop as exc:
-        out['stopped'] = str(exc)
-    state_save(state)
+            record = legacy.fetch_record(cid, tokens, vike_get=None, rpc=rpc, latest_block=latest, stored_hint=[hint])
+            if record['status'] == 'verified':
+                cache.store(record)
+                out['verified'] += 1
+            else:
+                out['pending'] += 1
+    except (Stop, RuntimeError) as exc:                          # a refusal or a transport failure: stop once, never loop
+        progress(f'settlement stopped, the rest stays pending: {exc}')
+        out |= {'complete': False, 'stopped': str(exc)}
+    finally:
+        rpc.close()
+    return out
+
+
+def _sealed_hint(vike: Vike, cid: str):
+    """The latest provider row that names a resolution block. It only says where to look and proves nothing."""
+    found = None
+    for line in vike.sealed.read_text().splitlines() if vike.sealed.exists() else []:
+        try:
+            row = json.loads(line)
+        except ValueError:
+            continue
+        if row.get('condition_id') == cid and row.get('resolved_block'):
+            found = row
+    return found
+
+
+def settle(vike: Vike, now: float, progress=print) -> dict:
+    """Every position without a proof, whatever happened to it in an earlier run."""
+    wanted = {}
+    for positions in accounts(store.journals(DIR)).values():
+        for p in positions:
+            wanted[p['cid']] = (None, 0)
+    if not wanted:
+        return {'due': 0}
+    rows = {r['cid']: r for record in store.journals(DIR) for r in record.get('rows', [])}
+    return verify_conditions(vike, {c: ((rows[c]['token_a'], rows[c]['token_b']), rows[c]['end_ts']) for c in wanted}, now, progress)
+
+
+# --- run ----------------------------------------------------------------------------------------------------------------------
+def run(now: float | None = None, progress=print) -> dict:
+    from . import replay_eval, replay_status
+    now = now or time.time()
+    out: dict = {}
+    with store.lock(DIR):
+        store.journals(DIR)                       # a changed or missing frozen file stops everything before any request
+        vike = Vike('replay')
+        steps = (('settlement', lambda: settle(vike, now, progress)), ('instants', lambda: replay_due(vike, now, progress)),
+                 ('next_snapshot', lambda: take_snapshot(vike, now, progress)),
+                 ('evaluation', lambda: replay_eval.run_due(vike, now, progress)))
+        for name, step in steps:
+            try:
+                out[name] = step()
+            except Stop as exc:
+                out.setdefault('stopped', {})[name] = str(exc)
+            except Exception as exc:              # reported, never swallowed: the next steps still run
+                out.setdefault('errors', {})[name] = f'{type(exc).__name__}: {exc}'
+        out['report'] = str(replay_status.write(now, out))
     return out
 
 
 def status() -> dict:
-    state = state_load()
-    out = {'instants_processed': len(state['instants']),
-           'verdicts': {v: sum(i['verdict'] == v for i in state['instants'].values()) for v in {i['verdict'] for i in state['instants'].values()}},
-           'accounts': {}}
-    for key, book in state['positions'].items():
-        done = [p for p in book.values() if p['payoff'] is not None]
-        claimed = [p for p in book.values() if p['payoff'] is None and p.get('settlement') == 'provider_reported_not_verifiable'
-                   and p.get('provider_payouts')]
-        out['accounts'][key] = {'positions': len(book), 'settled_verified': len(done), 'pending': len(book) - len(done),
-                                'pending_with_provider_result_unverified': len(claimed),
-                                'unverified_net_usd_not_counted': round(sum(
-                                    p['shares'] * (p['provider_payouts'][0 if p['side'] == 'A' else 1] > 0) - p['cost'] for p in claimed), 2),
-                                'net_settled_usd': round(sum(p['shares'] * p['payoff'] - p['cost'] for p in done), 2),
-                                'committed_pending_usd': round(sum(p['cost'] for p in book.values() if p['payoff'] is None), 2)}
-    return out
+    from . import replay_status
+    return replay_status.summary(time.time())

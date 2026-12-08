@@ -10,6 +10,10 @@ reproducible, economically meaningful advantage? A negative answer is a valid re
   JSON-RPC is carried by POST, so it lives apart from http.py. It may call only eth_blockNumber, eth_getLogs,
   eth_getBlockByNumber, eth_getTransactionReceipt, only on the endpoint in POLYGON_RPC_URL, with no key, signing or
   wallet. A test proves it refuses every other method.
+- Owner brief 2026-12-08 (Protocol V2 settlement verification): `RpcClient.contract_read` may send `eth_call` only for the view functions listed in
+  `CONTRACT_READS` (`PositionManager.getPayout` and `moduleById`; `getResult` and the `result` getter of BinaryModule and NegRiskModule), on those
+  addresses, with checked arguments, at a numbered block, with no sender, value or gas. `RpcClient.call` still refuses `eth_call`. No arbitrary contract
+  or function. Tests prove the refusals. A settlement needs this chain evidence (or the legacy resolution log); a provider answer alone never settles.
 - Owner decision 2026-11-28: `ingestion/ws.py` may connect only to
   `wss://ws-subscriptions-clob.polymarket.com/ws/market`, for public market subscriptions only. It may send only
   public subscribe, unsubscribe and PING messages. No credentials, user channels, signing or financial operations.
@@ -33,7 +37,11 @@ reproducible, economically meaningful advantage? A negative answer is a valid re
   public domain) are allowlisted GET only, no key. Assessment: `reports/vike_expanded_research/weather_data_source_assessment.md`. Quota is read from the
   response headers; no account route is allowlisted.
 - Never route around a block (403/451, geoblock, terms, rate limit). No VPN or proxy tricks.
-- No paid services. Storage and download budget: 5 GB unless the owner raises it explicitly.
+- No paid services. Zero spend.
+- Resource budget: the owner activated the `research` profile (`config/resource_profiles.yaml`, record `data/resource_profile.json`,
+  2026-12-05): cumulative downloads at most 50 GB, active research storage at most 10 GB, at most 5 GB a UTC day and 2 GB a session, temporary raw data
+  older than 30 days eligible for review, protected records never removed by age. These are ceilings, not targets, and authorise no download or purchase
+  by themselves. Without an activated record the original 5 GB profile applies.
 - No background daemons. Paper observation runs in the foreground and is started by hand.
 - Do not publish the project or create a remote repository without being asked.
 - Never call a wallet an insider. Say "abnormal activity" or "potentially informed trading".
@@ -54,6 +62,12 @@ reproducible, economically meaningful advantage? A negative answer is a valid re
 - New dataset => new splits, new holdout, new pre-registration.
 - Do not use `volume_usd` from the sample's markets.csv (it contradicts the trade tape).
 - Do not read outcome columns with type-guessing CSV readers ("Yes"/"No" become booleans).
+
+## Daily replay (VIKE-REPLAY-1)
+- One foreground command, `scripts/vike_research.py replay`, started by hand. Universes and instant journals are write-once. Never backfill a missed day.
+- Amendments: `reports/vike_replay_readiness/registration_amendments.yaml`. Weather and culture accounts stay separate. No coefficient, threshold,
+  portfolio parameter or probability band changes on interim results. R_W and R_C are computed once, at the registered points.
+- Temperature series are admitted only through `config/weather_series_rules.json`; a rule change needs a dated amendment.
 
 ## Engineering
 - Every bug found gets a regression test. Run `.venv/bin/python -m pytest -q` before committing.

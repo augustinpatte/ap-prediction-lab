@@ -59,6 +59,15 @@ def _client(label, cache):
     return accounted_client(Config(ROOT), label, 20_000_000, 0.5 if 'iem' in label else 1.0)
 
 
+def write_cache(path, text: str) -> None:
+    """All or nothing: a half file left by an interrupted run would be read back as the answer."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    partial = path.with_name(path.name + '.part')
+    with gzip.open(partial, 'wt') as f:
+        f.write(text)
+    partial.replace(path)
+
+
 def _check_range(start: date, end: date):
     if start <= SEALED[1] and end >= SEALED[0]:
         raise PermissionError(f'{start}..{end} touches the sealed period: weather values for it are not requested')
@@ -79,9 +88,7 @@ def fetch_iem(station: str, start: date, end: date, report_type: str = '3') -> s
         text = c.get_text(IEM, {'station': ident, 'data': 'metar', 'sts': f'{start}T00:00Z', 'ets': f'{stop}T00:00Z', 'tz': 'UTC',
                                 'format': 'onlycomma', 'latlon': 'yes', 'report_type': report_type, 'missing': 'empty'})
     time.sleep(2.0)
-    CACHE.mkdir(parents=True, exist_ok=True)
-    with gzip.open(path, 'wt') as f:
-        f.write(text)
+    write_cache(path, text)
     return text
 
 
@@ -138,9 +145,7 @@ def fetch_forecast(station: str, where: tuple, start: date, end: date) -> dict:
         body = c.get_json(OPEN_METEO, {'latitude': where[0], 'longitude': where[1], 'hourly': VARIABLE, 'models': ','.join(MODELS),
                                        'start_date': str(start), 'end_date': str(stop), 'timezone': 'UTC', 'temperature_unit': 'celsius'})
     time.sleep(1.0)
-    CACHE.mkdir(parents=True, exist_ok=True)
-    with gzip.open(path, 'wt') as f:
-        json.dump(body, f)
+    write_cache(path, json.dumps(body))
     return body
 
 

@@ -38,8 +38,9 @@ def column(frame: pl.DataFrame, name: str) -> np.ndarray:
     return frame[name].cast(pl.Float64).fill_null(NAN).to_numpy()
 
 
-def add_weather(frame: pl.DataFrame, corrected: bool = False) -> tuple[pl.DataFrame, dict]:
-    """W1 probability and standard error of every weather row."""
+def add_weather(frame: pl.DataFrame, corrected: bool = False, failures: dict | None = None) -> tuple[pl.DataFrame, dict]:
+    """W1 probability and standard error of every weather row. With `failures`, a station whose data cannot be obtained or read is
+    recorded there and gets no W1 prediction instead of stopping the run (daily replay)."""
     data, dists = {}, {}
     ph, se, info = [], [], {'no_distribution': 0}
     for r in frame.iter_rows(named=True):
@@ -50,8 +51,15 @@ def add_weather(frame: pl.DataFrame, corrected: bool = False) -> tuple[pl.DataFr
         key = (r['station'], r['obs_date'])
         if key not in dists:
             if r['station'] not in data:
-                data[r['station']] = weather.station_data(r['station'], r['unit'], corrected)
-            dists[key] = weather.predictive(*data[r['station']], date.fromisoformat(r['obs_date']), r['unit'])
+                try:
+                    data[r['station']] = weather.station_data(r['station'], r['unit'], corrected)
+                except Exception as exc:                          # W1 only: no other model reads this data
+                    if failures is None:
+                        raise
+                    failures[r['station']] = exc
+                    data[r['station']] = None
+            dists[key] = None if data[r['station']] is None else \
+                weather.predictive(*data[r['station']], date.fromisoformat(r['obs_date']), r['unit'])
         d = dists[key]
         if d is None:
             info['no_distribution'] += 1

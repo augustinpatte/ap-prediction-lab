@@ -7,7 +7,10 @@ therefore deliberately tiny and hard-limited:
   * Only the endpoint in the POLYGON_RPC_URL environment variable (or an explicit constructor argument) is used.
     https only, no user:password in the URL, no redirects. Free endpoints often put an access token in the URL
     path: that token is never logged or written to disk (see redact()).
-  * No signing, no keys, no wallet, no eth_sendRawTransaction, no eth_call, no state change of any kind.
+  * No signing, no keys, no wallet, no eth_sendRawTransaction, no state change of any kind.
+  * eth_call is NOT on the method list. The one exception (owner brief 2026-12-08, Protocol V2 settlement) is
+    contract_read(): view functions named in CONTRACT_READS, on those exact contracts only, with fixed argument shapes,
+    at a numbered block, with no sender, value or gas field. See reports/vike_replay_readiness/.
   * Pacing and a byte budget like http.py. 403, 429 and 451 are never routed around.
 
 ASSUMPTION (unverified until a probe is run): the chosen endpoint serves eth_getLogs over block ranges of the
@@ -39,6 +42,30 @@ class RpcRefused(RuntimeError):
     pass
 
 
+class RpcReverted(RuntimeError):
+    """A contract view call that the contract itself rejected (for example an array index that does not exist)."""
+
+
+# Polymarket Protocol V2 on Polygon (proxy addresses). Read 2026-12-08 from docs.polymarket.com/resources/contracts and
+# github.com/Polymarket/polymarket-v2-external at 741f8bb (README); the module routing is re-checked on chain by every run.
+POSITION_MANAGER = "0x006f54f7f9a22e0000cc2ab60031000000ae9fef"
+BINARY_MODULE = "0x1000008dd9001b968442c1000017eae6e0da00ba"
+NEGRISK_MODULE = "0x200000900045e3b6259600682756002200028933"
+NOMINAL_AMOUNT = 1_000_000          # one share; getPayout of it is the result numerator itself
+
+# (contract, signature) -> checks on the integer arguments. Anything not listed is refused before any I/O.
+CONTRACT_READS = {
+    (POSITION_MANAGER, "getPayout(uint256,uint256)"): (lambda a: 0 <= a < 2 ** 256, lambda a: a == NOMINAL_AMOUNT),
+    (POSITION_MANAGER, "moduleById(uint256)"): (lambda a: a in (1, 2),),
+    # ConditionId is bytes31: left-aligned in its word, so the low byte of the word is zero.
+    (BINARY_MODULE, "getResult(bytes31)"): (lambda a: 0 <= a < 2 ** 256 and a & 0xff == 0 and a >> 248 == 1,),
+    (NEGRISK_MODULE, "getResult(bytes31)"): (lambda a: 0 <= a < 2 ** 256 and a & 0xff == 0 and a >> 248 == 2,),
+    # The public mapping getter: tells a directly stored result from one that getResult derives from sibling outcomes.
+    (BINARY_MODULE, "result(bytes31,uint256)"): (lambda a: 0 <= a < 2 ** 256 and a & 0xff == 0 and a >> 248 == 1, lambda a: a in (0, 1)),
+    (NEGRISK_MODULE, "result(bytes31,uint256)"): (lambda a: 0 <= a < 2 ** 256 and a & 0xff == 0 and a >> 248 == 2, lambda a: a in (0, 1)),
+}
+
+
 class _RpcLogFilter(logging.Filter):
     """Hide an endpoint in httpx request logs, which otherwise include the full URL at INFO."""
     def __init__(self, url, label):
@@ -51,6 +78,14 @@ class _RpcLogFilter(logging.Filter):
         if isinstance(record.args, tuple):
             record.args = tuple(str(a).replace(self.url, self.label) if self.url in str(a) else a for a in record.args)
         return True
+
+
+def _is_revert(data) -> bool:
+    try:
+        error = json.loads(data).get("error")
+        return isinstance(error, dict) and (error.get("code") == 3 or "revert" in str(error.get("message", "")).lower())
+    except (ValueError, AttributeError):
+        return False
 
 
 def redact(url: str) -> str:
@@ -104,6 +139,22 @@ class RpcClient:
     def call(self, method: str, params: list | None = None):
         if method not in ALLOWED_METHODS:                 # refusal happens before any I/O
             raise ForbiddenMethod(f"{method} is not on the read-only allowlist {sorted(ALLOWED_METHODS)}")
+        return self._send(method, params or [])
+
+    def contract_read(self, contract: str, signature: str, args: list, block: int) -> str:
+        """One allowlisted view function at a numbered block. Returns the raw hex answer; RpcReverted if the contract refuses."""
+        key = (str(contract).lower(), signature)
+        checks = CONTRACT_READS.get(key)
+        if checks is None:
+            raise ForbiddenMethod(f"contract read not on the allowlist: {signature}")
+        if (len(args) != len(checks) or any(not isinstance(a, int) or isinstance(a, bool) or not ok(a) for a, ok in zip(args, checks))
+                or not isinstance(block, int) or isinstance(block, bool) or block <= 0):
+            raise ForbiddenMethod(f"arguments outside the allowed shape for {signature}")
+        data = "0x" + keccak256(signature.encode())[:4].hex() + "".join(f"{a:064x}" for a in args)
+        return self._send("eth_call", [{"to": key[0], "data": data}, hex(block)])
+
+    def _send(self, method: str, params: list):
+        """Transport only. Reached from call() and contract_read(), which do the refusing."""
         with self._lock:
             now = time.monotonic()
             slot = max(now, self._next)
@@ -112,7 +163,7 @@ class RpcClient:
             rid = self._id
         if slot > now:
             time.sleep(slot - now)
-        body = {"jsonrpc": "2.0", "id": rid, "method": method, "params": params or []}
+        body = {"jsonrpc": "2.0", "id": rid, "method": method, "params": params}
         try:
             with self._body_lock:
                 with self._lock:
@@ -141,6 +192,8 @@ class RpcClient:
             raise
         if r.status_code in (401, 403, 410, 429, 451):
             raise RpcRefused(f"HTTP {r.status_code} from {self.label}. Not retried, not bypassed.")
+        if method == "eth_call" and _is_revert(data):       # some endpoints answer 400, others 200
+            raise RpcReverted(f"the contract rejected the view call ({self.label})")
         if r.is_error or r.is_redirect:
             try:
                 detail = json.loads(data).get('error', {})

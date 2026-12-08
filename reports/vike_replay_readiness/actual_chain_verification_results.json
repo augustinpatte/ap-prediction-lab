@@ -1,0 +1,93 @@
+{
+ "binary_module": {
+  "counts": {
+   "events_read": 5,
+   "fractional": 0,
+   "receipt_matches": 5,
+   "state_equals_event": 5,
+   "stored_directly": 5,
+   "verified": 5
+  },
+  "public_examples": [
+   {
+    "block": 98690415,
+    "result": [
+     0,
+     1000000
+    ],
+    "transaction": "0x9421d22f4291cafc04c919bdfde0ee7f5af20ac634725021a382a4438d4cf071"
+   },
+   {
+    "block": 98690415,
+    "result": [
+     0,
+     1000000
+    ],
+    "transaction": "0x9421d22f4291cafc04c919bdfde0ee7f5af20ac634725021a382a4438d4cf071"
+   },
+   {
+    "block": 98690415,
+    "result": [
+     0,
+     1000000
+    ],
+    "transaction": "0x9421d22f4291cafc04c919bdfde0ee7f5af20ac634725021a382a4438d4cf071"
+   }
+  ]
+ },
+ "cross_check_with_station_reports": {
+  "events": 8,
+  "events_with_0_yes_range": 1,
+  "events_with_1_yes_range": 7,
+  "station_maximum_inside_the_yes_range": 7
+ },
+ "endpoint": "polygon-mainnet.g.alchemy.com",
+ "module_routing_confirmed_on_chain": {
+  "binary": true,
+  "negrisk": true
+ },
+ "negrisk_temperature": {
+  "conditions": 88,
+  "derived_from_sibling_results": 4,
+  "pending": 11,
+  "stored_directly": 73,
+  "verified": 77
+ },
+ "never_resolved_identifier_status": "pending",
+ "pinned_block": 98690429,
+ "resolution_events": [
+  {
+   "block": 98481677,
+   "direct_log": true,
+   "log_matches_state": true,
+   "receipt_matches": true,
+   "transaction": "0x296358100d60e208ebc10defbfda814ca7f0780788fb1f448e445972f96c975c"
+  },
+  {
+   "block": 98424268,
+   "direct_log": true,
+   "log_matches_state": true,
+   "receipt_matches": true,
+   "transaction": "0x88973037ce2932a2181da8038f2961edd89827baf054d7e454bd6348bae709f0"
+  },
+  {
+   "block": 98521824,
+   "direct_log": true,
+   "log_matches_state": true,
+   "receipt_matches": true,
+   "transaction": "0x163cff789e790395a047a9dea6b5f562daeeb2421966e7f8f4756795f32154b1"
+  }
+ ],
+ "rpc": {
+  "bytes": 736507,
+  "requests": 470
+ },
+ "run_utc": "2026-12-08T14:48:57+00:00",
+ "sample": {
+  "dates": [
+   "2026-12-03",
+   "2026-12-06"
+  ],
+  "events": 8
+ }
+}
