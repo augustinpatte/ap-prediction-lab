@@ -39,14 +39,20 @@ def listing(v: Vike, query: str, *, max_pages: int, closed: bool, until_end_ms: 
     return out
 
 
+# The historical samples (VIKE-EXP-1 decision table, preflight picks) are rebuilt from the listing pages cached BEFORE this instant.
+# Pages cached by the daily replay and by technical checks from 2026-12-09 on are never read back into them, so a frozen decision
+# table keeps reproducing whatever the daily command caches (amendment REPLAY-1-A17).
+HISTORICAL_CACHE_UNTIL = '2026-12-09'
+
+
 def cached_listings() -> dict:
-    """condition_id -> listing row (+ the query words that found it), from every cached listing page."""
+    """condition_id -> listing row (+ the query words that found it), from the listing pages cached before HISTORICAL_CACHE_UNTIL."""
     out = {}
     for path in sorted((STATE / 'cache').glob('markets__*.json.gz')):
         with gzip.open(path, 'rt') as f:
             d = json.load(f)
         query = d['params'].get('query')
-        if query is None:
+        if query is None or d.get('utc', '') >= HISTORICAL_CACHE_UNTIL:
             continue
         for r in d['body']:
             out.setdefault(r['condition_id'], r | {'queries': set()})['queries'].add(query)

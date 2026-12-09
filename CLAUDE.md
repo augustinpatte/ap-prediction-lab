@@ -68,6 +68,9 @@ reproducible, economically meaningful advantage? A negative answer is a valid re
 - Amendments: `reports/vike_replay_readiness/registration_amendments.yaml`. Weather and culture accounts stay separate. No coefficient, threshold,
   portfolio parameter or probability band changes on interim results. R_W and R_C are computed once, at the registered points.
 - Temperature series are admitted only through `config/weather_series_rules.json`; a rule change needs a dated amendment.
+- Listing discovery (culture and weather) goes through `vike_research/listing.py` only (A17): never rely on a bare first page or on the provider's tie-break
+  at offset 0; a word or city not shown complete is recorded, never guessed. A weather city-date without a parent event id is not admitted.
+- The 10 GB active-storage ceiling is checked by every request (`vike_research/storage.py`). The replay never deletes data; at the ceiling it stops and the owner decides.
 
 ## Engineering
 - Every bug found gets a regression test. Run `.venv/bin/python -m pytest -q` before committing.

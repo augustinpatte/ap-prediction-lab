@@ -16,6 +16,9 @@ from ..em2.economics import ceiling
 
 CAPITAL, MIN_SHARES, VALID = 1000.0, 5.0, (0.02, 0.98)
 SEED, B = 20261208, 2000
+# Amendment REPLAY-1-A17: a descriptive stress at five times the assumed 1% coefficient (5%), on the same acquisitions. Same shares,
+# same prices; only the fee of the cost and of the net result changes. It selects nothing and enters no test.
+FEE_STRESS = (5.0, 0.0)
 
 
 def signals(frame: pl.DataFrame, model: str, actual_books: bool = False) -> list[dict]:
@@ -121,7 +124,8 @@ def summary(positions: list) -> dict:
     out = {'positions': len(positions), 'settled': len(settled), 'pending': len(positions) - len(settled)}
     if not settled:
         return out
-    scenarios = {'base': (1.0, 0.0), 'no_fees': (0.0, 0.0), 'double_fees': (2.0, 0.0), 'one_tick_worse': (1.0, 0.01), 'two_ticks_worse': (1.0, 0.02)}
+    scenarios = {'base': (1.0, 0.0), 'no_fees': (0.0, 0.0), 'double_fees': (2.0, 0.0), 'one_tick_worse': (1.0, 0.01), 'two_ticks_worse': (1.0, 0.02),
+                 'fee_5x': FEE_STRESS}
     for name, (mult, worse) in scenarios.items():
         pnl, cost = map(np.array, zip(*[_pnl(p, mult, worse) for p in settled]))
         out[name] = {'net_usd': float(pnl.sum()), 'cost_usd': float(cost.sum()), 'return_per_dollar': float(pnl.sum() / cost.sum())}

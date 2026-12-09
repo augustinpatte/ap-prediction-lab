@@ -15,7 +15,7 @@ from . import ROOT
 
 OUT = ROOT / 'reports/vike_replay_readiness'
 NAMES = {POSITION_MANAGER: 'PositionManager', BINARY_MODULE: 'BinaryModule', NEGRISK_MODULE: 'NegRiskModule'}
-NEW_TEST_FILES = ('test_settlement_v2', 'test_vike_replay', 'test_vike_replay_acceptance', 'test_rpc_client')
+NEW_TEST_FILES = ('test_settlement_v2', 'test_vike_replay', 'test_vike_replay_acceptance', 'test_vike_replay_final', 'test_vike_listing', 'test_rpc_client')
 
 
 def read(path):
@@ -264,7 +264,7 @@ def commands() -> str:
         '',
         '## Once, before the first daily run',
         '',
-        'After 00:00 UTC on 2026-12-09 (01:00 in Paris):',
+        'After the registration amendment REPLAY-1-A17 (any time; the quota reset of 2026-12-09 has passed):',
         '', '```', '.venv/bin/python scripts/vike_research.py preflight', '```',
         '',
         'About 25 Vike requests. It looks at both books and the rule text of new-system temperature markets from days that are not part '
@@ -292,7 +292,9 @@ def commands() -> str:
         '| `"stopped": ... refused` or `BLOCKED` | a data provider said no | do not retry; tell Claude |',
         '| `"errors"` | something broke in one step | paste it to Claude; the other steps still ran |',
         '| `NOT written: no temperature market is listed yet` | run too early for that day | run again later, before 13:45 UTC |',
-        '| `Temperature series left out` | a contract rule changed | tell Claude; do not edit anything |',
+        '| `Temperature series left out` | a contract rule changed, or the market has no parent event yet (`parent_identity_missing`), or its list could not be shown complete (`listing_incomplete`) | nothing if only a few; tell Claude if many cities, day after day |',
+        '| `NOT shown complete` (listing discovery) | for some culture words the list could not be read to the 24-hour and 7-day dates within the request budget; the day is kept and the gap is recorded | tell Claude if it repeats |',
+        '| `active storage ceiling` | the data folder is within 64 MB of the 10 GB limit; nothing more is requested and nothing is deleted | tell Claude; you decide what may be freed |',
         '| `changed or removed` / `differs from the snapshot` | a frozen file was altered | stop and tell Claude |',
         '',
         '## Looking without any request',
@@ -319,8 +321,8 @@ def acceptance(chain: dict, t: dict, pre) -> str:
         '# Acceptance: is the daily paper-research system ready?',
         '',
         ('**Preflight passed: ready for its first authorised daily run.**' if passed else
-         '**Yes, preflight can be run after the next UTC quota reset (00:00 UTC on 2026-12-09). The daily replay may start only if it '
-         'passes; the command enforces this.**'),
+         '**Yes, preflight can be run now (amendment REPLAY-1-A17 is in place and the quota has reset). The daily replay may start only if it '
+         'passes; the command enforces this.** See `final_listing_correction.md`.'),
         '',
         '## Verified',
         '',
@@ -341,14 +343,81 @@ def acceptance(chain: dict, t: dict, pre) -> str:
         '',
         '* Everything listed under assumptions in `protocol_v2_verification.md`, limits in `replay_defect_audit.md` and fees in '
         '`fee_assumption_audit.md`.',
-        '* The daily request need fits the 200 a day cap of the replay phase. Estimated, not measured.',
+        '* The daily request need fits the 300 a day cap of the replay phase (raised from 200 by A17 because listing pages are counted). Estimated, not measured.',
         '',
         '## Not done',
         '',
-        '* No preflight, no replay, no reserved quote or outcome requested.',
+        f'* No preflight, no replay, no reserved quote or outcome requested. The only requests since the registration amendments were the {(read(OUT / "listing_pagination_check.json") or {}).get("requests", 0)} of the listing check (A17).',
         '* The full daily command has NOT run on live data.',
         '* Combinatorial (module 3) markets are not supported and not admitted.',
         '* Nothing was pushed or merged. No money was spent.',
+    ]) + '\n'
+
+
+def final_correction(t: dict) -> str:
+    """The A17 report: every number comes from a result file, the manifest or the test results."""
+    check = read(OUT / 'listing_pagination_check.json')
+    manifest = read(ROOT / 'config/vike_replay_binding.json')
+    pre = read(OUT / 'v2_preflight.json')
+    previous = manifest['superseded'][-1]
+    cut = check['first_page_only_culture_words']
+    live = read(OUT / 'listing_reader_live_check.json')
+    edges = live['edge_group_confirmation']
+    confirmed = [w for w, e in edges.items() if e.get('independent_page_same_members') or e.get('size_matches_positions')]
+    biggest = max(edges.values(), key=lambda e: e['edge_group_rows'])
+    return '\n'.join([
+        '# Final listing correction (amendment REPLAY-1-A17)',
+        '',
+        f"Written {manifest['bound_utc']}, before preflight, before any replay instant and before any reserved quote or outcome was read.",
+        '',
+        '## What was wrong',
+        '',
+        f"The daily snapshot read one page of 100 listing rows per culture word. In the technical check ({check['requests']} requests, "
+        f"markets route only, {check['utc_date']}) {cut['full_page_of_100']} of {cut['words']} words filled the page, and "
+        f"{len(cut['full_page_not_reaching_the_24h_end_date'])} of them ({', '.join(cut['full_page_not_reaching_the_24h_end_date'])}) ended "
+        'the page long before the 24-hour end date: markets that qualify were never seen.',
+        '',
+        'The provider documents offset pagination, but the check showed that the first page does not follow the documented tie-break among '
+        'equal end dates, so a plain offset loop sees a market twice and misses another. A group of equal end dates is therefore accepted only '
+        'when one page shows it between a later and an earlier end date (or at the top, or in the short page that ends the list). '
+        f"Order by end date held on every page: {check['order_by_end_date_newest_first_on_every_page']}.",
+        '',
+        'Live check of the reader itself (`listing_reader_live_check.json`): '
+        f"{len(confirmed)} of {len(edges)} groups cut by the first page's edge were read whole and confirmed by an independent page or by "
+        f"the count of end-date positions; the largest was {biggest['edge_group_rows']} rows of one end date (the first page alone showed "
+        f"{biggest['first_page_alone_showed']}). Complete: {sum(bool(e['complete']) for e in edges.values())} of {len(edges)}.",
+        '',
+        '## What changed',
+        '',
+        '* `listing.py`: bounded gallop and bisect to the zone, forward reading with one-row overlap, faults recorded, a request budget '
+        '(60 listing requests for the culture words and 12 per word; 30 and 3 for weather), no page read twice. A group of 99 rows or more is '
+        'read by the documented condition-id order and accepted only if the ids come out strictly ascending.',
+        '* Weather: the same reader, zone of the target date. Not a confirmed loss today (the date sat inside the first page), but the old '
+        'read could not have told.',
+        '* Weather events without a parent event id are rejected; no alternative is registered.',
+        '* The binding now covers every selection, dataset, model, evaluation and settlement module and its runtime dependencies, and the policy '
+        f"constants of this amendment ({len(manifest['files'])} bound files). Previous fingerprint retained: `{previous['fingerprint']}`.",
+        '* The 10 GB active-storage ceiling is checked by every request; nothing is deleted.',
+        '* Fee stress at 5% (five times the assumed 1%) on the same acquisitions, descriptive only.',
+        '* The replay daily request cap goes from 200 to 300 because listing pages are counted.',
+        '',
+        '## Unchanged',
+        '',
+        'Model coefficients, primary hypotheses, acquisition thresholds, portfolio allocation, the 14 paper accounts, the campaign dates and the '
+        'evaluation requirements. The four-per-event limit, the identity exclusions and the hash orders.',
+        '',
+        '## Verified offline',
+        '',
+        f"* {t['tests'] - t['failures'] - t['errors'] - t['skipped']} tests pass, {t['failures'] + t['errors']} fail, {t['skipped']} skipped.",
+        f"* New tests: {t['files'].get('test_vike_listing', 0)} for the reader against a provider that reproduces the observed quirk, "
+        f"{t['files'].get('test_vike_replay_final', 0)} for discovery in the snapshot, parent identity, storage, fee stress, binding and the "
+        'historical hash.',
+        '* The frozen VIKE-EXP-1 decision table (hash 4d602b16...529bc) and its four signal hashes reproduce offline with the network blocked.',
+        '',
+        '## Not done',
+        '',
+        f"* Preflight: {'passed' if pre and pre.get('passed') else 'not run yet'}. No replay. No reserved quote or outcome requested.",
+        '* The new reader has run against the real provider only in the technical check, not yet as part of a daily snapshot.',
     ]) + '\n'
 
 
@@ -359,7 +428,8 @@ def build() -> list:
     files = {'protocol_v2_verification.md': protocol(chain), 'replay_defect_audit.md': audit(pre),
              'regression_test_results.md': test_report(t), 'daily_operational_commands.md': commands(),
              'acceptance_report.md': acceptance(chain, t, pre),
-             'fee_assumption_audit.md': fees(read(OUT / 'fee_documentation_read.json'))}
+             'fee_assumption_audit.md': fees(read(OUT / 'fee_documentation_read.json')),
+             'final_listing_correction.md': final_correction(t)}
     for name, text in files.items():
         assert chr(0x2014) not in text, f'long dash in {name}'
         (OUT / name).write_text(text)

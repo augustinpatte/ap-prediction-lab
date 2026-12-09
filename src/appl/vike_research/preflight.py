@@ -107,7 +107,7 @@ def run(vike: Vike | None = None, progress=print) -> dict:
     pinned = rules.baseline()
     chosen = pick(cached_listings().values(), sample.guards(), pinned)
     counts: collections.Counter = collections.Counter()
-    series, stopped, by_date = {}, None, {}
+    series, stopped, by_date, parents = {}, None, {}, {}
     try:
         for target, by_city in chosen.items():
             t = sample.decision_ts(target - timedelta(days=1))
@@ -137,6 +137,7 @@ def run(vike: Vike | None = None, progress=print) -> dict:
                 series[city] = 'no V2 market of the date in the cached listings'
                 continue
             meta = vike.get(f'preflight rules {city}', f"/v1/polymarket/markets/{latest[city]['condition_id']}")
+            parents[city] = bool(meta and meta[0].get('event_id') is not None)       # A17: a daily city-date without it is left out
             try:
                 if not meta:
                     raise rules.RulesChanged('no market description available')
@@ -154,7 +155,8 @@ def run(vike: Vike | None = None, progress=print) -> dict:
                      'by_date': {d: {k: c[k] for k in ('contracts', 'paired_decision', 'paired_execution')} for d, c in by_date.items()}}
            | {k: summary(k) for k in ('quote_a', 'quote_b', 'execution_a', 'execution_b', 'paired_decision', 'paired_execution',
                                       'quotes_mirror', 'execution_mirror', 'execution_sizes_mirror')},
-           'rules': {'confirmed': sum(v == 'rules_confirmed' for v in series.values()), 'cities': len(pinned), 'by_city': series}}
+           'rules': {'confirmed': sum(v == 'rules_confirmed' for v in series.values()), 'cities': len(pinned), 'by_city': series,
+                     'parent_event_id_present': {'true': sum(parents.values()), 'checked': len(parents), 'by_city': parents}}}
     out['failures'] = failures(out, pinned)
     out['passed'] = not out['failures']
     OUT.parent.mkdir(parents=True, exist_ok=True)

@@ -25,8 +25,8 @@ import polars as pl
 
 from ..ingestion.http import AccessRefused
 from ..multi_strategy import settlement_v2
-from . import ROOT, STATE, culture, dataset, discovery, economics, models, quotes, rules, sample, store, weather
-from .client import Stop, Vike
+from . import ROOT, STATE, culture, dataset, discovery, economics, listing, models, quotes, rules, sample, storage, store, weather
+from .client import Stop, Vike, day_ms
 
 DIR = STATE / 'replay'
 REAL_DIR = DIR                      # only runs on the real campaign folder are written to the committed registry
@@ -37,6 +37,10 @@ SPREAD1_MAX = 0.02                          # EM1 economic pilot: half-spread of
 DAY = 86_400
 CULTURE_QUERIES = discovery.CULTURE_WORDS
 METADATA_PER_RUN = 60
+# Listing requests of one snapshot (amendment A17): a ceiling for the culture words together, a ceiling for the temperature cities
+# together, and one per query. A budget that runs out leaves the rest of that discovery flagged incomplete, never silently short.
+LISTING_PER_RUN = {'weather': 30, 'culture': 60}
+LISTING_PER_QUERY = {'weather': 3, 'culture': 12}
 LEGACY_SETTLEMENTS_PER_RUN = 40
 FIELDS = ('cid', 'study', 'event_id', 'category', 'horizon', 't', 'end_ts', 'token_a', 'token_b', 'city', 'obs_date', 'lo', 'hi', 'unit',
           'p', 'bid', 'ask', 'b_bid', 'b_ask') + tuple(f'{x}:{m}' for m in ('W1', 'C1', 'EM1', 'EM2-MF-0') for x in ('p', 'se'))
@@ -105,16 +109,25 @@ def admissible(row: dict, registry, seen_c, seen_t, *, event_id=None) -> str | N
 
 
 # --- universe -----------------------------------------------------------------------------------------------------------------
-def weather_universe(vike: Vike, t: int, guards, refuse) -> tuple[list, dict, str | None]:
+def weather_universe(vike: Vike, t: int, guards, refuse, discovery_log: dict | None = None) -> tuple[list, dict, str | None]:
     day = day_of(t)
     stamp, target = day.isoformat(), day + timedelta(days=1)
+    zone = [(day_ms(target), day_ms(target + timedelta(days=1)))]          # every market of a date ends 12:00 UTC on its slug date
     pinned, rows, series, partial = rules.baseline(), [], {}, None
+    budget, log = listing.Budget(LISTING_PER_RUN['weather']), discovery_log if discovery_log is not None else {}
     for city in sorted(pinned, key=lambda c: hashlib.sha256(f'{stamp}:{c}'.encode()).hexdigest()):       # a stop favours no city
         try:
-            got = vike.get(f'snapshot weather {city} {stamp}', '/v1/polymarket/markets',
-                           {'query': f'highest temperature {city.replace("-", " ")}', 'limit': 100}, fresh=True)
+            seen = listing.read(vike, f'snapshot weather {city} {stamp}', f'highest temperature {city.replace("-", " ")}', zone,
+                                budget=budget, max_requests=LISTING_PER_QUERY['weather'])
+            log[city] = seen.summary() | {'rows_in_zone': len(seen.rows)}
+            if seen.stopped:
+                raise Stop(seen.stopped)
+            if not seen.complete:                       # a partial set of brackets is not an event: nothing of it is admitted
+                series[city] = 'listing_incomplete: ' + ', '.join(seen.faults)
+                refuse('weather_listing_incomplete')
+                continue
             found, listed = [], 0
-            for r in got:
+            for r in seen.rows:
                 m = sample.WEATHER_SLUG.match(r['slug'])
                 if not m or m['city'] != city or sample.slug_date(m) != target:
                     continue
@@ -141,6 +154,13 @@ def weather_universe(vike: Vike, t: int, guards, refuse) -> tuple[list, dict, st
             partial = str(exc)
             break
         parent = meta[0].get('event_id') if meta else None
+        if meta and parent is None:
+            # Amendment A17: the independence of a city-date from the protected events cannot be checked without its parent event.
+            # No alternative is registered, so none is accepted: the whole city-date is left out and counted.
+            series[city] = 'parent_identity_missing'
+            for _ in found:
+                refuse('weather_parent_identity_missing')
+            continue
         if parent is not None:
             held = [(r, admissible(r, *guards, event_id=parent)) for r, *_ in found]
             if any(reason for _, reason in held):           # one city-date is one event: nothing of it is admitted
@@ -178,22 +198,25 @@ def admitted_culture(before: int) -> dict:
     return out
 
 
-def culture_universe(vike: Vike, t: int, guards, refuse, partial: str | None) -> tuple[list, str | None]:
+def culture_universe(vike: Vike, t: int, guards, refuse, partial: str | None, discovery_log: dict | None = None) -> tuple[list, str | None]:
     """Registered culture sampling: groups (slug family, end date) in hash order, at most PER_EVENT markets of a group asked for
     metadata and at most PER_EVENT markets of an event ever admitted, each in sha256('culture:'+condition id) order."""
     day = day_of(t)
     stamp = day.isoformat()
     ends = {day + timedelta(days=d): h for h, d in culture.HORIZON_DAYS.items()}
     listed: dict = {}
-    for word in () if partial else CULTURE_QUERIES:
-        try:
-            got = vike.get(f'snapshot culture {word} {stamp}', '/v1/polymarket/markets', {'query': word, 'active': 'true', 'limit': 100}, fresh=True)
-        except Stop as exc:
-            partial = str(exc)
-            break
-        for r in got:
+    zones = [(day_ms(d), day_ms(d + timedelta(days=1))) for d in sorted(ends, reverse=True)]       # the 7-day end date, then the 24-hour one
+    budget, log = listing.Budget(LISTING_PER_RUN['culture']), discovery_log if discovery_log is not None else {}
+    for word in () if partial else sorted(CULTURE_QUERIES, key=lambda w: hashlib.sha256(f'{stamp}:{w}'.encode()).hexdigest()):
+        seen = listing.read(vike, f'snapshot culture {word} {stamp}', word, zones, budget=budget, params={'active': 'true'},
+                            max_requests=LISTING_PER_QUERY['culture'])
+        log[word] = seen.summary()
+        for r in seen.rows:
             if r.get('end_date') and sample.utc_date(r['end_date'] / 1000) in ends:
                 listed[r['condition_id']] = r
+        if seen.stopped:
+            partial = seen.stopped
+            break
     have = culture.metadata_cache()
     trained, families = culture.training_identity()
     scored_before = consumed_culture_events()
@@ -266,18 +289,19 @@ def take_snapshot(vike: Vike, now: float, progress=print) -> dict:
     def refuse(reason):
         why[reason] = why.get(reason, 0) + 1
 
-    rows, series, partial = weather_universe(vike, t, guards, refuse)
+    discovery_log: dict = {'weather': {}, 'culture': {}}
+    rows, series, partial = weather_universe(vike, t, guards, refuse, discovery_log['weather'])
     if partial is None and series and set(series.values()) == {'no_market_for_the_date'}:
         # A snapshot cannot be redone: one taken before the day's markets are listed would lose the instant's weather.
         return {'instant': t, 'status': 'NOT written: no temperature market is listed yet for that date, run again before 13:45 UTC'}
-    more, partial = culture_universe(vike, t, guards, refuse, partial)
+    more, partial = culture_universe(vike, t, guards, refuse, partial, discovery_log['culture'])
     rows += more
     if partial and not rows:
         raise Stop(partial)
     from . import binding
     received = time.time()
     store.write_once(path, {'instant': t, 'received': received, 'rows': rows, 'excluded': why, 'weather_series': series, 'incomplete': partial,
-                            'binding': binding.fingerprint()})
+                            'discovery': discovery_log, 'binding': binding.fingerprint()})
     progress(f'universe for {day_of(t)} 14:00 UTC: {len(rows)} markets; excluded {why}')
     return {'instant': t, 'rows': len(rows), 'status': 'taken' if received < t else 'TOO LATE: received after the instant'}
 
@@ -575,6 +599,7 @@ def run(now: float | None = None, progress=print) -> dict:
                     out.setdefault('errors', {})[name] = f'{type(exc).__name__}: {exc}'
         finally:
             session.close()
+        out['storage'] = storage.snapshot(vike.storage, STATE)          # amendment A17: the active-storage ceiling is checked by every request
         out['report'] = str(replay_status.write(now, out))
     return out
 

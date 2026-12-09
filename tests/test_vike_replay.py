@@ -54,6 +54,7 @@ class World:
         self.ask_b = books.get('ask_b', 0.91)
         self.describe = books.get('describe', description)
         self.fail_after = None
+        self.parent = books.get('parent', True)         # False: the provider has no parent event for temperature markets yet
 
     def markets(self):
         return [temperature_market(d) for d in self.days] + [culture_market(d) for d in self.days]
@@ -69,14 +70,14 @@ class World:
             raise C.Stop('quota exhausted')
         if path == 'markets':
             query = params['query']
-            if query.startswith('highest temperature'):
-                return [temperature_market(d) for d in self.days]
-            return [culture_market(d) for d in self.days]
+            rows = ([temperature_market(d) for d in self.days] if query.startswith('highest temperature')
+                    else [culture_market(d) for d in self.days])
+            return sorted(rows, key=lambda r: (-r['end_date'], r['condition_id']))     # the provider's order: newest end date first
         if path.startswith('markets/'):
             cid = path.split('/')[1]
             for d in self.days:
                 if cid == temperature_market(d)['condition_id']:
-                    return [{'condition_id': cid, 'description': self.describe(d)}]
+                    return [{'condition_id': cid, 'description': self.describe(d)} | ({'event_id': 7_000_000 + d.toordinal()} if self.parent else {})]
             return [{'condition_id': cid, 'category': 'pop-culture', 'event_id': int(cid[-40:], 16) % 10 ** 12, 'description': 'film'}]
         if path == 'events':
             t = int(params['from_ms']) // 1000 + quotes.BEFORE_S

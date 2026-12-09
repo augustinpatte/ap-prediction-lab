@@ -146,3 +146,76 @@ amendments:
       With R_W, the return per dollar is also reported with non-overlapping blocks of 3 and of 7 calendar days (counted from the first
       instant) resampled together, 2000 resamples, same seed. No p-value. The registered date-block test alone decides R_W.
 
+
+# Third set. Written 2026-12-09 (UTC afternoon, about 17:30), BEFORE the preflight was run, before any quote, forecast or outcome of a
+# reserved instant was read and before any replay instant was processed. No universe snapshot exists. Seen: the VIKE-EXP-1 results and,
+# for the technical check below only, listing rows of the markets route (end dates, no price, no quote, no outcome). Models,
+# coefficients, primary hypotheses, acquisition thresholds, portfolio allocation, the 14 accounts, the 60 instants, the campaign dates
+# and the evaluation requirements are unchanged. The four-markets-per-event limit, every identity exclusion and the deterministic
+# selection procedure are unchanged; only which listing rows are SEEN changes.
+  - id: REPLAY-1-A17
+    title: complete listing discovery, parent identity of weather events, wider binding, storage ceiling, descriptive 5x fee stress
+    written_utc: '2026-12-09'
+    results_seen_when_written: >
+      No quote, book, forecast, observation or outcome of a reserved instant. No outcome of any Protocol V2 market. The technical check
+      (67 requests, markets route only, all answered 200, 2026-12-09, in three steps: raw pagination probes, the first page of each culture
+      word, and live runs of the reader) read end dates and identifiers of listing rows; nothing was scored. Records:
+      reports/vike_replay_readiness/listing_pagination_check.json (generated offline by scripts/listing_check_report.py) and
+      listing_reader_live_check.json (scripts/listing_reader_check.py).
+    change:
+      listing_finding: >
+        The daily snapshot read ONE page of 100 rows per culture word. The check showed that for 7 of the 20 words (album, box office,
+        golden globe, grammy, nominated, song, tweets) the first page ends long before the 24-hour and 7-day end dates, so markets that
+        qualify were never seen. Offset pagination exists (limit at most 100, offset 0 to 10,000, newest end date first) but the first
+        page is NOT in condition-id order among equal end dates and its edge rows change between identical calls, so a naive offset loop
+        would see a market twice and miss another. The documented tie-break is therefore never relied on.
+      culture_listing: >
+        Each culture word is read with src/appl/vike_research/listing.py. Zones: the UTC date of the 7-day end and the UTC date of the
+        24-hour end. The reader locates a zone by galloping and bisecting on the end date alone, then reads forward, each page starting
+        one row before the last group of the previous page, until a row ending before the zone is on a page. A group of equal end dates
+        is accepted only when one page shows it between a later and an earlier end date, at the top of the listing, or in the short page
+        that ends it. Faults make the word incomplete and are recorded: end dates not newest first, a row without end date or identity, an
+        identity twice in a page, a page identical to another offset's page, an order contradicting an earlier page, an identity with two
+        end dates, the offset limit, the request budget. A group too big for any page (99 rows or more, as 129 rows of one end date seen in
+        the live check) is read from its first index in consecutive pages above offset 0, where the documented condition-id order held, and
+        accepted only if the condition ids come out strictly ascending across all its pages; a group of that size at the very top of the
+        listing (whose first page has no such order) is refused and recorded. Ceilings per snapshot: 60 listing
+        requests for the culture words together and 12 per word (30 and 3 for weather). Words are read in sha256(date:word) order, so a
+        spent budget favours no word. Only groups shown complete are used. What the snapshot could not show complete is written into the
+        snapshot ('discovery') and the status report. No page is read twice in a run. The registered 4-per-group and 4-per-event limits,
+        the identity exclusions and the hash orders are applied to the rows exactly as before.
+      weather_listing: >
+        Not confirmed as a loss today: on 2026-12-08 and 2026-12-09 the target date sat inside the first page for every city looked at.
+        The old single read could not have told if it ceased to. The same reader is now used per city with the zone of the target date
+        (every market of a date ends 12:00 UTC on its slug date, 5,833 of 5,833 cached rows). A city whose bracket set is not shown
+        complete is left out of that day as 'listing_incomplete', never admitted partially.
+      weather_parent_identity: >
+        A city-date whose market description carries no parent event id is left out (series 'parent_identity_missing', exclusion
+        'weather_parent_identity_missing'), because its independence from the protected events cannot be checked. No alternative is
+        registered: none is accepted. A new alternative needs a dated amendment. Culture already left out markets without an event id.
+        The preflight now records how many of the 20 cities carry the id (information, not a pass condition).
+      binding: >
+        config/vike_replay_binding.json now also pins the hash of every module that selects, builds datasets, invokes models, evaluates or
+        settles (the replay, culture, sample, rules, listing, dataset, books, quotes, models, economics, evaluation, replay_eval,
+        weather, chain, store, storage, client, preflight modules and their runtime dependencies: EM1 and EM2 code, the acquisition
+        ceiling, calibration statistics, identity registry code, settlement and RPC code), and the policy constants of the listing
+        budgets, request caps, storage ceiling and the fee stress. tests/test_vike_replay_final.py proves that no module imported at
+        run time is missing. The previous binding fingerprint is retained under 'superseded'.
+      storage: >
+        The 10 GB active-storage ceiling (research profile, owner record 2026-12-05) is checked by every Vike request and every weather
+        request: a request is refused if the data folder plus 64 MB (the largest answer accepted) would pass the ceiling. The folder is
+        re-measured every 50 requests or 200 MB added. A run says so in the status when it starts above 80%. Nothing is deleted by the
+        replay: universes, journals, proofs, the request log and every cached answer a frozen decision was built from are protected;
+        at the ceiling, collection stops and the owner decides what to free. Journals and universes are never refused.
+      request_cap: >
+        The replay's daily request cap is raised from 200 to 300, because listing pages are now counted (the account's 400 a day and the
+        25 reserve are unchanged). Byte cap unchanged.
+      fee_stress: >
+        A descriptive stress at five times the assumed coefficient (5% of shares*p*(1-p), not 1%) is added to the summary of every account,
+        on the same acquisitions, same shares and prices. The registered stresses (no fees, 2x fees, one and two ticks worse) are kept.
+        It selects nothing, changes no acquisition and enters no test, no p-value and no Holm family.
+      historical_reproduction: >
+        The historical samples (the VIKE-EXP-1 decision table and the preflight picks) are rebuilt from cached listing pages. Pages cached
+        from 2026-12-09 on, by the listing check and by every daily run, are no longer read back into them (discovery.HISTORICAL_CACHE_UNTIL),
+        so what the daily command caches cannot change a frozen decision. The frozen table hash 4d602b166b9b28272362db728ffc3425e9b73c816698f2e0bd00c427739529bc
+        and the four frozen signal hashes reproduce offline after these changes (tests/test_vike_replay_final.py).

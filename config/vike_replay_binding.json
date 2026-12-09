@@ -1,5 +1,5 @@
 {
- "bound_utc": "2026-12-08",
+ "bound_utc": "2026-12-09",
  "files": {
   "config/amendment_holdout_identity_1.yaml": "14a74039d5721654742bc5ed8eb016cde23d6299c37d01ef194f95a2793071e3",
   "config/weather_series_rules.json": "ed5ae687f5cd77277a0efe1f0d67480dbc880c5bdb8e65d1c4bfd7ea742d5cba",
@@ -11,11 +11,73 @@
   "reports/vike_expanded_research/culture_research_registration.yaml": "9ef0796b25d7f166968b68bb84827432faf89f6e375e635d3958660af67aa022",
   "reports/vike_expanded_research/replay_registration.yaml": "96b16fcf1fcd589161defee3388fdc9e394d7aa33296e11290b48e818d4ea99d",
   "reports/vike_expanded_research/sampling_registration.yaml": "1b1f882326aabf4078fc5e52a7b5c6d32a8512d2721830269b4ee1d0bcecabc9",
-  "reports/vike_replay_readiness/registration_amendments.yaml": "fb9ebf16bd57059b8ba846f08dd67e275cc3a5f5bee08bbd79dd9385d2155fbd",
+  "reports/vike_replay_readiness/registration_amendments.yaml": "41b23df2224bc63814bc810ab6857ed5332ec751222e44725261920f67db359e",
+  "src/appl/__init__.py": "6fd29eefc4085cbcaac8e2d27628f41169eb7f4def80b2559ea6eea10f95cfc0",
+  "src/appl/calibration/models.py": "cd98839affc79d728912b1d74d1cdc0f0b182e787480cb69b9108a17c43820dc",
+  "src/appl/calibration/observations.py": "bb8e8c0a98d207a58c38ff2fe9e8d861504d39d9ff6d504dd25018f4f18acae1",
+  "src/appl/calibration/stats.py": "45d2eb847c5adcab3dfb270c68ec4f34ac51580f2a44aa1b826955eaf2b6ca37",
+  "src/appl/calibration/tables.py": "98945909cff2229d10f5b581c797d7c5f817c9bcf5faa3134d4c6cb6ba152097",
+  "src/appl/config.py": "b7a6e08d5afcdc0b3835949677942735bb13fa97dcba9f173363e906fd7b61d4",
+  "src/appl/em1_paper/allocation.py": "7d181eadc79da7f29da2c947e0429e396803854bda4aa0b0ed7a410439a90af2",
+  "src/appl/em1_paper/engine.py": "8b23ace9f7c4da530b0a9d4eea400658e4363825ca0cae7abcef0336b8f7b246",
+  "src/appl/em1_paper/settlement.py": "8dde4b04ad0dbf51d8a4aac9fc27ddf1c23b60d29397ba18f1572cd26458afaf",
+  "src/appl/em1_paper/valuation.py": "53fe6deaac46d3c7bd43cda8adaf16cf7a251a140ef0a33bcbcec654f371cbc2",
+  "src/appl/em2/__init__.py": "b369f38cd72ae5216ea3e981c890233a2c67d6adc83bf5f7c448ffca7107fec0",
+  "src/appl/em2/common.py": "334fb4b49b2c70a4fa5ae96a58b569eef574a10e7b7fa56824021b5cfe284a79",
+  "src/appl/em2/data.py": "54f1f81b4fe0d269c68fbfe8b726149b630dd965faebfa35da72f5d6e098eea9",
+  "src/appl/em2/economics.py": "390c2bccbef237acbd39a9555221c032187916821675b19fd4e40cfb2b38f06b",
+  "src/appl/em2/evaluate.py": "fc42edd98ada158cfb49c51069e4ad874d7412fff1fd52fc129e574855b374d1",
+  "src/appl/em2/features.py": "d6ce7274ec6599ff45a896c041587c80e1b0f7f4b4d5fb76fd3bb43206d4506b",
+  "src/appl/em2/model.py": "3113c47f6f14b9093a894c049936c5b6af6bcda5880a3c2d84412176cffe6029",
+  "src/appl/em2/registration.py": "691a4d187546dc157ecea89083cad1b25c392e721e4b076781e973bd7e9038cf",
+  "src/appl/em2/walkforward.py": "6bb216a09ee710c6c92cbbade263015d2ae08afc3e7e4be33416c30707fbcda2",
+  "src/appl/entry_models/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+  "src/appl/entry_models/em1.py": "488138b2e49e6edd6ae273cce199ad088eb5d9299d005c70120c7669504f5e65",
+  "src/appl/entry_models/pricing.py": "8a7dd8eb70337133cd62faa12dedaaf66828ed0131d04fbee7b05c5f2e5a2c9b",
+  "src/appl/ingestion/http.py": "a8008ef143b3b2356330676d83994aa5f725c16511c7f368ea24b7e94b841805",
+  "src/appl/ingestion/rpc.py": "19bd73360958fdde6a048e32fe9125a702a994fcf2858766501ee105f205e894",
+  "src/appl/ingestion/storage.py": "0187c2963cdef0a81e857245bbf8dd1a7147ab7394ad113c4514dadcdb08b84d",
+  "src/appl/ingestion/vike.py": "3c1d8696772291ddd0323812e16c97e476b3596ce67cf4893a6d15344a3d635b",
+  "src/appl/multi_strategy/holdout_identity.py": "61e1ff815d25a020af635b320c68506a667a18f6f2fbee407b36f948bcd09a33",
+  "src/appl/multi_strategy/negrisk.py": "835282aea097f69e65c2e00ff830f5e691e958fec35b27a22274da9c8b38b752",
+  "src/appl/multi_strategy/quota.py": "720d5d305fb812c55a411742f47394f149dbfd2646dfb27f45345a854ddeb3c7",
+  "src/appl/multi_strategy/settlement.py": "e0e4c850b0f9bc127654a95e664c4e4e749573dbf1686c5a95b68026ca130125",
+  "src/appl/multi_strategy/settlement_v2.py": "2d278523aaa64a1ec3165abeb543c5436445f01293aaaf4d3e6fbbe0f74b867d",
+  "src/appl/normalization/polymarket.py": "33f5cddaacc49ebe5c519d87b224094bc5ab58a8575f0257fca61d34f249e583",
+  "src/appl/normalization/schema.py": "6ab2d730a848f885cceb25b5402482929c5bbfad19dba48b748fe82e479e4d33",
+  "src/appl/priceset/build.py": "8d4bbac38b75c78562fb299d2af8d4585b3f7c47903678cb545c22f2d931a2c5",
+  "src/appl/reporting/__init__.py": "4c674896dce54fcf52fc34177cf0991fc2096479e7f14aaae0829ac681e71b30",
+  "src/appl/reporting/financial.py": "b6f1799a0b5108eed2a5fa10ca58e11c3cd6eafcd02424d5182a9d91e9c84a93",
+  "src/appl/statistics/core.py": "2b0eac88d5ac32688c7e21b66d191b11d2be2a2ba566613135380ab15dd411a1",
+  "src/appl/v3/__init__.py": "9b681ab85da0908a8bbfe7dbdf1e904b14720a09b371084b96c4b667e309dc11",
+  "src/appl/v3/a2_gate.py": "1da756794101e93d8d83aa20fe90cabbf29d8bfce5b1a6fbfead3ef0204cbac4",
+  "src/appl/v3/fingerprint.py": "4f52181e1b84da8477fb1786030cece8b22cfce2f8e5d237607de98a3fed20f2",
+  "src/appl/v4_em1/execution.py": "4bc39f0e6bb4390163068767a4d54cbf8f9ec6d336c187b4ccb3aa2033694bac",
+  "src/appl/validation/cal_outcomes.py": "e1de7f1d99aef41114a94f220a89aacdca9843d1764c62177527bf2f4c61ed1b",
+  "src/appl/validation/replay_outcomes.py": "a232f4a227a1cc73671d1a112184f4360e2056f4a28a23c57eddb5feb1804afb",
+  "src/appl/validation/vike_outcomes.py": "52f3007ebaf512652f9a0e25a906594f1020e225d4bd38f2c05769ca33d2029f",
+  "src/appl/vike_research/__init__.py": "f08ecc70d9f92d1e2761a34315bfdf619bd53f972815db88bd82b96ef2788914",
+  "src/appl/vike_research/binding.py": "aa6ca0c752c13999f6917d42e7526fcaf03c04bd6ab54245980c76ada9138ff9",
   "src/appl/vike_research/books.py": "fbb4d05c2464d8e140263d00abbdfd073d5bc2adad34e381140e24426e2bbc33",
+  "src/appl/vike_research/chain.py": "5f2c726bbece28410986b188a208f1077e306241a523b2942dc323f2f6db9033",
+  "src/appl/vike_research/client.py": "7712e1f757516a312de76f0858eaa410f0ab8ae0c5cb6cc49816bfb4620e819a",
+  "src/appl/vike_research/culture.py": "5e31532f4097a31a8cfb9babe95c3b63b5f39963f9fd79c858297cb487ad7e6c",
   "src/appl/vike_research/culture_model.py": "d4d1c72c5e9c3d3012a249ea9775db4e0db9c4ae167e291bb4be467583c1a6f2",
-  "src/appl/vike_research/economics.py": "0e2817f27374e8307b774630c6acab7589b41a85299a022747ceb4fff12a7cee",
-  "src/appl/vike_research/weather.py": "ae0675e5a044c07bd26b001936589886951fc6b66cc7f7037ff126aac8344000"
+  "src/appl/vike_research/dataset.py": "1c6778733ac6043975ba02b12e137dc87453a3f25fe19011123baa5474352f2e",
+  "src/appl/vike_research/discovery.py": "b90d5bae6a13a70458bacf48f7986e8b56050d05d6f96a6de6b6ad36311600ee",
+  "src/appl/vike_research/economics.py": "1126b02fbf6d8cbf1afe110ce32838455506f7dcdb1861264499699d3206b533",
+  "src/appl/vike_research/evaluation.py": "2694d2b59fabcb39091982c90ed27ed7c877c4dd3f857fa39e69c9799a181e05",
+  "src/appl/vike_research/listing.py": "31ac230da5e8a658e43400802929c8003dbca398730838a7b117d72ff882437c",
+  "src/appl/vike_research/models.py": "899edb01c7f1d42edf114964604a9e6f1e9a18190cee7cf27f8281d10e214796",
+  "src/appl/vike_research/preflight.py": "f4641863cf654bc42dc10ae6bb79a8771ea415e48057c8bccef9809273fb7856",
+  "src/appl/vike_research/quotes.py": "a13954c4e8a7677c92813e41f48a7efa711f2bfcca5df8a1b9da40f6a1eb2149",
+  "src/appl/vike_research/replay.py": "ccff4deeb2879b2762826898a04ac434517d8bb18afeef5edf2e3916e3f9fecd",
+  "src/appl/vike_research/replay_eval.py": "ae7aec9bbbadec2d7859335aceff791507446ce4fd52ab4b75be8635bec606e1",
+  "src/appl/vike_research/rules.py": "086f17642eb6c3f373c8cf5c4ae838d672206807ce583d96b7c1b7fad196baae",
+  "src/appl/vike_research/sample.py": "5cd71e3e11977aa615fa627fc33b69458e94ad1371fe616e9f8e042e5413920e",
+  "src/appl/vike_research/storage.py": "46d561be7636ef74f05501d69d889b7a201dc9e07b35803751e11c23ffba4b50",
+  "src/appl/vike_research/store.py": "fc31208c404a4f4e510f57577da2c570e4636350ef7171dac78bec3cacb3d4ed",
+  "src/appl/vike_research/weather.py": "4596c6d3500fadccdd1b91e405f7d18f1537ab59b6df03edf76ab1eca2228d29"
  },
  "policy": {
   "accounts": {
@@ -66,6 +128,10 @@
    "gta",
    "taylor"
   ],
+  "daily_limit": [
+   400,
+   25
+  ],
   "deadline_days": [
    30,
    44
@@ -74,6 +140,10 @@
    "pop-culture": 0.01,
    "weather": 0.01
   },
+  "fee_stress": [
+   5.0,
+   0.0
+  ],
   "first_day": "2026-12-08",
   "grace_s": 1209600,
   "horizons": {
@@ -81,9 +151,39 @@
    "7d": 7
   },
   "instants": 60,
+  "listing": {
+   "offset_max": 10000,
+   "page": 100,
+   "per_query": {
+    "culture": 12,
+    "weather": 3
+   },
+   "per_run": {
+    "culture": 60,
+    "weather": 30
+   }
+  },
   "markets_per_event": 4,
   "max_spread": 0.1,
   "metadata_per_run": 60,
+  "phase_caps": {
+   "campaign": [
+    700,
+    900000000
+   ],
+   "pilot": [
+    100,
+    100000000
+   ],
+   "preflight": [
+    40,
+    100000000
+   ],
+   "replay": [
+    300,
+    400000000
+   ]
+  },
   "preflight": [
    [
     "2026-12-04",
@@ -97,11 +197,27 @@
    30
   ],
   "spread1_max": 0.02,
+  "storage": {
+   "hard_ceiling_bytes": 10000000000,
+   "margin_bytes": 64000000,
+   "rescan": [
+    50,
+    200000000
+   ]
+  },
   "window_s": [
    600,
    660
   ]
  },
  "registration": "VIKE-REPLAY-1",
- "superseded": []
+ "superseded": [
+  {
+   "bound_utc": "2026-12-08",
+   "commit": "bcce45fbde322c3877af6c7ebd1e3a0c458378b3",
+   "fingerprint": "4a743360d222659b2718d91d4ba150bb6e9e6e64f729306c96acd0d9d08380e7",
+   "superseded_by_amendment": "REPLAY-1-A17",
+   "superseded_utc": "2026-12-09"
+  }
+ ]
 }

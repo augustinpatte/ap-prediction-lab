@@ -9,7 +9,7 @@ cd ~/Projects/appredictionlab/ap-prediction-lab
 
 ## Once, before the first daily run
 
-After 00:00 UTC on 2026-12-09 (01:00 in Paris):
+After the registration amendment REPLAY-1-A17 (any time; the quota reset of 2026-12-09 has passed):
 
 ```
 .venv/bin/python scripts/vike_research.py preflight
@@ -39,7 +39,9 @@ It settles what the blockchain can prove, replays yesterday, takes today's list 
 | `"stopped": ... refused` or `BLOCKED` | a data provider said no | do not retry; tell Claude |
 | `"errors"` | something broke in one step | paste it to Claude; the other steps still ran |
 | `NOT written: no temperature market is listed yet` | run too early for that day | run again later, before 13:45 UTC |
-| `Temperature series left out` | a contract rule changed | tell Claude; do not edit anything |
+| `Temperature series left out` | a contract rule changed, or the market has no parent event yet (`parent_identity_missing`), or its list could not be shown complete (`listing_incomplete`) | nothing if only a few; tell Claude if many cities, day after day |
+| `NOT shown complete` (listing discovery) | for some culture words the list could not be read to the 24-hour and 7-day dates within the request budget; the day is kept and the gap is recorded | tell Claude if it repeats |
+| `active storage ceiling` | the data folder is within 64 MB of the 10 GB limit; nothing more is requested and nothing is deleted | tell Claude; you decide what may be freed |
 | `changed or removed` / `differs from the snapshot` | a frozen file was altered | stop and tell Claude |
 
 ## Looking without any request

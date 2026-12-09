@@ -56,6 +56,8 @@ def to_unit(celsius: float, unit: str) -> float:
 
 
 def _client(label, cache):
+    from . import storage
+    storage.real().permit(20_000_000)             # amendment A17: weather files count against the active-storage ceiling too
     return accounted_client(Config(ROOT), label, 20_000_000, 0.5 if 'iem' in label else 1.0)
 
 

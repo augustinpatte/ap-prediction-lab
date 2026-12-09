@@ -37,6 +37,9 @@ def settlement_deadline(hard: bool = False) -> int:
 def fee_basis() -> dict:
     return {'conditional_on_assumed_fees': True, 'assumed_rate': {'weather': RATES['weather'], 'pop-culture': RATES['pop-culture']},
             'verified_per_market': False,
+            'descriptive_stress': {'fee_5x': {'coefficient': {k: 5 * RATES[k] for k in ('weather', 'pop-culture')},
+                                              'applies_to': 'the same hypothetical acquisitions, same shares and prices',
+                                              'in_primary_test': False}},
             'note': 'category rates equal the documented schedule read 2026-12-08; per-market and Protocol V2 fees not verified'}
 
 

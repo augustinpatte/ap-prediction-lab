@@ -22,7 +22,7 @@ from ..multi_strategy.quota import QuotaState
 from . import ROOT, STATE
 
 DAILY_LIMIT, DAILY_RESERVE = 400, 25
-PHASE_CAPS = {'pilot': (100, 100_000_000), 'campaign': (700, 900_000_000), 'replay': (200, 400_000_000), 'preflight': (40, 100_000_000)}
+PHASE_CAPS = {'pilot': (100, 100_000_000), 'campaign': (700, 900_000_000), 'replay': (300, 400_000_000), 'preflight': (40, 100_000_000)}
 RATE_PER_SECOND = 1.0                                     # 60 a minute, under the documented 100
 QUOTA_FILE = ROOT / 'data/multi_strategy/quota_state.json'
 MARKET_KEEP = ('condition_id', 'slug', 'end_date', 'token_ids', 'neg_risk', 'tick_size', 'source', 'question', 'description',
@@ -90,7 +90,7 @@ def project(path: str, body):
 
 
 class Vike:
-    def __init__(self, phase: str, cfg: Config | None = None, state=STATE, transport_factory=None):
+    def __init__(self, phase: str, cfg: Config | None = None, state=STATE, transport_factory=None, storage=None):
         if phase not in PHASE_CAPS:
             raise ValueError('unknown phase')
         self.phase, self.cfg, self.state = phase, cfg or Config(ROOT), state
@@ -100,6 +100,10 @@ class Vike:
         self.latch = state / 'refused.json'
         self.sealed = state / 'sealed_outcomes.jsonl'
         self.quota = QuotaState(QUOTA_FILE if state == STATE else state / 'quota.json')
+        if storage is None and state == STATE:                   # the real campaign folder is always under the active-storage ceiling
+            from . import storage as _storage
+            storage = _storage.real()
+        self.storage = storage                                   # tests on a temporary folder pass their own guard, or none
         self._factory = transport_factory or (lambda label, reserve: accounted_client(self.cfg, label, reserve, RATE_PER_SECOND))
         self._next_slot = 0.0
 
@@ -136,6 +140,8 @@ class Vike:
         ok, why = self.quota.permit(DAILY_RESERVE)
         if not ok:
             raise Stop(why)
+        if self.storage is not None:
+            self.storage.permit()                                # amendment A17: the 10 GB active-storage ceiling, request by request
 
     # -- one request -------------------------------------------------------------------------------
     def cache_path(self, path: str, params: dict):
@@ -217,6 +223,8 @@ class Vike:
             with gzip.open(partial, 'wt') as f:
                 json.dump({'body': out, 'params': params, 'path': path, 'utc': entry['utc']}, f)
             partial.replace(stored)
+            if self.storage is not None:
+                self.storage.wrote(stored.stat().st_size + 1_000)        # the page and its log line
         return out
 
     # -- helpers ------------------------------------------------------------------------------------

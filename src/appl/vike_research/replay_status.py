@@ -4,7 +4,7 @@ from __future__ import annotations
 import collections
 import json
 
-from . import economics, replay, replay_eval, store
+from . import economics, replay, replay_eval, storage, store
 
 REGIONS = {'North America': ('nyc', 'chicago', 'miami', 'austin', 'denver', 'seattle', 'san-francisco', 'dallas', 'atlanta', 'toronto',
                              'houston', 'los-angeles'),
@@ -66,11 +66,22 @@ def summary(now: float) -> dict:
             'forecast_failures_last_instant': next((r.get('forecast_failures') for r in reversed(records) if r['verdict'] == 'replay'), None),
             'next_snapshot': None if snap is None else {'instant': str(replay.day_of(snap['instant'])), 'markets': len(snap['rows']),
                                                         'excluded': snap['excluded'], 'weather_series': snap.get('weather_series'),
-                                                        'incomplete': snap.get('incomplete')},
+                                                        'incomplete': snap.get('incomplete'),
+                                                        'discovery': discovery_summary(snap.get('discovery'))},
+            'storage': storage.snapshot(state=replay.STATE),
             'blocks': [name for name, path in (('Vike refused: no more requests', replay.STATE / 'refused.json'),
                                                ('weather data refused: W1 off', replay.weather_latch()),
                                                ('Polygon endpoint refused: no settlement', replay.DIR / 'rpc_refused.json'))
                        if path.exists()]}
+
+
+def discovery_summary(found: dict | None) -> dict | None:
+    """What the listing reading of a snapshot spent and which queries could not be shown complete (amendment A17)."""
+    if not found:
+        return None
+    return {study: {'queries': len(log), 'requests': sum(x['requests'] for x in log.values()),
+                    'incomplete': {q: x['faults'] or [x['stopped']] for q, x in log.items() if not x['complete']}}
+            for study, log in found.items()}
 
 
 def label(account_key: str) -> str:
@@ -119,6 +130,13 @@ def render(s: dict, run: dict) -> str:
         off = {c: v for c, v in snap['weather_series'].items() if v != 'rules_confirmed'}
         if off:
             lines += [f'Temperature series left out: {off}']
+    if snap and snap.get('discovery'):
+        for study, d in snap['discovery'].items():
+            lines += [f"Listing discovery, {study}: {d['queries']} queries, {d['requests']} requests"
+                      + (f"; NOT shown complete: {d['incomplete']}" if d['incomplete'] else '; every query shown complete')]
+    st = s['storage']
+    lines += ['', f"Active storage: {st['used_gb']} GB of {st['ceiling_gb']} GB ({st['fraction']:.0%})"
+              + (' WARNING: near the ceiling; collection stops at it and nothing is deleted' if st['warning'] else '')]
     if s['forecast_failures_last_instant']:
         lines += ['', f"W1 data failures at the last replayed instant (other models unaffected): {s['forecast_failures_last_instant']}"]
     return '\n'.join(lines) + '\n'

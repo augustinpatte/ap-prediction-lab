@@ -1,10 +1,10 @@
 # Acceptance: is the daily paper-research system ready?
 
-**Yes, preflight can be run after the next UTC quota reset (00:00 UTC on 2026-12-09). The daily replay may start only if it passes; the command enforces this.**
+**Yes, preflight can be run now (amendment REPLAY-1-A17 is in place and the quota has reset). The daily replay may start only if it passes; the command enforces this.** See `final_listing_correction.md`.
 
 ## Verified
 
-* Offline behaviour: 1027 tests pass, 0 fail.
+* Offline behaviour: 1155 tests pass, 0 fail.
 * Historical VIKE-EXP-1 decision table and signals reproduce their frozen hashes (network blocked).
 * The cached listings hold a V2 temperature market for all 20 cities on both preflight dates.
 * The stored quota state releases the next request once 00:00 UTC has passed.
@@ -18,11 +18,11 @@
 ## Assumed
 
 * Everything listed under assumptions in `protocol_v2_verification.md`, limits in `replay_defect_audit.md` and fees in `fee_assumption_audit.md`.
-* The daily request need fits the 200 a day cap of the replay phase. Estimated, not measured.
+* The daily request need fits the 300 a day cap of the replay phase (raised from 200 by A17 because listing pages are counted). Estimated, not measured.
 
 ## Not done
 
-* No preflight, no replay, no reserved quote or outcome requested.
+* No preflight, no replay, no reserved quote or outcome requested. The only requests since the registration amendments were the 67 of the listing check (A17).
 * The full daily command has NOT run on live data.
 * Combinatorial (module 3) markets are not supported and not admitted.
 * Nothing was pushed or merged. No money was spent.

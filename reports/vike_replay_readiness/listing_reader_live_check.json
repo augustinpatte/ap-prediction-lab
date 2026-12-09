@@ -1,0 +1,170 @@
+{
+ "budget": 60,
+ "by_word": {
+  "album": {
+   "complete": true,
+   "faults": [],
+   "notes": {
+    "pages": 3
+   },
+   "requests": 3,
+   "rows": 0,
+   "rows_in_zones": 0,
+   "rows_per_zone": [
+    0,
+    0
+   ],
+   "stopped": null
+  },
+  "box office": {
+   "cached_union_rows_in_zones": 0,
+   "complete": true,
+   "equals_union_of_cached_pages": true,
+   "faults": [],
+   "notes": {
+    "pages": 2
+   },
+   "requests": 2,
+   "rows": 0,
+   "rows_in_zones": 0,
+   "rows_per_zone": [
+    0,
+    0
+   ],
+   "stopped": null
+  },
+  "golden globe": {
+   "complete": true,
+   "faults": [],
+   "notes": {
+    "pages": 3
+   },
+   "requests": 3,
+   "rows": 0,
+   "rows_in_zones": 0,
+   "rows_per_zone": [
+    0,
+    0
+   ],
+   "stopped": null
+  },
+  "grammy": {
+   "complete": true,
+   "faults": [],
+   "notes": {
+    "pages": 3
+   },
+   "requests": 3,
+   "rows": 0,
+   "rows_in_zones": 0,
+   "rows_per_zone": [
+    0,
+    0
+   ],
+   "stopped": null
+  },
+  "nominated": {
+   "complete": true,
+   "faults": [],
+   "notes": {
+    "pages": 2
+   },
+   "requests": 2,
+   "rows": 0,
+   "rows_in_zones": 0,
+   "rows_per_zone": [
+    0,
+    0
+   ],
+   "stopped": null
+  },
+  "song": {
+   "complete": true,
+   "faults": [],
+   "notes": {
+    "pages": 2
+   },
+   "requests": 2,
+   "rows": 0,
+   "rows_in_zones": 0,
+   "rows_per_zone": [
+    0,
+    0
+   ],
+   "stopped": null
+  },
+  "tweets": {
+   "complete": true,
+   "faults": [],
+   "notes": {
+    "pages": 2
+   },
+   "requests": 2,
+   "rows": 0,
+   "rows_in_zones": 0,
+   "rows_per_zone": [
+    0,
+    0
+   ],
+   "stopped": null
+  }
+ },
+ "check": "listing reader, bounded live check",
+ "edge_group_confirmation": {
+  "album": {
+   "complete": true,
+   "edge_group_rows": 59,
+   "faults": [],
+   "first_page_alone_showed": 57,
+   "independent_page_same_members": true,
+   "independent_page_shows_the_group_in_its_interior": true,
+   "requests": 3
+  },
+  "box office": {
+   "complete": true,
+   "edge_group_rows": 18,
+   "faults": [],
+   "first_page_alone_showed": 17,
+   "independent_page_same_members": true,
+   "independent_page_shows_the_group_in_its_interior": true,
+   "requests": 3
+  },
+  "grammy": {
+   "complete": true,
+   "edge_group_rows": 129,
+   "faults": [],
+   "first_page_alone_showed": 90,
+   "large_group": true,
+   "requests": 5,
+   "size_from_end_date_positions": 129,
+   "size_matches_positions": true
+  },
+  "song": {
+   "complete": true,
+   "edge_group_rows": 44,
+   "faults": [],
+   "first_page_alone_showed": 13,
+   "independent_page_same_members": true,
+   "independent_page_shows_the_group_whole": true,
+   "large_group": false,
+   "requests": 2,
+   "size_from_end_date_positions": 44,
+   "size_matches_positions": true
+  },
+  "tweets": {
+   "complete": true,
+   "edge_group_rows": 15,
+   "faults": [],
+   "first_page_alone_showed": 1,
+   "independent_page_same_members": true,
+   "independent_page_shows_the_group_in_its_interior": true,
+   "requests": 3
+  }
+ },
+ "requests": 39,
+ "snapshot_day": "2026-12-09",
+ "zones_utc_dates": [
+  "2026-12-16",
+  "2026-12-10"
+ ]
+}

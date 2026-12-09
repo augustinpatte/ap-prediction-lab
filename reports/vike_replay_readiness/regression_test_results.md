@@ -1,8 +1,8 @@
 # Regression test results
 
-Command: `.venv/bin/python -m pytest -q`. Run 2026-12-08T09:43:02.159006-06:00.
+Command: `.venv/bin/python -m pytest -q`. Run 2026-12-09T11:31:43.644053-06:00.
 
-**1027 passed, 0 failed, 0 errors, 5 skipped** of 1032.
+**1155 passed, 0 failed, 0 errors, 5 skipped** of 1160.
 
 Offline: no test reaches the network. The actual-chain test is separate (`actual_chain_verification_results.json`).
 
@@ -37,6 +37,26 @@ Offline: no test reaches the network. The actual-chain test is separate (`actual
 * outcome order is part of the identity
 * the resolution topic is the one seen on chain on 2026 12 08
 * verified payouts including fractional binary
+
+## tests/test_vike_listing.py (80 cases)
+
+* a client stop keeps what was complete and is reported
+* a group cut by the first page edge comes back whole
+* a group of the zone larger than a page is read whole by the condition id order
+* a large group at the very top of the listing is flagged because the first page has no order
+* a large group that is the last of the listing is complete
+* a large group whose pages break the condition id order is flagged not trusted
+* a listing that changes between pages is a fault
+* a provider that ignores the offset is caught as a repeated page
+* an empty zone and an empty listing are complete
+* an identity twice in a page is a fault
+* end dates out of order are a fault
+* random listings are read exactly with the observed tie order quirk
+* the offset limit is never exceeded
+* the request budget bounds the reading and the result says incomplete
+* the zone in the first page costs one request
+* two large groups in a row are both read whole
+* wanted rows beyond the first page are found and the old single page would have missed them
 
 ## tests/test_vike_replay.py (38 cases)
 
@@ -104,3 +124,35 @@ Offline: no test reaches the network. The actual-chain test is separate (`actual
 * the other registered identity exclusions apply to new system markets
 * the result is conditional on fees and shows three and seven day blocks
 * without a passed compatible preflight nothing is requested
+
+## tests/test_vike_replay_final.py (48 cases)
+
+* a cached answer is still served at the ceiling
+* a change to a research critical file stops the run
+* a city date with a parent event id is still admitted
+* a city whose brackets cannot be shown complete is left out not admitted in part
+* a culture market behind hundreds of later ending rows is found
+* a protected parent event still removes the whole city date
+* a request at the ceiling is refused before it is sent
+* a spent listing budget is recorded as incomplete and the snapshot is still written
+* a temperature date behind many later dates is found
+* a weather city date without a parent event id is rejected
+* a written answer counts toward the guard
+* at the ceiling the daily run collects nothing deletes nothing and says so
+* culture words are read in a daily hash order so a spent budget favours no word
+* every module the entry points import is bound
+* pages cached from the cutoff on never enter the historical samples
+* reclaimable lists only half written files and protects what decisions need
+* the amendment is dated and states what had been seen
+* the ceiling is the active profile but never above ten gigabytes
+* the five times fee stress is added on the same acquisitions and changes nothing else
+* the frozen vike exp 1 decision table and signals reproduce offline
+* the guard measures again so a foreign writer cannot hide
+* the guard refuses when the folder plus one answer would pass the ceiling
+* the policy constants of this amendment are bound
+* the previous fingerprint is retained and its journals stay acceptable
+* the registered four markets per event and hash order hold with paged discovery
+* the status report shows the storage use
+* the stress does not enter the primary test or the acquisition rule
+* the stress reaches every account summary of the registered evaluation
+* weather requests are under the ceiling too
