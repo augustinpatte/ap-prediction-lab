@@ -1,0 +1,103 @@
+# CONTINUOUS-3 registration. Written and committed BEFORE any CONTINUOUS-3 model was fitted or any outcome joined to a
+# CONTINUOUS-3 observation. Changes after that commit are appended under `amendments`, dated, saying whether results had been seen.
+id: CONTINUOUS-3
+written_utc: '2026-12-22'
+status: FROZEN
+evidence_class: >
+  DEVELOPMENTAL. NO INDEPENDENT VALIDATION AVAILABLE. Datasets A and A2 were already read by V2, V3, EM2-MF and CULT-CAL-1.
+  Nothing produced here is confirmation, whatever its sign.
+question: >
+  Can one model, valid at any time from 1 hour to 30 days before a market's scheduled end, add predictive information beyond
+  the market price?
+
+results_seen_when_written:
+  - "V2 calibration, V3, EM2-MF (walk-forward predictive and economic results on the same datasets), CULT-CAL-1, WINDOW-TOLERANCE-1"
+  - "the CONTINUOUS-3 feasibility audit (reports/continuous_3/dataset_feasibility.json): counts only, no outcome"
+not_seen: "any CONTINUOUS-3 prediction, coefficient, score or economic result"
+
+data:
+  markets: "datasets A and A2, non-sport, calibration subset (the only markets with hourly and five-minute history), scheduled end before 2026-09-29"
+  instants: "six bins equal in log(hours to scheduled end) between 1 h and 720 h; 2 hash-drawn instants per market and bin (seed 20261222)"
+  price: "last grid value at or before the instant, age limits of the training observations (15 min, 2 h, 36 h); no interpolation"
+  eligibility: "market at least 24 h old, not yet closed, price available"
+  never_read: "the sealed final period, data/protected, any VIKE-REPLAY-1 file, any Vike row"
+  assumptions:
+    - "a grid value was publishable at its stamp (checked only by the lagged-price sensitivity)"
+    - "the scheduled end in the listing is the one that was public at the instant (it was downloaded after the fact)"
+    - "history prices are trade-derived; they are not executable quotes"
+
+models:
+  notation: "x = logit(market price of the first outcome), u = hours to scheduled end, L = (ln u - ln 24) / ln 30, k = category"
+  common: "logit(p_hat) = x + correction. Every correction is ridge-penalised toward 0, so the prior is the market price."
+  B0: "p_hat = p"
+  S0: "comparator, separate correction per log bin h: a_h + b_h x (penalty 10)"
+  CT-A: "a + b x + c L + d L x"
+  CT-B: "CT-A + sum_j (g_j N_j(u) + h_j N_j(u) x), N_j the three nonlinear natural cubic spline terms of ln u, knots 1, 6, 24, 168, 720 h"
+  CT-C: >
+    CT-B + band terms q_75(x), q_90(x), where q_m(x) = sign(x) max(|x| - logit(m), 0), + per category
+    (c_k + d_k x + e_k L + f_k L x + r_k q_75(x))
+  CT-D: "CT-C + EM2 price-dynamics features (antisymmetric linearly, symmetric times x) + the two neg-risk cross-market features"
+  CT-E: >
+    challenger, predictive only, never promoted: LightGBM from the market logit on x, ln u, category and the CT-D features with
+    EM2-MF-NL's fixed parameters. Justified only by the sample (more than 1000 training events).
+  penalties:
+    a_b: 1
+    CT-A_c_d: 10
+    spline: [10, 100]
+    bands_and_category: [10, 100]          # category x L terms: three times this; category band term: 300
+    features: [10, 30, 100, 300, 1000]
+    selection: "5-fold cross-validation grouped by event FAMILY inside the training rows, weighted log loss, every 4th block"
+  support_rule: "a (category, bin) cell with fewer than 50 distinct events in the audit gets the market price (cells listed by the audit)"
+  event_family: "event title without numbers, months, weekdays and punctuation"
+  uncertainty: "event-cluster sandwich covariance, delta method"
+
+walk_forward:
+  blocks: "7-day decision blocks, expanding window, first block 2025-07-01, at least 200 training events"
+  training_rows: "closed_ts + 2 days < block start; events present in the block removed"
+  availability_proxy: "market close + 2 days stands in for a verified resolution time (only 1 of 21 checked markets has one)"
+  preprocessing: "scalers and penalties from training rows only"
+  periods: {P1: ["2025-07-01", "2025-12-31"], P2: ["2026-01-01", "2026-06-30"], P3: ["2026-07-01", "2026-09-28"]}
+
+weights: "1 / (observations of the same event in the same bin): each event counts once per bin, however many markets or updates it has"
+
+comparisons:
+  primary: "log loss of CT-A, CT-B, CT-C, CT-D minus B0 on the drawn instants; Holm across the four; alpha 0.05"
+  inference: "event-cluster bootstrap, 2000 resamples, seed 20261207; also by scheduled-end week and by family"
+  secondary: >
+    Brier; calibration intercept and slope; each candidate minus S0; CT-E minus B0; categories and bins (Benjamini-Hochberg);
+    at the seven exact horizons, each candidate against walk-forward refits of EM1, EM2-MF-0, EM2-MF-AX and C1 (frozen EM1 and
+    C1 are leaky on this data and shown for reference only)
+
+gates:
+  G1: "Holm p < 0.05 and negative log-loss difference against the market"
+  G2: "negative in each of P1, P2, P3"
+  G3: "95% interval below 0 both by scheduled-end week and by family"
+  G4: "p_hat non-decreasing in the market price on a grid of price [0.02, 0.98] x hours [1, 720] x category, features at 0"
+  G5: "still negative with the price lagged one grid step, with a 7-day embargo, and with every family of the block removed from training"
+  G6: >
+    economic usefulness: base net return per dollar with 95% event interval above 0; still positive with doubled fees, with a
+    0.02 half-spread, and without the five best events
+  scanner_integration: "only a candidate passing G1 to G5, and only if the scanner can supply its inputs"
+  advantage_claim: "none possible from this study, whatever passes: there is no independent test data"
+
+economics:
+  label: "HYPOTHETICAL spread-based sensitivity on trade-derived prices. No quote, no depth, no verified fill."
+  rule: "EM1's conservative ceiling, k = 1, unchanged; market price in [0.02, 0.98]; either outcome"
+  execution: "first grid price at or after instant + latency, at most one grid step later, before close; price plus half-spread"
+  settlement: "capital returns at close + 2 days"
+  accounts: "one USD 1000 account per model and arm (reference, TARGET50), sizing of VIKE-REPLAY-1, 10% cap per correlated group (category and end date)"
+  one_position: "first accepted instant per market; never a second"
+  liquidity: "at most 100 shares a position (sensitivity 20): an assumption, no depth history exists"
+  scenarios:
+    base: {half_spread: 0.01, fee: 1, latency_s: 600, max_shares: 100}
+    spread_2c: {half_spread: 0.02, fee: 1, latency_s: 600, max_shares: 100}
+    spread_5c: {half_spread: 0.05, fee: 1, latency_s: 600, max_shares: 100}
+    spread_10c_vike_median: {half_spread: 0.10, fee: 1, latency_s: 600, max_shares: 100}
+    spread_v3_bands: {half_spread: measured, fee: 1, latency_s: 600, max_shares: 100}
+    fees_x2: {half_spread: 0.01, fee: 2, latency_s: 600, max_shares: 100}
+    delayed_1h: {half_spread: 0.01, fee: 1, latency_s: 3600, max_shares: 100}
+    thin_20_shares: {half_spread: 0.01, fee: 1, latency_s: 600, max_shares: 20}
+  fees: "assumed category schedule, applied also to markets that charged none"
+  not_allowed: "choosing a scenario, threshold, horizon or category after seeing profit; annualising"
+
+amendments: []

@@ -1,0 +1,624 @@
+{
+ "age_of_grid_value_s": {
+  "p50": 198.0,
+  "p90": 2556.4000000000015,
+  "p99": 58529.63999999997
+ },
+ "by_dataset": {
+  "priceset": 6067,
+  "priceset_a2": 2838
+ },
+ "coverage": {
+  "by_bin": {
+   "1-3h": {
+    "events": 2271,
+    "markets": 6636,
+    "observations": 13239
+   },
+   "243-720h": {
+    "events": 652,
+    "markets": 1518,
+    "observations": 2711
+   },
+   "27-81h": {
+    "events": 2191,
+    "markets": 6284,
+    "observations": 12200
+   },
+   "3-9h": {
+    "events": 2324,
+    "markets": 6834,
+    "observations": 13549
+   },
+   "81-243h": {
+    "events": 1954,
+    "markets": 5013,
+    "observations": 8123
+   },
+   "9-27h": {
+    "events": 2398,
+    "markets": 7120,
+    "observations": 14015
+   }
+  },
+  "by_category_and_bin": {
+   "crypto": {
+    "1-3h": {
+     "events": 803,
+     "markets": 2582,
+     "observations": 5163
+    },
+    "243-720h": {
+     "events": 31,
+     "markets": 66,
+     "observations": 124
+    },
+    "27-81h": {
+     "events": 800,
+     "markets": 2577,
+     "observations": 5086
+    },
+    "3-9h": {
+     "events": 803,
+     "markets": 2585,
+     "observations": 5169
+    },
+    "81-243h": {
+     "events": 736,
+     "markets": 1968,
+     "observations": 2732
+    },
+    "9-27h": {
+     "events": 846,
+     "markets": 2628,
+     "observations": 5217
+    }
+   },
+   "economy": {
+    "1-3h": {
+     "events": 137,
+     "markets": 417,
+     "observations": 831
+    },
+    "243-720h": {
+     "events": 120,
+     "markets": 384,
+     "observations": 707
+    },
+    "27-81h": {
+     "events": 146,
+     "markets": 451,
+     "observations": 890
+    },
+    "3-9h": {
+     "events": 138,
+     "markets": 421,
+     "observations": 842
+    },
+    "81-243h": {
+     "events": 143,
+     "markets": 441,
+     "observations": 855
+    },
+    "9-27h": {
+     "events": 146,
+     "markets": 448,
+     "observations": 884
+    }
+   },
+   "finance": {
+    "1-3h": {
+     "events": 183,
+     "markets": 357,
+     "observations": 714
+    },
+    "243-720h": {
+     "events": 86,
+     "markets": 196,
+     "observations": 322
+    },
+    "27-81h": {
+     "events": 186,
+     "markets": 383,
+     "observations": 748
+    },
+    "3-9h": {
+     "events": 187,
+     "markets": 370,
+     "observations": 731
+    },
+    "81-243h": {
+     "events": 176,
+     "markets": 359,
+     "observations": 662
+    },
+    "9-27h": {
+     "events": 182,
+     "markets": 369,
+     "observations": 735
+    }
+   },
+   "geopolitics": {
+    "1-3h": {
+     "events": 49,
+     "markets": 139,
+     "observations": 277
+    },
+    "243-720h": {
+     "events": 12,
+     "markets": 14,
+     "observations": 24
+    },
+    "27-81h": {
+     "events": 46,
+     "markets": 126,
+     "observations": 247
+    },
+    "3-9h": {
+     "events": 49,
+     "markets": 137,
+     "observations": 273
+    },
+    "81-243h": {
+     "events": 42,
+     "markets": 106,
+     "observations": 164
+    },
+    "9-27h": {
+     "events": 48,
+     "markets": 135,
+     "observations": 269
+    }
+   },
+   "politics": {
+    "1-3h": {
+     "events": 517,
+     "markets": 1269,
+     "observations": 2530
+    },
+    "243-720h": {
+     "events": 233,
+     "markets": 447,
+     "observations": 834
+    },
+    "27-81h": {
+     "events": 537,
+     "markets": 1371,
+     "observations": 2657
+    },
+    "3-9h": {
+     "events": 522,
+     "markets": 1296,
+     "observations": 2577
+    },
+    "81-243h": {
+     "events": 499,
+     "markets": 1221,
+     "observations": 2101
+    },
+    "9-27h": {
+     "events": 530,
+     "markets": 1312,
+     "observations": 2598
+    }
+   },
+   "pop-culture": {
+    "1-3h": {
+     "events": 133,
+     "markets": 402,
+     "observations": 793
+    },
+    "243-720h": {
+     "events": 102,
+     "markets": 257,
+     "observations": 443
+    },
+    "27-81h": {
+     "events": 159,
+     "markets": 478,
+     "observations": 941
+    },
+    "3-9h": {
+     "events": 145,
+     "markets": 431,
+     "observations": 843
+    },
+    "81-243h": {
+     "events": 166,
+     "markets": 436,
+     "observations": 799
+    },
+    "9-27h": {
+     "events": 148,
+     "markets": 460,
+     "observations": 916
+    }
+   },
+   "tech": {
+    "1-3h": {
+     "events": 87,
+     "markets": 206,
+     "observations": 410
+    },
+    "243-720h": {
+     "events": 36,
+     "markets": 66,
+     "observations": 97
+    },
+    "27-81h": {
+     "events": 116,
+     "markets": 293,
+     "observations": 568
+    },
+    "3-9h": {
+     "events": 110,
+     "markets": 260,
+     "observations": 486
+    },
+    "81-243h": {
+     "events": 102,
+     "markets": 219,
+     "observations": 373
+    },
+    "9-27h": {
+     "events": 120,
+     "markets": 320,
+     "observations": 631
+    }
+   },
+   "weather": {
+    "1-3h": {
+     "events": 362,
+     "markets": 1264,
+     "observations": 2521
+    },
+    "243-720h": {
+     "events": 32,
+     "markets": 88,
+     "observations": 160
+    },
+    "27-81h": {
+     "events": 201,
+     "markets": 605,
+     "observations": 1063
+    },
+    "3-9h": {
+     "events": 370,
+     "markets": 1334,
+     "observations": 2628
+    },
+    "81-243h": {
+     "events": 90,
+     "markets": 263,
+     "observations": 437
+    },
+    "9-27h": {
+     "events": 378,
+     "markets": 1448,
+     "observations": 2765
+    }
+   }
+  },
+  "by_price_band": {
+   "0.00-0.02": {
+    "1-3h": 1628,
+    "243-720h": 274,
+    "27-81h": 1266,
+    "3-9h": 1639,
+    "81-243h": 840,
+    "9-27h": 1619,
+    "all": {
+     "events": 1830,
+     "markets": 4273,
+     "observations": 27569
+    }
+   },
+   "0.02-0.10": {
+    "1-3h": 615,
+    "243-720h": 270,
+    "27-81h": 931,
+    "3-9h": 739,
+    "81-243h": 848,
+    "9-27h": 887,
+    "all": {
+     "events": 1648,
+     "markets": 3034,
+     "observations": 8980
+    }
+   },
+   "0.10-0.25": {
+    "1-3h": 377,
+    "243-720h": 214,
+    "27-81h": 744,
+    "3-9h": 475,
+    "81-243h": 714,
+    "9-27h": 618,
+    "all": {
+     "events": 1397,
+     "markets": 2249,
+     "observations": 5914
+    }
+   },
+   "0.25-0.45": {
+    "1-3h": 352,
+    "243-720h": 173,
+    "27-81h": 649,
+    "3-9h": 459,
+    "81-243h": 528,
+    "9-27h": 613,
+    "all": {
+     "events": 1250,
+     "markets": 1900,
+     "observations": 5370
+    }
+   },
+   "0.45-0.55": {
+    "1-3h": 326,
+    "243-720h": 101,
+    "27-81h": 322,
+    "3-9h": 338,
+    "81-243h": 253,
+    "9-27h": 373,
+    "all": {
+     "events": 848,
+     "markets": 1105,
+     "observations": 3068
+    }
+   },
+   "0.55-0.75": {
+    "1-3h": 273,
+    "243-720h": 126,
+    "27-81h": 352,
+    "3-9h": 306,
+    "81-243h": 335,
+    "9-27h": 353,
+    "all": {
+     "events": 853,
+     "markets": 1038,
+     "observations": 2929
+    }
+   },
+   "0.75-0.90": {
+    "1-3h": 213,
+    "243-720h": 104,
+    "27-81h": 348,
+    "3-9h": 276,
+    "81-243h": 319,
+    "9-27h": 287,
+    "all": {
+     "events": 732,
+     "markets": 869,
+     "observations": 2516
+    }
+   },
+   "0.90-0.98": {
+    "1-3h": 267,
+    "243-720h": 83,
+    "27-81h": 346,
+    "3-9h": 281,
+    "81-243h": 289,
+    "9-27h": 302,
+    "all": {
+     "events": 682,
+     "markets": 868,
+     "observations": 2640
+    }
+   },
+   "0.98-1.00": {
+    "1-3h": 455,
+    "243-720h": 22,
+    "27-81h": 331,
+    "3-9h": 403,
+    "81-243h": 196,
+    "9-27h": 395,
+    "all": {
+     "events": 603,
+     "markets": 893,
+     "observations": 4851
+    }
+   }
+  },
+  "supported_cells": {
+   "crypto": [
+    "1-3h",
+    "3-9h",
+    "9-27h",
+    "27-81h",
+    "81-243h"
+   ],
+   "economy": [
+    "1-3h",
+    "3-9h",
+    "9-27h",
+    "27-81h",
+    "81-243h",
+    "243-720h"
+   ],
+   "finance": [
+    "1-3h",
+    "3-9h",
+    "9-27h",
+    "27-81h",
+    "81-243h",
+    "243-720h"
+   ],
+   "geopolitics": [],
+   "politics": [
+    "1-3h",
+    "3-9h",
+    "9-27h",
+    "27-81h",
+    "81-243h",
+    "243-720h"
+   ],
+   "pop-culture": [
+    "1-3h",
+    "3-9h",
+    "9-27h",
+    "27-81h",
+    "81-243h",
+    "243-720h"
+   ],
+   "tech": [
+    "1-3h",
+    "3-9h",
+    "9-27h",
+    "27-81h",
+    "81-243h"
+   ],
+   "weather": [
+    "1-3h",
+    "3-9h",
+    "9-27h",
+    "27-81h",
+    "81-243h"
+   ]
+  }
+ },
+ "dependence": {
+  "events_per_family": {
+   "p50": 1.0,
+   "p90": 2.0,
+   "p99": 35.5499999999995
+  },
+  "events_per_scheduled_end_day": {
+   "p50": 6.0,
+   "p90": 9.0,
+   "p99": 12.430000000000007
+  },
+  "largest_family_events": 261,
+  "markets_per_event": {
+   "p50": 4.0,
+   "p90": 4.0,
+   "p99": 4.0
+  },
+  "observations_per_event": {
+   "p10": 7.0,
+   "p50": 26.0,
+   "p90": 39.0,
+   "p99": 48.0
+  },
+  "share_of_events_in_families_of_10_or_more": 0.4874682164911006,
+  "share_of_markets_in_neg_risk_events": 0.5885457608085345,
+  "share_of_markets_in_partially_sampled_events": 0.2537900056148231
+ },
+ "drawn_observations": 63837,
+ "events": 2753,
+ "families": 1090,
+ "fees": {
+  "markets_with_fees_enabled": 3876,
+  "share": 0.4352610892756878
+ },
+ "hours_since_change_cap": 168,
+ "hours_since_price_last_changed": {
+  "p25": 7.525763888888888,
+  "p50": 49.92402777777778,
+  "p75": 149.48819444444447,
+  "p90": 168.0
+ },
+ "id": "CONTINUOUS-3 dataset feasibility",
+ "live_market_hours_between_1h_and_30d": 2062967.5958333332,
+ "markets": 8905,
+ "markets_with_any_such_hour": 8520,
+ "observation_events": 2554,
+ "observation_exclusions": {
+  "1-3h|closed_before_t": 3126,
+  "1-3h|no_price_at_t": 1129,
+  "1-3h|too_young": 316,
+  "243-720h|closed_before_t": 457,
+  "243-720h|no_price_at_t": 931,
+  "243-720h|too_young": 13711,
+  "27-81h|closed_before_t": 1570,
+  "27-81h|no_price_at_t": 1263,
+  "27-81h|too_young": 2777,
+  "3-9h|closed_before_t": 2750,
+  "3-9h|no_price_at_t": 1145,
+  "3-9h|too_young": 366,
+  "81-243h|closed_before_t": 927,
+  "81-243h|no_price_at_t": 1161,
+  "81-243h|too_young": 7599,
+  "9-27h|closed_before_t": 2011,
+  "9-27h|no_price_at_t": 1164,
+  "9-27h|too_young": 620
+ },
+ "outcomes_read": false,
+ "price_grid_used": {
+  "d": 1896,
+  "h": 14694,
+  "m": 47247
+ },
+ "quotes": {
+  "conclusion": "they are the previous trade price, not a quote: no historical bid, ask or depth exists for any development market",
+  "dataset_b_rows_with_pre_bid_and_ask": 201924,
+  "share_where_bid_equals_ask": 1.0
+ },
+ "schedule": {
+  "closed_minus_scheduled_end_days": {
+   "p1": -51.05436805555555,
+   "p10": -1.1454675925925895,
+   "p25": 0.01369212962962963,
+   "p50": 0.14480324074074075,
+   "p75": 0.8351967592592593,
+   "p90": 1.9029212962962965,
+   "p99": 46.861666666666665
+  },
+  "share_closed_more_than_1d_early": 0.10387422796181921,
+  "share_closed_more_than_2d_late": 0.09781021897810219,
+  "share_closed_within_60s_of_scheduled_end": 0.00022459292532285232
+ },
+ "support_min_events": 50,
+ "timestamps": {
+  "priceset_a2|series_daily": {
+   "duplicates": 0,
+   "markets": 6833,
+   "points": 150929,
+   "share_of_gaps_over_1.5_steps": 4.1638907395069954e-05,
+   "share_of_points_after_close": 1.3251263839288673e-05,
+   "share_within_60s_of_grid": 1.0
+  },
+  "priceset_a2|series_five": {
+   "duplicates": 0,
+   "markets": 2917,
+   "points": 1574728,
+   "share_of_gaps_over_1.5_steps": 0.00033528204090695383,
+   "share_of_points_after_close": 1.0795570006096321e-05,
+   "share_within_60s_of_grid": 1.0
+  },
+  "priceset_a2|series_hourly": {
+   "duplicates": 0,
+   "markets": 3254,
+   "points": 533471,
+   "share_of_gaps_over_1.5_steps": 0.0006318167844486314,
+   "share_of_points_after_close": 9.372598271692879e-06,
+   "share_within_60s_of_grid": 1.0
+  },
+  "priceset|series_daily": {
+   "duplicates": 0,
+   "markets": 15290,
+   "points": 396051,
+   "share_of_gaps_over_1.5_steps": 0.01960284798075433,
+   "share_of_points_after_close": 1.2625274284083822e-05,
+   "share_within_60s_of_grid": 1.0
+  },
+  "priceset|series_five": {
+   "duplicates": 0,
+   "markets": 5899,
+   "points": 3177027,
+   "share_of_gaps_over_1.5_steps": 0.010183757956159448,
+   "share_of_points_after_close": 3.588260345285073e-05,
+   "share_within_60s_of_grid": 1.0
+  },
+  "priceset|series_hourly": {
+   "duplicates": 0,
+   "markets": 6526,
+   "points": 1212312,
+   "share_of_gaps_over_1.5_steps": 0.023298495752977724,
+   "share_of_points_after_close": 2.1448853558777283e-05,
+   "share_within_60s_of_grid": 1.0
+  }
+ },
+ "verified_resolution_times": {
+  "checked": 21,
+  "verified": 1
+ }
+}
