@@ -100,4 +100,16 @@ economics:
   fees: "assumed category schedule, applied also to markets that charged none"
   not_allowed: "choosing a scenario, threshold, horizon or category after seeing profit; annualising"
 
-amendments: []
+amendments:
+  - id: CONTINUOUS-3-A1
+    date: '2026-12-22'
+    results_seen: "yes: predictive and economic results of the registered run"
+    change: >
+      Adds an after-the-fact diagnostic (the first walk-forward block, and each variant on its own blocks) to explain why the
+      sensitivities differ from the main run. No model, gate, scenario or verdict changes.
+  - id: CONTINUOUS-3-A2
+    date: '2026-12-22'
+    results_seen: "none: the run was stopped before any score was computed or read"
+    change: >
+      Implementation fix, not a design change: the older-price sensitivity lagged the price but not the features. Both now stop
+      at the same earlier stamp.

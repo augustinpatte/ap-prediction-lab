@@ -95,7 +95,7 @@ def observations_for(m: dict, series: dict, *, lag_steps: int = 0, seed: int = S
                 if got is None:
                     skip('no_price_at_t')
                     continue
-                rows.append({'cid': m['cid'], 'event_id': m['event_id'], 'family': m['family'], 'category': m['category'],
+                rows.append({'feature_t': t - lag_steps * O.STEP[got[2]], 'cid': m['cid'], 'event_id': m['event_id'], 'family': m['family'], 'category': m['category'],
                              'domain': m['domain'], 'dataset': m['dataset'], 'horizon': name, 'draw': k, 't': t, 'E': m['end_ts'],
                              'u': (m['end_ts'] - t) / 3600, 'closed_ts': m['closed_ts'], 'p': got[0], 'age_s': got[1],
                              'price_kind': got[2], 'is_sport': False})
@@ -120,9 +120,11 @@ def build(cfg: Config, *, lag_steps: int = 0, progress=print) -> tuple[pl.DataFr
                 why[k] = why.get(k, 0) + v
             g = groups.get(m['event_id'])
             for r in got:
-                feat = F.price_features(series, r['t'])
+                # features see what the price sees: with a lagged price they stop at the same earlier stamp
+                at = r.pop('feature_t')
+                feat = F.price_features(series, at)
                 if g and r['cid'] in g:
-                    feat.update(F.cross_features(r['cid'], g, r['t']))
+                    feat.update(F.cross_features(r['cid'], g, at))
                 rows.append(r | {n: float(feat.get(n, np.nan)) for n in FEATURE_NAMES})
         progress(f'observations: {dataset} done, {len(rows)} rows so far')
     frame = pl.DataFrame(rows, infer_schema_length=None).sort(['t', 'cid', 'horizon', 'draw'])

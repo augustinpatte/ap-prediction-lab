@@ -1,0 +1,3 @@
+{"command": "python -m pytest -q", "passed": 1321, "failed": 0, "skipped": 5, "skipped_reason": "real data not ingested",
+ "how": "Run on a temporary copy of this branch with the campaign's local data added, outside both project folders.",
+ "run_utc_date": "2026-12-22"}

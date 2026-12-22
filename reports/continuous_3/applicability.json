@@ -1,0 +1,254 @@
+{
+ "benchmark": {
+  "CT-A": {
+   "batch_rows_per_second": 5252560.15996644,
+   "deterministic": true,
+   "single_prediction_ms": 0.029879443269843858,
+   "terms": 4
+  },
+  "CT-B": {
+   "batch_rows_per_second": 2088609.2516174018,
+   "deterministic": true,
+   "single_prediction_ms": 0.055887640143434204,
+   "terms": 10
+  },
+  "CT-C": {
+   "batch_rows_per_second": 198229.48171804097,
+   "deterministic": true,
+   "single_prediction_ms": 0.1616698600507031,
+   "terms": 57
+  },
+  "CT-D": {
+   "batch_rows_per_second": 105466.04124570152,
+   "deterministic": true,
+   "single_prediction_ms": 0.18058624991681427,
+   "terms": 78
+  },
+  "note": "feature computation from price history is not included for CT-D",
+  "peak_memory_mb": 293.715968
+ },
+ "by_category": {
+  "crypto": {
+   "live_market_days": 61961.76625,
+   "markets": 7273,
+   "share_1h_to_30d": 0.7040844658766874,
+   "share_supported": 0.6619884735430758,
+   "supported_share_by_bin": {
+    "1-3h": 0.009137950505740155,
+    "243-720h": 0.0,
+    "27-81h": 0.24574757197324262,
+    "3-9h": 0.02743331449771851,
+    "81-243h": 0.2969784788528839,
+    "9-27h": 0.08269115771349053
+   }
+  },
+  "economy": {
+   "live_market_days": 41152.937627314815,
+   "markets": 779,
+   "share_1h_to_30d": 0.4543086158577192,
+   "share_supported": 0.4543086158577192,
+   "supported_share_by_bin": {
+    "1-3h": 0.0013372751521242192,
+    "243-720h": 0.28589372497518406,
+    "27-81h": 0.0388442523124174,
+    "3-9h": 0.004082333113650964,
+    "81-243h": 0.1113339437413947,
+    "9-27h": 0.01281708656294788
+   }
+  },
+  "finance": {
+   "live_market_days": 16859.180173611112,
+   "markets": 856,
+   "share_1h_to_30d": 0.6554308721160679,
+   "share_supported": 0.6554308721160679,
+   "supported_share_by_bin": {
+    "1-3h": 0.002916314207474036,
+    "243-720h": 0.3158216752317023,
+    "27-81h": 0.0853640297481981,
+    "3-9h": 0.009078295963310301,
+    "81-243h": 0.21438453556783524,
+    "9-27h": 0.027866021397547926
+   }
+  },
+  "geopolitics": {
+   "live_market_days": 2287.0202546296296,
+   "markets": 241,
+   "share_1h_to_30d": 0.6812390779183349,
+   "share_supported": 0.0,
+   "supported_share_by_bin": {
+    "1-3h": 0.0,
+    "243-720h": 0.0,
+    "27-81h": 0.0,
+    "3-9h": 0.0,
+    "81-243h": 0.0,
+    "9-27h": 0.0
+   }
+  },
+  "politics": {
+   "live_market_days": 268379.5726388889,
+   "markets": 5499,
+   "share_1h_to_30d": 0.2861397081659446,
+   "share_supported": 0.2861397081659446,
+   "supported_share_by_bin": {
+    "1-3h": 0.0012654489059457656,
+    "243-720h": 0.14381732159550162,
+    "27-81h": 0.03584582165364955,
+    "3-9h": 0.003854703035214669,
+    "81-243h": 0.08968473320716001,
+    "9-27h": 0.011671679768472968
+   }
+  },
+  "pop-culture": {
+   "live_market_days": 44998.55185185185,
+   "markets": 1407,
+   "share_1h_to_30d": 0.4588369279003135,
+   "share_supported": 0.4588369279003135,
+   "supported_share_by_bin": {
+    "1-3h": 0.0017513886660879374,
+    "243-720h": 0.23245398807690026,
+    "27-81h": 0.0580120271257289,
+    "3-9h": 0.005609259730086787,
+    "81-243h": 0.1428033064685456,
+    "9-27h": 0.018206957832964006
+   }
+  },
+  "tech": {
+   "live_market_days": 15204.737939814815,
+   "markets": 1199,
+   "share_1h_to_30d": 0.4817453488117546,
+   "share_supported": 0.3764175837983762,
+   "supported_share_by_bin": {
+    "1-3h": 0.0037713619051788043,
+    "243-720h": 0.0,
+    "27-81h": 0.12711255212893335,
+    "3-9h": 0.012896118018183718,
+    "81-243h": 0.18566986595015106,
+    "9-27h": 0.04696768579592924
+   }
+  },
+  "weather": {
+   "live_market_days": 16548.346435185184,
+   "markets": 3050,
+   "share_1h_to_30d": 0.5736103960851432,
+   "share_supported": 0.43663414320155736,
+   "supported_share_by_bin": {
+    "1-3h": 0.013051259236394054,
+    "243-720h": 0.0,
+    "27-81h": 0.1315413841714738,
+    "3-9h": 0.04058896222435875,
+    "81-243h": 0.12750280090505742,
+    "9-27h": 0.12394973666427335
+   }
+  }
+ },
+ "candidates": {
+  "CT-A": "price, scheduled end, listing age",
+  "CT-B": "the same",
+  "CT-C": "the same plus category",
+  "CT-D": "the same plus seven days of hourly trade prices, which the scanner does not receive"
+ },
+ "continuous": {
+  "live_market_days": 467392.1131712963,
+  "markets": 20304,
+  "share_1h_to_30d": 0.4047750183392998,
+  "share_supported": 0.38758482421537205,
+  "supported_share_by_bin": {
+   "1-3h": 0.0029143686883642264,
+   "243-720h": 0.14152482131568028,
+   "27-81h": 0.07403831650802983,
+   "3-9h": 0.0089337486690777,
+   "81-243h": 0.13270632993422926,
+   "9-27h": 0.02746723909999074
+  }
+ },
+ "continuous_2_reported": 0.04762255295387206,
+ "continuous_all_non_sport": {
+  "live_market_days": 467392.1131712963,
+  "markets": 20304,
+  "share_1h_to_30d": 0.4047750183392998,
+  "share_supported": 0.38758482421537205,
+  "supported_share_by_bin": {
+   "1-3h": 0.0029143686883642264,
+   "243-720h": 0.14152482131568028,
+   "27-81h": 0.07403831650802983,
+   "3-9h": 0.0089337486690777,
+   "81-243h": 0.13270632993422926,
+   "9-27h": 0.02746723909999074
+  }
+ },
+ "denominator": "live market time of the same development markets as CONTINUOUS-2",
+ "frozen_models_share": 0.04762255295387206,
+ "id": "CONTINUOUS-3 applicability",
+ "markets_all_non_sport": 20304,
+ "share_of_drawn_instants_with_price_0.02_to_0.98": {
+  "1-3h": 0.36807916005740615,
+  "243-720h": 0.7097012172630026,
+  "27-81h": 0.5690983606557377,
+  "3-9h": 0.41087903166285333,
+  "81-243h": 0.6956789363535639,
+  "9-27h": 0.46435961469853726
+ },
+ "share_of_drawn_instants_with_seven_day_history": 0.35900809875150774,
+ "supported_cells": {
+  "crypto": [
+   "1-3h",
+   "3-9h",
+   "9-27h",
+   "27-81h",
+   "81-243h"
+  ],
+  "economy": [
+   "1-3h",
+   "3-9h",
+   "9-27h",
+   "27-81h",
+   "81-243h",
+   "243-720h"
+  ],
+  "finance": [
+   "1-3h",
+   "3-9h",
+   "9-27h",
+   "27-81h",
+   "81-243h",
+   "243-720h"
+  ],
+  "geopolitics": [],
+  "politics": [
+   "1-3h",
+   "3-9h",
+   "9-27h",
+   "27-81h",
+   "81-243h",
+   "243-720h"
+  ],
+  "pop-culture": [
+   "1-3h",
+   "3-9h",
+   "9-27h",
+   "27-81h",
+   "81-243h",
+   "243-720h"
+  ],
+  "tech": [
+   "1-3h",
+   "3-9h",
+   "9-27h",
+   "27-81h",
+   "81-243h"
+  ],
+  "weather": [
+   "1-3h",
+   "3-9h",
+   "9-27h",
+   "27-81h",
+   "81-243h"
+  ]
+ },
+ "with_provider_quotes": {
+  "after": 0.12534658144837565,
+  "assumption": "the two shares are independent; they come from different samples",
+  "before": 0.015401336274443731,
+  "books_with_quote_within_60s": 0.32340425531914896
+ }
+}

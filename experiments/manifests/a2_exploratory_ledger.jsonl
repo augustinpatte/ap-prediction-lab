@@ -10,3 +10,9 @@
 {"utc": "2026-12-07T23:34:55.738244+00:00", "purpose": "EXPLORATORY DEVELOPMENT of CULT-CAL-1 (owner brief 2026-12-07 section 10); never independent evidence", "independent_evidence": false}
 {"utc": "2026-12-22T11:07:14.659215+00:00", "purpose": "EXPLORATORY DEVELOPMENT: WINDOW-TOLERANCE-1, decision-time sensitivity of frozen models", "independent_evidence": false}
 {"utc": "2026-12-22T11:07:25.119670+00:00", "purpose": "EXPLORATORY DEVELOPMENT: WINDOW-TOLERANCE-1, decision-time sensitivity of frozen models", "independent_evidence": false}
+{"utc": "2026-12-22T20:04:27.395396+00:00", "purpose": "EXPLORATORY DEVELOPMENT of EM2-MF (owner brief 2026-12-07); never independent evidence", "independent_evidence": false}
+{"utc": "2026-12-22T20:04:27.413982+00:00", "purpose": "EXPLORATORY DEVELOPMENT of EM2-MF (owner brief 2026-12-07); never independent evidence", "independent_evidence": false}
+{"utc": "2026-12-22T20:04:38.647121+00:00", "purpose": "EXPLORATORY DEVELOPMENT of EM2-MF (owner brief 2026-12-07); never independent evidence", "independent_evidence": false}
+{"utc": "2026-12-22T20:04:38.661015+00:00", "purpose": "EXPLORATORY DEVELOPMENT of EM2-MF (owner brief 2026-12-07); never independent evidence", "independent_evidence": false}
+{"utc": "2026-12-22T20:05:53.025188+00:00", "purpose": "EXPLORATORY DEVELOPMENT of EM2-MF (owner brief 2026-12-07); never independent evidence", "independent_evidence": false}
+{"utc": "2026-12-22T20:12:38.454531+00:00", "purpose": "EXPLORATORY DEVELOPMENT of CONTINUOUS-3: NOTE, no new read. The five entries of 2026-12-22 20:04 to 20:06 UTC labelled EM2-MF were CONTINUOUS-3 walk-forward runs using the same loader", "independent_evidence": false}

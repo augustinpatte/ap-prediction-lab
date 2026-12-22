@@ -13,14 +13,16 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import campaign_readiness as C  # noqa: E402
 
-OUT = C.ROOT / 'reports/continuous_2'
 
 
 def main() -> None:
     args = argparse.ArgumentParser()
     args.add_argument('--files-compared', type=int, required=True)
     args.add_argument('--files-changed', type=int, required=True)
+    args.add_argument('--out', default='reports/continuous_2')
+    args.add_argument('--no-requests', action='store_true', help='the work made no request, so it wrote no shared counter')
     a = args.parse_args()
+    out_dir = C.ROOT / a.out
     campaign = C.ROOT.parent / 'ap-prediction-lab'
     git = lambda *x: C.subprocess.run(['git', '-C', str(campaign), *x], capture_output=True, text=True, check=True).stdout.strip()
     checks, agent = C.campaign_checks(campaign), C.agent_checks(campaign)
@@ -41,10 +43,11 @@ def main() -> None:
         'request log, protected identities, binding, preflight record, schedule file, registry).',
         f"* LaunchAgent loaded: {agent.get('loaded')}. Next scheduled run: {nxt.isoformat(timespec='minutes')}, if the Mac is on and "
         'logged in.',
-        f"* Two shared counters were written by design: the download ledger and the quota state (last figure {last['remaining']} of "
-        f"{last['limit']}, provider reset {last['reset_raw']}, before the next run)."]
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / 'campaign_check.md').write_text('\n'.join(lines) + '\n')
+        ('* This work made no request and wrote nothing in the campaign folder.' if a.no_requests else
+         f"* Two shared counters were written by design: the download ledger and the quota state (last figure {last['remaining']} of "
+         f"{last['limit']}, provider reset {last['reset_raw']}, before the next run).")]
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / 'campaign_check.md').write_text('\n'.join(lines) + '\n')
     print('\n'.join(lines))
 
 
