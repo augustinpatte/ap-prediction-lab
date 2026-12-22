@@ -101,7 +101,7 @@ def run(cfg: Config | None = None) -> dict:
     pool = pool.join(y, on=['cid', 'dataset'], how='inner').filter(pl.col('y_first').is_not_null())
     pool = pool.filter(pl.col('p').is_between(0.02, 0.98) & pl.col('p_late').is_between(0.02, 0.98))
     pool = pool.unique(['cid', 'horizon'], keep='first', maintain_order=True).sort(['cid', 'horizon'])
-    weight = pool.select(1.0 / pl.len().over(['event_id', 'horizon']))['len'].to_numpy()
+    weight = pool.select((1.0 / pl.len().over(['event_id', 'horizon'])).alias('w'))['w'].to_numpy()
     outcome = pool['y_first'].cast(pl.Float64).to_numpy()
     p, late = pool['p'].to_numpy(), pool['p_late'].to_numpy()
     at, inside = predictions(pool, 'p'), predictions(pool, 'p_late')
