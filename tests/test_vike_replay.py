@@ -549,7 +549,7 @@ def test_status_reports_concentration_without_a_test(tmp_path, monkeypatch):
     text = replay_status.render(s, {})
     assert 'Weather concentration' in text and 'p-value' not in text
     rows = [line for line in text.splitlines() if line.startswith('| weather, EM1, reference')]
-    assert [line.count('|') for line in rows] == [8, 7]           # regression: bars in account names broke the tables
+    assert [line.count('|') for line in rows] == [8, 8, 7]        # regression: bars in account names broke the tables (accounts, regimes, concentration)
 
 
 # --- preflight --------------------------------------------------------------------------------------------------------------------

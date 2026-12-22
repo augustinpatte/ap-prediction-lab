@@ -80,6 +80,17 @@ def snapshot_path(t: int):
     return DIR / f'universe_{t}.json'
 
 
+def regime_boundary() -> int | None:
+    """The first instant whose universe was taken with the A18 parser, or None while there is none."""
+    marked = [json.loads(p.read_text()) for p in DIR.glob('universe_*.json')]
+    return min((s['instant'] for s in marked if s.get('bracket_grammar') == sample.BRACKET_GRAMMAR), default=None)
+
+
+def regime(t: int, boundary: int | None) -> str:
+    """'pre_A18' or 'post_A18' (amendment A18): for descriptive splits only, never for a decision or a registered test."""
+    return 'post_A18' if boundary is not None and t >= boundary else 'pre_A18'
+
+
 def next_instant(now: float) -> int:
     t = sample.decision_ts(day_of(now))
     return t if now < t - 600 else t + DAY
@@ -109,7 +120,10 @@ def admissible(row: dict, registry, seen_c, seen_t, *, event_id=None) -> str | N
 
 
 # --- universe -----------------------------------------------------------------------------------------------------------------
-def weather_universe(vike: Vike, t: int, guards, refuse, discovery_log: dict | None = None) -> tuple[list, dict, str | None]:
+def weather_universe(vike: Vike, t: int, guards, refuse, discovery_log: dict | None = None,
+                     evidence: list | None = None) -> tuple[list, dict, str | None]:
+    """`evidence` receives one record per listed temperature market of the date, admitted or not (amendment A18): identifiers, the
+    bracket string as listed, what it was read as and why the row was refused. Never a price or an outcome."""
     day = day_of(t)
     stamp, target = day.isoformat(), day + timedelta(days=1)
     zone = [(day_ms(target), day_ms(target + timedelta(days=1)))]          # every market of a date ends 12:00 UTC on its slug date
@@ -133,16 +147,17 @@ def weather_universe(vike: Vike, t: int, guards, refuse, discovery_log: dict | N
                     continue
                 listed += 1
                 reason = admissible(r, *guards)
-                if reason:
-                    refuse(reason)
-                    continue
                 try:
                     lo, hi, unit = sample.parse_bracket(m['bracket'])
                 except ValueError:
-                    refuse('unknown_temperature_bracket')
-                    continue
-                if unit != pinned[city]['unit']:
-                    refuse('unit_conflicts_with_rules')
+                    lo = hi = unit = None
+                    reason = reason or 'unknown_temperature_bracket'
+                reason = reason or ('unit_conflicts_with_rules' if unit != pinned[city]['unit'] else None)
+                if evidence is not None:
+                    evidence.append({'cid': r['condition_id'], 'slug': r['slug'], 'city': city, 'decision_date': stamp,
+                                     'obs_date': str(target), 'bracket': m['bracket'], 'lo': lo, 'hi': hi, 'unit': unit, 'reason': reason})
+                if reason:
+                    refuse(reason)
                     continue
                 found.append((r, lo, hi, unit))
             if not found:
@@ -290,7 +305,9 @@ def take_snapshot(vike: Vike, now: float, progress=print) -> dict:
         why[reason] = why.get(reason, 0) + 1
 
     discovery_log: dict = {'weather': {}, 'culture': {}}
-    rows, series, partial = weather_universe(vike, t, guards, refuse, discovery_log['weather'])
+    listed_weather: list = []
+    rows, series, partial = weather_universe(vike, t, guards, refuse, discovery_log['weather'], listed_weather)
+    unreadable = [x for x in listed_weather if x['reason'] in ('unknown_temperature_bracket', 'unit_conflicts_with_rules')]
     if partial is None and series and set(series.values()) == {'no_market_for_the_date'}:
         # A snapshot cannot be redone: one taken before the day's markets are listed would lose the instant's weather.
         return {'instant': t, 'status': 'NOT written: no temperature market is listed yet for that date, run again before 13:45 UTC'}
@@ -301,9 +318,13 @@ def take_snapshot(vike: Vike, now: float, progress=print) -> dict:
     from . import binding
     received = time.time()
     store.write_once(path, {'instant': t, 'received': received, 'rows': rows, 'excluded': why, 'weather_series': series, 'incomplete': partial,
-                            'discovery': discovery_log, 'binding': binding.fingerprint()})
+                            'discovery': discovery_log, 'binding': binding.fingerprint(), 'bracket_grammar': sample.BRACKET_GRAMMAR,
+                            'weather_listing': listed_weather, 'rejected_brackets': unreadable})
     progress(f'universe for {day_of(t)} 14:00 UTC: {len(rows)} markets; excluded {why}')
-    return {'instant': t, 'rows': len(rows), 'status': 'taken' if received < t else 'TOO LATE: received after the instant'}
+    return {'instant': t, 'rows': len(rows), 'status': 'taken' if received < t else 'TOO LATE: received after the instant',
+            'incomplete': partial, 'rejected_brackets': len(unreadable),
+            'series_rules_refused': sorted(c for c, v in series.items() if v.startswith('refused')),
+            'listing_incomplete': sorted(q for log in discovery_log.values() for q, x in log.items() if not x['complete'])}
 
 
 # --- accounts -----------------------------------------------------------------------------------------------------------------
@@ -482,7 +503,7 @@ def replay_due(vike: Vike, now: float, progress=print) -> dict:
         records.append(record)
         registry({'stage': 'instant', 'date': record['date'], 'verdict': verdict, 'partial': record.get('partial', False),
                   'journal_sha256': digest})
-        out[record['date']] = {'verdict': verdict} | record.get('counts', {})
+        out[record['date']] = {'verdict': verdict, 'forecast_failures': record.get('forecast_failures') or {}} | record.get('counts', {})
     return out
 
 

@@ -1,5 +1,5 @@
 {
- "bound_utc": "2026-12-09",
+ "bound_utc": "2026-12-22",
  "files": {
   "config/amendment_holdout_identity_1.yaml": "14a74039d5721654742bc5ed8eb016cde23d6299c37d01ef194f95a2793071e3",
   "config/weather_series_rules.json": "ed5ae687f5cd77277a0efe1f0d67480dbc880c5bdb8e65d1c4bfd7ea742d5cba",
@@ -11,7 +11,7 @@
   "reports/vike_expanded_research/culture_research_registration.yaml": "9ef0796b25d7f166968b68bb84827432faf89f6e375e635d3958660af67aa022",
   "reports/vike_expanded_research/replay_registration.yaml": "96b16fcf1fcd589161defee3388fdc9e394d7aa33296e11290b48e818d4ea99d",
   "reports/vike_expanded_research/sampling_registration.yaml": "1b1f882326aabf4078fc5e52a7b5c6d32a8512d2721830269b4ee1d0bcecabc9",
-  "reports/vike_replay_readiness/registration_amendments.yaml": "41b23df2224bc63814bc810ab6857ed5332ec751222e44725261920f67db359e",
+  "reports/vike_replay_readiness/registration_amendments.yaml": "697a6caf8a1102de21f28498173807bc5e45eaff0154104646c38352fba65579",
   "src/appl/__init__.py": "6fd29eefc4085cbcaac8e2d27628f41169eb7f4def80b2559ea6eea10f95cfc0",
   "src/appl/calibration/models.py": "cd98839affc79d728912b1d74d1cdc0f0b182e787480cb69b9108a17c43820dc",
   "src/appl/calibration/observations.py": "bb8e8c0a98d207a58c38ff2fe9e8d861504d39d9ff6d504dd25018f4f18acae1",
@@ -57,7 +57,7 @@
   "src/appl/validation/replay_outcomes.py": "a232f4a227a1cc73671d1a112184f4360e2056f4a28a23c57eddb5feb1804afb",
   "src/appl/validation/vike_outcomes.py": "52f3007ebaf512652f9a0e25a906594f1020e225d4bd38f2c05769ca33d2029f",
   "src/appl/vike_research/__init__.py": "f08ecc70d9f92d1e2761a34315bfdf619bd53f972815db88bd82b96ef2788914",
-  "src/appl/vike_research/binding.py": "aa6ca0c752c13999f6917d42e7526fcaf03c04bd6ab54245980c76ada9138ff9",
+  "src/appl/vike_research/binding.py": "579db694d4cad05e8ddaea8199b53d6f829cf27e82642f1f83a9445640f0d2cc",
   "src/appl/vike_research/books.py": "fbb4d05c2464d8e140263d00abbdfd073d5bc2adad34e381140e24426e2bbc33",
   "src/appl/vike_research/chain.py": "5f2c726bbece28410986b188a208f1077e306241a523b2942dc323f2f6db9033",
   "src/appl/vike_research/client.py": "7712e1f757516a312de76f0858eaa410f0ab8ae0c5cb6cc49816bfb4620e819a",
@@ -71,10 +71,10 @@
   "src/appl/vike_research/models.py": "899edb01c7f1d42edf114964604a9e6f1e9a18190cee7cf27f8281d10e214796",
   "src/appl/vike_research/preflight.py": "f4641863cf654bc42dc10ae6bb79a8771ea415e48057c8bccef9809273fb7856",
   "src/appl/vike_research/quotes.py": "a13954c4e8a7677c92813e41f48a7efa711f2bfcca5df8a1b9da40f6a1eb2149",
-  "src/appl/vike_research/replay.py": "ccff4deeb2879b2762826898a04ac434517d8bb18afeef5edf2e3916e3f9fecd",
-  "src/appl/vike_research/replay_eval.py": "ae7aec9bbbadec2d7859335aceff791507446ce4fd52ab4b75be8635bec606e1",
+  "src/appl/vike_research/replay.py": "c530c00ed38e03d92e1cb357a6c74dde6ed8996634a29c21874f131e62b4f37e",
+  "src/appl/vike_research/replay_eval.py": "1a744462da8f92d75984616026de65335fb93599caac13b121155771f165542b",
   "src/appl/vike_research/rules.py": "086f17642eb6c3f373c8cf5c4ae838d672206807ce583d96b7c1b7fad196baae",
-  "src/appl/vike_research/sample.py": "5cd71e3e11977aa615fa627fc33b69458e94ad1371fe616e9f8e042e5413920e",
+  "src/appl/vike_research/sample.py": "bc6eb82303e02cc8174e38d4984899f418235381c0d448d1ce58c4be2b316333",
   "src/appl/vike_research/storage.py": "46d561be7636ef74f05501d69d889b7a201dc9e07b35803751e11c23ffba4b50",
   "src/appl/vike_research/store.py": "fc31208c404a4f4e510f57577da2c570e4636350ef7171dac78bec3cacb3d4ed",
   "src/appl/vike_research/weather.py": "4596c6d3500fadccdd1b91e405f7d18f1537ab59b6df03edf76ab1eca2228d29"
@@ -218,6 +218,13 @@
    "fingerprint": "4a743360d222659b2718d91d4ba150bb6e9e6e64f729306c96acd0d9d08380e7",
    "superseded_by_amendment": "REPLAY-1-A17",
    "superseded_utc": "2026-12-09"
+  },
+  {
+   "bound_utc": "2026-12-09",
+   "commit": "f0ef68e64ee7ca01bef6b9d15772c98e34b06b39",
+   "fingerprint": "1ff71e0cd4bfef1858af941ec435c0e2e3ae9ab7b8ceba2da53508b6fdffbbf3",
+   "superseded_by_amendment": "REPLAY-1-A18",
+   "superseded_utc": "2026-12-22"
   }
  ]
 }

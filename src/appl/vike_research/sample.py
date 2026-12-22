@@ -20,6 +20,10 @@ MONTHS = ('january', 'february', 'march', 'april', 'may', 'june', 'july', 'augus
 WEATHER_SLUG = re.compile(r'^highest-temperature-in-(?P<city>[a-z-]+?)-on-(?P<month>' + '|'.join(MONTHS)
                           + r')-(?P<day>\d{1,2})-(?P<year>20\d{2})-(?P<bracket>.+)$')
 BRACKET = re.compile(r'^(neg-)?(\d+)(?:-(neg-)?(\d+))?([cf])(orbelow|orhigher)?$')
+# Amendment REPLAY-1-A18: since the observation date 2026-12-19 a Fahrenheit interior range carries the unit on BOTH bounds ('56f-57f'),
+# under the same rule text. Only that shape is added: Fahrenheit, two bounds, lower first, no tail word.
+REPEATED_UNIT_F = re.compile(r'(neg-)?(\d+)f-(neg-)?(\d+)f', re.ASCII)
+BRACKET_GRAMMAR = 'REPLAY-1-A18'             # written into every universe snapshot taken with this parser
 WEATHER_DATES = (date(2026, 11, 19), date(2026, 12, 6))
 CULTURE_ENDS = ((date(2026, 7, 27), date(2026, 9, 28)), (date(2026, 11, 18), date(2026, 12, 6)))
 RESERVED_FROM = datetime(2026, 12, 7, 14, tzinfo=timezone.utc).timestamp()
@@ -38,6 +42,11 @@ def parse_bracket(text: str):
     """(lo, hi, unit) in whole degrees; None = unbounded. Raises on anything else, so an unknown format is never guessed."""
     m = BRACKET.match(text)
     if not m:
+        r = REPEATED_UNIT_F.fullmatch(text)
+        if r:
+            lo, hi = int(r.group(2)) * (-1 if r.group(1) else 1), int(r.group(4)) * (-1 if r.group(3) else 1)
+            if lo < hi:                                      # equal or reversed bounds have no agreed meaning: still unknown
+                return lo, hi, 'f'
         raise ValueError(f'unknown temperature bracket: {text}')
     first = int(m.group(2)) * (-1 if m.group(1) else 1)
     second = None if m.group(4) is None else int(m.group(4)) * (-1 if m.group(3) else 1)

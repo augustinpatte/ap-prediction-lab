@@ -219,3 +219,62 @@ amendments:
         from 2026-12-09 on, by the listing check and by every daily run, are no longer read back into them (discovery.HISTORICAL_CACHE_UNTIL),
         so what the daily command caches cannot change a frozen decision. The frozen table hash 4d602b166b9b28272362db728ffc3425e9b73c816698f2e0bd00c427739529bc
         and the four frozen signal hashes reproduce offline after these changes (tests/test_vike_replay_final.py).
+
+
+# Fourth set. Written 2026-12-22 (about 10:12 UTC), BEFORE the parser of amendment A18 was changed. UNLIKE the three sets above, this one is
+# written AFTER interim results of earlier campaign dates were observed. It is a data-format compatibility repair, applied to future universe
+# snapshots only. Models, coefficients, acquisition thresholds, portfolio allocation, fee assumptions, the two hypotheses and their statistical
+# requirements, the campaign dates, the 60 instants and the 14 independent accounts are unchanged.
+  - id: REPLAY-1-A18
+    title: Fahrenheit interior brackets written with the unit on both bounds, traceability of rejected brackets, operational statuses
+    written_utc: '2026-12-22'
+    results_seen_when_written: >
+      Interim results of earlier campaign dates HAD been observed: 14 instants journaled (4 replayed: 2026-12-10, 19, 20 and 21; 10 missed),
+      settled positions and money figures in the daily status reports. This amendment is therefore NOT made before all campaign results
+      were seen. For the design of the parser no quote, book, price, forecast, temperature, settlement or outcome was fetched or used:
+      the evidence is the exclusion counter of the universe snapshots, one listing request for one city (NYC, identifiers and slugs) and the
+      rule text of two interior markets not yet resolved (observation dates 2026-12-23 and 2026-12-24). 3 requests, markets routes only,
+      phase 'pilot', all answered 200. The evidence is kept locally (data/vike_expanded/diagnostics/, provider data, never committed).
+    change:
+      finding: >
+        The slug of a Fahrenheit interior range changed from "LL-HHf" (56-57f) to "LLf-HHf" (56f-57f). Tail slugs ("55forbelow",
+        "74forhigher") and Celsius slugs are unchanged. The parser rejected the new form as unknown, so from the universe for the
+        2026-12-19 instant to the one for the 2026-12-22 instant the seven US city series were admitted with their two tail ranges only
+        (63 interior markets rejected each day). The universe for the 2026-12-17 instant still had the old form.
+      why_representation_only: >
+        The rule text of the two new-form markets hashes to the pinned Fahrenheit template of config/weather_series_rules.json (same station,
+        unit, rounding, resolution source and wording). The question reads "between 54°F and 55°F" for 54f-55f, as the old form meant. Under
+        the reading "both bounds included" the eleven NYC ranges of 2026-12-23 and of 2026-12-24 cover every whole degree exactly once. The
+        repair restores the series registered in A6; it has no free parameter and was not chosen by any result.
+      parser: >
+        sample.parse_bracket additionally accepts exactly "[neg-]Lf-[neg-]Hf" with L lower than H, as (L, H, 'f'). Everything else stays
+        rejected, including mixed units, the same form in Celsius, equal or reversed bounds and a tail word after a range. Every form
+        accepted before is read as before. Negative bounds in the new form have not been observed: they follow the old form's "neg-" prefix.
+      prospective_only: >
+        It applies to universe snapshots taken after this amendment is bound. No universe, journal, position, settlement proof, request
+        record or result written before is changed, reparsed or backfilled. The universe already taken for the 2026-12-22 instant keeps its
+        tail-only US series and is replayed as taken.
+      regimes: >
+        A snapshot taken with this parser carries bracket_grammar 'REPLAY-1-A18'. Instants from the first such snapshot are 'post_A18',
+        earlier ones 'pre_A18'. Coverage and account results are reported separately for the two, in the status report and in the result
+        files, as DESCRIPTIVE sensitivity analyses: no p-value, no interval, no decision. The registered primary evaluation of R_W and R_C
+        is unchanged, pools both regimes as registered, and is reported together with this disclosure. The split does not give independent
+        samples: the accounts carry capital and open positions across the boundary. 'pre_A18' is itself mixed (the earliest snapshots had
+        the full US ranges). The change concerns weather only; culture selection is identical in both regimes.
+      known_effect: >
+        More US markets are admitted than in the affected days, so the weather accounts can open more positions per day, the composition of
+        the R_W cohort differs between regimes and the registered count of 200 positions over 30 dates may be reached sooner. No
+        threshold is changed because of this.
+      traceability: >
+        Each new snapshot records every listed temperature market of its date (condition id, slug, city, bracket string, parsed bounds or
+        none, row-level refusal) under weather_listing, and the unreadable or unit-conflicting ones with city, decision date and reason
+        under rejected_brackets. No price, quote or outcome is stored. The snapshot is timestamped and write-once, so a later parsing
+        question can be answered without a new provider request.
+      operations: >
+        The daily command prints its UTC start and end, names how it ended (successful replay, settlement only, nothing to do, blocked,
+        quota stop, provider refusal, storage stop, incomplete, unexpected error) and returns a non-zero exit code when something needs
+        attention, including any unreadable temperature bracket. It never retries after a refusal. The owner authorises the existing macOS
+        LaunchAgent to start this one command daily at 13:00 local time (CLAUDE.md, owner decision 2026-12-22).
+      binding: >
+        config/vike_replay_binding.json is written again. The fingerprint bound by A17 (commit f0ef68e) is kept under 'superseded'. The
+        preflight must pass again under the new fingerprint before the daily command makes any request (A9).

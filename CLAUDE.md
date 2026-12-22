@@ -36,13 +36,18 @@ reproducible, economically meaningful advantage? A negative answer is a valid re
   `previous-runs-api.open-meteo.com` (`/v1/forecast`, non-commercial free tier, CC BY 4.0) and `mesonet.agron.iastate.edu` (`/cgi-bin/request/asos.py`,
   public domain) are allowlisted GET only, no key. Assessment: `reports/vike_expanded_research/weather_data_source_assessment.md`. Quota is read from the
   response headers; no account route is allowlisted.
+- Owner decision 2026-12-22 (REPLAY-1-A18): the existing macOS LaunchAgent `com.ap.predictionlab.replay`
+  (`~/Library/LaunchAgents/com.ap.predictionlab.replay.plist`) is authorised for the VIKE-REPLAY-1 paper-research campaign. It starts one command,
+  `scripts/vike_research.py replay`, once a day at 13:00 local time (Europe/Paris while the Mac is in France), and the process exits. This is the
+  only exception to "No background daemons" and "started by hand". No KeepAlive, no retry loop, no second scheduler, no persistent or trading
+  process, no other command, and the collectors named above stay uninstalled.
 - Never route around a block (403/451, geoblock, terms, rate limit). No VPN or proxy tricks.
 - No paid services. Zero spend.
 - Resource budget: the owner activated the `research` profile (`config/resource_profiles.yaml`, record `data/resource_profile.json`,
   2026-12-05): cumulative downloads at most 50 GB, active research storage at most 10 GB, at most 5 GB a UTC day and 2 GB a session, temporary raw data
   older than 30 days eligible for review, protected records never removed by age. These are ceilings, not targets, and authorise no download or purchase
   by themselves. Without an activated record the original 5 GB profile applies.
-- No background daemons. Paper observation runs in the foreground and is started by hand.
+- No background daemons. Paper observation runs in the foreground and is started by hand (one exception: the replay LaunchAgent, 2026-12-22).
 - Do not publish the project or create a remote repository without being asked.
 - Never call a wallet an insider. Say "abnormal activity" or "potentially informed trading".
 - Never write "guaranteed", "risk-free", "proven income" or "passive income".
@@ -64,7 +69,10 @@ reproducible, economically meaningful advantage? A negative answer is a valid re
 - Do not read outcome columns with type-guessing CSV readers ("Yes"/"No" become booleans).
 
 ## Daily replay (VIKE-REPLAY-1)
-- One foreground command, `scripts/vike_research.py replay`, started by hand. Universes and instant journals are write-once. Never backfill a missed day.
+- One command, `scripts/vike_research.py replay`, started by hand or by the one authorised LaunchAgent. Universes and instant journals are write-once. Never backfill a missed day.
+- A listing format the parser cannot read is recorded and flagged, never guessed. A new form needs a dated amendment, and is admitted only if
+  the rule text shows the contract is unchanged (A18).
+- Do not change a bound file while a replay is running. After a new binding, the owner runs the preflight; Claude does not without being asked.
 - Amendments: `reports/vike_replay_readiness/registration_amendments.yaml`. Weather and culture accounts stay separate. No coefficient, threshold,
   portfolio parameter or probability band changes on interim results. R_W and R_C are computed once, at the registered points.
 - Temperature series are admitted only through `config/weather_series_rules.json`; a rule change needs a dated amendment.

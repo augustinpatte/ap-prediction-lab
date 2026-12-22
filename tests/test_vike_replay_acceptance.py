@@ -46,7 +46,7 @@ def test_without_a_passed_compatible_preflight_nothing_is_requested(lab, record)
 
 def test_the_command_says_blocked_and_returns_an_error(lab, capsys):
     lab['world'] = World([DAY9])
-    assert cli.main(['replay']) == 1
+    assert cli.main(['replay']) == 3                      # amendment A18: a blocked run has its own exit code
     assert 'REPLAY BLOCKED, nothing was requested' in capsys.readouterr().out and lab['world'].calls == []
 
 

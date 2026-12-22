@@ -4,7 +4,7 @@ from __future__ import annotations
 import collections
 import json
 
-from . import economics, replay, replay_eval, storage, store
+from . import economics, outcome, replay, replay_eval, storage, store
 
 REGIONS = {'North America': ('nyc', 'chicago', 'miami', 'austin', 'denver', 'seattle', 'san-francisco', 'dallas', 'atlanta', 'toronto',
                              'houston', 'los-angeles'),
@@ -38,6 +38,15 @@ def account(positions: list) -> dict:
             'equity_usd': round(economics.CAPITAL + sum(p['shares'] * p['payoff'] - p['cost'] for p in done), 2)}
 
 
+def regimes(records: list, books: dict) -> dict:
+    """Coverage and account counts before and after the A18 parser, side by side. Descriptive only."""
+    recs = replay_eval.split(records, lambda r: r['instant'])
+    parts = {k: replay_eval.split(v, lambda p: p['t']) for k, v in books.items()}
+    return {'boundary': replay.regime_boundary(),
+            'coverage': {name: replay_eval.coverage(recs[name]) for name in recs},
+            'accounts': {k: {name: replay_eval.money(v[name]) for name in v} for k, v in parts.items()}}
+
+
 def summary(now: float) -> dict:
     records = store.journals(replay.DIR)
     proof = replay.proofs()
@@ -62,11 +71,13 @@ def summary(now: float) -> dict:
             'verdicts': replay_eval.verdicts(),
             'concentration': concentration,
             'coverage': replay_eval.coverage(records),
+            'regimes': regimes(records, books),
             'settlement_deadline': str(replay.day_of(replay_eval.settlement_deadline())),
             'forecast_failures_last_instant': next((r.get('forecast_failures') for r in reversed(records) if r['verdict'] == 'replay'), None),
             'next_snapshot': None if snap is None else {'instant': str(replay.day_of(snap['instant'])), 'markets': len(snap['rows']),
                                                         'excluded': snap['excluded'], 'weather_series': snap.get('weather_series'),
                                                         'incomplete': snap.get('incomplete'),
+                                                        'rejected_brackets': snap.get('rejected_brackets'),
                                                         'discovery': discovery_summary(snap.get('discovery'))},
             'storage': storage.snapshot(state=replay.STATE),
             'blocks': [name for name, path in (('Vike refused: no more requests', replay.STATE / 'refused.json'),
@@ -94,6 +105,10 @@ def render(s: dict, run: dict) -> str:
              '', f"Instants processed: {s['campaign']['instants_processed']} of {s['campaign']['of']} {s['campaign']['verdicts']}"]
     if s['blocks']:
         lines += ['', '**BLOCKED:** ' + '; '.join(s['blocks'])]
+    if run:
+        status, problems, notes = outcome.classify(run, s['blocks'])
+        lines += ['', f'This run ({outcome.utc()}): **{status}**'] + [f'* needs attention: {p}' for p in problems]
+        lines += [f'* note: {n}' for n in notes]
     for key in ('errors', 'stopped'):
         if run.get(key):
             lines += ['', f'**{key} in this run:** {run[key]}']
@@ -114,6 +129,17 @@ def render(s: dict, run: dict) -> str:
                   f"{c['execution_first']} and {c['execution_second']}.",
                   f"* Window not completely read: {c['without_complete_window_first']} first books, "
                   f"{c['without_complete_window_second']} second books. Partial days: {c['partial_instants'] or 'none'}."]
+    r = s['regimes']
+    start = 'no snapshot yet' if r['boundary'] is None else f"from the instant of {replay.day_of(r['boundary'])}"
+    lines += ['', '## Before and after the A18 bracket parser (descriptive, not a test)', '',
+              f'post_A18 starts {start}. The accounts carry capital across the boundary, so the two columns are not independent.',
+              f"Instants replayed: pre {r['coverage']['pre_A18']['instants_replayed']}, post {r['coverage']['post_A18']['instants_replayed']}. "
+              f"Markets listed: pre {r['coverage']['pre_A18']['universe']}, post {r['coverage']['post_A18']['universe']}. "
+              f"Scored: pre {r['coverage']['pre_A18']['scored']}, post {r['coverage']['post_A18']['scored']}.",
+              '', '| Account | Positions pre | Settled pre | Net pre | Positions post | Settled post | Net post |',
+              '|---|---:|---:|---:|---:|---:|---:|']
+    lines += [f"| {label(k)} | " + ' | '.join(f"{a[n]['positions']} | {a[n]['settled']} | {a[n]['net_settled_usd']:.2f}"
+                                             for n in ('pre_A18', 'post_A18')) + ' |' for k, a in r['accounts'].items()]
     lines += ['', f"Every hypothesis is closed, with a result or a shortfall, from {s['settlement_deadline']}: run the command once after that."]
     if s['concentration']:
         lines += ['', '## Weather concentration (share of cost in the single largest group; positions on one date are correlated)', '',
@@ -126,6 +152,10 @@ def render(s: dict, run: dict) -> str:
     lines += ['None yet for the next instant.'] if snap is None else [
         f"{snap['instant']}: {snap['markets']} markets. Excluded: {snap['excluded']}."
         + (f" INCOMPLETE: {snap['incomplete']}" if snap['incomplete'] else '')]
+    if snap and snap.get('rejected_brackets'):
+        x = snap['rejected_brackets']
+        lines += [f"UNREADABLE temperature brackets: {len(x)}, for example {sorted({r['bracket'] for r in x})[:5]} in "
+                  f"{sorted({r['city'] for r in x})}. Tell Claude: the listing format may have changed."]
     if snap and snap['weather_series']:
         off = {c: v for c, v in snap['weather_series'].items() if v != 'rules_confirmed'}
         if off:

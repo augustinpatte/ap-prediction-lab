@@ -54,6 +54,41 @@ def coverage(records: list) -> dict:
             } | {k: sum(r.get('counts', {}).get('coverage', {}).get(k, 0) for r in done) for k in keys}
 
 
+def split(items: list, instant) -> dict:
+    """items by parser regime (amendment A18); `instant` gives the decision instant of one item."""
+    boundary = replay.regime_boundary()
+    out: dict = {'pre_A18': [], 'post_A18': []}
+    for x in items:
+        out[replay.regime(instant(x), boundary)].append(x)
+    return out
+
+
+def money(positions: list) -> dict:
+    """Counts and settled money of some positions. Descriptive: no interval, no p-value."""
+    done = [p for p in positions if p['payoff'] is not None]
+    cost = sum(p['cost'] for p in done)
+    net = sum(p['shares'] * p['payoff'] - p['cost'] for p in done)
+    return {'positions': len(positions), 'settled': len(done), 'decision_dates': len({p['t'] for p in positions}),
+            'cost_settled_usd': cost, 'net_settled_usd': net, 'return_per_dollar': net / cost if cost else None}
+
+
+def loss_differences(d: pl.DataFrame, model: str) -> dict:
+    """Loss of `model` minus loss of the midpoint, point estimates only."""
+    got = paired(d, model) if d.height else {'rows': 0, 'events': 0}
+    # plain weighted means: a regime may hold a single event, for which the resampled estimate is undefined
+    return {k: got[k] for k in ('rows', 'events')} | {m: got[m]['model'] - got[m]['base'] for m in ('log_loss', 'brier') if m in got}
+
+
+def by_regime(records: list, study: str, accounts: dict, proof: dict, rows: list, outcomes: dict) -> dict:
+    """The result of one study separately before and after the A18 parser (descriptive sensitivity, never a test)."""
+    recs, scored = split(records, lambda r: r['instant']), split(rows, lambda r: r['t'])
+    books = {k: split([replay.settled(p, proof) for p in v], lambda p: p['t']) for k, v in accounts.items() if k.startswith(f'{study}|')}
+    model = 'W1' if study == 'weather' else 'C1'
+    return {name: {'coverage': coverage(recs[name]), 'accounts': {k: money(v[name]) for k, v in books.items()},
+                   'loss_minus_market': {m: loss_differences(frame_of(scored[name], outcomes), m) for m in (model, 'EM1', 'EM2-MF-0')}}
+            for name in recs}
+
+
 def by_consecutive_days(positions: list, days: int) -> dict:
     """The return per dollar with whole runs of `days` calendar days resampled together. Descriptive: no p-value."""
     pnl = np.array([p['shares'] * p['payoff'] - p['cost'] for p in positions])
@@ -171,7 +206,9 @@ def compute_r_w(records: list, t_end: int, cohort: list, proof: dict) -> dict:
             'same_rows_EM1_EM2_market': {'EM1_vs_market': paired(common, 'EM1'), 'EM2-MF-0_vs_market': paired(common, 'EM2-MF-0'),
                                          'EM1_vs_EM2-MF-0': paired(common, 'EM1', 'p:EM2-MF-0')} if common.height else {'rows': 0},
             'W1_vs_market_descriptive': paired(d, 'W1') if d.height else {'rows': 0},
-            'band_5_to_15_cents': calibration_band(d)}
+            'band_5_to_15_cents': calibration_band(d),
+            'by_parser_regime_descriptive': by_regime([r for r in records if r['instant'] <= t_end], 'weather', accounts, proof,
+                                                      rows, outcomes)}
 
 
 def compute_r_c(records: list, t_end: int, cohort: list, proof: dict) -> dict:
@@ -185,7 +222,9 @@ def compute_r_c(records: list, t_end: int, cohort: list, proof: dict) -> dict:
             'C1_vs_market': paired(d, 'C1'), 'EM1_vs_market_descriptive': paired(d, 'EM1'),
             'EM2-MF-0_vs_market_descriptive': paired(d, 'EM2-MF-0'),
             'accounts': {k: account_summary([p for p in (replay.settled(p, proof) for p in v) if p['payoff'] is not None], False)
-                         for k, v in accounts.items() if k.startswith('culture|')}}
+                         for k, v in accounts.items() if k.startswith('culture|')},
+            'by_parser_regime_descriptive': by_regime([r for r in records if r['instant'] <= t_end], 'culture', accounts, proof,
+                                                      cohort, outcomes)}
 
 
 def p_value(result: dict) -> float:

@@ -64,7 +64,7 @@ BOUND_FILES = (
     'src/appl/validation/cal_outcomes.py', 'src/appl/validation/replay_outcomes.py', 'src/appl/validation/vike_outcomes.py',
 )
 # Modules the daily command imports that only report and decide nothing: replay_status, readiness_report, report, cli.
-REPORTING_ONLY = ('replay_status', 'readiness_report', 'report', 'planner', 'cli', 'chain_check')
+REPORTING_ONLY = ('replay_status', 'outcome', 'readiness_report', 'report', 'planner', 'cli', 'chain_check')
 BOUND_DATA = ('data/protected/identity_registry.json', 'data/prospective/snap1/consumed_ids.json')   # local, not in git
 
 
