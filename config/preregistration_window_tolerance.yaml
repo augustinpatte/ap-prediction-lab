@@ -1,0 +1,28 @@
+# Registered BEFORE any result of this test was computed. Offline, existing consumed data only, no request.
+id: WINDOW-TOLERANCE-1
+written_utc: '2026-12-22'
+status: FROZEN
+results_seen_when_written: >
+  None of this test. EM1 and EM2 evaluations at the exact horizons had been seen in earlier campaigns (V3, EM2-MF). Nothing of VIKE-REPLAY-1
+  is used.
+question: >
+  The frozen models are fitted at decision times t = E - h (E = scheduled end). A continuous scanner observes a market at many times. May the
+  horizon-h coefficients be applied to any decision time in [E - h, E - h + h/12] without being materially worse, relative to the market
+  price, than at exactly E - h?
+data:
+  datasets: [priceset, priceset_a2]          # A (development and validation) and A2 (consumed): EXPLORATORY, never independent evidence
+  rows: "calibration-subset markets, sports and esports excluded, scheduled end and decision time before 2026-09-29"
+  protected_holdout: not opened
+  pairing: "a market-horizon counts only when an observation exists at BOTH E - h and E - h + h/12 under the registered price-age rules and both prices are in [0.02, 0.98]"
+models: [EM1, EM2-MF-0, C1]                   # frozen coefficients, nothing refitted. C1: pop-culture at 24h and 7d only.
+quantity: >
+  D = [logloss(model, p') - logloss(p')] - [logloss(model, p) - logloss(p)], p at E - h, p' at E - h + h/12, same coefficients (horizon h),
+  same outcome. Weights 1/(markets of the event at the horizon). Positive D means the model loses ground inside the window.
+statistic: "weighted mean of D pooled over horizons, percentile 95% interval, event-cluster bootstrap, 2000 draws, seed 20261222"
+criterion: >
+  A model may be applied inside the window (label: EXPERIMENTAL WINDOW) only if the UPPER 95% bound of pooled D is at most +0.002 nats.
+  Otherwise it is evaluated only at the first quote at or after E - h within 300 seconds.
+limits: >
+  Same events as the training data for part of the rows: the test is about sensitivity to the decision time, not about an edge. It cannot
+  validate any time outside the window, and it uses trade-derived prices, not book midpoints.
+per_horizon_results: descriptive only, no decision
