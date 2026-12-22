@@ -13,13 +13,15 @@ network module, which needs an owner decision.
 from __future__ import annotations
 
 import json
+import time
 from datetime import datetime, timezone
 
 from ...ingestion.http import AccessRefused, HTTPStatusError
 from ...ingestion.vike import BASE, accounted_client
+from ...multi_strategy.quota import QuotaState
 from ...vike_research.client import guard_window
 from .. import gates
-from ..budget import Budget
+from ..budget import Budget, Stop
 from ..interface import Capabilities, Event, MarketInfo
 
 PAGE_ROWS, TOKENS, LIST_PAGE, OFFSET_MAX = 50_000, 100, 100, 10_000
@@ -40,9 +42,24 @@ def event_of(row: dict, recv_ms: int) -> Event | None:
                  best_bid=number(row.get('best_bid')), best_ask=number(row.get('best_ask')), status=row.get('status') or None)
 
 
-def live_transport(cfg):
-    """The only way to the network: the project's read-only client, byte-accounted in the project ledger."""
+def keep_shared_quota(quota: QuotaState, floor: int) -> None:
+    """The free allowance is shared with the daily replay: stop unless one more request still leaves it `floor`."""
+    last = quota.state.get('last') or {}
+    remaining, reset = last.get('remaining'), last.get('reset_epoch')
+    if remaining is None:
+        raise Stop('the shared quota has never been observed: it cannot be protected')
+    if (reset is None or quota.clock() < reset) and remaining - 1 < floor:
+        raise Stop(f'shared quota {remaining}: {floor} are kept for the daily replay')
+
+
+def live_transport(cfg, shared_quota: tuple):
+    """The only way to the network: the project's read-only client, byte-accounted in the project ledger.
+    `cfg` must be the campaign's, so that bytes count in its ledger; `shared_quota` = (its quota state file, floor)."""
+    path_, floor = shared_quota
+
     def get(path: str, params: dict | None):
+        quota = QuotaState(path_)
+        keep_shared_quota(quota, floor)
         with accounted_client(cfg, f'continuous: {path}', 40_000_000, 1.0) as client:
             client.max_retries = 0
             try:
@@ -51,16 +68,24 @@ def live_transport(cfg):
                 return 403, None, client.bytes_downloaded
             except HTTPStatusError as exc:
                 return exc.response.status_code, None, client.bytes_downloaded
+            except RuntimeError as exc:                      # the client reports a 429 this way once retries are off
+                return (429 if '429' in str(exc) else 599), None, client.bytes_downloaded
+            finally:
+                quota.observe(dict(client.last_quota), f'continuous: {path}')
     return get
 
 
 class VikeRest:
-    def __init__(self, budget: Budget, gate_paths: tuple, transport=None, cfg=None):
-        """`gate_paths` = (config, registration, state, identity_registry). Without an injected transport the gates must be open."""
+    def __init__(self, budget: Budget, gate_paths: tuple, transport=None, cfg=None, shared_quota: tuple | None = None, clock=None):
+        """`gate_paths` = (config, registration, state, identity_registry). Without an injected transport the gates must be open and
+        the shared quota named. `clock` gives the receipt time in ms; an injected transport without one keeps the caller's time."""
         if transport is None:
             gates.require(*gate_paths)
-            transport = live_transport(cfg)
-        self.budget, self.transport = budget, transport
+            if shared_quota is None:
+                raise gates.Closed('the shared quota of the daily replay is not named')
+            transport = live_transport(cfg, shared_quota)
+            clock = clock or (lambda: int(time.time() * 1000))
+        self.budget, self.transport, self.clock = budget, transport, clock
         self.meta: dict = {}
 
     def capabilities(self) -> Capabilities:
@@ -88,7 +113,9 @@ class VikeRest:
             page = self._get('/v1/polymarket/markets', {'active': 'true', 'limit': str(LIST_PAGE), 'offset': str(offset)}, now_ms)
             rows.update({r['condition_id']: r for r in page})
             if len(page) < LIST_PAGE:
-                complete = True
+                # Only a listing read in one page is shown complete: the first page does not follow the provider's tie order
+                # (REPLAY-1-A17), so across pages a row can be lost at the edge.
+                complete = offset == 0
                 break
             offset += LIST_PAGE - 1                       # one row of overlap: equal end dates have no stable order
         out = []
@@ -114,7 +141,8 @@ class VikeRest:
         events, cursor = [], None
         for _ in range(MAX_PAGES):
             page = self._get('/v1/polymarket/events', params | ({'cursor': cursor} if cursor else {}), now_ms)
-            events += [e for e in (event_of(r, now_ms) for r in page['events']) if e is not None]
+            received = self.clock() if self.clock else now_ms          # a row is usable only once it has arrived
+            events += [e for e in (event_of(r, received) for r in page['events']) if e is not None]
             if not page.get('has_more'):
                 return events, True
             cursor = page.get('next_cursor')

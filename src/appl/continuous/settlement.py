@@ -5,6 +5,7 @@ hint that names a block and proves nothing (multi_strategy.settlement.fetch_reco
 """
 from __future__ import annotations
 
+import hashlib
 from pathlib import Path
 
 from ..multi_strategy import settlement as legacy
@@ -25,10 +26,11 @@ def settle(engine, session=None, directory: Path | None = None, hint=None, now_s
     rpc = chain.Session(directory or STATE) if own else session
     verifier = latest = None
     try:
-        for n, (cid, (tokens, end_ts)) in enumerate(sorted(wanted.items())):
-            if n >= PER_RUN or tokens is None or (now_s is not None and end_ts > now_s):
-                out['pending'] += 1
-                continue
+        day = int((now_s or 0) // 86_400)                # the order changes daily, so no market is starved by the cap
+        ordered = sorted(wanted.items(), key=lambda kv: hashlib.sha256(f'{day}:{kv[0]}'.encode()).hexdigest())
+        ready = [(c, v) for c, v in ordered if v[0] is not None and not (now_s is not None and v[1] > now_s)]
+        out['pending'] += len(wanted) - len(ready[:PER_RUN])
+        for n, (cid, (tokens, end_ts)) in enumerate(ready[:PER_RUN]):
             if settlement_v2.identity(cid, tokens):
                 if verifier is None or n % 100 == 0:       # a fresh pinned block, as the daily replay does
                     verifier = settlement_v2.Verifier(rpc)

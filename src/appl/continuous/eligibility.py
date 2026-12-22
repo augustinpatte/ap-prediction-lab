@@ -9,6 +9,11 @@ from ..multi_strategy.negrisk import structure_of
 from .interface import MarketInfo
 
 REPLAY_LIKE = ('weather', 'pop-culture')        # the categories the daily design (VIKE-REPLAY-1) looks at
+# The rule the models' training categories were made with (config/preregistration_v2.yaml, sampling.category_rule), first match
+# wins. A test holds the two equal. Vike's tags are Polymarket tag slugs; its own category is used as one more of them.
+TRAINING_RULE = (('crypto', 'crypto'), ('weather', 'weather'), ('politics', 'politics'), ('elections', 'politics'),
+                 ('geopolitics', 'geopolitics'), ('economy', 'economy'), ('finance', 'finance'), ('tech', 'tech'), ('ai', 'tech'),
+                 ('pop-culture', 'pop-culture'))
 
 
 def category_of(info: MarketInfo) -> tuple[str | None, str | None]:
@@ -19,7 +24,9 @@ def category_of(info: MarketInfo) -> tuple[str | None, str | None]:
         return None, 'sports_or_esports'
     if not name:
         return None, 'category_unverified'
-    return (name if name in RATES else 'other'), None
+    slugs = tags | {name}
+    found = next((category for slug, category in TRAINING_RULE if slug in slugs), 'other')
+    return (found if found in RATES else 'other'), None
 
 
 def identity(info: MarketInfo) -> str | None:

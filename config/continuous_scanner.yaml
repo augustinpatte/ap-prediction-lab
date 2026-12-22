@@ -14,3 +14,7 @@ engine:
   latencies_s: [600, 60]      # first: the accounts. second: recorded sensitivity
   periodic_s: 3600
   designs: [daily_calendar, daily_window, periodic, continuous]
+shared_quota:                 # the free Vike allowance is one for the whole project; the daily replay comes first
+  state_file: ../ap-prediction-lab/data/multi_strategy/quota_state.json
+  floor: 325                  # the replay cap (300) plus the registered reserve (25)
+download_ledger_root: ../ap-prediction-lab     # bytes count in the project's one ledger

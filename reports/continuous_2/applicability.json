@@ -1,0 +1,328 @@
+{
+ "category_matrix": {
+  "crypto": {
+   "C1": false,
+   "EM1": true,
+   "EM2-MF-0": true
+  },
+  "economy": {
+   "C1": false,
+   "EM1": true,
+   "EM2-MF-0": true
+  },
+  "finance": {
+   "C1": false,
+   "EM1": true,
+   "EM2-MF-0": true
+  },
+  "geopolitics": {
+   "C1": false,
+   "EM1": true,
+   "EM2-MF-0": true
+  },
+  "other": {
+   "C1": false,
+   "EM1": false,
+   "EM2-MF-0": false
+  },
+  "politics": {
+   "C1": false,
+   "EM1": true,
+   "EM2-MF-0": true
+  },
+  "pop-culture": {
+   "C1": true,
+   "EM1": true,
+   "EM2-MF-0": true
+  },
+  "tech": {
+   "C1": false,
+   "EM1": true,
+   "EM2-MF-0": true
+  },
+  "weather": {
+   "C1": false,
+   "EM1": true,
+   "EM2-MF-0": true
+  }
+ },
+ "coverage": {
+  "C1": {
+   "pop-culture": {
+    "markets": 1407,
+    "mean_live_days": 31.981913185395772,
+    "share_ever_in_a_window": 0.8841506751954513,
+    "share_of_live_time_if_any_horizon_1h_to_30d": 0.4588369279003135,
+    "share_of_live_time_in_a_window": 0.00015810693990234582,
+    "share_of_markets_reaching_horizon": {
+     "24h": 0.7789623312011372,
+     "7d": 0.6773276474769012
+    },
+    "windows_per_live_market_day": 0.0455347986918756
+   }
+  },
+  "EM1 or EM2-MF-0": {
+   "all non-sport modelled": {
+    "markets": 20304,
+    "mean_live_days": 23.019706125457855,
+    "share_ever_in_a_window": 0.9448877068557919,
+    "share_of_live_time_if_any_horizon_1h_to_30d": 0.4047750183392998,
+    "share_of_live_time_in_a_window": 0.04762255295387206,
+    "share_of_markets_reaching_horizon": {
+     "14d": 0.20675728920409772,
+     "1h": 0.8106284475965327,
+     "24h": 0.8555457052797478,
+     "30d": 0.15681639085894405,
+     "6h": 0.8358944050433412,
+     "72h": 0.7621158392434988,
+     "7d": 0.34283884948778565
+    },
+    "windows_per_live_market_day": 0.17248686430113902
+   },
+   "crypto": {
+    "markets": 7273,
+    "mean_live_days": 8.519423380998212,
+    "share_ever_in_a_window": 0.9544892066547505,
+    "share_of_live_time_if_any_horizon_1h_to_30d": 0.7040844658766874,
+    "share_of_live_time_in_a_window": 0.04897097605406457,
+    "share_of_markets_reaching_horizon": {
+     "14d": 0.020624226591502818,
+     "1h": 0.9333150006874742,
+     "24h": 0.9410147119483019,
+     "30d": 0.017874329712635775,
+     "6h": 0.9349649388147945,
+     "72h": 0.9301526192767772,
+     "7d": 0.03726110270864843
+    },
+    "windows_per_live_market_day": 0.4478245485779708
+   },
+   "economy": {
+    "markets": 779,
+    "mean_live_days": 52.827904528003614,
+    "share_ever_in_a_window": 0.9640564826700898,
+    "share_of_live_time_if_any_horizon_1h_to_30d": 0.4543086158577192,
+    "share_of_live_time_in_a_window": 0.0618398607632138,
+    "share_of_markets_reaching_horizon": {
+     "14d": 0.8485237483953787,
+     "1h": 0.8356867779204108,
+     "24h": 0.9165596919127086,
+     "30d": 0.5917843388960206,
+     "6h": 0.8626444159178434,
+     "72h": 0.9050064184852374,
+     "7d": 0.8664955070603337
+    },
+    "windows_per_live_market_day": 0.11029589287417693
+   },
+   "finance": {
+    "markets": 856,
+    "mean_live_days": 19.695303941134476,
+    "share_ever_in_a_window": 0.8925233644859814,
+    "share_of_live_time_if_any_horizon_1h_to_30d": 0.6554308721160679,
+    "share_of_live_time_in_a_window": 0.08222188929465726,
+    "share_of_markets_reaching_horizon": {
+     "14d": 0.42990654205607476,
+     "1h": 0.6892523364485982,
+     "24h": 0.7558411214953271,
+     "30d": 0.23598130841121495,
+     "6h": 0.7313084112149533,
+     "72h": 0.7254672897196262,
+     "7d": 0.580607476635514
+    },
+    "windows_per_live_market_day": 0.21062708645573494
+   },
+   "geopolitics": {
+    "markets": 241,
+    "mean_live_days": 9.489710600122944,
+    "share_ever_in_a_window": 0.9087136929460581,
+    "share_of_live_time_if_any_horizon_1h_to_30d": 0.6812390779183349,
+    "share_of_live_time_in_a_window": 0.07720189242279359,
+    "share_of_markets_reaching_horizon": {
+     "14d": 0.07053941908713693,
+     "1h": 0.8921161825726142,
+     "24h": 0.8381742738589212,
+     "30d": 0.04564315352697095,
+     "6h": 0.8423236514522822,
+     "72h": 0.7344398340248963,
+     "7d": 0.47717842323651455
+    },
+    "windows_per_live_market_day": 0.4110151618015416
+   },
+   "politics": {
+    "markets": 5499,
+    "mean_live_days": 48.8051595997252,
+    "share_ever_in_a_window": 0.9327150390980178,
+    "share_of_live_time_if_any_horizon_1h_to_30d": 0.2861397081659446,
+    "share_of_live_time_in_a_window": 0.03926176946372921,
+    "share_of_markets_reaching_horizon": {
+     "14d": 0.3887979632660484,
+     "1h": 0.7319512638661575,
+     "24h": 0.7685033642480451,
+     "30d": 0.320240043644299,
+     "6h": 0.7563193307874159,
+     "72h": 0.7910529187124932,
+     "7d": 0.6861247499545372
+    },
+    "windows_per_live_market_day": 0.0910352444478844
+   },
+   "pop-culture": {
+    "markets": 1407,
+    "mean_live_days": 31.981913185395772,
+    "share_ever_in_a_window": 0.9459843638948117,
+    "share_of_live_time_if_any_horizon_1h_to_30d": 0.4588369279003135,
+    "share_of_live_time_in_a_window": 0.06085678353928921,
+    "share_of_markets_reaching_horizon": {
+     "14d": 0.44207533759772566,
+     "1h": 0.6552949538024165,
+     "24h": 0.7810945273631841,
+     "30d": 0.3226723525230988,
+     "6h": 0.7228144989339019,
+     "72h": 0.8265813788201848,
+     "7d": 0.6858564321250888
+    },
+    "windows_per_live_market_day": 0.13871557512673865
+   },
+   "tech": {
+    "markets": 1199,
+    "mean_live_days": 12.681182602014026,
+    "share_ever_in_a_window": 0.8915763135946623,
+    "share_of_live_time_if_any_horizon_1h_to_30d": 0.4817453488117546,
+    "share_of_live_time_in_a_window": 0.05167978684348907,
+    "share_of_markets_reaching_horizon": {
+     "14d": 0.09924937447873228,
+     "1h": 0.5738115095913261,
+     "24h": 0.798999165971643,
+     "30d": 0.05587989991659716,
+     "6h": 0.6914095079232694,
+     "72h": 0.6855713094245204,
+     "7d": 0.29858215179316094
+    },
+    "windows_per_live_market_day": 0.25261862553658593
+   },
+   "weather": {
+    "markets": 3050,
+    "mean_live_days": 5.425687355798422,
+    "share_ever_in_a_window": 0.9770491803278688,
+    "share_of_live_time_if_any_horizon_1h_to_30d": 0.5736103960851432,
+    "share_of_live_time_in_a_window": 0.06376032596946025,
+    "share_of_markets_reaching_horizon": {
+     "14d": 0.040327868852459016,
+     "1h": 0.8459016393442623,
+     "24h": 0.879016393442623,
+     "30d": 0.032131147540983604,
+     "6h": 0.8740983606557376,
+     "72h": 0.28557377049180327,
+     "7d": 0.10065573770491804
+    },
+    "windows_per_live_market_day": 0.5635608389350013
+   }
+  }
+ },
+ "generated_utc": "2026-12-22T19:17:58+00:00",
+ "id": "CONTINUOUS-2 applicability",
+ "inputs": {
+  "C1": [
+   "book midpoint",
+   "pop-culture",
+   "scheduled end",
+   "age at least 1 day"
+  ],
+  "EM1": [
+   "book midpoint in [0.02, 0.98]",
+   "category (training rule)",
+   "scheduled end",
+   "age at least 1 day"
+  ],
+  "EM2-MF-0": [
+   "book midpoint",
+   "domain (crypto needs the start date)",
+   "scheduled end",
+   "age at least 1 day"
+  ],
+  "EM2-MF-A, EM2-MF-AX": [
+   "seven days of trade-price features: not collected"
+  ],
+  "W1": [
+   "archived weather forecast: not wired"
+  ]
+ },
+ "intervals_hours_before_scheduled_end": {
+  "C1": {
+   "24h": [
+    23.9167,
+    24.0
+   ],
+   "7d": [
+    167.9167,
+    168.0
+   ]
+  },
+  "EM1": {
+   "14d": [
+    308.0,
+    336.0
+   ],
+   "1h": [
+    0.9167,
+    1.0
+   ],
+   "24h": [
+    22.0,
+    24.0
+   ],
+   "30d": [
+    660.0,
+    720.0
+   ],
+   "6h": [
+    5.5,
+    6.0
+   ],
+   "72h": [
+    66.0,
+    72.0
+   ],
+   "7d": [
+    154.0,
+    168.0
+   ]
+  },
+  "EM2-MF-0": {
+   "14d": [
+    308.0,
+    336.0
+   ],
+   "1h": [
+    0.9167,
+    1.0
+   ],
+   "24h": [
+    22.0,
+    24.0
+   ],
+   "30d": [
+    660.0,
+    720.0
+   ],
+   "6h": [
+    5.5,
+    6.0
+   ],
+   "72h": [
+    66.0,
+    72.0
+   ],
+   "7d": [
+    154.0,
+    168.0
+   ]
+  }
+ },
+ "random_instant_share_with_data": {
+  "books_with_quote_within_60s": 0.32340425531914896,
+  "books_with_rows": 0.4042553191489362,
+  "note": "time share in a window, times the share of sampled books the provider had rows for, times a fresh-quote share; the three come from different samples and are multiplied as if independent, which is an assumption",
+  "product": 0.015401336274443731,
+  "window_time_share": 0.04762255295387206
+ },
+ "sample": "A and A2 development markets, non-sport, start date known, ended before the sealed floor; a tag-and-day sample, not the live universe"
+}

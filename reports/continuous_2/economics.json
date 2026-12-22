@@ -1,0 +1,259 @@
+{
+ "campaign_counts_for_reference": {
+  "by_instant": [
+   {
+    "date": "2026-12-10",
+    "models": {
+     "C1": {
+      "fillable": 0,
+      "fillable_events": 0,
+      "signals": 0
+     },
+     "EM1": {
+      "fillable": 5,
+      "fillable_events": 5,
+      "signals": 8
+     },
+     "EM2-MF-0": {
+      "fillable": 5,
+      "fillable_events": 5,
+      "signals": 8
+     }
+    },
+    "scored_contracts": 121
+   },
+   {
+    "date": "2026-12-19",
+    "models": {
+     "C1": {
+      "fillable": 3,
+      "fillable_events": 2,
+      "signals": 4
+     },
+     "EM1": {
+      "fillable": 5,
+      "fillable_events": 4,
+      "signals": 7
+     },
+     "EM2-MF-0": {
+      "fillable": 5,
+      "fillable_events": 4,
+      "signals": 8
+     }
+    },
+    "scored_contracts": 115
+   },
+   {
+    "date": "2026-12-20",
+    "models": {
+     "C1": {
+      "fillable": 1,
+      "fillable_events": 1,
+      "signals": 4
+     },
+     "EM1": {
+      "fillable": 4,
+      "fillable_events": 4,
+      "signals": 10
+     },
+     "EM2-MF-0": {
+      "fillable": 6,
+      "fillable_events": 6,
+      "signals": 14
+     }
+    },
+    "scored_contracts": 103
+   },
+   {
+    "date": "2026-12-21",
+    "models": {
+     "C1": {
+      "fillable": 2,
+      "fillable_events": 1,
+      "signals": 2
+     },
+     "EM1": {
+      "fillable": 6,
+      "fillable_events": 4,
+      "signals": 10
+     },
+     "EM2-MF-0": {
+      "fillable": 7,
+      "fillable_events": 4,
+      "signals": 11
+     }
+    },
+    "scored_contracts": 142
+   }
+  ],
+  "fillable_events_per_fillable": {
+   "C1": 0.6666666666666666,
+   "EM1": 0.85,
+   "EM2-MF-0": 0.8260869565217391
+  },
+  "fillable_per_scored_contract": {
+   "C1": 0.012474012474012475,
+   "EM1": 0.04158004158004158,
+   "EM2-MF-0": 0.04781704781704782
+  },
+  "instants": 4,
+  "scored_contracts": 481,
+  "total": {
+   "C1": {
+    "fillable": 6,
+    "fillable_events": 4,
+    "signals": 10
+   },
+   "EM1": {
+    "fillable": 20,
+    "fillable_events": 17,
+    "signals": 35
+   },
+   "EM2-MF-0": {
+    "fillable": 23,
+    "fillable_events": 19,
+    "signals": 41
+   }
+  }
+ },
+ "decoded_bytes_per_recorded_book_10min": 120397.98421052632,
+ "download_needed_for_them_gb_month": 107.26551568765659,
+ "id": "CONTINUOUS-2 economics",
+ "limits": {
+  "download_bytes_per_day": 1000000000.0,
+  "look_every_minutes": 2,
+  "project_download_ceiling_gb": 50,
+  "requests_per_month": 45000
+ },
+ "markets_needed_if_every_window_is_seen_at_middle_rates": 2165.28213865522,
+ "minimum": {
+  "event_clusters": 100,
+  "settled_positions": 200
+ },
+ "price_usd": 29.0,
+ "price_with_20pct_vat_usd": 34.8,
+ "scenarios": {
+  "read_only_open_windows|high": {
+   "download_gb_month": 30.000000000000004,
+   "event_clusters": 100.27735803116245,
+   "events_per_position": 0.8,
+   "market_windows_evaluated": 2506.933950779061,
+   "markets_monitored": 4000,
+   "markets_watched": 605.5857163713949,
+   "minimum_sample_reached": false,
+   "minutes_between_looks": 2,
+   "paper_acquisitions_per_month": 125.34669753895305,
+   "quote_ok": 0.8,
+   "requests_per_month": 21600.0,
+   "settled": 0.9,
+   "settled_positions": 112.81202778505775,
+   "share_of_windows_seen": 1.0,
+   "signal_rate": 0.05,
+   "storage_gb_month_compressed": 2.5796178343949046,
+   "usd_per_evaluated_market_window": 0.013881498548928848,
+   "usd_per_simulated_acquisition": 0.27762997097857695
+  },
+  "read_only_open_windows|low": {
+   "download_gb_month": 30.000000000000004,
+   "event_clusters": 7.520801852337183,
+   "events_per_position": 0.4,
+   "market_windows_evaluated": 1880.2004630842953,
+   "markets_monitored": 1000,
+   "markets_watched": 605.5857163713949,
+   "minimum_sample_reached": false,
+   "minutes_between_looks": 2,
+   "paper_acquisitions_per_month": 18.802004630842955,
+   "quote_ok": 0.6,
+   "requests_per_month": 21600.0,
+   "settled": 0.8,
+   "settled_positions": 15.041603704674365,
+   "share_of_windows_seen": 1.0,
+   "signal_rate": 0.01,
+   "storage_gb_month_compressed": 2.5796178343949046,
+   "usd_per_evaluated_market_window": 0.018508664731905135,
+   "usd_per_simulated_acquisition": 1.8508664731905131
+  },
+  "read_only_open_windows|middle": {
+   "download_gb_month": 30.000000000000004,
+   "event_clusters": 39.4842097247702,
+   "events_per_position": 0.6,
+   "market_windows_evaluated": 2193.567206931678,
+   "markets_monitored": 2000,
+   "markets_watched": 605.5857163713949,
+   "minimum_sample_reached": false,
+   "minutes_between_looks": 2,
+   "paper_acquisitions_per_month": 65.80701620795034,
+   "quote_ok": 0.7,
+   "requests_per_month": 21600.0,
+   "settled": 0.85,
+   "settled_positions": 55.93596377675779,
+   "share_of_windows_seen": 1.0,
+   "signal_rate": 0.03,
+   "storage_gb_month_compressed": 2.5796178343949046,
+   "usd_per_evaluated_market_window": 0.0158645697702044,
+   "usd_per_simulated_acquisition": 0.5288189923401466
+  },
+  "sweep_everything|high": {
+   "download_gb_month": 29.999999999999996,
+   "event_clusters": 144.13393703007787,
+   "events_per_position": 0.8,
+   "market_windows_evaluated": 3603.3484257519467,
+   "markets_monitored": 4000,
+   "markets_watched": 4000,
+   "minimum_sample_reached": false,
+   "minutes_between_looks": 1386.9847781052633,
+   "paper_acquisitions_per_month": 180.16742128759734,
+   "quote_ok": 0.8,
+   "requests_per_month": 2491.736069894858,
+   "settled": 0.9,
+   "settled_positions": 162.15067915883762,
+   "share_of_windows_seen": 0.2176100747555201,
+   "signal_rate": 0.05,
+   "storage_gb_month_compressed": 2.579617834394904,
+   "usd_per_evaluated_market_window": 0.009657683878499187,
+   "usd_per_simulated_acquisition": 0.19315367756998372
+  },
+  "sweep_everything|low": {
+   "download_gb_month": 29.999999999999996,
+   "event_clusters": 5.782031566885468,
+   "events_per_position": 0.4,
+   "market_windows_evaluated": 1445.507891721367,
+   "markets_monitored": 1000,
+   "markets_watched": 1000,
+   "minimum_sample_reached": false,
+   "minutes_between_looks": 346.74619452631583,
+   "paper_acquisitions_per_month": 14.45507891721367,
+   "quote_ok": 0.6,
+   "requests_per_month": 2491.736069894858,
+   "settled": 0.8,
+   "settled_positions": 11.564063133770937,
+   "share_of_windows_seen": 0.4655774473603791,
+   "signal_rate": 0.01,
+   "storage_gb_month_compressed": 2.579617834394904,
+   "usd_per_evaluated_market_window": 0.02407458319619328,
+   "usd_per_simulated_acquisition": 2.407458319619328
+  },
+  "sweep_everything|middle": {
+   "download_gb_month": 29.999999999999996,
+   "event_clusters": 42.43380924278023,
+   "events_per_position": 0.6,
+   "market_windows_evaluated": 2357.433846821124,
+   "markets_monitored": 2000,
+   "markets_watched": 2000,
+   "minimum_sample_reached": false,
+   "minutes_between_looks": 693.4923890526317,
+   "paper_acquisitions_per_month": 70.72301540463371,
+   "quote_ok": 0.7,
+   "requests_per_month": 2491.736069894858,
+   "settled": 0.85,
+   "settled_positions": 60.114563093938656,
+   "share_of_windows_seen": 0.32541247435091913,
+   "signal_rate": 0.03,
+   "storage_gb_month_compressed": 2.579617834394904,
+   "usd_per_evaluated_market_window": 0.014761814015237787,
+   "usd_per_simulated_acquisition": 0.49206046717459295
+  }
+ },
+ "share_of_time_in_a_window": 0.04762255295387206,
+ "windows_per_live_market_day": 0.17248686430113902
+}

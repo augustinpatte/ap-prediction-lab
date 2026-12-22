@@ -118,3 +118,14 @@ daily_report:
     rejection reasons, settled and pending positions, net settled USD, return on deployed capital, utilisation, drawdown, largest
     group share, delays and gaps, requests, storage, subscription cost
   implementation: src/appl/continuous/report.py
+amendments_before_freeze:
+  - id: CONTINUOUS-1-D1
+    date: '2026-12-22'
+    results_seen: >
+      None of CONTINUOUS-1: it has no data. Seen: the CONTINUOUS-2 freshness pilot (data ages, no price used for a decision, no
+      outcome) and the same interim VIKE-REPLAY-1 figures as above.
+    changes: >
+      Offline defect fixes. Category is assigned with the models' training rule (config/preregistration_v2.yaml, category_rule):
+      an 'elections' market is politics and an 'ai' market is tech, where both were 'other' and never scored. A polled window
+      carries nothing across an interval that was not read, and fills nothing unless the reading starts at or before the order is
+      due. A rescheduled end date moves the windows.

@@ -2,6 +2,7 @@
 last line (power cut, kill) is set aside on opening; anything else that does not fit stops the run."""
 from __future__ import annotations
 
+import fcntl
 import hashlib
 import json
 import os
@@ -20,7 +21,17 @@ class Journal:
     def __init__(self, path: Path):
         self.path = Path(path)
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        self.records, self.head = self._load()
+        self.lock = self.path.with_suffix('.lock').open('a')
+        try:
+            fcntl.flock(self.lock, fcntl.LOCK_EX | fcntl.LOCK_NB)      # one writer: two would open the same position twice
+        except OSError:
+            self.lock.close()
+            raise Corrupted(f'{self.path.name} is held by another process') from None
+        try:
+            self.records, self.head = self._load()
+        except Exception:
+            self.lock.close()
+            raise
         self.handle = self.path.open('ab')
 
     def _load(self):
@@ -61,3 +72,4 @@ class Journal:
         if not self.handle.closed:
             os.fsync(self.handle.fileno())
             self.handle.close()
+        self.lock.close()

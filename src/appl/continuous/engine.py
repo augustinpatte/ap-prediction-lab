@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import collections
 import heapq
+from dataclasses import replace
 from datetime import datetime, timezone
 
 from ..em2.economics import ceiling
@@ -27,6 +28,8 @@ from .journal import Journal
 
 EXEC_WINDOW_MS = 60_000
 LATE_MS = 120_000                    # how long after the execution window a late-arriving row may still complete a fill
+LOOKBACK_MS = 600_000                # what a polled window reads before an instant, so that it holds a book snapshot
+UNREAD = float('inf')                # `read_since` of a token whose rows are not being read (disconnection, gap, restart)
 MAX_SPREAD = replay_models.MAX_SPREAD
 CLUSTER_WEIGHT = 10.0
 
@@ -76,6 +79,8 @@ class Engine:
         self.dirty: set = set()                       # markets changed at `clock`, not yet judged
         self.positions: dict = collections.defaultdict(list)
         self.proofs: dict = {}
+        self.read_since: dict = {}                    # token -> since when its rows were read without a hole (absent: always)
+        self.covered: dict = {}                       # token -> end of the last complete polled window
         self._recover()
 
     # -- start and restart ----------------------------------------------------------------------------------------------------
@@ -96,6 +101,9 @@ class Engine:
                     self._admit(r['market'])
             elif kind == 'closed':
                 self._drop(r['cid'])
+            elif kind == 'rescheduled':
+                if r['cid'] in self.markets:
+                    self.markets[r['cid']].update(end_ts=r['end_ts'], group=r['group'], domain=r['domain'])
             elif kind == 'seen':
                 self.seen_keys.add((r['design'], r['model'], r['cid'], r['horizon']))
             elif kind == 'signal':
@@ -115,6 +123,7 @@ class Engine:
                 self.clock = max(self.clock, r['t'])
         for (_, latency), signal in open_orders.items():
             self._queue(signal, latency)
+        self.read_since = {token: UNREAD for token in self.tokens}      # nothing was read while the process was down
         self.journal.append({'kind': 'restart', 't': self.clock}, durable=True)
 
     def _admit(self, m: dict) -> None:
@@ -130,6 +139,8 @@ class Engine:
         for cid in sorted(c for c, m in self.markets.items() if m['end_ts'] * 1000 < now_ms - 3_600_000):
             self.close_market(cid, now_ms)
         for info in sorted(infos, key=lambda i: i.cid):
+            if info.cid in self.markets and info.end_ts is not None and info.end_ts != self.markets[info.cid]['end_ts']:
+                self._reschedule(info, now_ms)
             if info.cid in self.markets or self.discovered.get(info.cid, '') not in ('', 'category_unverified', 'parent_identity_missing'):
                 continue
             why = eligibility.refusal(info, self.registry, now_ms, self.verify)
@@ -147,6 +158,19 @@ class Engine:
                 self._admit(market)
             self.journal.append({'kind': 'market', 't': now_ms, 'cid': info.cid, 'refused': why, 'market': market})
 
+    def _reschedule(self, info, now_ms: int) -> None:
+        """The scheduled end moved: every window depends on it. A new date that may not be watched closes the market."""
+        why = eligibility.refusal(info, self.registry, now_ms, self.verify)
+        if why is not None:
+            self.discovered[info.cid] = why
+            self.close_market(info.cid, now_ms)
+            return
+        m = self.markets[info.cid]
+        m.update(end_ts=info.end_ts, group=eligibility.group_of(info, m['category']),
+                 domain=frozen.domain_of(m['category'], m['start_ts'], info.end_ts))
+        self.journal.append({'kind': 'rescheduled', 't': now_ms, 'cid': info.cid, 'end_ts': m['end_ts'], 'group': m['group'],
+                             'domain': m['domain']})
+
     def close_market(self, cid: str, now_ms: int) -> None:
         """A closed or resolved market is no longer watched. Orders already recorded run out their window."""
         if self._drop(cid):
@@ -159,6 +183,8 @@ class Engine:
         for token in m['tokens']:
             self.tokens.pop(token, None)
             self.books.pop(token, None)
+            self.read_since.pop(token, None)
+            self.covered.pop(token, None)
         return True
 
     # -- time -----------------------------------------------------------------------------------------------------------------
@@ -198,8 +224,10 @@ class Engine:
     def disconnect(self, now_ms: int) -> None:
         """Nothing held before a disconnection is current: every book waits for a new row."""
         self.advance(now_ms)
-        for book in self.books.values():
+        for token, book in self.books.items():
             book.void('disconnected')
+            self.read_since[token] = UNREAD
+            self.covered.pop(token, None)
         self.counters['disconnections'] += 1
         self.journal.append({'kind': 'disconnect', 't': now_ms})
 
@@ -213,13 +241,68 @@ class Engine:
             return
         result = book.apply(e)
         self.counters[result] += 1
+        if result == 'voided:gap':
+            self.read_since[e.token] = UNREAD            # an order waiting for the first book may have missed it
         if result != 'applied':
             return
+        if self.read_since.get(e.token) == UNREAD:
+            self.read_since[e.token] = e.src_ms
         self.latency_ms.append(max(0, e.recv_ms - e.src_ms))
         for order in list(self.pending.get(e.token, ())):
-            self._try_fill(order, book, e.src_ms)
+            if self.read_since.get(e.token, 0) <= order['due']:      # otherwise this may not be the first book: no fill here
+                self._try_fill(order, book, e.src_ms)
         if 'continuous' in self.config.designs:
             self.dirty.add(self.tokens[e.token][0])
+
+    # -- polled data ----------------------------------------------------------------------------------------------------------
+    def ingest(self, tokens: list, from_ms: int, to_ms: int, events, complete: bool, now_ms: int) -> None:
+        """One polled window [from_ms, to_ms), received at `now_ms`. Nothing is carried across an interval that was not read, and
+        nothing survives a truncated answer. A window that ends before one already read is history: see fill_from_window."""
+        self.advance(now_ms)
+        tokens = [t for t in tokens if t in self.books]
+        for token in tokens:
+            end = self.covered.get(token)
+            if end is not None and to_ms < end:
+                raise ValueError('an older window may not be applied to the current book')
+            if end is None or from_ms > end:
+                if self.books[token].top is not None:
+                    self.books[token].void('not_read')
+                    self.counters['voided:not_read'] += 1
+                self.read_since[token] = from_ms
+        for e in sorted(events, key=lambda e: (e.src_ms, e.seq)):
+            self.on_event(replace(e, recv_ms=self.clock))     # the window is usable once it is whole: one receipt instant
+        self._judge()
+        for token in tokens:
+            if complete:
+                self.covered[token] = to_ms
+            else:
+                self.books[token].void('truncated')
+                self.counters['voided:truncated'] += 1
+                self.read_since[token] = UNREAD
+                self.covered.pop(token, None)
+
+    def due_orders(self, now_ms: int) -> list:
+        """Execution windows that have closed and are still waiting. A polled runner reads these within LATE_MS or they expire."""
+        return [{'token': token, 'from_ms': o['due'] - LOOKBACK_MS, 'to_ms': o['due'] + EXEC_WINDOW_MS, 'due_ms': o['due']}
+                for token in sorted(self.pending) for o in sorted(self.pending[token], key=lambda o: (o['due'], o['latency_ms']))
+                if o['due'] + EXEC_WINDOW_MS <= now_ms]
+
+    def fill_from_window(self, token: str, from_ms: int, to_ms: int, events, complete: bool, now_ms: int) -> None:
+        """Fill waiting orders from their own window, on a book rebuilt from that window alone (as the daily replay reads it). An
+        incomplete or short window decides nothing."""
+        self.advance(now_ms)
+        book = TokenBook()
+        waiting = [o for o in self.pending.get(token, ())
+                   if complete and from_ms <= o['due'] - LOOKBACK_MS and to_ms >= o['due'] + EXEC_WINDOW_MS]
+        for e in sorted(events, key=lambda e: (e.src_ms, e.seq)):
+            if e.token != token or book.apply(e) != 'applied':
+                continue
+            for order in list(waiting):
+                if not order['done']:
+                    self._try_fill(order, book, e.src_ms)
+        for order in waiting:
+            if not order['done']:
+                self._resolve(order, 'no_execution_quote', None, None)
 
     def _look(self, design: str, t_ms: int) -> None:
         for cid in sorted(self.markets):
