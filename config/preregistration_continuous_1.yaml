@@ -1,0 +1,120 @@
+# CONTINUOUS-1: continuous paper-research campaign. DRAFT, NOT ACTIVE, NOTHING COLLECTED.
+# Freezing it (status: FROZEN) and approving its exact bytes are owner steps (src/appl/continuous/gates.py).
+# Written 2026-12-22. Seen when written: the WINDOW-TOLERANCE-1 result, interim VIKE-REPLAY-1 results (14 instants), and the
+# volume statistics of cached Vike pages. No CONTINUOUS-1 data exists. No threshold below was chosen from a VIKE-REPLAY-1 outcome.
+id: CONTINUOUS-1
+status: DRAFT
+open_before_freeze:            # every entry must be decided and written here before status becomes FROZEN
+  - provider and plan, with its confirmed terms and request allowances
+  - measured freshness of that provider (delay between an event stamp and its availability)
+  - the market population actually discoverable, and the discovery procedure
+  - start date, and the commit that pins the code
+question: >
+  Does observing eligible markets continuously increase the number of observable opportunities and the simulated economic result,
+  compared with one scheduled observation a day? A negative or inconclusive answer is a valid result.
+duration:
+  days: 30
+  start: null
+  settlement_grace_days: 14
+  note: positions still unsettled after the grace period are reported as pending and excluded from money results, never assumed
+models:
+  files_sha256:
+    experiments/manifests/frozen_v3_candidates.json: bfc51fbdc1ff072735aa168b8d4ab63e39c17d02ff9e2217dc2dd7382be9f8fc
+    experiments/manifests/em2_frozen.json: 8a28a10e65f45f647455f3702b169ded6f55eb14f3ec87052c6e4f88895d5c39
+    experiments/manifests/vike_culture_frozen.json: 266bc4343bb6c7af73fa2dec3bbf5eb1aaa3d16815dd3b7f2a3c08e790c7b942
+  EM1: {domain: all eligible categories, horizons: [30d, 14d, 7d, 72h, 24h, 6h, 1h], applies: 'inside [E-h, E-h+h/12]', label: EXPERIMENTAL WINDOW}
+  EM2-MF-0: {domain: its registered domains and horizons, applies: 'inside [E-h, E-h+h/12]', label: EXPERIMENTAL WINDOW}
+  C1: {domain: pop-culture only, horizons: [24h, 7d], applies: 'first quote in [E-h, E-h+300 s]'}
+  not_run:
+    EM2-MF-A and EM2-MF-AX: need seven days of trade-price features that this scanner does not collect
+    W1: diagnostic only; needs archived weather forecasts and is not wired to this scanner
+  window_rule_source: config/preregistration_window_tolerance.yaml and reports/continuous_1/window_tolerance.json
+  window_rule_sha256: ff0e6789f0fbe45fe0c357646bde6f28c455106d395de215c35e05296b928ee3
+  known_mismatch: models were fitted on trade-derived prices; this scanner reads book midpoints
+  no_llm: no language model takes part in selection, probability, or acquisition
+  no_tuning: no coefficient, threshold or window changes during the campaign
+population:
+  eligible: every non-sport, non-esport binary market with a verified category, a parent event id and a verifiable settlement route
+  refused: sports, esports, unverified category, missing parent event, protected identities and dates, unverifiable structures
+  groups: replay_like is weather and pop-culture (a proxy for the daily campaign's domains, not its sampled universe); all is everything
+  overlap_disclosure: events also held by VIKE-REPLAY-1 are counted and reported; the two campaigns are not independent evidence
+observation_designs:          # all four run on the same received data, each with its own accounts
+  daily_calendar: once a day at 14:00 UTC, horizon by calendar date (the current practice)
+  daily_window: once a day at 14:00 UTC, the same model windows as the continuous design
+  periodic: every 3600 s, same windows
+  continuous: at every received change, same windows
+sampling_rule: one candidate per design, model, market and horizon; the first qualifying observation, never the best one
+execution:
+  latency_s_primary: 600
+  latency_s_sensitivity: [60]
+  fill: first verified book stamped in [decision + latency, decision + latency + 60 s]; never an earlier one; no book means no fill
+  price: the observed ask of the chosen outcome token, never a midpoint or a mirrored price
+  size: bounded by the displayed quantity at that price; minimum 5 shares; one level only, no walking the book
+  quote_max_age_s: 60
+  max_spread: 0.10
+  valid_midpoint: [0.02, 0.98]
+  fees: category rates of em1_paper.engine.RATES (ASSUMPTION, the provider gives no fee data); stresses at 2x and 5x are descriptive
+  not_modelled: queue position, market impact, the order's own effect on the book, failed or partial matching
+accounts:
+  initial_usd: 1000
+  key: population x design x model x sizing
+  sizing: reference and TARGET50, exactly as VIKE-REPLAY-1 (replay.open_positions)
+  one_position_per_market: true
+  group_exposure_cap_share: 0.10
+  group: weather markets of one date; otherwise the same slug family and end date
+  settlement: verified on-chain record only; capital is released only after its resolution was final
+hypotheses:
+  H1_opportunities:
+    status: descriptive only, no test
+    measure: new event clusters with a fillable candidate per UTC day, continuous minus each other design, with a date bootstrap
+    why_no_test: a continuous observer sees every instant a daily one sees, so a positive sign is partly built into the design
+  H2_frequency_value:
+    statement: net settled USD of the continuous account exceeds that of the daily_window account
+    population: all
+    arm: reference
+    models: [EM1, EM2-MF-0, C1]
+  H3_positive_value:
+    statement: net settled USD of the continuous account is above zero after fees
+    population: all
+    arm: reference
+    models: [EM1, EM2-MF-0, C1]
+  descriptive_only: TARGET50 arms, continuous against daily_calendar and periodic, coverage (all minus replay_like), by category,
+    fee stresses, latency sensitivity
+statistics:
+  unit: event cluster
+  intervals: bootstrap of 10000 draws, seed 20261222, once over event clusters and once over scheduled end dates
+  decision: the larger of the two one-sided p values; Holm over the six tests of H2 and H3 at 0.05
+  dependence_reported: candidates per cluster, effective number of clusters, largest cluster share, overlap between designs
+  implementation: src/appl/continuous/compare.py
+  one_look: tests are computed once, after the settlement grace period. Daily reports are not tests
+minimum_sample:               # per model, continuous reference account, population all; below it the verdict is 'insufficient sample'
+  settled_positions: 200
+  event_clusters: 100
+  end_dates: 20
+data_quality:
+  required: at least 95 percent of campaign hours with no unexplained collection stop; gaps listed daily
+  missing_data: never filled, never backfilled; a market without a current quote is not evaluated; no book at execution means no fill
+  discovery: the share of the provider's listed markets that were categorised and watched is reported daily
+  stop_quality: more than 20 percent of hours lost in any 7 day period stops the campaign
+cost_and_storage:
+  data_subscription: at most one month, at most USD 29 plus VAT, paid only on explicit owner approval, renewal cancelled at once
+  reported_separately: the subscription is a research cost and is never netted into account results
+  requests_per_day_max: 1500
+  requests_per_month_max: 45000
+  download_bytes_per_day_max: 1000000000
+  project_download_ceiling_gb: 50
+  project_storage_ceiling_gb: 10
+  shared_quota: VIKE-REPLAY-1 keeps priority; on a shared key or address the scanner must leave it at least 300 requests a UTC day
+stop_conditions:
+  - any provider refusal (401, 403, 429, 451) latches and stops; no retry loop
+  - request, download or storage ceiling reached
+  - a corrupted journal
+  - a change of provider terms that affects permitted use
+  - the data quality stop above
+  - owner instruction
+  - never stopped or extended because of interim money results
+daily_report:
+  content: markets discovered and monitored, coverage by category, rows and evaluations, unique signals, simulated acquisitions,
+    rejection reasons, settled and pending positions, net settled USD, return on deployed capital, utilisation, drawdown, largest
+    group share, delays and gaps, requests, storage, subscription cost
+  implementation: src/appl/continuous/report.py

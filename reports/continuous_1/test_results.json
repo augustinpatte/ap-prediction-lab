@@ -1,0 +1,20 @@
+{
+ "full": {
+  "errors": 0,
+  "failures": 0,
+  "passed": 1273,
+  "seconds": 167.385,
+  "skipped": 5,
+  "tests": 1278
+ },
+ "scanner": {
+  "errors": 0,
+  "failures": 0,
+  "passed": 43,
+  "seconds": 2.142,
+  "skipped": 0,
+  "tests": 43
+ },
+ "utc": "2026-12-22T11:33:33+00:00",
+ "where": "full suite on a temporary copy of this branch with the campaign data added"
+}

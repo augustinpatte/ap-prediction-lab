@@ -1,0 +1,16 @@
+# CONTINUOUS-1. Disabled. Changing `enabled` is an owner decision and is only one of several gates (src/appl/continuous/gates.py).
+enabled: false
+data_dir: data/continuous
+# The project storage ceiling is shared: at activation the campaign's data folder is counted too.
+also_counted_for_storage: [../ap-prediction-lab/data]
+provider: undecided
+limits:                       # conservative ceilings; the provider plan may be lower
+  requests_per_minute: 60
+  requests_per_day: 1500
+  requests_per_month: 45000
+  download_bytes_per_day: 1000000000
+  storage_bytes: 8000000000
+engine:
+  latencies_s: [600, 60]      # first: the accounts. second: recorded sensitivity
+  periodic_s: 3600
+  designs: [daily_calendar, daily_window, periodic, continuous]

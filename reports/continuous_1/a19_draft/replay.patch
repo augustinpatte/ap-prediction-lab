@@ -1,0 +1,113 @@
+diff --git a/src/appl/vike_research/replay.py b/src/appl/vike_research/replay.py
+index c1e4c77..b140ff7 100644
+--- a/src/appl/vike_research/replay.py
++++ b/src/appl/vike_research/replay.py
+@@ -213,9 +213,12 @@ def admitted_culture(before: int) -> dict:
+     return out
+ 
+ 
+-def culture_universe(vike: Vike, t: int, guards, refuse, partial: str | None, discovery_log: dict | None = None) -> tuple[list, str | None]:
++def culture_universe(vike: Vike, t: int, guards, refuse, partial: str | None, discovery_log: dict | None = None,
++                     evidence: list | None = None) -> tuple[list, str | None]:
+     """Registered culture sampling: groups (slug family, end date) in hash order, at most PER_EVENT markets of a group asked for
+-    metadata and at most PER_EVENT markets of an event ever admitted, each in sha256('culture:'+condition id) order."""
++    metadata and at most PER_EVENT markets of an event ever admitted, each in sha256('culture:'+condition id) order.
++    `evidence` receives one record per listed candidate (amendment A19): identifiers, slug, end date and why it was left out
++    (None: admitted). Never a price or an outcome. It changes no choice."""
+     day = day_of(t)
+     stamp = day.isoformat()
+     ends = {day + timedelta(days=d): h for h, d in culture.HORIZON_DAYS.items()}
+@@ -239,40 +242,48 @@ def culture_universe(vike: Vike, t: int, guards, refuse, partial: str | None, di
+     for cid, r in sorted(listed.items()):
+         reason = admissible(r, *guards) or ('family_in_training_pool' if culture.H.slug_family(r['slug']) in families else None)
+         if reason:
+-            refuse(reason)
++            left(cid, reason)
+             continue
+         groups[(culture.H.slug_family(r['slug']), r['end_date'])].append(r)
+     spent = 0
++    fate: dict = {cid: 'not_reached' for cid in listed}
++
++    def left(cid, reason):
++        fate[cid] = reason
++        refuse(reason)
++
+     events: dict = collections.defaultdict(list)
+     for key in sorted(groups, key=culture.group_order):
+         members = sorted(groups[key], key=culture.market_order)
+-        for _ in members[culture.PER_EVENT:]:
+-            refuse('over_markets_per_event_cap')
++        for extra in members[culture.PER_EVENT:]:
++            left(extra['condition_id'], 'over_markets_per_event_cap')
+         for i, r in enumerate(members[:culture.PER_EVENT]):
+             cid = r['condition_id']
+             if cid not in have:
+                 if spent >= METADATA_PER_RUN or partial:
+-                    refuse('metadata_allocation_spent')
++                    left(cid, 'metadata_allocation_spent')
+                     continue
+                 try:
+                     got = vike.get('snapshot meta', f'/v1/polymarket/markets/{cid}')
+                 except Stop as exc:
+                     partial = str(exc)
+-                    refuse('metadata_allocation_spent')
++                    left(cid, 'metadata_allocation_spent')
+                     continue
+                 have[cid] = got[0] if got else None
+                 spent += 1
+             meta = have[cid]
+             if not meta or meta.get('category') != 'pop-culture' or meta.get('event_id') is None:
+-                refuse('not_verified_culture')
++                left(cid, 'not_verified_culture')
+                 if i == 0 and (not meta or meta.get('category') != 'pop-culture'):
++                    for other in members[1:culture.PER_EVENT]:      # not counted as refusals, recorded so none is unexplained
++                        fate[other['condition_id']] = 'first_of_group_not_culture'
+                     break                                       # as VIKE-EXP-1: an exclusion only, never an admission
+                 continue
+             reason = (admissible(r, *guards, event_id=meta['event_id'])
+                       or ('event_in_datasets_A_or_A2' if str(meta['event_id']) in trained else None)
+                       or ('event_scored_in_VIKE_EXP_1' if f"ev:{meta['event_id']}" in scored_before else None))
+             if reason:
+-                refuse(reason)
++                left(cid, reason)
+                 continue
+             events[f"ev:{meta['event_id']}"].append(r)
+     rows, earlier = [], admitted_culture(t)
+@@ -281,13 +292,17 @@ def culture_universe(vike: Vike, t: int, guards, refuse, partial: str | None, di
+         for r in sorted(members, key=culture.market_order):
+             cid = r['condition_id']
+             if cid not in taken and len(taken) >= culture.PER_EVENT:
+-                refuse('over_markets_per_event_cap')
++                left(cid, 'over_markets_per_event_cap')
+                 continue
++            fate[cid] = None
+             taken.add(cid)
+             tokens = [str(x) for x in r['token_ids']]
+             rows.append({'study': 'culture', 'cid': cid, 'token_a': tokens[0], 'token_b': tokens[1], 'event_id': event,
+                          'category': 'pop-culture', 'domain': 'pop-culture', 'horizon': ends[sample.utc_date(r['end_date'] / 1000)], 't': t,
+                          'end_ts': r['end_date'] // 1000, 'structure': structure(cid, tokens)})
++    if evidence is not None:
++        evidence += [{'cid': cid, 'slug': listed[cid]['slug'], 'end_date': listed[cid]['end_date'], 'reason': why}
++                     for cid, why in sorted(fate.items())]
+     return rows, partial
+ 
+ 
+@@ -311,7 +326,8 @@ def take_snapshot(vike: Vike, now: float, progress=print) -> dict:
+     if partial is None and series and set(series.values()) == {'no_market_for_the_date'}:
+         # A snapshot cannot be redone: one taken before the day's markets are listed would lose the instant's weather.
+         return {'instant': t, 'status': 'NOT written: no temperature market is listed yet for that date, run again before 13:45 UTC'}
+-    more, partial = culture_universe(vike, t, guards, refuse, partial, discovery_log['culture'])
++    listed_culture: list = []
++    more, partial = culture_universe(vike, t, guards, refuse, partial, discovery_log['culture'], listed_culture)
+     rows += more
+     if partial and not rows:
+         raise Stop(partial)
+@@ -319,7 +335,7 @@ def take_snapshot(vike: Vike, now: float, progress=print) -> dict:
+     received = time.time()
+     store.write_once(path, {'instant': t, 'received': received, 'rows': rows, 'excluded': why, 'weather_series': series, 'incomplete': partial,
+                             'discovery': discovery_log, 'binding': binding.fingerprint(), 'bracket_grammar': sample.BRACKET_GRAMMAR,
+-                            'weather_listing': listed_weather, 'rejected_brackets': unreadable})
++                            'weather_listing': listed_weather, 'rejected_brackets': unreadable, 'culture_listing': listed_culture})
+     progress(f'universe for {day_of(t)} 14:00 UTC: {len(rows)} markets; excluded {why}')
+     return {'instant': t, 'rows': len(rows), 'status': 'taken' if received < t else 'TOO LATE: received after the instant',
+             'incomplete': partial, 'rejected_brackets': len(unreadable),

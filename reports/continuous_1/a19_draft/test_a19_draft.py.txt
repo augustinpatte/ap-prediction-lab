@@ -1,0 +1,19 @@
+"""Draft A19: the listing evidence is recorded and changes no choice."""
+import json
+
+from test_vike_replay_final import *  # noqa: F401,F403
+from test_vike_replay_final import PagedOneEvent, film, first_four, run, T, unbound
+from appl.vike_research import replay
+
+
+def test_every_listed_culture_candidate_has_one_recorded_fate(lab, monkeypatch):
+    unbound(monkeypatch)
+    films = [film(i) for i in range(7)]
+    lab['world'] = PagedOneEvent(films, False)
+    run(lab, T - 3_600)
+    snap = json.loads(replay.snapshot_path(T).read_text())
+    got = snap['culture_listing']
+    assert len({r['cid'] for r in got}) == len(got)
+    assert {r['cid'] for r in got if r['reason'] is None} == first_four(films) == {r['cid'] for r in snap['rows'] if r['study'] == 'culture'}
+    assert sum(r['reason'] == 'over_markets_per_event_cap' for r in got) == snap['excluded']['over_markets_per_event_cap'] == 3
+    assert set(got[0]) == {'cid', 'slug', 'end_date', 'reason'}

@@ -1,0 +1,25 @@
+# DRAFT ONLY. NOT APPLIED, NOT PART OF THE CAMPAIGN. To activate it the owner approves, then: apply replay.patch in the campaign
+# folder, add test_a19_draft.py.txt as a test, append this entry to reports/vike_replay_readiness/registration_amendments.yaml,
+# write config/vike_replay_binding.json again (the A18 fingerprint moves to 'superseded') and run the preflight again. Never while a
+# replay is running, and not close to 13:00.
+- id: REPLAY-1-A19
+  title: Record every listed culture candidate and why it was left out
+  written_utc: '2026-12-22'
+  status: DRAFT
+  results_seen_when_written: >
+    Interim results of earlier campaign dates had been observed (14 instants journaled, 4 replayed). The change records evidence
+    only and was not chosen by any result.
+  change:
+    finding: >
+      46 culture markets were left out of the universe for the 2026-12-22 instant under metadata_allocation_spent. Their
+      identities cannot be recovered: the snapshot keeps only a count, and the listing cache keeps the first response per query.
+    what: >
+      Each new universe snapshot carries culture_listing: condition id, slug, end date and the refusal reason (none when admitted)
+      for every listed candidate. No price, quote or outcome.
+    unchanged: >
+      Which markets are admitted, the sampling, the request allocations, models, coefficients, thresholds, accounts, hypotheses,
+      campaign dates. Excluded counters are computed as before.
+    prospective_only: Applies to snapshots taken after it is bound. Nothing earlier is rewritten or backfilled.
+  tested_offline: >
+    In a throwaway copy of the folder with the patch applied and the binding rewritten there, the full test suite including the
+    new test passed.

@@ -1,0 +1,211 @@
+{
+ "binding_ok": true,
+ "bound_files": 75,
+ "branch": "vike-expanded-research",
+ "commit": "f1162b17cb053a7f8cdfc53b5175df719de4eddf",
+ "diagnostic_files": [
+  "a18_nyc_descriptions.json",
+  "a18_nyc_listing.json",
+  "v2_preflight_under_A17.json"
+ ],
+ "disk_free_gb": 21.0,
+ "error_log_bytes": 0,
+ "fingerprint": "f6619f1d98426717de256e5a2140421d6eb2410f41fe0b4c72ce7d0bd4923239",
+ "generated_utc": "2026-12-22T11:33:40+00:00",
+ "journal_chain_and_universe_hashes_ok": true,
+ "journals": 14,
+ "launch_agent": {
+  "arguments": [
+   "/usr/bin/caffeinate",
+   "-is",
+   "~/Projects/appredictionlab/ap-prediction-lab/.venv/bin/python",
+   "scripts/vike_research.py",
+   "replay"
+  ],
+  "keep_alive": false,
+  "loaded": true,
+  "log_last_written": "2026-12-21T13:04:39",
+  "plist_present": true,
+  "runs_since_load": "0",
+  "schedule": {
+   "Hour": 13,
+   "Minute": 0
+  },
+  "state": "not running",
+  "working_directory_is_the_campaign": true
+ },
+ "preflight_books": {
+  "by_date": {
+   "2026-12-04": {
+    "contracts": 20,
+    "paired_decision": 14,
+    "paired_execution": 13
+   },
+   "2026-12-06": {
+    "contracts": 20,
+    "paired_decision": 9,
+    "paired_execution": 7
+   }
+  },
+  "contracts": 40,
+  "execution_a": {
+   "checked": 40,
+   "true": 20
+  },
+  "execution_b": {
+   "checked": 40,
+   "true": 20
+  },
+  "execution_mirror": {
+   "checked": 20,
+   "true": 20
+  },
+  "execution_sizes_mirror": {
+   "checked": 20,
+   "true": 20
+  },
+  "incomplete_windows": 0,
+  "paired_decision": {
+   "checked": 40,
+   "true": 23
+  },
+  "paired_execution": {
+   "checked": 40,
+   "true": 20
+  },
+  "quote_a": {
+   "checked": 40,
+   "true": 23
+  },
+  "quote_b": {
+   "checked": 40,
+   "true": 23
+  },
+  "quotes_mirror": {
+   "checked": 23,
+   "true": 23
+  },
+  "required_contracts": 40
+ },
+ "preflight_passes_under_binding": true,
+ "ready": true,
+ "record_fields": [
+  "binding",
+  "computed",
+  "counts",
+  "date",
+  "forecast_failures",
+  "instant",
+  "missing_observations",
+  "partial",
+  "positions",
+  "previous_sha256",
+  "rows",
+  "signals",
+  "universe_received",
+  "universe_sha256",
+  "verdict"
+ ],
+ "requests": {
+  "last_quota_headers": {
+   "x-ratelimit-limit": "20000",
+   "x-ratelimit-remaining": "19864",
+   "x-vike-quota-limit": "400",
+   "x-vike-quota-remaining": "265",
+   "x-vike-quota-reset": "2026-12-23"
+  },
+  "last_status": 200,
+  "last_utc": "2026-12-22T10:09:24+00:00",
+  "requests_by_utc_day_last_7": {
+   "2026-12-09": 207,
+   "2026-12-10": 78,
+   "2026-12-17": 108,
+   "2026-12-18": 79,
+   "2026-12-19": 108,
+   "2026-12-21": 103,
+   "2026-12-22": 137
+  }
+ },
+ "uncommitted": [
+  "M experiments/results/registry.jsonl",
+  "?? reports/vike_replay_readiness/v2_preflight.json"
+ ],
+ "universe_snapshots": {
+  "1796911200": {
+   "bracket_grammar": null,
+   "excluded": {
+    "event_scored_in_VIKE_EXP_1": 1,
+    "family_in_training_pool": 7,
+    "over_markets_per_event_cap": 27,
+    "protected:related:slug_family": 15,
+    "weather_parent_identity_missing": 55
+   },
+   "rows": 185
+  },
+  "1796997600": {
+   "bracket_grammar": null,
+   "excluded": {
+    "event_scored_in_VIKE_EXP_1": 1,
+    "not_verified_culture": 1,
+    "protected:related:slug_family": 40,
+    "weather_parent_identity_missing": 55
+   },
+   "rows": 168
+  },
+  "1797516000": {
+   "bracket_grammar": null,
+   "excluded": {
+    "event_scored_in_VIKE_EXP_1": 1,
+    "family_in_training_pool": 6,
+    "over_markets_per_event_cap": 22,
+    "protected:related:slug_family": 20,
+    "weather_parent_identity_missing": 55
+   },
+   "rows": 181
+  },
+  "1797688800": {
+   "bracket_grammar": null,
+   "excluded": {
+    "family_in_training_pool": 1,
+    "not_verified_culture": 1,
+    "over_markets_per_event_cap": 32,
+    "unknown_temperature_bracket": 63,
+    "unsupported_structure": 18,
+    "weather_parent_identity_missing": 28
+   },
+   "rows": 139
+  },
+  "1797775200": {
+   "bracket_grammar": null,
+   "excluded": {
+    "consumed_by_experiment_1_or_2": 2,
+    "over_markets_per_event_cap": 34,
+    "protected:related:slug_family": 10,
+    "unknown_temperature_bracket": 63,
+    "weather_parent_identity_missing": 28
+   },
+   "rows": 164
+  },
+  "1797861600": {
+   "bracket_grammar": null,
+   "excluded": {
+    "family_in_training_pool": 6,
+    "over_markets_per_event_cap": 19,
+    "protected:related:slug_family": 18,
+    "unknown_temperature_bracket": 63
+   },
+   "rows": 182
+  },
+  "1797948000": {
+   "bracket_grammar": null,
+   "excluded": {
+    "family_in_training_pool": 9,
+    "metadata_allocation_spent": 46,
+    "over_markets_per_event_cap": 21,
+    "protected:related:slug_family": 39,
+    "unknown_temperature_bracket": 63
+   },
+   "rows": 199
+  }
+ }
+}

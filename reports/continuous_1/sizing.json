@@ -1,0 +1,192 @@
+{
+ "attribution": "(c) Vike (vike.io); aggregates only",
+ "designs": {
+  "10000": {
+   "categorisation_requests_once": 10000,
+   "continuous_stream": {
+    "compressed_gb": 656.9927240426758,
+    "decoded_gb": 7544.909904213598,
+    "mean_rows_per_second": 9263.731641146785,
+    "rows_per_month": 24011592413.852467
+   },
+   "hybrid": {
+    "background_sweep_every_minutes": 370,
+    "triggered_requests_per_month": 21600
+   },
+   "pmxt_starter_stream": {
+    "credits_needed": 2401159241.3852468,
+    "messages_per_month_if_one_per_book_row": 24011592413.852467,
+    "minutes_until_credits_spent": 4.497827471771259,
+    "share_of_month_covered_by_250k_credits": 0.00010411637666137175
+   },
+   "polling_every_row": {
+    "decoded_gb": 7544.909904213598,
+    "fits_starter": false,
+    "requests_per_month": 480232
+   },
+   "polling_sampled": {
+    "requests_per_day": 1500.0,
+    "requests_per_month": 45000,
+    "stored_state_gb": 0.45,
+    "sweep_every_minutes": 192,
+    "sweeps_per_day": 7.5,
+    "window_120s": {
+     "compressed_gb": 6.843674208777873,
+     "decoded_gb": 78.59281150222498
+    },
+    "window_60s": {
+     "compressed_gb": 3.4218371043889366,
+     "decoded_gb": 39.29640575111249
+    }
+   },
+   "requests_per_full_sweep": 200,
+   "tokens": 20000
+  },
+  "2000": {
+   "categorisation_requests_once": 2000,
+   "continuous_stream": {
+    "compressed_gb": 131.39854480853518,
+    "decoded_gb": 1508.9819808427196,
+    "mean_rows_per_second": 1852.746328229357,
+    "rows_per_month": 4802318482.7704935
+   },
+   "hybrid": {
+    "background_sweep_every_minutes": 74,
+    "triggered_requests_per_month": 21600
+   },
+   "pmxt_starter_stream": {
+    "credits_needed": 480231848.27704936,
+    "messages_per_month_if_one_per_book_row": 4802318482.7704935,
+    "minutes_until_credits_spent": 22.4891373588563,
+    "share_of_month_covered_by_250k_credits": 0.0005205818833068587
+   },
+   "polling_every_row": {
+    "decoded_gb": 1508.9819808427196,
+    "fits_starter": false,
+    "requests_per_month": 96047
+   },
+   "polling_sampled": {
+    "requests_per_day": 1476.0,
+    "requests_per_month": 44280,
+    "stored_state_gb": 0.4428,
+    "sweep_every_minutes": 39,
+    "sweeps_per_day": 36.9,
+    "window_120s": {
+     "compressed_gb": 6.734175421437428,
+     "decoded_gb": 77.33532651818938
+    },
+    "window_60s": {
+     "compressed_gb": 3.367087710718714,
+     "decoded_gb": 38.66766325909469
+    }
+   },
+   "requests_per_full_sweep": 40,
+   "tokens": 4000
+  },
+  "500": {
+   "categorisation_requests_once": 500,
+   "continuous_stream": {
+    "compressed_gb": 32.849636202133794,
+    "decoded_gb": 377.2454952106799,
+    "mean_rows_per_second": 463.18658205733925,
+    "rows_per_month": 1200579620.6926234
+   },
+   "hybrid": {
+    "background_sweep_every_minutes": 19,
+    "triggered_requests_per_month": 21600
+   },
+   "pmxt_starter_stream": {
+    "credits_needed": 120057962.06926234,
+    "messages_per_month_if_one_per_book_row": 1200579620.6926234,
+    "minutes_until_credits_spent": 89.9565494354252,
+    "share_of_month_covered_by_250k_credits": 0.002082327533227435
+   },
+   "polling_every_row": {
+    "decoded_gb": 377.2454952106799,
+    "fits_starter": true,
+    "requests_per_month": 24012
+   },
+   "polling_sampled": {
+    "requests_per_day": 1440.0,
+    "requests_per_month": 43200,
+    "stored_state_gb": 0.432,
+    "sweep_every_minutes": 10,
+    "sweeps_per_day": 144.0,
+    "window_120s": {
+     "compressed_gb": 6.5699272404267575,
+     "decoded_gb": 75.44909904213597
+    },
+    "window_60s": {
+     "compressed_gb": 3.2849636202133787,
+     "decoded_gb": 37.724549521067985
+    }
+   },
+   "requests_per_full_sweep": 10,
+   "tokens": 1000
+  },
+  "5000": {
+   "categorisation_requests_once": 5000,
+   "continuous_stream": {
+    "compressed_gb": 328.4963620213379,
+    "decoded_gb": 3772.454952106799,
+    "mean_rows_per_second": 4631.865820573393,
+    "rows_per_month": 12005796206.926233
+   },
+   "hybrid": {
+    "background_sweep_every_minutes": 185,
+    "triggered_requests_per_month": 21600
+   },
+   "pmxt_starter_stream": {
+    "credits_needed": 1200579620.6926234,
+    "messages_per_month_if_one_per_book_row": 12005796206.926233,
+    "minutes_until_credits_spent": 8.995654943542519,
+    "share_of_month_covered_by_250k_credits": 0.0002082327533227435
+   },
+   "polling_every_row": {
+    "decoded_gb": 3772.454952106799,
+    "fits_starter": false,
+    "requests_per_month": 240116
+   },
+   "polling_sampled": {
+    "requests_per_day": 1500.0,
+    "requests_per_month": 45000,
+    "stored_state_gb": 0.45,
+    "sweep_every_minutes": 96,
+    "sweeps_per_day": 15.0,
+    "window_120s": {
+     "compressed_gb": 6.843674208777873,
+     "decoded_gb": 78.59281150222498
+    },
+    "window_60s": {
+     "compressed_gb": 3.4218371043889366,
+     "decoded_gb": 39.29640575111249
+    }
+   },
+   "requests_per_full_sweep": 100,
+   "tokens": 10000
+  }
+ },
+ "generated_utc": "2026-12-22T11:13:58+00:00",
+ "limits": {
+  "pmxt_credits_per_message": 0.1,
+  "pmxt_starter_credits": 250000,
+  "usable_after_reserve": 45000,
+  "vike_starter_requests_per_month": 50000
+ },
+ "measured": {
+  "bytes_per_row_compressed": 27.36148076808316,
+  "bytes_per_row_decoded": 314.2194725852869,
+  "rows": 2899009,
+  "rows_per_token_minute": {
+   "mean": 27.791194923440354,
+   "median": 12.047619047619047,
+   "p90": 62.476190476190474,
+   "p99": 298.95238095238096
+  },
+  "sample": "cached weather and culture windows around 14:00 UTC; not representative of crypto or high-volume politics",
+  "share_of_token_windows_silent": 0.3468567985539265,
+  "share_of_tokens_with_a_row_in_60s": 0.6248242618999799,
+  "token_windows": 4979,
+  "windows": 145
+ }
+}

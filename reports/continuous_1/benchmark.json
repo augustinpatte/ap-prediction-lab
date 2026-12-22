@@ -1,0 +1,72 @@
+{
+ "chip": "Apple M4",
+ "data": "SYNTHETIC: it measures the machinery, nothing about any market",
+ "generated_utc": "2026-12-22T11:30:39+00:00",
+ "machine": "macOS-27.0-arm64-arm-64bit",
+ "runs": [
+  {
+   "cpu_s": 5.815823,
+   "discovery_s": 0.6476576660061255,
+   "events": 1000000,
+   "events_per_second": 192153.92142768353,
+   "headroom": 414.7206937288134,
+   "journal_mb": 0.56549,
+   "journal_records": 872,
+   "markets": 500,
+   "peak_rss_mb": 788.529152,
+   "recovery_s": 0.005456042010337114,
+   "required_events_per_second": 463.3333333333333,
+   "simulated_seconds": 2158.271,
+   "tokens": 1000,
+   "wall_s": 5.204161292000208
+  },
+  {
+   "cpu_s": 7.206386,
+   "discovery_s": 2.5864542499766685,
+   "events": 1000000,
+   "events_per_second": 215873.35290048964,
+   "headroom": 116.47842782400521,
+   "journal_mb": 1.553285,
+   "journal_records": 2309,
+   "markets": 2000,
+   "peak_rss_mb": 769.687552,
+   "recovery_s": 0.012397792015690356,
+   "required_events_per_second": 1853.3333333333333,
+   "simulated_seconds": 539.567,
+   "tokens": 4000,
+   "wall_s": 4.632345709018409
+  },
+  {
+   "cpu_s": 11.673699,
+   "discovery_s": 6.472112957970239,
+   "events": 1000000,
+   "events_per_second": 191130.9991995777,
+   "headroom": 41.25129479127576,
+   "journal_mb": 3.742271,
+   "journal_records": 5410,
+   "markets": 5000,
+   "peak_rss_mb": 814.219264,
+   "recovery_s": 0.3332206669729203,
+   "required_events_per_second": 4633.333333333333,
+   "simulated_seconds": 215.827,
+   "tokens": 10000,
+   "wall_s": 5.23201366700232
+  },
+  {
+   "cpu_s": 20.238057,
+   "discovery_s": 14.240900291013531,
+   "events": 1000000,
+   "events_per_second": 165320.03966416809,
+   "headroom": 17.84029205009008,
+   "journal_mb": 7.311908,
+   "journal_records": 10402,
+   "markets": 10000,
+   "peak_rss_mb": 851.951616,
+   "recovery_s": 0.07513258297694847,
+   "required_events_per_second": 9266.666666666666,
+   "simulated_seconds": 107.913,
+   "tokens": 20000,
+   "wall_s": 6.048873457999434
+  }
+ ]
+}
