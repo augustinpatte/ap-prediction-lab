@@ -17,7 +17,7 @@ No continuous model predicts better than the market price on the registered test
 
 ## Against the existing models
 
-At the seven original instants, 1 of 16 comparisons between a continuous candidate and a walk-forward refit of EM1, EM2 or C1 differ clearly from zero. Models (old or new, leaky ones aside) that beat the market clearly there: none.
+At the seven original instants, 16 comparisons were made between a continuous candidate and a walk-forward refit of EM1, EM2 or C1. Intervals excluding zero: 1 (CT-A minus EM1-WF is -0.00165 (p 0.06); negative means the candidate is better; not corrected for 16 comparisons). Models (old or new, leaky ones aside) that beat the market clearly there: none.
 
 ## What matters
 

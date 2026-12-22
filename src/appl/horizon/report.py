@@ -283,12 +283,16 @@ def readme(f: dict, p: dict, e: dict, a: dict) -> None:
         ['4. A genuine, transferable market advantage?', '**No evidence**, and this data could not establish one']])
     ex = p['exact_horizons']
     pairs = [r for k, r in ex['paired'].items() if r['n_rows'] and k.startswith('CT-') and not k.startswith('CT-E')]
-    clear = [r for r in pairs if r['log_loss']['event']['hi'] < 0 or r['log_loss']['event']['lo'] > 0]
+    clear = [(k, r['log_loss']['event']) for k, r in ex['paired'].items()
+             if r['n_rows'] and k.startswith('CT-') and not k.startswith('CT-E')
+             and (r['log_loss']['event']['hi'] < 0 or r['log_loss']['event']['lo'] > 0)]
+    listed = '; '.join(f"{k} is {sd(v['est'])} (p {v['p']:.2f})" for k, v in clear)
     beats = [m for m, r in ex['against_market'].items()
              if r['n_rows'] and m not in ex['leaky_reference'] and r['log_loss']['event']['hi'] < 0]
     lines += ['', '## Against the existing models', '',
-              f"At the seven original instants, {len(clear)} of {len(pairs)} comparisons between a continuous candidate and a "
-              f"walk-forward refit of EM1, EM2 or C1 differ clearly from zero. Models (old or new, leaky ones aside) that beat the "
+              f"At the seven original instants, {len(pairs)} comparisons were made between a continuous candidate and a walk-forward "
+              f"refit of EM1, EM2 or C1. Intervals excluding zero: {len(clear)}" + (f" ({listed}; negative means the candidate is "
+              f"better; not corrected for {len(pairs)} comparisons)" if clear else '') + f". Models (old or new, leaky ones aside) that beat the "
               f"market clearly there: {', '.join(beats) if beats else 'none'}.",
               '', '## What matters', '',
               '* The models did learn something: they pull the calibration slope to about 1. It does not reduce the loss measurably.',
