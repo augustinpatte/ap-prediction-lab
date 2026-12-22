@@ -1,0 +1,52 @@
+# CONTINUOUS-2 freshness pilot. Written and committed BEFORE any request of the pilot.
+# A measurement of a data source, not a hypothesis test about markets. No outcome is requested or read. Its records are kept
+# apart from every registered research dataset (data/continuous/freshness_pilot/, never committed) and are never used for an
+# evaluation, a model fit or a model threshold.
+id: FRESHNESS-PILOT-2
+written_utc: '2026-12-22'
+owner_approval: 'CONTINUOUS-2 brief: bounded Vike freshness investigation, at most 40 additional requests'
+seen_when_written: >
+  CONTINUOUS-1 reports, the VIKE-REST-PILOT-1 audit, the campaign's request log and replay status (counts only), and the field names
+  and row format of cached Vike pages. No current quote age had been measured.
+
+budget:
+  requests_max: 40                     # counted in the pilot's own ledger across every run; never reset
+  seconds_between_requests: 1.5
+  quota_floor: >
+    A request is sent only if the last provider header leaves at least the floor AFTER it. Floor on a UTC day whose scheduled replay
+    has run: the largest replay day observed (134) plus the reserve (25) = 159. Otherwise: the replay cap (300) plus 25 = 325.
+  not_during_local_time: ['12:30', '14:00']     # the daily replay starts at 13:00
+  stop_on: any refusal (401, 403, 429, 451) latches the pilot; no retry
+
+routes: [/v1/polymarket/markets, '/v1/polymarket/markets/{condition_id}', /v1/polymarket/events, /v1/polymarket/orderbook]
+
+sample:
+  topics: [election, fed, bitcoin, openai, temperature, movie, ukraine, gold]   # one listing page each, active=true, limit=100
+  screen: two outcome tokens, scheduled end after now, slug not a sport or esport, not a protected identity or date
+  per_topic: 6
+  order: remaining-time bins (<=24h, 1-7d, 7-30d, >30d) taken in turn; inside a bin by sha256(condition_id + 'CONTINUOUS-2')
+  category_check: metadata of the first 2 markets of each topic; a sport found there is dropped and reported
+  liquidity: the listing carries no volume, so markets are grouped by recorded rows in the 10-minute window, after sampling
+  no_campaign_input: nothing of the daily campaign selects a market (only the shared quota counter and download ledger are used)
+
+measurement:
+  rounds: 5                             # one window [T-600s, T] for all tokens, then 30 s later [T-60s, T] again
+  orderbook_requests: 4                 # two busiest and two quietest tokens of the last round, ts = now
+  definitions:
+    quote_age_s: local retrieval time minus the recorder stamp (local_ts) of the latest row stating a top of book
+    book_age_s: the same for the latest full 'book' snapshot
+    coverage_at_x: share of all sampled token observations (silent ones included) with a current quote aged at most x seconds
+    delay_upper_bound_s: retrieval time minus the newest local_ts among all rows of the answer (provider delay is at most this)
+    late_rows: rows with local_ts <= T that the second answer has and the first had not (their delay exceeds first retrieval - local_ts)
+    venue_to_recorder_ms: local_ts minus ts of the same row
+  coverage_seconds: [10, 30, 60]
+  clock: local clock checked against time.apple.com before the pilot (offset under 10 ms)
+
+go_no_go:   # a subscription is recommended only if ALL three hold. Thresholds are not edited after the measurement.
+  G1_delay: delay_upper_bound_s is at most 10 s in at least 4 of 5 rounds, and no late row shows a delay above 30 s
+  G2_access: >
+    a plan at or under USD 50 a month documents, within its stated limits, current full books for at least 2,000 non-sport markets
+    at least every 60 s, or the same for the markets inside a model window, with a use licence that covers this research
+  G3_throughput: >
+    under the MIDDLE scenario of the economics file a 30-day campaign reaches the registered minimum sample of one model
+    (200 settled positions, 100 event clusters, 20 end dates)
