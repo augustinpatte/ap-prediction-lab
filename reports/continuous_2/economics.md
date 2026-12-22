@@ -64,3 +64,5 @@ Both designs are inside the scanner's own limits: 45,000 requests a month and 1 
 | EM1 | 35 | 20 | 4.2% |
 | EM2-MF-0 | 41 | 23 | 4.8% |
 | C1 | 10 | 6 | 1.2% |
+
+Contains aggregates derived from data (c) Vike (vike.io).

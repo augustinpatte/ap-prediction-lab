@@ -75,3 +75,5 @@ so this rests on search results and the repository's earlier record.
 See [sizing.md](sizing.md). In short: a continuous full stream of 500 markets is about 1.2 billion rows a month. Polling is only
 possible as samples, for example one look at 2,000 markets about every 40 minutes, and the project's download ceiling binds
 before the request allowance does.
+
+Contains aggregates derived from data (c) Vike (vike.io).

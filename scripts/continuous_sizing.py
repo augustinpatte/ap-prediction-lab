@@ -135,7 +135,7 @@ def markdown(d: dict) -> str:
         s = x['pmxt_starter_stream']
         lines.append(f"| {int(n):,} | {s['credits_needed']:,.0f} | {s['minutes_until_credits_spent']:,.0f} minutes |")
     lines += ['', 'One category request per market is needed on top (list rows carry no category): the "categorisation" cost equals '
-              'the number of markets, once, plus new markets daily.']
+              'the number of markets, once, plus new markets daily.', '', 'Contains aggregates derived from data (c) Vike (vike.io).']
     return '\n'.join(lines) + '\n'
 
 

@@ -335,7 +335,11 @@ def economics_md(e: dict) -> str:
     c = e['campaign_counts_for_reference']
     for m, t in c['total'].items():
         lines.append(f"| {m} | {t['signals']} | {t['fillable']} | {pct(c['fillable_per_scored_contract'][m])} |")
+    lines += ['', CREDIT]
     return '\n'.join(lines) + '\n'
+
+
+CREDIT = 'Contains aggregates derived from data (c) Vike (vike.io).'
 
 
 def capacity_md(f: dict, e: dict) -> str:
@@ -370,7 +374,7 @@ def capacity_md(f: dict, e: dict) -> str:
         'depth, delay, terms, continuity |',
         f"| PolymarketData | 100 units a minute | all {markets:,} every {markets / 100:.0f} min at one unit a market | unit cost, delay |",
         '', f"The project allows {e['limits']['project_download_ceiling_gb']} GB of download in total. A month of the reference "
-        f"set's open windows, read continuously, is about {stream_gb_day(markets * share) * 30:.0f} GB decoded."]
+        f"set's open windows, read continuously, is about {stream_gb_day(markets * share) * 30:.0f} GB decoded.", '', CREDIT]
     return '\n'.join(lines) + '\n'
 
 
@@ -416,7 +420,8 @@ def readme_md(f: dict, a: dict, e: dict) -> str:
         '3. Send the [permission request](permission_request_draft.md) to Polymarket.',
         '4. Approve the offline horizon-aware model study.', '',
         '## Daily campaign', '',
-        'Not touched: see [campaign_check.md](campaign_check.md). The pilot used the shared quota and download ledger only.']
+        'Not touched: see [campaign_check.md](campaign_check.md). The pilot used the shared quota and download ledger only.',
+        '', CREDIT]
     if tests:
         lines += ['', '## Tests', '', f"Full suite: {tests['passed']} passed, {tests['failed']} failed, {tests['skipped']} skipped. "
                   f"{tests['how']}"]

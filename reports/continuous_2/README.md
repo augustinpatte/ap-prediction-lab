@@ -40,6 +40,8 @@ Eleven defects fixed, with regression tests: [scanner_review.md](scanner_review.
 
 Not touched: see [campaign_check.md](campaign_check.md). The pilot used the shared quota and download ledger only.
 
+Contains aggregates derived from data (c) Vike (vike.io).
+
 ## Tests
 
 Full suite: 1307 passed, 0 failed, 5 skipped. Run on a temporary copy of this branch with the campaign's local data added, outside both project folders.

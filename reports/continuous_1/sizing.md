@@ -56,3 +56,5 @@ ASSUMPTION: one message per recorded book row. The provider does not define a me
 | 10,000 | 2,401,159,241 | 4 minutes |
 
 One category request per market is needed on top (list rows carry no category): the "categorisation" cost equals the number of markets, once, plus new markets daily.
+
+Contains aggregates derived from data (c) Vike (vike.io).

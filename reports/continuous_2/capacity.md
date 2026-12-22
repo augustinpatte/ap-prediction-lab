@@ -15,3 +15,5 @@ Reference: 2,000 recorded markets, 4.8% of them inside a model window at a time 
 | PolymarketData | 100 units a minute | all 2,000 every 20 min at one unit a market | unit cost, delay |
 
 The project allows 50 GB of download in total. A month of the reference set's open windows, read continuously, is about 99 GB decoded.
+
+Contains aggregates derived from data (c) Vike (vike.io).
