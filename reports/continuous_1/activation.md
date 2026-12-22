@@ -2,7 +2,8 @@
 
 In this order. Steps marked OWNER need your explicit decision.
 
-1. OWNER: approve a small hand-started freshness measurement with a free Vike key (not the replay's key or quota), or skip.
+1. OWNER: approve a small hand-started freshness measurement on the free Vike plan, or skip. Vike counts all free accounts on one
+   internet address together, so it draws on the daily replay's 400 requests: keep it to a few dozen, after the 13:00 run.
 2. OWNER: ask Vike when Starter opens, whether it includes a live order-book stream, and how fresh REST data is.
 3. OWNER: only if both answers are good, approve the purchase (one month) and cancel renewal immediately. Check first that the
    scanner's use cannot change the daily replay's quota on the same account or address.
