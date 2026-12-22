@@ -69,11 +69,13 @@ class VikeRest:
                             notes=('about 7,400 markets recorded, sports included (provider statement)',
                                    'recording delay not stated by the provider', 'gap statuses are rows of the tape'))
 
-    def _get(self, path: str, params: dict | None, now_ms: int):
+    def _get(self, path: str, params: dict | None, now_ms: int, missing_ok: bool = False):
         self.budget.spend(now_ms)
         status, body, size = self.transport(path, params)
         self.budget.received(now_ms, size)
         self.budget.answer(now_ms, status)
+        if status == 404 and missing_ok:
+            return None
         if status != 200:
             raise RuntimeError(f'{path}: HTTP {status}')
         return body
@@ -96,7 +98,7 @@ class VikeRest:
                     complete = False
                     continue
                 metadata_budget -= 1
-                got = self._get(f'/v1/polymarket/markets/{cid}', None, now_ms)
+                got = self._get(f'/v1/polymarket/markets/{cid}', None, now_ms, missing_ok=True)   # one unknown market stops nothing
                 self.meta[cid] = {k: got[0].get(k) for k in ('category', 'tags', 'event_id')} if got else {}
             meta, end = self.meta[cid], row.get('end_date')
             out.append(MarketInfo(cid=cid, tokens=tuple(str(t) for t in row['token_ids']), slug=row['slug'],

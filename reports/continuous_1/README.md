@@ -47,8 +47,8 @@ Draft, not frozen: `config/preregistration_continuous_1.yaml`. Note that "contin
 
 ## 8. Tests and benchmark
 
-* Full suite: 1273 passed, 0 failed, 5 skipped (full suite on a temporary copy of this branch with the campaign data added).
-* Scanner tests: 43 passed of 43.
+* Full suite: 1275 passed, 0 failed, 5 skipped (full suite on a temporary copy of this branch with the campaign data added).
+* Scanner tests: 45 passed of 45.
 * Apple M4, synthetic data: [benchmark.md](benchmark.md). At 10,000 markets the engine processes 165,320 rows a second, 18 times what a full stream would need; peak memory 852 MB including the test input. The limit is data access and download, not the machine.
 
 ## 9. and 10. Remaining work and review commands

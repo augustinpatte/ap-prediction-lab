@@ -10,6 +10,7 @@ from pathlib import Path
 from ..multi_strategy import settlement as legacy
 from ..multi_strategy import settlement_v2
 from ..vike_research import chain
+from . import STATE
 
 PER_RUN = 200
 
@@ -21,7 +22,7 @@ def settle(engine, session=None, directory: Path | None = None, hint=None, now_s
     if not wanted:
         return out
     own = session is None
-    rpc = chain.Session(directory) if own else session
+    rpc = chain.Session(directory or STATE) if own else session
     verifier = latest = None
     try:
         for n, (cid, (tokens, end_ts)) in enumerate(sorted(wanted.items())):
@@ -29,7 +30,8 @@ def settle(engine, session=None, directory: Path | None = None, hint=None, now_s
                 out['pending'] += 1
                 continue
             if settlement_v2.identity(cid, tokens):
-                verifier = verifier or settlement_v2.Verifier(rpc)
+                if verifier is None or n % 100 == 0:       # a fresh pinned block, as the daily replay does
+                    verifier = settlement_v2.Verifier(rpc)
                 record = verifier.verify(cid, tokens)
             else:
                 found = hint(cid) if hint else None

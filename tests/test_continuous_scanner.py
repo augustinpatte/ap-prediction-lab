@@ -508,6 +508,39 @@ def test_rest_adapter_counts_pages_and_latches_a_refusal(tmp_path):
     assert len(calls) == 3
 
 
+def test_one_unknown_market_does_not_stop_discovery(tmp_path):
+    listed = [{'condition_id': c, 'token_ids': ['1', '2'], 'slug': c, 'end_date': T0 * MS} for c in ('a', 'b')]
+
+    def transport(path, params):
+        if path.endswith('/markets'):
+            return 200, listed, 10
+        if path.endswith('/a'):
+            return 404, None, 0
+        return 200, [{'category': 'tech', 'tags': [], 'event_id': 'e'}], 10
+
+    api = VikeRest(budget.Budget(tmp_path, LIMITS | {'requests_per_minute': 10}), (), transport=transport)
+    got, complete = api.discover(T0 * MS)
+    assert complete and [(m.cid, m.category) for m in got] == [('a', None), ('b', 'tech')]
+
+
+def test_settlement_opens_its_own_session_in_the_scanner_folder(tmp_path, monkeypatch):
+    asked = []
+
+    class Session:
+        def __init__(self, directory):
+            asked.append(directory)
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr(settlement.chain, 'Session', Session)
+    info = market()
+    e = certain(tmp_path, [info], latencies_s=(600,), designs=('continuous',))
+    quote(e, info, WINDOW_OPEN, 0.40, 0.42)
+    finish(e, [info])
+    assert settlement.settle(e, now_s=T0 + 10 * DAY)['pending'] == 1 and asked == [STATE]
+
+
 def test_planner_takes_open_windows_first_and_reports_the_rest():
     now = 100 * DAY
     markets = {f'c{i}': {'end_ts': now + (DAY if i < 60 else 2 * DAY), 'tokens': [f'{i}a', f'{i}b']} for i in range(200)}

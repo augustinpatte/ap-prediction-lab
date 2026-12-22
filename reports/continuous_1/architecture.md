@@ -32,6 +32,8 @@ Commands: `status`, `demo` (synthetic), `report`, `compare`, `run` (always refus
 
 * **The live loop.** Nothing connects `run` to a provider. It depends on the freshness measurement and the chosen plan.
 * **A WebSocket client.** No provider with a suitable stream is selected.
+* With the Vike adapter no market start date is known: a market is not scored in the 24 h after it is first seen, and the
+  EM2 crypto models never apply.
 * **A full live wiring** of polling, planner, settlement schedule and daily report.
 * Coverage of Polymarket as a whole cannot be measured from one provider's list. Only the share of that list can.
 * One level of the book is used; no queue position and no market impact.
