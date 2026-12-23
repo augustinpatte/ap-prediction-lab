@@ -33,7 +33,7 @@ def utc() -> str:
 
 
 def run_daily() -> int:
-    from appl.continuous4 import gates, runner
+    from appl.continuous4 import STATE, gates, runner
     from appl.vike_research import store
     print(f'CONTINUOUS4 START {utc()}', flush=True)
     status, code, problems = 'INTERRUPTED', 130, []
@@ -54,6 +54,7 @@ def run_daily() -> int:
         print('\n'.join(lines), flush=True)
         if code:
             print('\n'.join(lines), file=sys.stderr, flush=True)
+        runner.registry(STATE, {'stage': 'run', 'status': status, 'exit': code})     # every run, failed ones included
     return code
 
 

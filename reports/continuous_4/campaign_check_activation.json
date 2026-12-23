@@ -1,0 +1,12 @@
+{
+ "compared": 5481,
+ "before_utc": "2026-12-23T12:05:54+00:00",
+ "after_utc": "2026-12-23T12:15:27+00:00",
+ "frozen_files_changed": [],
+ "files_removed": [],
+ "append_only_grown": [],
+ "counters_rewritten": [],
+ "new_files": 0,
+ "same_commit_and_branch": true,
+ "intact": true
+}

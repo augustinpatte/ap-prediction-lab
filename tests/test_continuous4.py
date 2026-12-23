@@ -1,6 +1,7 @@
 """CONTINUOUS-4 offline: a synthetic campaign folder in a temporary directory, fake trade feed and fake chain, no network."""
 import datetime as dt
 import gzip
+import importlib.util
 import json
 import math
 import plistlib
@@ -330,6 +331,20 @@ def test_the_storage_ceiling_counts_both_projects(tmp_path):
     assert guard.used() == 110
     with pytest.raises(Stop, match='ceiling'):
         guard.permit(0)
+
+
+def test_every_run_is_appended_to_the_registry_failed_ones_included(monkeypatch):
+    spec = importlib.util.spec_from_file_location('continuous4_cli', ROOT / 'scripts/continuous4.py')
+    cli = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(cli)
+    seen: list = []
+    monkeypatch.setattr(runner, 'registry', lambda state, entry: seen.append(entry))
+
+    def blocked():
+        raise gates.Blocked('a bound file changed')
+
+    monkeypatch.setattr(runner, 'run', blocked)
+    assert cli.run_daily() == 3 and seen == [{'stage': 'run', 'status': 'BLOCKED', 'exit': 3}]
 
 
 # -- settlement and accounts ----------------------------------------------------------------------------------------------------------

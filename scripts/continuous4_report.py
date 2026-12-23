@@ -148,8 +148,12 @@ def main() -> None:
               '* **Execution is simulated:** the first recorded book 10 minutes later, its top size only. No queue, no market impact. '
               'Fees are assumed. Many signals have no usable book and are not filled.',
               '* **Delayed, not live:** decisions are computed the next day from recorded data.',
-              '* **The first real trade-history fetch happens with the first decided instant.** If it fails, the run says so, waits, '
-              'and after 36 hours decides without CT-D and CT-E.',
+              '* **No complete run on real data has happened yet.** The trade request itself was checked live (4 requests on an '
+              'instant before registration, no outcome). The first full decision is made the day after the first eligible instant. '
+              'If the history fetch fails, the run says so, waits, and after 36 hours decides without CT-D and CT-E.',
+              '* **EM1, EM2-MF-0 and C1 are used at the campaign\'s horizon labels,** so a market labelled 24h can be about 22 h '
+              '(weather) or 15 h (culture) from its end.',
+              '* **EM1-SPREAD1 is also run on culture here;** the campaign registers it for weather only.',
               '* **The Mac must be on and logged in.** A run missed while it sleeps starts at wake; one missed while it is off waits '
               'for the next day and catches up, since the decisions use only recorded data.',
               '* **The job runs whatever is checked out in the `continuous-scanner` folder.** Changing a bound file or switching its '

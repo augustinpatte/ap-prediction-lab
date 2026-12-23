@@ -1,0 +1,11 @@
+{
+ "passed": 1353,
+ "failed": 0,
+ "skipped": 5,
+ "where": "run on a temporary copy of the branch with the campaign's local data added, outside both project folders",
+ "scheduled_runs": [
+  "launchd run before the campaign had run that day: DEFERRED, exit 7, nothing requested",
+  "launchd runs after the campaign's 13:00 run: NOTHING_NEW, exit 0",
+  "a machine restart was not tested; the job file sits in ~/Library/LaunchAgents, which macOS loads at login"
+ ]
+}

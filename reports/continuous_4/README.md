@@ -32,20 +32,20 @@ Accounts: 22 study and model pairs x 2 sizing arms x 2 samples, USD 1,000 each.
 |---|---|---|
 | Universe, decision books, execution books, depth | the campaign's recorded Vike windows, read only | none |
 | EM1, EM2-MF-0, W1, C1 predictions | the campaign journal (EM1, EM2, C1 recomputed and required to match) | none |
-| Trades of the 8 days before the instant (CT-D, CT-E, market age, mismatch test) | Vike /events, trades only | 8 per 100 markets, more if paged; cap 60 a day |
+| Trades of the 8 days before the instant (CT-D, CT-E, market age, mismatch test) | Vike /events, trades only | 8 per 50 markets (both tokens), more if paged; cap 90 a day |
 | Settlement | Polygon Protocol V2 module result and payout; campaign proofs reused | RPC only |
 
-Historical context from the campaign's recorded instants 2026-12-10, 2026-12-19, 2026-12-20, 2026-12-21 (before registration, not observations; no outcome read). The rebuilt quotes equal the campaign journal exactly.
+Historical context from the campaign's recorded instants 2026-12-10, 2026-12-19, 2026-12-20, 2026-12-21, 2026-12-22 (before registration, not observations; no outcome read). The rebuilt quotes equal the campaign journal exactly.
 
 | Study | Listed rows | Two-sided book | Scored | Execution book at +10 min | Median spread | Median top-of-ask shares | Consensus 90-99% | With a trade in the 10 min before |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| culture | 91 | 35% | 26 | 50% | 0.028 | 100 | 7 | 1 |
-| weather | 579 | 79% | 455 | 46% | 0.010 | 38 | 82 | 30 |
+| culture | 133 | 41% | 45 | 58% | 0.011 | 38 | 14 | 2 |
+| weather | 736 | 79% | 585 | 46% | 0.008 | 36 | 103 | 61 |
 
 **Training price against inference price** (absolute gap, midpoint minus last trade, where a trade exists):
 
-* culture: median 0.0045, 90th percentile 0.0045, above 1 cent 0%, above 2 cents 0% (1 rows).
-* weather: median 0.0050, 90th percentile 0.0150, above 1 cent 30%, above 2 cents 7% (30 rows).
+* culture: median 0.0048, 90th percentile 0.0078, above 1 cent 0%, above 2 cents 0% (2 rows).
+* weather: median 0.0090, 90th percentile 0.0200, above 1 cent 41%, above 2 cents 8% (61 rows).
 
 This sample is small and biased toward active markets. The daily run records the gap on every row, and the final evaluation scores every model with both inputs.
 
@@ -70,10 +70,16 @@ This sample is small and biased toward active markets. The daily run records the
 
 ## Tests and campaign integrity
 
+Full suite: **1353 passed, 0 failed, 5 skipped** (run on a temporary copy of the branch with the campaign's local data added, outside both project folders). CONTINUOUS-4 tests: `tests/test_continuous4.py`.
+
+* launchd run before the campaign had run that day: DEFERRED, exit 7, nothing requested
+* launchd runs after the campaign's 13:00 run: NOTHING_NEW, exit 0
+* a machine restart was not tested; the job file sits in ~/Library/LaunchAgents, which macOS loads at login
+
 | Comparison | Files compared | Frozen changed | Removed | Logs appended | Verdict |
 |---|---:|---:|---:|---:|---|
 | Before any work, after all development | 5391 | 0 | 0 | 0 | INTACT |
-| Across the campaign's 13:00 run and the first launchd runs | not run | | | | |
+| Across the campaign's 13:00 run and the first launchd runs | 5481 | 0 | 0 | 0 | INTACT |
 
 ## Commands
 
@@ -119,7 +125,9 @@ $PY scripts/continuous4.py verify       # after
 * **Trade history is an assumption:** the last recorded trade carried forward; a silent recorder looks like no trade.
 * **Execution is simulated:** the first recorded book 10 minutes later, its top size only. No queue, no market impact. Fees are assumed. Many signals have no usable book and are not filled.
 * **Delayed, not live:** decisions are computed the next day from recorded data.
-* **The first real trade-history fetch happens with the first decided instant.** If it fails, the run says so, waits, and after 36 hours decides without CT-D and CT-E.
+* **No complete run on real data has happened yet.** The trade request itself was checked live (4 requests on an instant before registration, no outcome). The first full decision is made the day after the first eligible instant. If the history fetch fails, the run says so, waits, and after 36 hours decides without CT-D and CT-E.
+* **EM1, EM2-MF-0 and C1 are used at the campaign's horizon labels,** so a market labelled 24h can be about 22 h (weather) or 15 h (culture) from its end.
+* **EM1-SPREAD1 is also run on culture here;** the campaign registers it for weather only.
 * **The Mac must be on and logged in.** A run missed while it sleeps starts at wake; one missed while it is off waits for the next day and catches up, since the decisions use only recorded data.
 * **The job runs whatever is checked out in the `continuous-scanner` folder.** Changing a bound file or switching its branch stops it (visibly), and it uses the campaign folder's Python environment.
 * **Public repository.** `augustinpatte/ap-prediction-lab` is public: code, coefficients and aggregates are visible; per-market rows stay in the ignored `data/` folder.
