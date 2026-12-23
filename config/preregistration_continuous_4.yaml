@@ -1,0 +1,142 @@
+# CONTINUOUS-4 registration. Written and committed BEFORE the first eligible instant (first_instant_utc). Changes after that commit
+# are appended under `amendments`, dated, saying which results had been seen, and need a new binding.
+id: CONTINUOUS-4
+written_utc: '2026-12-23'
+status: FROZEN
+first_instant_utc: '2026-12-23T14:00:00Z'
+first_instant_ts: 1798034400
+evidence_class: >
+  PROSPECTIVE PAPER RESEARCH. Simulated only. Models frozen before the first eligible instant; no quote and no outcome of an
+  eligible instant existed when this was written. It does not reopen the CONTINUOUS-3 NO GO: nothing here reaches the scanner or
+  real execution, whatever its result.
+owner_authorisation: >
+  Owner brief 2026-12-23: a second daily scheduled research job on the Mac Mini, limited to paper research, in addition to the
+  campaign. Recorded in CLAUDE.md.
+question: >
+  On fresh daily markets, does any existing or new model predict better than the market price, or select paper acquisitions that
+  make money after fees, overall or on a subset fixed here in advance?
+
+results_seen_when_written:
+  - "V2, V3, EM2-MF, VIKE-EXP-1, WINDOW-TOLERANCE-1, CONTINUOUS-1 to 3 (all historical or developmental)"
+  - "the campaign's status report of 2026-12-22: daily paper account figures of VIKE-REPLAY-1 for instants before first_instant"
+  - "counts of the campaign's universes and journals; no campaign predictive score exists yet"
+not_seen: "any quote, prediction, signal or outcome of an instant at or after first_instant"
+
+relation_to_campaign:
+  campaign: "VIKE-REPLAY-1, folder ap-prediction-lab, branch vike-expanded-research, daily at 13:00 local"
+  access: "read only: journals, universe snapshots, cached quote pages, settlement proofs, request log, quota figure, run log, .env"
+  never: "no write, no lock, no change to any campaign file, binding, account, hypothesis or schedule"
+  markets: >
+    exactly the universe the campaign snapshotted before each instant. No instant the campaign missed is rebuilt. The experiment
+    ends with the campaign's last instant (2027-02-05): at most 45 instants.
+
+observations:
+  instant: "14:00 UTC, processed after the fact from what was recorded at or before it (delayed replay, not real-time trading)"
+  eligible: "campaign journal with verdict replay, instant >= first_instant_ts"
+  scored_row: "two-sided decision book no older than 60 s, spread <= 0.10 (the campaign's rule)"
+  missed: "campaign verdict other than replay: journaled here as campaign_missed"
+  ordering: "instants are decided in time order; an instant waits for its trade history up to 36 h, then is decided without it: no CT-D or CT-E, and S0 and CT-A to CT-C only where an earlier snapshot shows the age"
+
+models:
+  frozen_file: experiments/manifests/continuous4_frozen.json
+  B0: "p_hat = decision midpoint; no model error"
+  S0: "separate logit correction per log bin of hours to the end (CONTINUOUS-3), fitted on all development rows"
+  EM1: "campaign artifact, frozen V3; the campaign's own journaled prediction"
+  EM2-MF-0: "campaign artifact; journaled prediction"
+  EM1-SPREAD1: "EM1's predictions; acquisitions only where the chosen side's decision spread is at most 0.02"
+  W1: "weather only; the campaign's journaled forecast-model prediction (no new weather request)"
+  C1: "culture only; campaign artifact; journaled prediction"
+  CT-A, CT-B, CT-C, CT-D: "CONTINUOUS-3 specifications, frozen on 63,789 development observations"
+  CT-E: "LightGBM challenger: predictive evaluation only, never an account"
+  applicability: >
+    S0 and CT-A to CT-E need 1 to 720 hours to the scheduled end, a supported (category, hours bin) cell of CONTINUOUS-3, and a
+    market shown to be at least 24 h old: a trade was recorded 24 h before the instant, or a campaign snapshot received 24 h
+    before it already listed the market. The campaign snapshots about 2 h before its instant, so in practice the trade history
+    is what shows the age. CT-D and CT-E also need that 8-day history. Outside an estimator's cells: the market price, no standard error, no acquisition.
+  applied_as_the_campaign_does: >
+    EM1, EM2-MF-0 and C1 are keyed on the campaign's horizon labels: weather about 22 h before the end labelled 24h; culture
+    markets labelled 24h can be about 15 h before the end.
+
+inputs:
+  price: "midpoint of the recorded two-sided book at the instant, for every model"
+  history: "Vike /events, event_type=trade, 8 days before the instant, first token; last trade price carried forward on 5-minute, hourly and daily grids (ASSUMPTION)"
+  cross_market: "neg-risk group features only for weather city-dates whose every listed bracket was admitted"
+  mismatch: >
+    Every development price is a trade-derived history value; inference uses a book midpoint. Each row also stores the last trade
+    price and shadow predictions made with it. Reported: the price gap, the prediction gap, and at the final evaluation the log
+    loss with each input. Shadow predictions make no acquisition and enter no verdict.
+  never: "no missing input, depth, timestamp or price is filled in"
+
+acquisition:
+  rule: "vike_research.economics.signals, unchanged: conservative ceiling p_side - 1*se - a - fee(a) >= 0, market price in [0.02, 0.98], own book per side"
+  execution: "first verified book of [t+600 s, t+660 s] at or under the ceiling; never more than its top size; minimum 5 shares"
+  one_position: "one per (market, side) per account, never re-entered (the campaign's rule)"
+  FAV-90-99: "benchmark, not a model: buy the favoured side of every scored market with consensus in [0.90, 0.99] at no more than the decision ask"
+
+fees:
+  registered: "category coefficient of em1_paper.engine.RATES, fee = shares * rate * price * (1 - price); assumed, not verified per market"
+  stress: {fees_x2: "rate x2", fees_x5: "coefficient x5", price_plus_1c: "+0.01", price_plus_2c: "+0.02", price_plus_5c: "+0.05", fees_x2_and_price_plus_2c: "both"}
+  stress_rule: "same acquisitions and shares repriced; reported separately; selects nothing"
+
+accounts:
+  initial_usd: 1000
+  per: "study x model x arm x sample; weather and culture never share an account"
+  models: "B0, S0, EM1, EM2-MF-0, EM1-SPREAD1, W1 (weather), C1 (culture), CT-A, CT-B, CT-C, CT-D, FAV-90-99"
+  arms: "reference (1% of initial capital a position, 5% an event); TARGET50 (5% of equity a position and event, 50% committed at most)"
+  samples:
+    full: "every market the model may trade"
+    matched: "only markets where S0, EM1, EM2-MF-0, W1 or C1, and CT-A to CT-D all predict with an error estimate"
+  capital: "returns only after an on-chain verified resolution that was final before the next decision"
+  settlement: "Protocol V2 module result and PositionManager payout on Polygon; campaign proofs reused read only; a provider answer never settles"
+  drawdown_and_use: "on realised equity, positions held at cost: no mark to market"
+
+evaluation:
+  when: >
+    once: on or after 2027-02-19 when the campaign has written both R_W and R_C, otherwise from 2027-03-22. Before that no log
+    loss, Brier score or calibration of any model is computed on eligible rows, because the same rows carry the campaign's
+    one-time tests. Daily output shows accounts, coverage and inputs only.
+  settlements: "waits for every scored market; from 7 days after it became due, computes on what is verified and reports the number unresolved"
+  predictive:
+    family: "within each study, log loss minus B0 for S0, EM1, EM2-MF-0, W1 or C1, CT-A, CT-B, CT-C, CT-D: 16 tests, Holm, alpha 0.05"
+    weights: "1 / (markets of the same event at the same instant)"
+    inference: "cluster bootstrap over events, 2000 resamples, seed 20261208; also over decision dates and over recurring families"
+    pass: "Holm p < 0.05, difference < 0, and the 95% interval below 0 by decision date and by family"
+    insufficient: "fewer than 100 events or 20 decision dates"
+    also: "Brier, calibration intercept and slope, matched-sample version, CT-E (secondary, outside the family)"
+  economic:
+    family: "within each study, the reference full-sample account of every model except B0, FAV-90-99 included: 20 tests, Holm, alpha 0.05"
+    measure: "net settled P&L / settled cost, events resampled"
+    pass: >
+      Holm p < 0.05 and positive return; 95% interval above 0 over events and over decision dates; still positive with fees x2,
+      with price +0.01 and without its 5 best events
+    insufficient: "fewer than 30 settled positions, 20 events, 10 decision dates, or fewer than 5 winning or 5 losing events"
+    descriptive_only: "TARGET50, matched samples, return on initial capital, drawdown, capital use, expected against realised return"
+  band_90_99:
+    definition: "consensus = max(p, 1 - p) of the decision midpoint, inside [0.90, 0.99]"
+    predictive: "the predictive family restricted to band rows, its own Holm; insufficient below 50 events or 10 dates"
+    economic: >
+      positions of each reference full-sample account whose decision consensus is in the band, FAV-90-99 included, its own Holm.
+      The p-value is one-sided exact binomial on one position per event: wins against the mean break-even price (a bootstrap alone
+      calls a run without a loss certain). Pass: Holm p < 0.05, positive return, still positive with price +0.01 and fees x2.
+    insufficient: "fewer than 20 events or 10 decision dates"
+    meaning: "a pass says the subset deserves a new registered study on new data. It is not a claim of profit."
+  segments: "category (study), consensus band, hours to the end; spread, depth, execution coverage and rejection reasons: descriptive, no p-value"
+  improvement_types: "a predictive pass and an economic pass are reported separately; one never implies the other"
+  power: >
+    At most 45 instants; weather outcomes of one date are correlated. Log loss differences of the size CONTINUOUS-3 found
+    (under 0.001) cannot be detected. 'Not demonstrated' will not mean 'no effect'.
+
+not_allowed:
+  - "changing a model, threshold, band, stake, sample or stress after seeing any eligible result"
+  - "adding, dropping or replacing a model because of its results"
+  - "treating a historical reproduction as a prospective observation"
+  - "annualising a return, or choosing a scenario, segment or account after seeing profit"
+  - "calling anything profitable from a descriptive figure"
+
+resources:
+  vike: "trade history only; at most 60 requests a UTC day, inside 400 a day shared with the campaign, 25 reserved and 25 spare; after the campaign's run"
+  rpc: "settlement only, own counters and refusal latch"
+  storage: "own folder at most 2 GB; both data folders together at most 10 GB; nothing is deleted"
+  money: "none: no purchase, subscription, wallet, key that can spend, or order"
+
+amendments: []

@@ -38,16 +38,23 @@ reproducible, economically meaningful advantage? A negative answer is a valid re
   response headers; no account route is allowlisted.
 - Owner decision 2026-12-22 (REPLAY-1-A18): the existing macOS LaunchAgent `com.ap.predictionlab.replay`
   (`~/Library/LaunchAgents/com.ap.predictionlab.replay.plist`) is authorised for the VIKE-REPLAY-1 paper-research campaign. It starts one command,
-  `scripts/vike_research.py replay`, once a day at 13:00 local time (Europe/Paris while the Mac is in France), and the process exits. This is the
-  only exception to "No background daemons" and "started by hand". No KeepAlive, no retry loop, no second scheduler, no persistent or trading
+  `scripts/vike_research.py replay`, once a day at 13:00 local time (Europe/Paris while the Mac is in France), and the process exits. This was the
+  only exception to "No background daemons" and "started by hand" until the decision of 2026-12-23 below. No KeepAlive, no retry loop, no second scheduler, no persistent or trading
   process, no other command, and the collectors named above stay uninstalled.
+- Owner decision 2026-12-23 (CONTINUOUS-4): a second macOS LaunchAgent, `com.ap.predictionlab.continuous4`, is authorised for prospective paper
+  research only. It runs from the `continuous-scanner` worktree, starts one command, `scripts/continuous4.py run`, once a day at 14:00 local time,
+  and the process exits. It reads the campaign folder and never writes, locks or changes anything in it. It uses the campaign's Vike key and
+  Polygon endpoint under its own cap (60 Vike requests a day, trade history only, after the campaign's run, inside the shared quota and reserve).
+  No KeepAlive, no retry loop, no persistent or trading process, no other command. It is the second and last exception to "No background daemons".
+  Registration: `config/preregistration_continuous_4.yaml`. Its frozen models, rules and binding change only by a dated amendment.
 - Never route around a block (403/451, geoblock, terms, rate limit). No VPN or proxy tricks.
 - No paid services. Zero spend.
 - Resource budget: the owner activated the `research` profile (`config/resource_profiles.yaml`, record `data/resource_profile.json`,
   2026-12-05): cumulative downloads at most 50 GB, active research storage at most 10 GB, at most 5 GB a UTC day and 2 GB a session, temporary raw data
   older than 30 days eligible for review, protected records never removed by age. These are ceilings, not targets, and authorise no download or purchase
   by themselves. Without an activated record the original 5 GB profile applies.
-- No background daemons. Paper observation runs in the foreground and is started by hand (one exception: the replay LaunchAgent, 2026-12-22).
+- No background daemons. Paper observation runs in the foreground and is started by hand (two exceptions: the replay LaunchAgent, 2026-12-22, and the
+  CONTINUOUS-4 LaunchAgent, 2026-12-23).
 - Do not publish the project or create a remote repository without being asked.
 - Never call a wallet an insider. Say "abnormal activity" or "potentially informed trading".
 - Never write "guaranteed", "risk-free", "proven income" or "passive income".
