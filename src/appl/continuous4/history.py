@@ -1,6 +1,9 @@
 """Seven days of recorded trades per market: the price-history features of CT-D and CT-E, and the last trade price used to test the
 trade-price / book-midpoint mismatch.
 
+Both tokens of a market are read: a trade of the second outcome at q is a price 1 - q of the first (the two books mirror each
+other), so the last trade price is the latest one of the market, not only of its first token.
+
 This is the only Vike traffic of CONTINUOUS-4. It runs after the campaign's daily run, under its own cap, inside the shared daily
 quota and its reserve, and it stops for good on a refusal (its own latch or the campaign's).
 
@@ -19,7 +22,7 @@ from ..vike_research.client import DAILY_LIMIT, DAILY_RESERVE, Stop, Vike
 DAY = 86_400
 DAYS = 8                        # 7 days of look-back plus the age allowance of a daily point
 CHUNK = 100
-OWN_DAILY_CAP = 60              # requests of CONTINUOUS-4 per UTC day
+OWN_DAILY_CAP = 90              # requests of CONTINUOUS-4 per UTC day: two instants, so a missed day can catch up
 MARGIN = 25                     # left over after ours, on top of the provider reserve, for anything of the campaign still to come
 GRID_STARTS = {'m': 2 * DAY, 'h': 14 * DAY, 'd': None}      # window before the scheduled end, as the development history had it
 
@@ -28,9 +31,10 @@ class NoBudget(Stop):
     """The shared daily quota cannot carry this fetch today."""
 
 
-def plan(tokens: list) -> list[list[str]]:
-    ordered = sorted(set(tokens))
-    return [ordered[i:i + CHUNK] for i in range(0, len(ordered), CHUNK)]
+def plan(pairs: list) -> list[list[str]]:
+    """(first token, second token) of each market -> request chunks of at most CHUNK tokens, a market never split."""
+    ordered, per = sorted(set(pairs)), CHUNK // 2
+    return [[token for pair in ordered[i:i + per] for token in pair] for i in range(0, len(ordered), per)]
 
 
 def windows(instant: int) -> list[tuple[int, int]]:
@@ -47,15 +51,16 @@ def budget_left(now: float, campaign, own_today: int) -> int:
     return max(0, min(OWN_DAILY_CAP - own_today, shared))
 
 
-def fetch(vike: Vike, instant: int, tokens: list, budget: int) -> dict:
-    """token -> trades [(seconds, price, size, side)] at or before the instant. Raises NoBudget before the first request when the
+def fetch(vike: Vike, instant: int, pairs: list, budget: int) -> dict:
+    """first token -> trades of its market [(seconds, price of the first outcome, size, side)] at or before the instant. Raises NoBudget before the first request when the
     plan alone exceeds the budget; raises Stop if a window could not be completely read (nothing partial is ever used)."""
-    chunks = plan(tokens)
+    chunks = plan(pairs)
+    first_of = {second: first for first, second in pairs}
     need = len(chunks) * DAYS
     cached = sum(vike.cache_path('/v1/polymarket/events', _params(c, a, b)).exists() for c in chunks for a, b in windows(instant))
     if need - cached > budget:
         raise NoBudget(f'trade history needs about {need - cached} requests, {budget} are allowed now')
-    out: dict = {t: [] for c in chunks for t in c}
+    out: dict = {first: [] for first, _ in pairs}
     spent_before = vike.used_today()
     for n, chunk in enumerate(chunks):
         for a, b in windows(instant):
@@ -73,7 +78,11 @@ def fetch(vike: Vike, instant: int, tokens: list, budget: int) -> dict:
                     raise Stop('a trade window was cut off without a cursor')
             for e in rows:
                 if e['event_type'] == 'trade' and int(e['local_ts']) <= instant * 1000 and 0.0 < float(e['price']) < 1.0:
-                    out[str(e['token_id'])].append((int(e['local_ts']) / 1000, float(e['price']), float(e['size']), e.get('side')))
+                    token, price, side = str(e['token_id']), float(e['price']), e.get('side')
+                    if token in first_of:                       # a trade of the second outcome, seen from the first
+                        token, price = first_of[token], round(1 - price, 6)
+                        side = {'buy': 'sell', 'sell': 'buy'}.get(side, side)
+                    out[token].append((int(e['local_ts']) / 1000, price, float(e['size']), side))
     return {t: sorted(v, key=lambda x: x[0]) for t, v in out.items()}
 
 

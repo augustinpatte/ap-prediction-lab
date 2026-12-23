@@ -245,8 +245,17 @@ def test_the_request_budget_leaves_the_campaign_its_share(tmp_path):
 def test_a_plan_that_does_not_fit_sends_nothing(tmp_path):
     calls: list = []
     with pytest.raises(history.NoBudget):
-        history.fetch(fake_vike(tmp_path, calls), FIRST, ['1', '2'], history.DAYS - 1)
+        history.fetch(fake_vike(tmp_path, calls), FIRST, [('1', '2')], history.DAYS - 1)
     assert not calls
+
+
+def test_a_second_token_trade_is_the_mirrored_price_of_the_first_and_a_market_is_never_split(tmp_path):
+    calls: list = []
+    got = history.fetch(fake_vike(tmp_path, calls), FIRST, [('1', '2')], history.DAYS)
+    assert list(got) == ['1'] and len(got['1']) == 2 * 24 * history.DAYS and calls[0]['token_ids'] == '1,2'
+    assert {round(p, 2) for _, p, _, side in got['1'] if side == 'sell'} == {0.8, 0.79, 0.78, 0.77, 0.76}
+    chunks = history.plan([(f'a{i}', f'b{i}') for i in range(120)])
+    assert [len(c) for c in chunks] == [100, 100, 40] and all(c[i][1:] == c[i + 1][1:] for c in chunks for i in range(0, len(c), 2))
 
 
 def test_the_campaigns_latch_stops_every_trade_request(tmp_path):

@@ -123,7 +123,7 @@ def trade_history(vike, campaign: Campaign, instant: int, rows: list, now: float
         if 'vike' in campaign.latches():
             raise Stop('the campaign holds a Vike refusal on record: nothing is requested')
         budget = history.budget_left(now, campaign, vike.used_today())
-        return history.fetch(vike, instant, [r['token_a'] for r in rows], budget), None
+        return history.fetch(vike, instant, [(r['token_a'], r['token_b']) for r in rows], budget), None
     except Stop as exc:
         return None, str(exc)
 
@@ -173,7 +173,7 @@ def decide_instant(campaign: Campaign, theirs: dict, state: Path, models, vike, 
 
 def _pages_of(vike, t: int, rows: list) -> set:
     return {vike.cache_path('/v1/polymarket/events', history._params(c, a, b)).name
-            for c in history.plan([r['token_a'] for r in rows]) for a, b in history.windows(t)}
+            for c in history.plan([(r['token_a'], r['token_b']) for r in rows]) for a, b in history.windows(t)}
 
 
 def registry(state: Path, entry: dict) -> None:

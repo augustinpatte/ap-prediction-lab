@@ -44,7 +44,7 @@ reproducible, economically meaningful advantage? A negative answer is a valid re
 - Owner decision 2026-12-23 (CONTINUOUS-4): a second macOS LaunchAgent, `com.ap.predictionlab.continuous4`, is authorised for prospective paper
   research only. It runs from the `continuous-scanner` worktree, starts one command, `scripts/continuous4.py run`, once a day at 14:00 local time,
   and the process exits. It reads the campaign folder and never writes, locks or changes anything in it. It uses the campaign's Vike key and
-  Polygon endpoint under its own cap (60 Vike requests a day, trade history only, after the campaign's run, inside the shared quota and reserve).
+  Polygon endpoint under its own cap (90 Vike requests a day, trade history only, after the campaign's run, inside the shared quota and reserve).
   No KeepAlive, no retry loop, no persistent or trading process, no other command. It is the second and last exception to "No background daemons".
   Registration: `config/preregistration_continuous_4.yaml`. Its frozen models, rules and binding change only by a dated amendment.
 - Never route around a block (403/451, geoblock, terms, rate limit). No VPN or proxy tricks.

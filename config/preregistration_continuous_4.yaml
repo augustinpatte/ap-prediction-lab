@@ -59,7 +59,7 @@ models:
 
 inputs:
   price: "midpoint of the recorded two-sided book at the instant, for every model"
-  history: "Vike /events, event_type=trade, 8 days before the instant, first token; last trade price carried forward on 5-minute, hourly and daily grids (ASSUMPTION)"
+  history: "Vike /events, event_type=trade, 8 days before the instant, both tokens, a second-token trade at q read as 1 - q of the first; last trade price carried forward on 5-minute, hourly and daily grids (ASSUMPTION)"
   cross_market: "neg-risk group features only for weather city-dates whose every listed bracket was admitted"
   mismatch: >
     Every development price is a trade-derived history value; inference uses a book midpoint. Each row also stores the last trade
@@ -134,9 +134,19 @@ not_allowed:
   - "calling anything profitable from a descriptive figure"
 
 resources:
-  vike: "trade history only; at most 60 requests a UTC day, inside 400 a day shared with the campaign, 25 reserved and 25 spare; after the campaign's run"
+  vike: "trade history only; at most 90 requests a UTC day, inside 400 a day shared with the campaign, 25 reserved and 25 spare; after the campaign's run"
   rpc: "settlement only, own counters and refusal latch"
   storage: "own folder at most 2 GB; both data folders together at most 10 GB; nothing is deleted"
   money: "none: no purchase, subscription, wallet, key that can spend, or order"
 
-amendments: []
+amendments:
+  - id: CONTINUOUS-4-A1
+    date: '2026-12-23'
+    when: "after the first commit, before the first eligible instant (14:00 UTC)"
+    results_seen: >
+      none eligible. Read: recorded trades of the latest campaign instant before registration (2026-12-22 14:00 UTC, 100 weather
+      markets, 4 requests): counts of markets that traded and the gap between last trade and book midpoint. No outcome.
+    change: >
+      The trade history reads both tokens of a market, a second-token trade mirrored (first token alone: 49 of 100 markets traded
+      in the last 24 h; either token: 66; median gap to the midpoint 0.005 both ways). The own request cap goes from 60 to 90 a
+      day, because the history now needs about twice the requests and a missed day must be able to catch up.

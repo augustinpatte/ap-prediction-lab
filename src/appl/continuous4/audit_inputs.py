@@ -27,9 +27,11 @@ def run(campaign: Campaign | None = None) -> dict:
         verify_against_journal(frame, record['rows'])          # the reader reproduces the campaign exactly, or this stops
         last = {}
         for r in snapshot['rows']:
-            trades = [e for e in events.get(r['token_a'], []) if e['event_type'] == 'trade' and int(e['local_ts']) <= t * 1000]
+            trades = [(int(e['local_ts']), float(e['price']) if side == 'token_a' else 1 - float(e['price']))      # second token mirrored
+                      for side in ('token_a', 'token_b') for e in events.get(r[side], [])
+                      if e['event_type'] == 'trade' and int(e['local_ts']) <= t * 1000]
             if trades:
-                last[r['cid']] = float(max(trades, key=lambda e: int(e['local_ts']))['price'])
+                last[r['cid']] = max(trades)[1]
         instants.append(record['date'])
         rows += [r | {'p_trade': last.get(r['cid']), 'study_': r['study']} for r in frame.to_dicts()]
     d = pl.DataFrame(rows, infer_schema_length=None)
