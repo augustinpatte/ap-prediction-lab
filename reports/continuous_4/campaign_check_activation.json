@@ -1,12 +1,22 @@
 {
- "compared": 5481,
- "before_utc": "2026-12-23T12:05:54+00:00",
- "after_utc": "2026-12-23T12:15:27+00:00",
+ "compared": 5391,
+ "before_utc": "2026-12-23T11:40:29+00:00",
+ "after_utc": "2026-12-23T12:16:26+00:00",
  "frozen_files_changed": [],
  "files_removed": [],
- "append_only_grown": [],
- "counters_rewritten": [],
- "new_files": 0,
+ "append_only_grown": [
+  "data/vike_expanded/replay/proofs.jsonl",
+  "data/vike_expanded/replay/rpc_usage.jsonl",
+  "data/vike_expanded/requests.jsonl",
+  "data/vike_expanded/windows.jsonl",
+  "experiments/results/registry.jsonl"
+ ],
+ "counters_rewritten": [
+  "data/download_ledger.json",
+  "data/multi_strategy/quota_state.json",
+  "data/vike_expanded/replay/status.md"
+ ],
+ "new_files": 90,
  "same_commit_and_branch": true,
  "intact": true
 }

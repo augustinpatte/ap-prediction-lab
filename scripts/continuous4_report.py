@@ -115,6 +115,8 @@ def main() -> None:
     lines += ['| Comparison | Files compared | Frozen changed | Removed | Logs appended | Verdict |', '|---|---:|---:|---:|---:|---|',
               integrity_line('Before any work, after all development', load('campaign_check_development.json')),
               integrity_line('Across the campaign\'s 13:00 run and the first launchd runs', load('campaign_check_activation.json')), '',
+              f"In the second row the appended logs and the {load('campaign_check_activation.json')['new_files']} new files are the "
+              "campaign's own 13:00 run, which falls inside that window.", '',
               '## Commands', '', 'This experiment:', '', '```',
               'cd ~/Projects/appredictionlab/ap-prediction-lab-continuous',
               'PY=../ap-prediction-lab/.venv/bin/python',

@@ -79,7 +79,9 @@ Full suite: **1353 passed, 0 failed, 5 skipped** (run on a temporary copy of the
 | Comparison | Files compared | Frozen changed | Removed | Logs appended | Verdict |
 |---|---:|---:|---:|---:|---|
 | Before any work, after all development | 5391 | 0 | 0 | 0 | INTACT |
-| Across the campaign's 13:00 run and the first launchd runs | 5481 | 0 | 0 | 0 | INTACT |
+| Across the campaign's 13:00 run and the first launchd runs | 5391 | 0 | 0 | 5 | INTACT |
+
+In the second row the appended logs and the 90 new files are the campaign's own 13:00 run, which falls inside that window.
 
 ## Commands
 
