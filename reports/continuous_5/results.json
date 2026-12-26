@@ -1,5 +1,14 @@
 {
- "campaigns": null,
+ "campaigns": {
+  "lines": [
+   "Campaign folder, compared with its fingerprint of 2026-12-26T11:04:08+00:00: 5633 files, 0 frozen files changed, 0 removed, same branch and commit: True. Only logs grew, counters moved and the day's new files appeared (the campaign's own run).",
+   "CONTINUOUS-4 folder: 0 files removed, commit 9138c646 on continuous-scanner; rewritten or appended: data/continuous4/status.md, experiments/results/registry.jsonl (4 new files, all written by its own run). Binding check: d76e82d9a66d, passed.",
+   "Campaign run ended 2026-12-26T12:03:39Z: SUCCESSFUL_REPLAY, exit 0; 87 provider requests, 0 errors.",
+   "CONTINUOUS-4 run ended 2026-12-26T13:00:19Z: DECIDED, exit 0.",
+   "**Lost data:** the instants of 2026-12-24 and 2026-12-25 are recorded as missed: the Mac restarted on 2026-12-24 and no one was logged in until 2026-12-26, so no job ran on 2026-12-25. Neither is rebuilt.",
+   "**Open:** the campaign run made 0 calls to `/v1/polymarket/events`, the route that refused this pilot, so these runs do not show whether it still answers for the campaigns. The next run that needs it is expected on 2026-12-27."
+  ]
+ },
  "catalogue": {
   "categories": [
    "ai",
