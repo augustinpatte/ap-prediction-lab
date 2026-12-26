@@ -225,6 +225,47 @@ def one_category(date: str, category: str) -> dict:
     }
 
 
+def post_hoc(date: str, category: str) -> Counter:
+    """ADDED AFTER THE REGISTERED RESULTS OF DATE A WERE SEEN, so it decides nothing. Two questions the low share of known books
+    raised: what does a gap marker really cost (keep the book through it, judge it by the next venue snapshot), and how often is
+    a top price available under the earlier studies' rule (the recorder's stated best, void after a gap, aged)."""
+    day = day_ms(date)
+    grid = [day[0] + GRID_S * 1000 * k for k in range(1, 86_400 // GRID_S)]
+    counts: Counter = Counter()
+    path = STATE / 'extract' / f'{date}__{category}__book_events.parquet'
+    tokens = replay_file(path, BOOK_ORDER, lambda: TokenReplay(grid, day, counts, keep_through_gaps=True))
+    for r in tokens.values():
+        for i, state in enumerate(r.states):
+            counts['token_grid_points'] += 1
+            counts['kept_known'] += state is not None
+            counts['kept_two_sided'] += state is not None and two_sided(state[0])
+            quote = r.stated[i]
+            if quote is not None and 0 < quote[0] < quote[1] < ONE:
+                counts['stated_quote_any_age'] += 1
+                counts['stated_quote_60s'] += grid[i] - quote[2] <= 60_000
+                counts['stated_quote_600s'] += grid[i] - quote[2] <= 600_000
+    return counts
+
+
+def post_hoc_summary(counts: Counter) -> dict:
+    n = counts['token_grid_points']
+    return {
+        'label': 'POST HOC, not registered: decides no verdict',
+        'book_kept_through_gaps': {
+            'token_grid_points_known': _share(counts['kept_known'], n), 'two_sided': _share(counts['kept_two_sided'], n),
+            'all_venue_snapshots': {'compared': counts['snap_compared'],
+                                    'price_equal': _share(counts['snap_price_equal'], counts['snap_compared']),
+                                    'size_within_10pct': _share(counts['snap_size_within10'], counts['snap_compared']),
+                                    'size_exact': _share(counts['snap_size_exact'], counts['snap_compared'])},
+            'snapshots_that_follow_a_gap': {
+                'compared': counts['snap_compared_after_gap'],
+                'price_equal': _share(counts['snap_price_equal_after_gap'], counts['snap_compared_after_gap']),
+                'size_within_10pct': _share(counts['snap_size_within10_after_gap'], counts['snap_compared_after_gap']),
+                'size_exact': _share(counts['snap_size_exact_after_gap'], counts['snap_compared_after_gap'])}},
+        'stated_top_price_void_after_gap': {k: _share(counts[f'stated_quote_{k}'], n) for k in ('any_age', '60s', '600s')},
+    }
+
+
 def judge(parts: list[dict], rule: dict) -> dict:
     """The registered criteria on the pooled categories of one date."""
     c, a, x = Counter(), Counter(), Counter()
@@ -267,6 +308,7 @@ def judge(parts: list[dict], rule: dict) -> dict:
     add('T7_mirror', {'within_tick': m, 'exact': _share(a['mirror_exact'], a['mirror_compared']), 'compared': a['mirror_compared']},
         None if m is None else m >= rule['T7_mirror']['ask_second_equals_1_minus_bid_first_within_one_tick_min'])
     add('T8_recorder_events', {k: v for k, v in sorted(c.items()) if k.startswith(('status_', 'seq_', 'book_synthetic_'))}
+        | {k: v for k, v in sorted(c.items()) if k.startswith('unknown_at_grid_')}
         | {'changes_while_book_unknown': c['change_while_unknown'], 'change_rows': c['change_rows'],
            'token_grid_points_known': _share(a['grid_known'], a['grid_known'] + a['grid_unknown'])}, None)
     e = _share(x['equal'], x['compared'])
@@ -278,7 +320,11 @@ def judge(parts: list[dict], rule: dict) -> dict:
 def run(date: str) -> dict:
     reg = acquire.registration()
     parts = [one_category(date, category) for category in reg['requests']['categories']]
-    return {'date': date, 'categories': parts, 'criteria': judge(parts, reg['technical_criteria'])}
+    after: Counter = Counter()
+    for category in reg['requests']['categories']:
+        after.update(post_hoc(date, category))
+    return {'date': date, 'categories': parts, 'criteria': judge(parts, reg['technical_criteria']),
+            'post_hoc': post_hoc_summary(after)}
 
 
 def verdicts(criteria: dict, t11_pass: bool) -> dict:

@@ -104,3 +104,13 @@ amendments:
     change: >
       per_file_download_bytes 400 MB -> 250 MB. At 400 MB the registered files could reach about 2.1 GB, above the 1.5 GB session
       budget. At 250 MB they stay near 1.35 GB.
+  - id: CONTINUOUS-5-A2
+    date: '2026-12-26'
+    results_seen: >
+      YES: every date-A result (T1 to T8, T11, the exploratory figures and the post-hoc gap check). Date B was refused (HTTP 403) on
+      the first link request, so T9 as registered cannot be run.
+    change: >
+      A substitute for T9, reported as T9-A and excluded from both verdicts: for the pilot markets of 2026-11-16, the rows of
+      13:56:00 to 14:04:00 UTC (by local_ts) from the file are compared with the same rows from the REST /events route (request
+      window 13:55 to 14:05). At most 6 REST requests of the shared daily quota. Nothing new is read: same markets, same day.
+
