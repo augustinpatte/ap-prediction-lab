@@ -1,0 +1,100 @@
+# CONTINUOUS-5. Historical order-book FEASIBILITY pilot on Vike daily files. Written and committed BEFORE any file of the two pilot
+# dates was requested by this work. Changes are appended under `amendments` with a date and whether results had been seen.
+id: CONTINUOUS-5
+written_utc: '2026-12-26'
+status: FROZEN
+kind: "technical feasibility. No hypothesis about any model or strategy is tested here."
+
+results_seen_when_written:
+  - "the public archive manifest (file names, row counts, byte sizes, schema)"
+  - "Vike's free sample: one crypto up/down 5-minute market of 2026-12-25. Used to learn the format; the reconstruction rules below
+    were chosen on it, so the sample is development data for the pipeline and confirms nothing about it"
+  - "the exposure audit below (dates and row counts of earlier studies; no price, quote or outcome of the pilot files)"
+not_seen: "any book_events row of the pilot dates; any l1_quotes row of 2026-11-25"
+
+permission:
+  source: "owner brief 2026-12-26, relaying a written confirmation from Vike: free accounts may download historical files for two
+    dates a month, each older than 14 days"
+  earlier_refusal: "2026-12-06: a 2026-11-17 file link was refused (HTTP 403). December may already have used part or all of its two
+    dates (2026-11-16 was served; a three-link probe on 2026-12-01 did not record its dates). Stated before requesting."
+  spend_usd: 0
+  purchase_or_subscription: "not authorised"
+
+exposure_audit:            # why no date here may ever be independent evidence
+  "2026-07-25..2026-09-30": "inside the training and development period of EM1, S0, EM2-MF-0 and CT-A..CT-E (EM2 decisions up to 2026-09-28)"
+  "2026-10-01..2026-11-15": "sealed final holdout: never requested"
+  "2026-11-16": "quotes and outcomes used by MULTI-STRATEGY-ECONOMIC-2"
+  "2026-11-18..2026-12-05": "weather and culture quotes and outcomes used by VIKE-EXP-1"
+  "2026-12-07 onwards": "reserved for VIKE-REPLAY-1 and CONTINUOUS-4"
+
+dates:
+  rule: >
+    Eligible: older than 14 days, outside the sealed period, before 2026-12-07, in the current recording regime (from 2026-11-05).
+    Prefer dates already exposed, so that the pilot consumes nothing untouched. A: 2026-11-16, the one date this key is known to have been
+    served in December, with best bid and ask files already on disk to compare against. B: among the VIKE-EXP-1 decision dates with both
+    weather and culture rows, the one with the most decision rows (a count only): 2026-11-25.
+  A: '2026-11-16'
+  B: '2026-11-25'
+  status: "both are TECHNICAL FEASIBILITY dates, permanently. Neither date, nor any market read on them, may enter a confirmatory sample."
+
+requests:
+  order: "every file of A first; B only after A is complete"
+  per_file: "one link request per file; the link is never written to disk or log; many range reads on one link"
+  categories: [weather, pop-culture]
+  A: [book_events (selected ranges), trades]
+  B: [book_events (selected ranges), l1_quotes (selected ranges), trades]
+  reused_without_request: "l1_quotes of 2026-11-16 weather and pop-culture, already on disk, read only, sha256 verified"
+  refusal: >
+    A 401, 403, 429 or 451 ends every further file request of this pilot. It is recorded, not retried and not worked around. A date not
+    served may be requested in a later calendar month only on the owner's instruction.
+  daily_link_requests_cap: 12
+
+selection_of_markets:     # outcome-blind
+  A: "conditions of MULTI-STRATEGY-ECONOMIC-2 (candidate manifest: id, tokens, category, scheduled end) in weather and pop-culture"
+  B: "conditions of VIKE-EXP-1 decision rows at 2026-11-25 14:00 UTC (token_a, token_b)"
+  order: "sha256('CONTINUOUS-5|' + condition_id); conditions are added while the planned download stays within the budget"
+  both_tokens: true
+
+budgets:
+  session_download_bytes: 1500000000        # under the 2 GB per-session cap of the research profile
+  per_file_download_bytes: 400000000
+  min_free_disk_bytes: 42949672960          # 40 GiB
+  active_storage_bytes: 10000000000         # all worktrees of the project together
+  deletion: "no file of a campaign is touched; raw pilot files are not deleted automatically"
+
+reconstruction:
+  order: "file order within a token (checked: seq +1 per book or price_change row on the sample)"
+  book: "replaces both ladders"
+  price_change: "sets the size of one level (0 removes it); side buy = bid, sell = ask"
+  prune: "after a price_change that states best_bid and best_ask, remove bids above the stated best bid and asks below the stated best ask"
+  invalid: "after status gap_start or stale, a seq that falls or jumps by more than 1, the book is unknown until the next book row"
+  seq_note: "seq is the recorder's own counter, not a venue number; it cannot show what the venue sent and the recorder never received"
+  clock: "local_ts (receipt) decides what was knowable; ts is kept and compared"
+  fill_rule: "the first book stamped at or after decision + 600 s, within 60 s (primary) or 600 s (sensitivity). Never the last known book."
+
+technical_criteria:       # thresholds fixed here; a miss is reported, not repaired
+  T1_integrity: {footer_rows_equal_manifest: true, target_tokens_found_min: 0.95}
+  T2_timestamps: {local_ts_in_partition_day_min: 1.0, abs_lag_within_5s_min: 0.99, applies_to: "price_change and trade rows"}
+  T3_top_price_vs_stated: {min_share: 0.98, crossed_after_pruning_max: 0.001}
+  T4_top_price_vs_next_venue_snapshot: {min_share: 0.95, snapshot: "book row with is_synthetic = 0; state includes rows of the same ts"}
+  T5_top_size_vs_next_venue_snapshot: {within_10pct_both_sides_min: 0.90}
+  T6_l2_vs_l1: {grid_seconds: 600, price_equal_min: 0.98, sizes_within_10pct_min: 0.90}
+  T7_mirror: {ask_second_equals_1_minus_bid_first_within_one_tick_min: 0.98}
+  T8_recorder_events: "gap_start, live_resume, stale, seq falls and jumps: counted and reported, no threshold"
+  T9_cross_source: {date: '2026-11-25', files_vs_rest_quote_equal_min: 0.98, rows: "VIKE-EXP-1 rows at 14:00 UTC with a quote in both"}
+  T10_execution_availability: "share of two-sided books at the decision with a fill row in the window and a positive size: reported"
+  T11_reproducible: {second_offline_run_identical: true, peak_memory_bytes_max: 2000000000}
+
+verdicts:
+  prices_usable: "T1, T2, T3, T4, T7, T11 all pass"
+  quantities_usable: "prices_usable and T5 pass"
+  a_miss: "is a result about the data or the method. No threshold is changed after seeing it."
+
+outcomes: "none is requested, read, joined or computed. No model is scored and no profit or loss is computed."
+exploratory: "every number about spreads, depth or acquisition cost from these dates is EXPLORATORY and tunes no parameter"
+
+not_touched:
+  - "VIKE-REPLAY-1 and CONTINUOUS-4: no file, schedule, binding or branch of theirs is changed; their folders are read only"
+  - "no existing file of the repository is modified, so that merging this work cannot break either binding"
+
+amendments: []
