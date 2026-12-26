@@ -1,5 +1,6 @@
 """CONTINUOUS-5 regression tests. No network: a fake server answers the link request and the byte ranges."""
 import json
+import re
 from collections import Counter
 from pathlib import Path
 
@@ -8,7 +9,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 import pytest
 
-from appl.files_pilot import acquire, analyze, remote, targets
+from appl.files_pilot import acquire, analyze, crossroute, remote, replay, report, targets
 from appl.files_pilot.book import Book, agrees, walk
 from appl.files_pilot.budget import OverBudget, check, totals
 from appl.files_pilot.replay import L1Replay, TokenReplay
@@ -293,6 +294,59 @@ def test_a_server_that_ignores_the_range_is_stopped(world):
     path, _ = world
     with pytest.raises(acquire.Stop, match='range'):
         acquire.fetch('2026-11-16', 'trades', 'weather', transport=httpx.MockTransport(Server(path, honour_range=False)))
+
+
+def test_a_refusal_on_the_rest_route_is_recorded_and_never_asked_again(world, monkeypatch):
+    """Found live on 2026-12-26: the first version raised without recording, so a rerun would have asked again."""
+    path, state = world
+    monkeypatch.setattr(crossroute, 'STATE', state)
+    monkeypatch.setattr(crossroute, 'REFUSED', state / 'refused_rest.json')
+    server = Server(path, status=403)
+    for _ in range(2):
+        with pytest.raises(acquire.Stop):
+            crossroute.fetch('weather', ['0001'], transport=httpx.MockTransport(server))
+    assert len(server.seen) == 1 and (state / 'refused_rest.json').exists()
+
+
+def test_rows_are_compared_by_identity_inside_the_window():
+    rest = [{'token_id': 't', 'ts': 1, 'local_ts': 2, 'seq': 3, 'event_type': 'price_change', 'side': 'buy', 'price': 0.5,
+             'size': 2.0}]
+    files = [('t', 1, 2, 3, 'price_change', 'buy', 0.5, 2.0), ('t', 1, 99, 3, 'price_change', 'buy', 0.5, 2.0)]
+    got = crossroute.compare(rest, files, 0, 10)
+    assert got['identical_in_both'] == 1 and got['file_rows'] == 1 and got['share_of_rest'] == 1.0
+
+
+def test_a_snapshot_comparison_is_flagged_when_a_same_instant_change_reaches_both_books():
+    """Such a comparison agrees partly by construction, so it is counted apart."""
+    def play(extra: bool) -> Counter:
+        counts: Counter = Counter()
+        r = replay.TokenReplay([], (0, 86_400_000), counts)
+        row = lambda ts, seq, kind, **kw: r.feed(ts, ts, seq, kind, kw.get('side', ''), kw.get('price', 0.0), kw.get('size', 0.0),
+                                                 kw.get('bb', 0.0), kw.get('ba', 0.0), kw.get('bids', ''), kw.get('asks', ''), '',
+                                                 kw.get('synthetic', 0))
+        row(1, 1, 'book', bids='[["0.4","5"]]', asks='[["0.6","5"]]', synthetic=1)
+        row(2, 2, 'book', bids='[["0.4","9"]]', asks='[["0.6","5"]]')
+        if extra:
+            row(2, 3, 'price_change', side='buy', price=0.4, size=9.0, bb=0.4, ba=0.6)
+        r.finish()
+        return counts
+
+    assert play(False)['snap_compared_no_same_instant_change'] == 1 and play(False)['snap_size_exact'] == 0
+    assert play(True)['snap_compared_no_same_instant_change'] == 0 and play(True)['snap_size_exact'] == 1
+
+
+def test_power_figures_follow_the_registered_formula():
+    assert report.events_needed(0.001, 1000, 0.0028) == 1000
+    assert report.detectable(0.001, 1000, 4000) == pytest.approx(0.0014)
+    assert report.payoff_detectable(0.5, 100) == pytest.approx(0.14)
+    assert report.holm_factor(1) == pytest.approx(1.0) and 1.7 < report.holm_factor(16) < 2.0
+
+
+def test_the_committed_report_holds_no_identifier_and_credits_the_provider():
+    for name in ('README.md', 'results.json'):
+        text = (ROOT / 'reports/continuous_5' / name).read_text()
+        assert not re.search(r'0x[0-9a-fA-F]{40,}|(?<![\d.])\d{30,}', text)
+        assert 'Vike (vike.io)' in text and '\u2014' not in text
 
 
 # -- rules of the study ----------------------------------------------------------------------------------------------------

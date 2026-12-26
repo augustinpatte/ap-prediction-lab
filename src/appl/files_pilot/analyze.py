@@ -247,21 +247,22 @@ def post_hoc(date: str, category: str) -> Counter:
     return counts
 
 
-def post_hoc_summary(counts: Counter) -> dict:
+def snapshot_share(counts: Counter, tag: str = '') -> dict:
+    n = counts['snap_compared' + tag]
+    return {'compared': n, 'price_equal': _share(counts['snap_price_equal' + tag], n),
+            'size_within_10pct': _share(counts['snap_size_within10' + tag], n), 'size_exact': _share(counts['snap_size_exact' + tag], n)}
+
+
+def post_hoc_summary(counts: Counter, registered: Counter) -> dict:
     n = counts['token_grid_points']
     return {
         'label': 'POST HOC, not registered: decides no verdict',
+        'registered_rule_snapshots_without_a_same_instant_change': snapshot_share(registered, '_no_same_instant_change'),
         'book_kept_through_gaps': {
             'token_grid_points_known': _share(counts['kept_known'], n), 'two_sided': _share(counts['kept_two_sided'], n),
-            'all_venue_snapshots': {'compared': counts['snap_compared'],
-                                    'price_equal': _share(counts['snap_price_equal'], counts['snap_compared']),
-                                    'size_within_10pct': _share(counts['snap_size_within10'], counts['snap_compared']),
-                                    'size_exact': _share(counts['snap_size_exact'], counts['snap_compared'])},
-            'snapshots_that_follow_a_gap': {
-                'compared': counts['snap_compared_after_gap'],
-                'price_equal': _share(counts['snap_price_equal_after_gap'], counts['snap_compared_after_gap']),
-                'size_within_10pct': _share(counts['snap_size_within10_after_gap'], counts['snap_compared_after_gap']),
-                'size_exact': _share(counts['snap_size_exact_after_gap'], counts['snap_compared_after_gap'])}},
+            'all_venue_snapshots': snapshot_share(counts),
+            'snapshots_that_follow_a_gap': snapshot_share(counts, '_after_gap'),
+            'snapshots_without_a_same_instant_change': snapshot_share(counts, '_no_same_instant_change')},
         'stated_top_price_void_after_gap': {k: _share(counts[f'stated_quote_{k}'], n) for k in ('any_age', '60s', '600s')},
     }
 
@@ -321,10 +322,13 @@ def run(date: str) -> dict:
     reg = acquire.registration()
     parts = [one_category(date, category) for category in reg['requests']['categories']]
     after: Counter = Counter()
+    registered: Counter = Counter()
+    for part in parts:
+        registered.update(part['counts'])
     for category in reg['requests']['categories']:
         after.update(post_hoc(date, category))
     return {'date': date, 'categories': parts, 'criteria': judge(parts, reg['technical_criteria']),
-            'post_hoc': post_hoc_summary(after)}
+            'post_hoc': post_hoc_summary(after, registered)}
 
 
 def verdicts(criteria: dict, t11_pass: bool) -> dict:

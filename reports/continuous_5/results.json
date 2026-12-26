@@ -1,0 +1,621 @@
+{
+ "campaigns": null,
+ "catalogue": {
+  "categories": [
+   "ai",
+   "crypto",
+   "earnings",
+   "economy",
+   "elections",
+   "esports",
+   "finance",
+   "geopolitics",
+   "politics",
+   "pop-culture",
+   "science",
+   "sports",
+   "tech",
+   "uncategorised",
+   "unknown",
+   "weather",
+   "world"
+  ],
+  "columns": {
+   "book_events": [
+    "token_id",
+    "condition_id",
+    "ts",
+    "local_ts",
+    "seq",
+    "event_type",
+    "is_snapshot",
+    "side",
+    "price",
+    "size",
+    "best_bid",
+    "best_ask",
+    "bids",
+    "asks",
+    "tick_size",
+    "status",
+    "is_synthetic"
+   ],
+   "l1_quotes": [
+    "token_id",
+    "condition_id",
+    "ts",
+    "local_ts",
+    "bid",
+    "ask",
+    "bid_size",
+    "ask_size"
+   ],
+   "trades": [
+    "token_id",
+    "condition_id",
+    "ts",
+    "local_ts",
+    "seq",
+    "price",
+    "size",
+    "side"
+   ]
+  },
+  "first_date": "2026-07-25",
+  "last_date": "2026-12-25",
+  "manifest_generated_at": "2026-12-26T05:32:53Z",
+  "median_megabytes": {
+   "ai": {
+    "book_events": 825.7,
+    "l1_quotes": 74.7,
+    "trades": 0.2
+   },
+   "crypto": {
+    "book_events": 3364.4,
+    "l1_quotes": 461.5,
+    "trades": 0.7
+   },
+   "earnings": {
+    "book_events": 0.9,
+    "l1_quotes": 0.2,
+    "trades": 0.0
+   },
+   "economy": {
+    "book_events": 514.0,
+    "l1_quotes": 56.5,
+    "trades": 0.2
+   },
+   "elections": {
+    "book_events": 1363.2,
+    "l1_quotes": 120.5,
+    "trades": 0.3
+   },
+   "esports": {
+    "book_events": 1310.0,
+    "l1_quotes": 76.3,
+    "trades": 1.4
+   },
+   "finance": {
+    "book_events": 531.8,
+    "l1_quotes": 64.7,
+    "trades": 0.1
+   },
+   "geopolitics": {
+    "book_events": 834.5,
+    "l1_quotes": 58.6,
+    "trades": 0.3
+   },
+   "politics": {
+    "book_events": 335.7,
+    "l1_quotes": 18.9,
+    "trades": 0.1
+   },
+   "pop-culture": {
+    "book_events": 1034.2,
+    "l1_quotes": 97.4,
+    "trades": 0.5
+   },
+   "science": {
+    "book_events": 0.5,
+    "l1_quotes": 0.0,
+    "trades": 0.0
+   },
+   "sports": {
+    "book_events": 7170.0,
+    "l1_quotes": 793.8,
+    "trades": 3.9
+   },
+   "tech": {
+    "book_events": 112.0,
+    "l1_quotes": 9.3,
+    "trades": 0.1
+   },
+   "uncategorised": {
+    "book_events": 0.0,
+    "l1_quotes": 0.0,
+    "trades": 0.0
+   },
+   "unknown": {
+    "book_events": 0.5,
+    "l1_quotes": 0.2,
+    "trades": 0.0
+   },
+   "weather": {
+    "book_events": 2334.6,
+    "l1_quotes": 399.7,
+    "trades": 1.0
+   },
+   "world": {
+    "book_events": 0.0,
+    "l1_quotes": 0.0,
+    "trades": 0.0
+   }
+  }
+ },
+ "credit": "© Vike (vike.io)",
+ "criteria": {
+  "T11_reproducible": {
+   "pass": true,
+   "peak_memory_bytes": 1458831360,
+   "result_sha256": "07a02e1604bf12a2c0bb5311e1d78d07674d3351cbca72a6a9af025959463ada",
+   "second_offline_run_identical": true,
+   "seconds": [
+    35.9,
+    36.3
+   ]
+  },
+  "T1_integrity": {
+   "footer_rows_equal_manifest": true,
+   "pass": true,
+   "target_tokens_found": 1.0
+  },
+  "T2_timestamps": {
+   "lag_negative": 0.0,
+   "lag_within_5s": 1.0,
+   "local_ts_in_day": 1.0,
+   "pass": true,
+   "rows": 5763665
+  },
+  "T3_top_price_vs_stated": {
+   "compared": 3729308,
+   "crossed": 0.0,
+   "pass": true,
+   "pruned_levels": 5106,
+   "share": 0.999998
+  },
+  "T4_top_price_vs_next_venue_snapshot": {
+   "compared": 4726,
+   "pass": true,
+   "share": 1.0
+  },
+  "T5_top_size_vs_next_venue_snapshot": {
+   "exact": 1.0,
+   "pass": true,
+   "within_10pct": 1.0
+  },
+  "T6_l2_vs_l1": {
+   "compared": 3942,
+   "pass": true,
+   "price_equal": 0.998985,
+   "sizes_exact": 0.998732,
+   "sizes_within_10pct": 0.998732
+  },
+  "T7_mirror": {
+   "compared": 1971,
+   "exact": 1.0,
+   "pass": true,
+   "within_tick": 1.0
+  },
+  "T8_recorder_events": {
+   "book_synthetic_0": 23258,
+   "book_synthetic_1": 6508,
+   "change_rows": 5695594,
+   "changes_while_book_unknown": 1966286,
+   "pass": null,
+   "seq_fall": 200,
+   "seq_jump": 380,
+   "status_gap_start": 17522,
+   "status_live_resume": 17516,
+   "status_stale": 50,
+   "token_grid_points_known": 0.259888,
+   "unknown_at_grid_after_counter_jump": 112,
+   "unknown_at_grid_after_gap": 12026,
+   "unknown_at_grid_no_full_book_yet": 774
+  },
+  "T9_cross_source": {
+   "compared": 0,
+   "equal": null,
+   "pass": null,
+   "rest_quoted": 0
+  }
+ },
+ "dates": {
+  "A": "2026-11-16",
+  "B": "2026-11-25",
+  "rule": "Eligible: older than 14 days, outside the sealed period, before 2026-12-07, in the current recording regime (from 2026-11-05). Prefer dates already exposed, so that the pilot consumes nothing untouched. A: 2026-11-16, the one date this key is known to have been served in December, with best bid and ask files already on disk to compare against. B: among the VIKE-EXP-1 decision dates with both weather and culture rows, the one with the most decision rows (a count only): 2026-11-25.\n",
+  "status": "both are TECHNICAL FEASIBILITY dates, permanently. Neither date, nor any market read on them, may enter a confirmatory sample."
+ },
+ "exploratory": {
+  "pop-culture": {
+   "abs_mid_minus_last_trade": {
+    "n": 379,
+    "p50": 0.001,
+    "p90": 0.0087
+   },
+   "age_of_last_update_s": {
+    "n": 1414,
+    "p50": 3.8,
+    "p90": 36.9,
+    "p99": 278.7
+   },
+   "cost": {
+    "decision_1000_usd_price_above_mid": {
+     "n": 10,
+     "p50": 0.17315,
+     "p90": 0.5551
+    },
+    "decision_100_usd_price_above_mid": {
+     "n": 10,
+     "p50": 0.03651,
+     "p90": 0.1612
+    },
+    "decision_10_usd_price_above_mid": {
+     "n": 10,
+     "p50": 0.01955,
+     "p90": 0.04143
+    },
+    "grid_1000_usd_price_above_mid": {
+     "n": 696,
+     "p50": 0.05573,
+     "p90": 0.52628
+    },
+    "grid_100_usd_price_above_mid": {
+     "n": 907,
+     "p50": 0.02201,
+     "p90": 0.17328
+    },
+    "grid_10_usd_price_above_mid": {
+     "n": 907,
+     "p50": 0.007,
+     "p90": 0.04914
+    }
+   },
+   "execution": {
+    "decision": {
+     "depth_fills_10": 10,
+     "depth_fills_100": 10,
+     "depth_fills_1000": 10,
+     "depth_tried_10": 10,
+     "depth_tried_100": 10,
+     "depth_tried_1000": 10,
+     "fill_within_600s": 10,
+     "fill_within_60s": 10,
+     "two_sided_decisions": 10
+    },
+    "grid": {
+     "depth_fills_10": 907,
+     "depth_fills_100": 907,
+     "depth_fills_1000": 696,
+     "depth_tried_10": 908,
+     "depth_tried_100": 908,
+     "depth_tried_1000": 908,
+     "fill_within_600s": 1238,
+     "fill_within_60s": 908,
+     "two_sided_decisions": 1284
+    }
+   },
+   "label": "EXPLORATORY: technical dates, no parameter is tuned and no profit is claimed",
+   "markets": 14,
+   "spread": {
+    "n": 1284,
+    "p50": 0.01,
+    "p90": 0.156
+   },
+   "top_ask_shares": {
+    "n": 1284,
+    "p10": 9.0,
+    "p50": 46.1,
+    "p90": 826.2
+   }
+  },
+  "weather": {
+   "abs_mid_minus_last_trade": {
+    "n": 579,
+    "p50": 0.01,
+    "p90": 0.0535
+   },
+   "age_of_last_update_s": {
+    "n": 3120,
+    "p50": 6.9,
+    "p90": 75.8,
+    "p99": 542.5
+   },
+   "cost": {
+    "decision_1000_usd_price_above_mid": {
+     "n": 15,
+     "p50": 0.21957,
+     "p90": 0.55498
+    },
+    "decision_100_usd_price_above_mid": {
+     "n": 22,
+     "p50": 0.03616,
+     "p90": 0.12344
+    },
+    "decision_10_usd_price_above_mid": {
+     "n": 24,
+     "p50": 0.01544,
+     "p90": 0.0374
+    },
+    "grid_1000_usd_price_above_mid": {
+     "n": 1104,
+     "p50": 0.25499,
+     "p90": 0.58562
+    },
+    "grid_100_usd_price_above_mid": {
+     "n": 1688,
+     "p50": 0.04405,
+     "p90": 0.20395
+    },
+    "grid_10_usd_price_above_mid": {
+     "n": 1758,
+     "p50": 0.02,
+     "p90": 0.07562
+    }
+   },
+   "execution": {
+    "decision": {
+     "depth_fills_10": 24,
+     "depth_fills_100": 22,
+     "depth_fills_1000": 15,
+     "depth_tried_10": 24,
+     "depth_tried_100": 24,
+     "depth_tried_1000": 24,
+     "fill_within_600s": 28,
+     "fill_within_60s": 24,
+     "two_sided_decisions": 30
+    },
+    "grid": {
+     "depth_fills_10": 1758,
+     "depth_fills_100": 1688,
+     "depth_fills_1000": 1104,
+     "depth_tried_10": 1761,
+     "depth_tried_100": 1761,
+     "depth_tried_1000": 1761,
+     "fill_within_600s": 2430,
+     "fill_within_60s": 1761,
+     "two_sided_decisions": 2658
+    }
+   },
+   "label": "EXPLORATORY: technical dates, no parameter is tuned and no profit is claimed",
+   "markets": 47,
+   "spread": {
+    "n": 2658,
+    "p50": 0.03,
+    "p90": 0.127
+   },
+   "top_ask_shares": {
+    "n": 2658,
+    "p10": 5.0,
+    "p50": 40.0,
+    "p90": 194.3
+   }
+  }
+ },
+ "gaps": {
+  "pop-culture": {
+   "gap_markers": 4554,
+   "identifiers": {
+    "pairs_matching_earlier_metadata": 25,
+    "token_market_pairs_in_trades": 25
+   },
+   "never_before_end_of_day": 266,
+   "seconds_to_next_full_book": {
+    "p10": 66.1,
+    "p50": 259.7,
+    "p90": 766.0
+   }
+  },
+  "weather": {
+   "gap_markers": 12968,
+   "identifiers": {
+    "pairs_matching_earlier_metadata": 88,
+    "token_market_pairs_in_trades": 88
+   },
+   "never_before_end_of_day": 570,
+   "seconds_to_next_full_book": {
+    "p10": 104.8,
+    "p50": 267.8,
+    "p90": 1046.5
+   }
+  }
+ },
+ "id": "CONTINUOUS-5",
+ "label": "technical feasibility, exploratory. No outcome read, no profit claimed",
+ "post_hoc": {
+  "book_kept_through_gaps": {
+   "all_venue_snapshots": {
+    "compared": 17748,
+    "price_equal": 0.992901,
+    "size_exact": 0.990421,
+    "size_within_10pct": 0.990647
+   },
+   "snapshots_that_follow_a_gap": {
+    "compared": 10238,
+    "price_equal": 0.987986,
+    "size_exact": 0.98447,
+    "size_within_10pct": 0.98486
+   },
+   "snapshots_without_a_same_instant_change": {
+    "compared": 17698,
+    "price_equal": 0.993446,
+    "size_exact": 0.990959,
+    "size_within_10pct": 0.991185
+   },
+   "token_grid_points_known": 0.955635,
+   "two_sided": 0.668463
+  },
+  "label": "POST HOC, not registered: decides no verdict",
+  "registered_rule_snapshots_without_a_same_instant_change": {
+   "compared": 4725,
+   "price_equal": 1.0,
+   "size_exact": 1.0,
+   "size_within_10pct": 1.0
+  },
+  "stated_top_price_void_after_gap": {
+   "600s": 0.622034,
+   "60s": 0.566777,
+   "any_age": 0.623639
+  }
+ },
+ "power": {
+  "detectable_with_forecast_events": {
+   "2844": 0.0022,
+   "567": 0.0049
+  },
+  "events_needed": {
+   "CT-A": {
+    "0.001": 13801,
+    "0.002": 3451,
+    "0.0027": 1894
+   },
+   "CT-B": {
+    "0.001": 13958,
+    "0.002": 3490,
+    "0.0027": 1915
+   },
+   "CT-C": {
+    "0.001": 17300,
+    "0.002": 4325,
+    "0.0027": 2374
+   },
+   "CT-D": {
+    "0.001": 18819,
+    "0.002": 4705,
+    "0.0027": 2582
+   },
+   "CT-E": {
+    "0.001": 14827,
+    "0.002": 3707,
+    "0.0027": 2034
+   },
+   "S0": {
+    "0.001": 7445,
+    "0.002": 1862,
+    "0.0027": 1022
+   }
+  },
+  "holm_factor_16_tests": 1.84,
+  "payoff_detectable": {
+   "0.5": {
+    "100": 0.14,
+    "2844": 0.0263,
+    "567": 0.0588
+   },
+   "0.9": {
+    "100": 0.084,
+    "2844": 0.0158,
+    "567": 0.0353
+   },
+   "0.95": {
+    "100": 0.061,
+    "2844": 0.0114,
+    "567": 0.0256
+   }
+  },
+  "source": "reports/continuous_3/predictive_results.json, log loss difference, event-clustered standard errors"
+ },
+ "power_context": {
+  "c1_events": 137,
+  "c1_walk_forward": -0.0067,
+  "ct_events": 2327
+ },
+ "refusals": [
+  {
+   "category": "weather",
+   "date": "2026-11-25",
+   "detail": "HTTP 403",
+   "event": "refused",
+   "stream": "book_events",
+   "utc": "2026-12-26T11:16:56+00:00"
+  },
+  {
+   "category": "weather",
+   "date": null,
+   "detail": "HTTP 403",
+   "event": "rest_refused",
+   "stream": null,
+   "utc": "2026-12-26T11:20:38+00:00"
+  }
+ ],
+ "requests": {
+  "link_request": 5,
+  "link_served": 4,
+  "refused": 1,
+  "rest_events": 1,
+  "rest_refused": 1
+ },
+ "resources": {
+  "active_storage_bytes_after": 3761676791,
+  "cumulative_download_bytes_after": 6985456194,
+  "free_disk_bytes_after": 71745572864
+ },
+ "transferred": [
+  {
+   "bytes_transferred": 248816238,
+   "category": "weather",
+   "file_bytes": 1443013190,
+   "markets_taken": 47,
+   "row_groups_read": 23,
+   "seconds": 58.0,
+   "stream": "book_events"
+  },
+  {
+   "bytes_transferred": 868585,
+   "category": "weather",
+   "file_bytes": 976655,
+   "markets_taken": null,
+   "row_groups_read": 1,
+   "seconds": 0.7,
+   "stream": "trades"
+  },
+  {
+   "bytes_transferred": 244584207,
+   "category": "pop-culture",
+   "file_bytes": 1118675594,
+   "markets_taken": 14,
+   "row_groups_read": 23,
+   "seconds": 54.3,
+   "stream": "book_events"
+  },
+  {
+   "bytes_transferred": 478171,
+   "category": "pop-culture",
+   "file_bytes": 501234,
+   "markets_taken": null,
+   "row_groups_read": 1,
+   "seconds": 0.7,
+   "stream": "trades"
+  }
+ ],
+ "unused_pool": {
+  "categories": [
+   "politics",
+   "economy",
+   "finance",
+   "tech"
+  ],
+  "days": 39,
+  "from": "2026-11-17",
+  "gigabytes": {
+   "book_events": 58.92,
+   "l1_quotes": 6.01,
+   "trades": 0.02
+  },
+  "status_columns_share_of_full_depth": 0.15,
+  "to": "2026-12-25"
+ },
+ "verdicts": {
+  "prices_usable": true,
+  "quantities_usable": true
+ }
+}

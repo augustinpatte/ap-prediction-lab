@@ -27,6 +27,7 @@ class TokenReplay:
         self.g = self.f = 0
         self.last = self.quote = None
         self.shadow = None                              # (book without the venue snapshot, snapshot sides, ts)
+        self.same_instant = False                       # the shadow also received a change stamped at the snapshot's instant
         self.minutes: set = set()
 
     def _record(self, upto: int | None) -> None:
@@ -43,10 +44,11 @@ class TokenReplay:
             return
         running, (bids, asks), _, gapped = self.shadow
         self.shadow = None
+        same_instant, self.same_instant = self.same_instant, False
         if not (bids.price and asks.price):
             return
         mine = running.top()
-        tags = ('', '_after_gap') if gapped else ('',)
+        tags = [''] + ['_after_gap'] * gapped + ['_no_same_instant_change'] * (not same_instant)
         for tag in tags:
             self.n['snap_compared' + tag] += 1
         if mine[0] == bids.price[-1] and mine[1] == asks.price[0]:
@@ -99,6 +101,7 @@ class TokenReplay:
                 running.bids, running.asks, running.known = self.book.bids.copy(), self.book.asks.copy(), True
                 self.book.snapshot(bids, asks)
                 self.shadow = (running, (self.book.bids.copy(), self.book.asks.copy()), ts, self.gap_since_snapshot)
+                self.same_instant = False
             else:
                 self.book.snapshot(bids, asks)
             self.gap_since_snapshot = False
@@ -118,6 +121,7 @@ class TokenReplay:
                 n['change_while_unknown'] += 1
             if self.shadow is not None and ts == self.shadow[2]:
                 self.shadow[0].change(side, price, size, best_bid, best_ask)
+                self.same_instant = True                           # that level now agrees with the snapshot by construction
         self.last = lts
         if key(best_bid) or key(best_ask):
             self.quote = (key(best_bid), key(best_ask), lts)

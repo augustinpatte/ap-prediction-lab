@@ -6,6 +6,8 @@
   plan DATE                       sizes of the registered files of a date, no request
   fetch DATE STREAM CATEGORY      one link request, then the registered byte ranges of that file
   analyze DATE                    offline: extract, replay, judge (twice, in two processes, to prove the result repeats)
+  cross-route                     amendment A2: date A's rows from the file against the REST route (REST answers kept)
+  report                          write reports/continuous_5/ from the local result files (offline)
   status                          what is on disk and what has been requested
 """
 from __future__ import annotations
@@ -98,6 +100,14 @@ def main(argv: list) -> int:
         from appl.files_pilot import remote
         remote.save_json(STATE / 'results' / f'{date}.json', result)
         print(json.dumps({'criteria': result['criteria'], 'verdicts': result['verdicts']}, indent=1))
+    elif command == 'cross-route':
+        secrets()
+        from appl.files_pilot import crossroute
+        print(json.dumps(crossroute.run(), indent=1))
+    elif command == 'report':
+        from appl.files_pilot import report
+        report.write()
+        print('written: reports/continuous_5/README.md and results.json')
     elif command == 'status':
         for record in sorted(STATE.glob('files/*/record.json')):
             r = json.loads(record.read_text())
