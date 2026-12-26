@@ -57,7 +57,7 @@ selection_of_markets:     # outcome-blind
 
 budgets:
   session_download_bytes: 1500000000        # under the 2 GB per-session cap of the research profile
-  per_file_download_bytes: 400000000
+  per_file_download_bytes: 250000000       # amendment A1 (was 400000000)
   min_free_disk_bytes: 42949672960          # 40 GiB
   active_storage_bytes: 10000000000         # all worktrees of the project together
   deletion: "no file of a campaign is touched; raw pilot files are not deleted automatically"
@@ -97,4 +97,10 @@ not_touched:
   - "VIKE-REPLAY-1 and CONTINUOUS-4: no file, schedule, binding or branch of theirs is changed; their folders are read only"
   - "no existing file of the repository is modified, so that merging this work cannot break either binding"
 
-amendments: []
+amendments:
+  - id: CONTINUOUS-5-A1
+    date: '2026-12-26'
+    results_seen: "none: file sizes from the manifest only, no pilot byte requested"
+    change: >
+      per_file_download_bytes 400 MB -> 250 MB. At 400 MB the registered files could reach about 2.1 GB, above the 1.5 GB session
+      budget. At 250 MB they stay near 1.35 GB.
